@@ -1,6 +1,6 @@
 # Silva
 
-Silva aspires to be an [esoteric](https://en.wikipedia.org/wiki/Esoteric_programming_language),
+Silva aspires to be a
 [language-oriented](https://en.wikipedia.org/wiki/Language-oriented_programming) programming
 language.
 
