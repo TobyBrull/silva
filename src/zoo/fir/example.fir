@@ -45,15 +45,15 @@ average_llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     store c_0     -> *ss_sum
     0 as u64_t    -> c_1
     store c_1     -> *ss_i
-    jump Loop_Cond
+    jump LoopCond
 
-  Loop_Cond:
+  LoopCond:
     load u64_t *ss_count  -> count_0
     load u64_t *ss_i      -> i_0
     i_0 < count_0         -> cmp
-    jump Loop_Body if cmp else Exit
+    jump LoopBody if cmp else Exit
 
-  Loop_Body:
+  LoopBody:
     load ptr_t *ss_array  -> array_0
     load u64_t *ss_i      -> i_1
     i_1 * 4               -> i_2
@@ -64,13 +64,13 @@ average_llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     load f64_t *ss_sum    -> sum_0
     sum_0 + array_val_1   -> sum_1
     store sum_1 -> *ss_sum
-    jump Loop_Inc
+    jump LoopInc
 
-  Loop_Inc:
+  LoopInc:
     load u64_t *ss_i      -> i_4
     i_4 + 1               -> i_5
     store i_5             -> *ss_i
-    jump Loop_Cond
+    jump LoopCond
 
   Exit:
     load f64_t *ss_sum    -> sum_2
@@ -83,25 +83,27 @@ average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
   [phi]
 
   Entry:
-    jump Loop_Cond
+    jump LoopCond
 
-  Loop_Cond:
-    phi f64_t (0)Entry (add)Loop_Inc  -> sum_0
-    phi u64_t (0)Entry (inc)Loop_Inc  -> i_0
-    i_0 < count                       -> cmp
-    jump Loop_Body if cmp else Exit
+  LoopCond:
+    0 as f64_t                      -> c_0
+    0 as u64_t                      -> c_1
+    phi (c_0)Entry (add)LoopInc     -> sum_0
+    phi (c_1)Entry (inc)LoopInc     -> i_0
+    i_0 < count                     -> cmp
+    jump LoopBody if cmp else Exit
 
-  Loop_Body:
+  LoopBody:
     i_0 * 4               -> i_1
     array + i_1           -> array_0
     load f32_t *array_0   -> array_val_0
     array_val_0 as f64_t  -> array_val_1
     sum_0 + array_val_1   -> add
-    jump Loop_Inc
+    jump LoopInc
 
-  Loop_Inc:
+  LoopInc:
     i_0 + 1               -> inc
-    jump Loop_Cond
+    jump LoopCond
 
   Exit:
     count as f64_t        -> count_1
@@ -132,9 +134,9 @@ average_cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     store sum_1           -> *ss_sum
     i + 1                 -> inc
     inc < count           -> cmp
-    jump Loop(inc) if cmp else Exit_1
+    jump Loop(inc) if cmp else Exit1
 
-  Exit_1:
+  Exit1:
     load f64_t *ss_sum    -> sum_2
     count as f64_t        -> count_1
     sum_2 / count_1       -> avg_1

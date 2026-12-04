@@ -4,23 +4,28 @@ language Fir:
 
   @ = Function *
 
+  type = identifier.snakeCase ending_with '_t'
+  label = identifier.pascalCase
+  vreg = identifier.snakeCase
+
   Function:
-    @ = identifier '=' "func" ~ Params '->' Params ':' Body
+    @ = name '=' "func" ~ Params '->' Params ':' newline Body
+    name = identifier.snakeCase
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
-    Param = identifier ':' type
-    Body = newline indent Attributes ? StackSlot * BasicBlock + dedent
+    Param = vreg ':' type
+    Body = indent Attributes ? StackSlot * BasicBlock + dedent
     Attributes = '[' identifier ( ',' identifier ) * ']' newline
-    StackSlot = "stack_slot" ~ type '->' identifier newline
+    StackSlot = "stack_slot" ~ type '->' vreg newline
     BasicBlock = label Params ? ':' newline indent Inst * Terminator dedent
 
   Inst:
     @ = ( Store | Assign ) newline
-    Store = "store" ~ Value '->' '*' identifier
-    Assign = Op '->' Target
-    Op = no_node Load | Phi | Cast | Binary
+    Store = "store" ~ vreg '->' '*' vreg
+    Assign = ( Load | Phi | Cast | Binary) '->' Target
     Load = "load" ~ type '*' identifier
-    Phi = "phi" ~ type PhiArg +
-    PhiArg = '(' Value ')' label
+    Phi:
+      @ = "phi" ~ Arg +
+      Arg = '(' Value ')' label
     Cast = Value "as" type
     Binary = Value binaryOp Value
     binaryOp = [ '<<' '>>' '<=' '>=' '==' '!=' '<' '>' '+' '-' '*' '/' '%' '&' '|' '^' ]
@@ -29,13 +34,9 @@ language Fir:
 
   Terminator:
     @ = ( Jump | Return ) newline
-    Jump = "jump" ~ Destination ( "if" Value "else" Destination ) ?
+    Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
     Destination = label Arguments ?
     Arguments = '(' ( Value ( ',' Value ) * ) ? ')'
     Return = "return"
 
-  Value = number | identifier
-
-  number = .Seed.number !ID_CONTINUE
-  type = ID_START ID_CONTINUE *
-  label = ID_START ID_CONTINUE *
+  Value = number | vreg
