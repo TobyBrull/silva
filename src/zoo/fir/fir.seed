@@ -21,14 +21,17 @@ language Fir:
   Inst:
     @ = ( Store | Assign ) newline
     Store = "store" ~ vreg '->' '*' vreg
-    Assign = ( Load | Phi | Cast | Binary) '->' Target
+    Assign = ( Load | Phi | Const | Cast | Binary) '->' Target
     Load = "load" ~ type '*' identifier
     Phi:
       @ = "phi" ~ Arg +
-      Arg = '(' Value ')' label
-    Cast = Value "as" type
-    Binary = Value binaryOp Value
-    binaryOp = [ '<<' '>>' '<=' '>=' '==' '!=' '<' '>' '+' '-' '*' '/' '%' '&' '|' '^' ]
+      Arg = '(' vreg ')' label
+    Const = value "as" type
+    Cast = vreg "as" type
+    Binary = vreg binaryOp vreg
+    binaryOp = [ '<=' '>=' '==' '!=' '<' '>' \
+                 '+' '-' '*' '/' '%' \
+                 '&' '|' '^' '<<' '>>' ]
     Target = identifier ( ':' ( mutable type ? | type ) ) ?
     mutable = "mutable"
 
@@ -36,7 +39,7 @@ language Fir:
     @ = ( Jump | Return ) newline
     Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
     Destination = label Arguments ?
-    Arguments = '(' ( Value ( ',' Value ) * ) ? ')'
+    Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
     Return = "return"
 
-  Value = number | vreg
+  value = "nan" | number | boolean
