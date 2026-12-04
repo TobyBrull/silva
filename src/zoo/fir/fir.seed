@@ -1,0 +1,41 @@
+language Fir:
+  skip.@ = offSide
+  skip.initial = offSide.initial
+
+  @ = Function *
+
+  Function:
+    @ = identifier '=' "func" ~ Params '->' Params ':' Body
+    Params = '(' ( Param ( ',' Param ) * ) ? ')'
+    Param = identifier ':' type
+    Body = newline indent Attributes ? StackSlot * BasicBlock + dedent
+    Attributes = '[' identifier ( ',' identifier ) * ']' newline
+    StackSlot = "stack_slot" ~ type '->' identifier newline
+    BasicBlock = label Params ? ':' newline indent Inst * Terminator dedent
+
+  Inst:
+    @ = ( Store | Assign ) newline
+    Store = "store" ~ Value '->' '*' identifier
+    Assign = Op '->' Target
+    Op = no_node Load | Phi | Cast | Binary
+    Load = "load" ~ type '*' identifier
+    Phi = "phi" ~ type PhiArg +
+    PhiArg = '(' Value ')' label
+    Cast = Value "as" type
+    Binary = Value binaryOp Value
+    binaryOp = [ '<<' '>>' '<=' '>=' '==' '!=' '<' '>' '+' '-' '*' '/' '%' '&' '|' '^' ]
+    Target = identifier ( ':' ( mutable type ? | type ) ) ?
+    mutable = "mutable"
+
+  Terminator:
+    @ = ( Jump | Return ) newline
+    Jump = "jump" ~ Destination ( "if" Value "else" Destination ) ?
+    Destination = label Arguments ?
+    Arguments = '(' ( Value ( ',' Value ) * ) ? ')'
+    Return = "return"
+
+  Value = number | identifier
+
+  number = .Seed.number !ID_CONTINUE
+  type = ID_START ID_CONTINUE *
+  label = ID_START ID_CONTINUE *
