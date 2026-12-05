@@ -29,4 +29,4 @@ SEED_EXEC_TRACE=true "./${BUILD_DIR}/src/silva_syntax" src/zoo/fern/example.simp
 "./${BUILD_DIR}/src/silva_syntax" src/zoo/rust/{rust.seed,example.rust}
 "./${BUILD_DIR}/src/silva_syntax" src/zoo/toml/{toml.seed,example.toml}
 "./${BUILD_DIR}/src/silva_syntax" src/zoo/qbe/{qbe.seed,example.qbe}
-"./${BUILD_DIR}/src/silva_syntax" src/zoo/fir/{fir.seed,example.fir}
+"./${BUILD_DIR}/src/silva_syntax" src/optimize/example.fir

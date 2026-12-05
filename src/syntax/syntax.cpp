@@ -3,6 +3,8 @@
 #include "seed.globals.hpp"
 #include "seed.hpp"
 
+#include "optimize/fir.hpp"
+
 #include "zoo/fern/fern.hpp"
 
 namespace silva {
@@ -19,6 +21,7 @@ namespace silva {
         {"globals.seed", string_t{seed::globals_str}},
         {"seed.seed", string_t{seed::seed_str}},
         {"axe.seed", string_t{seed::axe_str}},
+        {"fir.seed", string_t{fir::seed_str}},
         {"fern.seed", string_t{fern::seed_str}},
         {"silva.seed", string_t{seed_str}},
     };

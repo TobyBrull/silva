@@ -2,31 +2,23 @@
 
 #include "canopy/assert.hpp"
 #include "canopy/expected.hpp"
+#include "canopy/type_safe_wrapper.hpp"
 
 namespace silva {
   struct syntax_farm_t;
 
   // An index in the "token_infos" vector of "syntax_farm_t". Equality of two tokens is then
   // equivalent to the equality of their token_info_index_t.
-  struct token_id_t {
-    index_t val = 0;
-
-    bool is_valid() const { return *this != token_id_t{}; }
-
-    friend auto operator<=>(token_id_t, token_id_t) = default;
-    friend hash_value_t hash_impl(token_id_t x) { return hash_impl(x.val); }
-  };
+  SILVA_TYPE_SAFE_WRAPPER(token_id_t, index_t);
 
   // Index in "name_infos".
   struct name_id_t {
     index_t val = 0;
-
     bool is_valid() const { return *this != name_id_t{}; }
-
-    bool is_parent_of(name_id_t, const syntax_farm_t&) const;
-
     friend auto operator<=>(name_id_t, name_id_t) = default;
     friend hash_value_t hash_impl(name_id_t x) { return hash_impl(x.val); }
+
+    bool is_parent_of(name_id_t, const syntax_farm_t&) const;
   };
 
   constexpr inline token_id_t token_id_language{1};

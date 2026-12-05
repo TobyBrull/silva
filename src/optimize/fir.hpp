@@ -1,3 +1,10 @@
+#pragma once
+
+#include "canopy/hash.hpp"
+#include "syntax/parse_tree.hpp"
+
+namespace silva::fir {
+  const string_view_t seed_str = R"'(
 language Fir:
   skip.@ = offSide
   skip.initial = offSide.initial
@@ -5,7 +12,7 @@ language Fir:
   @ = Function *
 
   type = identifier.snakeCase ending_with '_t'
-  label = identifier.pascalCase
+  bbName = identifier.pascalCase
   vreg = identifier.snakeCase
 
   Function:
@@ -16,30 +23,32 @@ language Fir:
     Body = indent Attributes ? StackSlot * BasicBlock + dedent
     Attributes = '[' identifier ( ',' identifier ) * ']' newline
     StackSlot = "stack_slot" ~ type '->' vreg newline
-    BasicBlock = label Params ? ':' newline indent Inst * Terminator dedent
+    BasicBlock = bbName Params ? ':' newline indent Inst * Terminator dedent
 
   Inst:
     @ = ( Store | Assign ) newline
     Store = "store" ~ vreg '->' '*' vreg
     Assign = ( Load | Phi | Const | Cast | Binary) '->' Target
-    Load = "load" ~ type '*' identifier
+    Load = "load" ~ type '*' vreg
     Phi:
       @ = "phi" ~ Arg +
-      Arg = '(' vreg ')' label
+      Arg = '(' vreg ')' bbName
     Const = value "as" type
     Cast = vreg "as" type
     Binary = vreg binaryOp vreg
     binaryOp = [ '<=' '>=' '==' '!=' '<' '>' \
                  '+' '-' '*' '/' '%' \
                  '&' '|' '^' '<<' '>>' ]
-    Target = identifier ( ':' ( mutable type ? | type ) ) ?
+    Target = vreg ( ':' ( mutable type ? | type ) ) ?
     mutable = "mutable"
 
   Terminator:
     @ = ( Jump | Return ) newline
     Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
-    Destination = label Arguments ?
+    Destination = bbName Arguments ?
     Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
     Return = "return"
 
   value = "nan" | number | boolean
+)'";
+}
