@@ -1,0 +1,50 @@
+#pragma once
+
+#include "syntax/syntax_farm.hpp"
+
+namespace silva::fir {
+  struct lexicon_t : public silva::lexicon_t {
+   private:
+    lexicon_t(syntax_farm_ptr_t sfp) : silva::lexicon_t(sfp)
+    {
+      language_name = sfp->token_id("Fir");
+    }
+    friend struct silva::syntax_farm_t;
+
+   public:
+    const token_id_t ti_nan   = sfp->token_id("nan");
+    const token_id_t ti_true  = sfp->token_id("true");
+    const token_id_t ti_false = sfp->token_id("false");
+
+    const name_id_t ni_fir        = sfp->name_id_of(name_id_seed, "Fir");
+    const name_id_t ni_vreg       = sfp->name_id_of(ni_fir, "vreg");
+    const name_id_t ni_type       = sfp->name_id_of(ni_fir, "type");
+    const name_id_t ni_bb_name    = sfp->name_id_of(ni_fir, "bbName");
+    const name_id_t ni_value      = sfp->name_id_of(ni_fir, "value");
+    const name_id_t ni_func       = sfp->name_id_of(ni_fir, "Function");
+    const name_id_t ni_func_name  = sfp->name_id_of(ni_func, "name");
+    const name_id_t ni_params     = sfp->name_id_of(ni_func, "Params");
+    const name_id_t ni_param      = sfp->name_id_of(ni_func, "Param");
+    const name_id_t ni_body       = sfp->name_id_of(ni_func, "Body");
+    const name_id_t ni_attributes = sfp->name_id_of(ni_func, "Attributes");
+    const name_id_t ni_stack_slot = sfp->name_id_of(ni_func, "StackSlot");
+    const name_id_t ni_bb         = sfp->name_id_of(ni_func, "BasicBlock");
+    const name_id_t ni_inst       = sfp->name_id_of(ni_fir, "Inst");
+    const name_id_t ni_store      = sfp->name_id_of(ni_inst, "Store");
+    const name_id_t ni_assign     = sfp->name_id_of(ni_inst, "Assign");
+    const name_id_t ni_load       = sfp->name_id_of(ni_inst, "Load");
+    const name_id_t ni_phi        = sfp->name_id_of(ni_inst, "Phi");
+    const name_id_t ni_phi_arg    = sfp->name_id_of(ni_phi, "Arg");
+    const name_id_t ni_const      = sfp->name_id_of(ni_inst, "Const");
+    const name_id_t ni_cast       = sfp->name_id_of(ni_inst, "Cast");
+    const name_id_t ni_binary     = sfp->name_id_of(ni_inst, "Binary");
+    const name_id_t ni_binary_op  = sfp->name_id_of(ni_inst, "binaryOp");
+    const name_id_t ni_target     = sfp->name_id_of(ni_inst, "Target");
+    const name_id_t ni_mutable    = sfp->name_id_of(ni_inst, "mutable");
+    const name_id_t ni_term       = sfp->name_id_of(ni_fir, "Terminator");
+    const name_id_t ni_jump       = sfp->name_id_of(ni_term, "Jump");
+    const name_id_t ni_dest       = sfp->name_id_of(ni_term, "Destination");
+    const name_id_t ni_arguments  = sfp->name_id_of(ni_term, "Arguments");
+    const name_id_t ni_return     = sfp->name_id_of(ni_term, "Return");
+  };
+}
