@@ -17,6 +17,7 @@ namespace silva::seed {
     struct rule_data_t : public common_data_t {
       parse_tree_span_t expr;
       bool is_twig_rule     = false;
+      bool is_token         = false;
       bool is_no_node       = false;
       bool is_no_whitespace = false;
       bool is_literal_nodes = false;

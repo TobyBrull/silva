@@ -17,6 +17,7 @@ namespace silva::seed {
     const fragmented_token_t ti_dash          = *fragmented_token(sfp, "-");
     const fragmented_token_t ti_equal         = *fragmented_token(sfp, "=");
     const fragmented_token_t ti_axe           = *fragmented_token(sfp, "axe", true);
+    const fragmented_token_t ti_token         = *fragmented_token(sfp, "token", true);
     const fragmented_token_t ti_no_node       = *fragmented_token(sfp, "no_node", true);
     const fragmented_token_t ti_no_whitespace = *fragmented_token(sfp, "no_whitespace", true);
     const fragmented_token_t ti_lit_nodes     = *fragmented_token(sfp, "literal_nodes", true);

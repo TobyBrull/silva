@@ -11,9 +11,9 @@ language Seed:
   skip.@ = offSide
   skip.initial = offSide.initial
 
-  fragName = identifier.macroCase
-  ruleName = identifier.pascalCase
-  tokenCategoryName = identifier.camelCase
+  fragName = $token identifier.macroCase
+  ruleName = $token identifier.pascalCase
+  tokenCategoryName = $token identifier.camelCase
 
   @ = [ Language Scope Rule ] *
   Language = "language" ruleName ':' ScopeImpl
@@ -22,7 +22,7 @@ language Seed:
   Rule = Nonterminal '=' qualifier * ( "axe" Axe | Expr newline )
   qualifier:
     @ = $no_node '$' name
-    name = [ "no_node" "no_whitespace" "literal_nodes" ]
+    name = $token [ "token" "no_node" "no_whitespace" "literal_nodes" ]
   Expr:
     @ = axe Atom
       Affix         = ltr   infix "ending_with" "starting_with"

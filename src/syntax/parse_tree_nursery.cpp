@@ -43,6 +43,12 @@ namespace silva {
     return ss_rule.commit();
   }
 
+  void parse_tree_nursery_t::compute_token_id(parse_tree_node_t& proto_node) const
+  {
+    proto_node.token_id =
+        sfp->token_id(fragment_span_t{fp, proto_node.fragment_begin, fragment_index});
+  }
+
   void parse_tree_nursery_t::on_get_state(parse_tree_nursery_state_t& s) const
   {
     s.fragment_index                 = fragment_index;

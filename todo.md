@@ -1,7 +1,7 @@
 # TODO
 
 * Seed:
-    * add "token" attribute
+    * remove the mutable token_id; don't do any caching/dynamic computation
     * only tokenize string content for literals
 
 * Fir:

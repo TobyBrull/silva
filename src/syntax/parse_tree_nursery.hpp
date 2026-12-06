@@ -52,6 +52,8 @@ namespace silva {
 
     expected_t<parse_tree_node_t> parse_literal(const fragmented_token_t&);
 
+    void compute_token_id(parse_tree_node_t& proto_node) const;
+
     void on_get_state(parse_tree_nursery_state_t&) const;
     void on_set_state(const parse_tree_nursery_state_t&);
 

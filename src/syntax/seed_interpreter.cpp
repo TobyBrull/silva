@@ -103,6 +103,7 @@ namespace silva::seed::impl {
     expected_t<void> register_rule(const name_id_t rule_name,
                                    const parse_tree_span_t& pts,
                                    const bool is_twig_rule     = false,
+                                   const bool is_token         = false,
                                    const bool is_no_node       = false,
                                    const bool is_no_whitespace = false,
                                    const bool is_literal_nodes = false)
@@ -111,6 +112,7 @@ namespace silva::seed::impl {
       interpreter_t::rule_data_t rule_data;
       rule_data.expr             = pts;
       rule_data.is_twig_rule     = is_twig_rule;
+      rule_data.is_token         = is_token;
       rule_data.is_no_node       = is_no_node;
       rule_data.is_no_whitespace = is_no_whitespace;
       rule_data.is_literal_nodes = is_literal_nodes;
@@ -226,13 +228,17 @@ namespace silva::seed::impl {
       ++it;
       SILVA_EXPECT(it != end, MINOR, "{} rule must have at least two children", pts_rule);
 
+      bool is_token         = false;
       bool is_no_node       = false;
       bool is_no_whitespace = false;
       bool is_literal_nodes = false;
       while (it != end && (*it).rule_name() == lexicon.ni_qual_name) {
         const auto pts_qual    = *it;
         const token_id_t q_tok = SILVA_EXPECT_FWD(pts_qual.token());
-        if (q_tok == lexicon.ti_no_node.token_id) {
+        if (q_tok == lexicon.ti_token.token_id) {
+          is_token = true;
+        }
+        else if (q_tok == lexicon.ti_no_node.token_id) {
           is_no_node = true;
         }
         else if (q_tok == lexicon.ti_no_whitespace.token_id) {
@@ -250,6 +256,14 @@ namespace silva::seed::impl {
         }
         ++it;
       }
+      SILVA_EXPECT(!(is_token && is_no_node),
+                   MINOR,
+                   "{} '$token' and '$no_node' are mutually exclusive",
+                   pts_rule);
+      SILVA_EXPECT(!is_token || is_twig_rule,
+                   MINOR,
+                   "{} '$token' only allowed for twig-rules",
+                   pts_rule);
 
       SILVA_EXPECT(it != end, MINOR, "{} rule must have right-hand side", pts_rule);
       const auto pts_rhs_0 = *it;
@@ -260,6 +274,7 @@ namespace silva::seed::impl {
       if (pts_rhs_0.rule_name() == lexicon.ni_axe) {
         // The axe of an '@' rule is named after its scope, like the parse-tree nodes it creates.
         const name_id_t axe_name = is_main ? ni.parent_name : curr_rule_name;
+        SILVA_EXPECT(!is_token, MINOR, "'$token' not supported for axes");
         SILVA_EXPECT(!is_no_whitespace, MINOR, "'$no_whitespace' not supported for axes");
         SILVA_EXPECT(!is_literal_nodes, MINOR, "'$literal_nodes' not supported for axes (TODO)");
         SILVA_EXPECT_FWD(register_axe(curr_rule_name, axe_name, pts_rhs_0, is_no_node));
@@ -268,6 +283,7 @@ namespace silva::seed::impl {
         SILVA_EXPECT_FWD(register_rule(curr_rule_name,
                                        pts_rhs_0,
                                        is_twig_rule,
+                                       is_token,
                                        is_no_node,
                                        is_no_whitespace,
                                        is_literal_nodes));
@@ -1171,6 +1187,9 @@ namespace silva::seed::impl {
       }
       auto result = SILVA_EXPECT_PARSE_FWD(t_rule_name, s_expr(rule_data.expr, t_rule_name));
       ss.add_proto_node(std::move(result.node));
+      if (rule_data.is_token) {
+        compute_token_id(ss.proto_node);
+      }
       auto retval = ss.commit();
       if (entered_token_space && !from_skip) {
         SILVA_EXPECT_FWD(skip());

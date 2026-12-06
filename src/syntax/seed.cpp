@@ -256,6 +256,7 @@ namespace silva::seed::impl {
       auto ss = stake();
       ss.create_node(lexicon.ni_frag_name, true);
       ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_frag_name, identifier_macro_case()));
+      compute_token_id(ss.proto_node);
       return ss.commit();
     }
     expected_t<parse_tree_node_t> rule_name()
@@ -263,6 +264,7 @@ namespace silva::seed::impl {
       auto ss = stake();
       ss.create_node(lexicon.ni_rule_name, true);
       ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_rule_name, identifier_pascal_case()));
+      compute_token_id(ss.proto_node);
       return ss.commit();
     }
     expected_t<parse_tree_node_t> token_category_name()
@@ -270,6 +272,7 @@ namespace silva::seed::impl {
       auto ss = stake();
       ss.create_node(lexicon.ni_token_cat_name, true);
       ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_token_cat_name, identifier_camel_case()));
+      compute_token_id(ss.proto_node);
       return ss.commit();
     }
 
@@ -763,6 +766,7 @@ namespace silva::seed::impl {
       ss_rule.create_node(lexicon.ni_qual_name, true);
       error_nursery_t error_nursery;
       for (const auto& ft: {
+               lexicon.ti_token,
                lexicon.ti_no_node,
                lexicon.ti_no_whitespace,
                lexicon.ti_lit_nodes,
@@ -770,6 +774,7 @@ namespace silva::seed::impl {
         auto result = parse_literal(ft);
         if (result) {
           ss_rule.add_proto_node(*result);
+          compute_token_id(ss_rule.proto_node);
           return ss_rule.commit();
         }
         error_nursery.add_child_error(std::move(result).error());
