@@ -412,11 +412,11 @@ namespace silva::fir::impl {
                                  const span_t<const vreg_t> values)
     {
       SILVA_EXPECT(pts_params.rule_name() == lexicon.ni_params, MINOR);
-      SILVA_EXPECT(pts_params.num_children() == values.size(),
+      SILVA_EXPECT(pts_params.count_num_children() == values.size(),
                    MINOR,
                    "{} expected {} arguments, got {}",
                    pts_params,
-                   pts_params.num_children(),
+                   pts_params.count_num_children(),
                    values.size());
       for (const auto [pts_param, idx]: pts_params.children_range_idx()) {
         const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
@@ -433,11 +433,11 @@ namespace silva::fir::impl {
           SILVA_EXPECT_FWD(func_def.pts.get_children<4>());
 
       array_t<vreg_t> inputs;
-      SILVA_EXPECT(pts_in.num_children() == params.size(),
+      SILVA_EXPECT(pts_in.count_num_children() == params.size(),
                    MINOR,
                    "{} expected {} parameters, got {}",
                    pts_name,
-                   pts_in.num_children(),
+                   pts_in.count_num_children(),
                    params.size());
       for (const auto [pts_param, idx]: pts_in.children_range_idx()) {
         const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());

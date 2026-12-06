@@ -154,7 +154,6 @@ namespace silva {
   void tree_nursery_t<NodeType, StateType, Derived>::stake_t<IsPure>::add_proto_node(
       const NodeType& other)
   {
-    proto_node.num_children += other.num_children;
     proto_node.subtree_size += other.subtree_size;
 
     if constexpr (requires(Derived d) { d.on_stake_add_proto_node(proto_node, other); }) {
@@ -174,7 +173,6 @@ namespace silva {
 
     if (owns_node) {
       nursery->tree[orig_state.tree_size] = proto_node;
-      proto_node.num_children             = 1;
 
       if constexpr (requires(Derived d) { d.on_stake_commit_owning_to_proto(proto_node); }) {
         nursery->on_stake_commit_owning_to_proto(proto_node);

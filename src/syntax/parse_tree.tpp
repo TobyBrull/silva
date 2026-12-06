@@ -23,21 +23,21 @@ namespace silva::test {
   {
     parse_tree_t tree;
     using node_t = parse_tree_node_t;
-    tree.nodes.push_back(node_t{{.num_children = 4, .subtree_size = 15}}); // [0]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 2}});  // [1]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [2]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 2}});  // [3]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [4]
-    tree.nodes.push_back(node_t{{.num_children = 2, .subtree_size = 3}});  // [5]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [6]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [7]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 7}});  // [8]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 6}});  // [9]
-    tree.nodes.push_back(node_t{{.num_children = 2, .subtree_size = 5}});  // [10]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 2}});  // [11]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [12]
-    tree.nodes.push_back(node_t{{.num_children = 1, .subtree_size = 2}});  // [13]
-    tree.nodes.push_back(node_t{{.num_children = 0, .subtree_size = 1}});  // [14]
+    tree.nodes.push_back(node_t{{.subtree_size = 15}}); // [0]
+    tree.nodes.push_back(node_t{{.subtree_size = 2}});  // [1]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [2]
+    tree.nodes.push_back(node_t{{.subtree_size = 2}});  // [3]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [4]
+    tree.nodes.push_back(node_t{{.subtree_size = 3}});  // [5]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [6]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [7]
+    tree.nodes.push_back(node_t{{.subtree_size = 7}});  // [8]
+    tree.nodes.push_back(node_t{{.subtree_size = 6}});  // [9]
+    tree.nodes.push_back(node_t{{.subtree_size = 5}});  // [10]
+    tree.nodes.push_back(node_t{{.subtree_size = 2}});  // [11]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [12]
+    tree.nodes.push_back(node_t{{.subtree_size = 2}});  // [13]
+    tree.nodes.push_back(node_t{{.subtree_size = 1}});  // [14]
 
     array_t<result_t> result;
     REQUIRE(tree.span().visit_subtree(

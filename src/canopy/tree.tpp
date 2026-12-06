@@ -26,14 +26,14 @@ namespace silva::test {
     };
 
     array_t<test_tree_node_t> test_tree;
-    test_tree.push_back({{3, 8}, "A"});
-    test_tree.push_back({{2, 4}, "B"});
-    test_tree.push_back({{0, 1}, "E"});
-    test_tree.push_back({{1, 2}, "F"});
-    test_tree.push_back({{0, 1}, "G"});
-    test_tree.push_back({{0, 1}, "C"});
-    test_tree.push_back({{1, 2}, "D"});
-    test_tree.push_back({{0, 1}, "H"});
+    test_tree.push_back({{8}, "A"});
+    test_tree.push_back({{4}, "B"});
+    test_tree.push_back({{1}, "E"});
+    test_tree.push_back({{2}, "F"});
+    test_tree.push_back({{1}, "G"});
+    test_tree.push_back({{1}, "C"});
+    test_tree.push_back({{2}, "D"});
+    test_tree.push_back({{1}, "H"});
 
     tree_span_t tspan{test_tree};
 

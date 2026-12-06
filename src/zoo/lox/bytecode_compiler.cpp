@@ -162,7 +162,7 @@ namespace silva::lox {
     expected_t<void> expr_atom(const parse_tree_span_t pts)
     {
       SILVA_EXPECT(pts.subtree_size() > 0 && pts.rule_name() == lexicon.ni_expr_atom, ASSERT);
-      if (pts.num_children() == 1) {
+      if (pts.count_num_children() == 1) {
         const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());
         if (pts_child.rule_name() != lexicon.ni_expr_literal &&
             lexicon.ni_expr.is_parent_of(pts_child.rule_name(), *sfp)) {
@@ -285,7 +285,7 @@ namespace silva::lox {
         for (const auto pts_arg: pts_args.children_range()) {
           SILVA_EXPECT_FWD(expr(pts_arg));
         }
-        cfs().nursery.append_index_instr(pts, CALL, pts_args.num_children());
+        cfs().nursery.append_index_instr(pts, CALL, pts_args.count_num_children());
       }
       else if (pts.rule_name() == lexicon.ni_expr_member) {
         const auto [pts_lhs, pts_rhs] = SILVA_EXPECT_FWD(pts.get_children<2>());
@@ -413,7 +413,7 @@ namespace silva::lox {
 
         const auto pts_super = *it;
         SILVA_EXPECT(pts_super.rule_name() == lexicon.ni_decl_class_s, MAJOR);
-        if (pts_super.num_children() > 0) {
+        if (pts_super.count_num_children() > 0) {
           const auto [pts_super_id] = SILVA_EXPECT_FWD(pts_super.get_children<1>());
           superclass_name           = SILVA_EXPECT_FWD(pts_super_id.token());
           SILVA_EXPECT_FWD(get_variable(pts_super, superclass_name));
@@ -503,7 +503,7 @@ namespace silva::lox {
         cfs().nursery.append_simple_instr(pts, POP);
       }
       else if (rule_name == lexicon.ni_stmt_return) {
-        if (pts.num_children() == 1) {
+        if (pts.count_num_children() == 1) {
           SILVA_EXPECT_FWD(expr(pts.subspan_at(1)),
                            "{} error compiling expression of return statement",
                            pts);

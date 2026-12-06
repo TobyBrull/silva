@@ -126,7 +126,6 @@ namespace silva {
     const auto mbo = context->any_vector.next_index();
     (context->any_vector.push_back(std::forward<MementoArgs>(memento_args)), ...);
     error_tree_t::node_t node;
-    node.num_children              = num_children;
     node.subtree_size              = new_node_index + 1 - children_begin.value_or(new_node_index);
     node.memento_buffer_offset     = mbo;
     node.memento_buffer_offset_end = context->any_vector.next_index();

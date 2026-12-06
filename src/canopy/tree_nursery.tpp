@@ -61,7 +61,6 @@ namespace silva::test {
       A.add_proto_node(D.commit());
     }
     const test_tree_node_t root_node = A.commit();
-    CHECK(root_node.num_children == 1);
     CHECK(root_node.subtree_size == 8);
     auto result = std::move(nursery).finish();
     {

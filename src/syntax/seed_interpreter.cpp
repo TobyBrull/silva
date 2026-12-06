@@ -20,13 +20,13 @@ using enum silva::error_level_t;
 namespace silva::seed::impl {
   bool is_string_terminal(const lexicon_t& lexicon, const parse_tree_span_t& pts)
   {
-    return pts.rule_name() == lexicon.ni_term && pts.num_children() == 1 &&
+    return pts.rule_name() == lexicon.ni_term && pts.count_num_children() == 1 &&
         pts.node_at(1).rule_name == lexicon.ni_string;
   }
 
   bool is_commit_terminal(const lexicon_t& lexicon, const parse_tree_span_t& pts)
   {
-    return pts.rule_name() == lexicon.ni_term && pts.num_children() == 1 &&
+    return pts.rule_name() == lexicon.ni_term && pts.count_num_children() == 1 &&
         pts.node_at(1).rule_name == lexicon.ni_keyword &&
         pts.subspan_at(1).token() == lexicon.ti_commit.token_id;
   }
@@ -317,10 +317,10 @@ namespace silva::seed::impl {
       return {};
     }
 
-    template<typename Iter>
+    template<typename Iter, typename Sentinel>
     expected_t<void> handle_scope_impl(const name_id_t scope_name,
                                        Iter it,
-                                       const Iter end,
+                                       const Sentinel end,
                                        const bool scope_is_twig_rule)
     {
       while (it != end) {
@@ -1321,7 +1321,10 @@ namespace silva::seed {
                    fs.fp->filepath);
       return std::unexpected(std::move(ptn.last_error));
     }
-    SILVA_EXPECT(ptn.node.num_children == 1, ASSERT);
+    SILVA_EXPECT(!nursery.tree.empty() &&
+                     nursery.tree.front().subtree_size == ptn.node.subtree_size,
+                 ASSERT,
+                 "ptn.node is expected to have exactly one child");
     SILVA_EXPECT(ptn.node.subtree_size == nursery.tree.size(), ASSERT);
 
     return std::move(nursery).finish();

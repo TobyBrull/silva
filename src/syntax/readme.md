@@ -88,7 +88,7 @@ a very specific data-type, which is described by the types `parse_tree_t` or mor
 [parse_tree.hpp](parse_tree.hpp)
 
 In short, a parse-tree is a contiguous array or span of nodes with the nodes stored in pre-order.
-The tree structure is maintained by two integers (`num_children` and `subtree_size`) in each node.
+The tree structure is maintained by a single integer (`subtree_size`) in each node.
 Furthermore, each node stores some semantic information (a rule-name, the fragment-range that it
 corresponds to, and whether this node is understood to represent a token via the `token_id`
 member).

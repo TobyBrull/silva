@@ -24,13 +24,15 @@ namespace silva {
     explicit tree_span_t(array_t<NodeData>&);
 
     index_t subtree_size() const;
-    index_t num_children() const;
+
+    bool has_exactly_one_child() const;
 
     auto& node_at(this auto&&, index_t);
     tree_span_t subspan_at(index_t) const;
 
     auto children_range(this auto&&);
     auto children_range_idx(this auto&&);
+    index_t count_num_children() const;
 
     bool is_consistent() const;
 
@@ -88,6 +90,10 @@ namespace silva {
     expected_t<string_t> to_graphviz(NodeDataFunc) const;
   };
 
+  struct tree_span_child_pts_sentinel_t {
+    index_t pos = 0;
+  };
+
   template<typename Span, bool WithIdx>
   struct tree_span_child_pts_iter_t : public iterator_facade_t {
     Span tree_span;
@@ -96,8 +102,12 @@ namespace silva {
 
     auto dereference() const;
     void increment();
-    friend auto operator<=>(const tree_span_child_pts_iter_t&,
-                            const tree_span_child_pts_iter_t&) = default;
+
+    friend bool operator==(const tree_span_child_pts_iter_t& it,
+                           const tree_span_child_pts_sentinel_t sentinel)
+    {
+      return it.pos == sentinel.pos;
+    }
   };
 
   template<typename NodeData>
@@ -147,10 +157,15 @@ namespace silva {
   {
     return root->subtree_size;
   }
+
   template<typename NodeData>
-  index_t tree_span_t<NodeData>::num_children() const
+  bool tree_span_t<NodeData>::has_exactly_one_child() const
   {
-    return root->num_children;
+    if (root->subtree_size <= 1) {
+      return false;
+    }
+    const auto& child = node_at(1);
+    return child.subtree_size + 1 == root->subtree_size;
   }
 
   template<typename NodeData>
@@ -169,19 +184,16 @@ namespace silva {
     template<bool WithIdx, typename Span>
     auto children_range_pts(const Span& self)
     {
-      using iter_t = tree_span_child_pts_iter_t<Span, WithIdx>;
-      static_assert(std::input_or_output_iterator<iter_t>);
+      using iter_t     = tree_span_child_pts_iter_t<Span, WithIdx>;
+      using sentinel_t = tree_span_child_pts_sentinel_t;
+      static_assert(std::sentinel_for<sentinel_t, iter_t>);
       iter_t begin{
           .tree_span   = self,
           .pos         = 1,
           .child_index = 0,
       };
-      iter_t end{
-          .tree_span   = self,
-          .pos         = self.root->subtree_size,
-          .child_index = self.root->num_children,
-      };
-      return std::ranges::subrange<iter_t, iter_t>(begin, end);
+      const sentinel_t end{.pos = self.root->subtree_size};
+      return std::ranges::subrange<iter_t, sentinel_t>(begin, end);
     }
   }
 
@@ -198,6 +210,16 @@ namespace silva {
   }
 
   template<typename NodeData>
+  index_t tree_span_t<NodeData>::count_num_children() const
+  {
+    index_t retval = 0;
+    for (index_t pos = 1; pos < root->subtree_size; pos += node_at(pos).subtree_size) {
+      retval += 1;
+    }
+    return retval;
+  }
+
+  template<typename NodeData>
   template<typename Visitor>
     requires std::invocable<Visitor, span_t<const tree_branch_t>, tree_event_t>
   expected_t<void> tree_span_t<NodeData>::visit_subtree(Visitor visitor) const
@@ -209,7 +231,7 @@ namespace silva {
       while (!path.empty() &&
              path.back().node_index + (*this).node_at(path.back().node_index).subtree_size <=
                  new_node_index) {
-        const bool is_leaf = ((*this).node_at(path.back().node_index).num_children == 0);
+        const bool is_leaf = ((*this).node_at(path.back().node_index).subtree_size == 1);
         next_child_index   = path.back().child_index + 1;
         if (!is_leaf) {
           const bool cont =
@@ -231,7 +253,7 @@ namespace silva {
         return {};
       }
       path.push_back({.node_index = node_index, .child_index = maybe_new_child_index.value()});
-      const bool is_leaf = ((*this).node_at(node_index).num_children == 0);
+      const bool is_leaf = ((*this).node_at(node_index).subtree_size == 1);
       if (is_leaf) {
         const bool cont =
             SILVA_EXPECT_FWD(visitor(span_t<const tree_branch_t>{path}, tree_event_t::ON_LEAF));
@@ -266,17 +288,19 @@ namespace silva {
   expected_t<Self> tree_span_t<NodeData>::iterate_to_child(this const Self& self, index_t idx)
   {
     if (0 <= idx) {
-      SILVA_EXPECT(idx < self.num_children(), MINOR);
-      index_t pos = 1;
-      while (idx > 0) {
+      const index_t end = self.subtree_size();
+      index_t pos       = 1;
+      while (idx > 0 && pos < end) {
         pos += self.node_at(pos).subtree_size;
         idx -= 1;
       }
+      SILVA_EXPECT(pos < end, MINOR);
       return self.subspan_at(pos);
     }
     else {
-      SILVA_EXPECT(-self.num_children() <= idx && idx <= -1, MINOR);
-      return self.iterate_to_child(self.num_children() + idx);
+      const index_t nc = self.count_num_children();
+      SILVA_EXPECT(-nc <= idx && idx <= -1, MINOR);
+      return self.iterate_to_child(nc + idx);
     }
   }
 
@@ -284,9 +308,7 @@ namespace silva {
   template<typename Self>
   array_t<Self> tree_span_t<NodeData>::get_children_array(this const Self& self)
   {
-    const auto& node = self.node_at(0);
     array_t<Self> retval;
-    retval.reserve(node.num_children);
     for (const auto pts_child: self.children_range()) {
       retval.emplace_back(pts_child);
     }
@@ -297,17 +319,16 @@ namespace silva {
   template<index_t N, typename Self>
   expected_t<array_fixed_t<Self, N>> tree_span_t<NodeData>::get_children(this const Self& self)
   {
-    const auto& node = self.node_at(0);
-    SILVA_EXPECT(node.num_children == N,
-                 MAJOR,
-                 "expected {} children, got {}",
-                 N,
-                 node.num_children);
     static_assert(std::derived_from<Self, tree_span_t<NodeData>>);
     array_fixed_t<Self, N> retval;
-    for (const auto [pts_child, child_index]: self.children_range_idx()) {
-      retval[child_index] = pts_child;
+    index_t num_children = 0;
+    for (const auto pts_child: self.children_range()) {
+      if (num_children < N) {
+        retval[num_children] = pts_child;
+      }
+      num_children += 1;
     }
+    SILVA_EXPECT(num_children == N, MAJOR, "expected {} children, got {}", N, num_children);
     return retval;
   }
 
@@ -316,11 +337,10 @@ namespace silva {
   expected_t<array_small_t<Self, N>>
   tree_span_t<NodeData>::get_children_up_to(this const Self& self)
   {
-    const auto& node = self.node_at(0);
-    SILVA_EXPECT(node.num_children <= N, MAJOR);
     static_assert(std::derived_from<Self, tree_span_t<NodeData>>);
     array_small_t<Self, N> retval;
     for (const auto pts_child: self.children_range()) {
+      SILVA_EXPECT(retval.size < N, MAJOR);
       retval.emplace_back(pts_child);
     }
     return retval;
@@ -340,12 +360,12 @@ namespace silva {
     const auto visit = [&](this const auto& visit) -> void {
       const index_t node_index = path.back().node_index;
       retval.push_back(self.node_at(node_index));
-      const index_t num_children = self.node_at(node_index).num_children;
-      const index_t base         = child_positions.size();
-      for (index_t i = 0, pos = node_index + 1; i < num_children; ++i) {
+      const index_t base     = child_positions.size();
+      const index_t node_end = node_index + self.node_at(node_index).subtree_size;
+      for (index_t pos = node_index + 1; pos < node_end; pos += self.node_at(pos).subtree_size) {
         child_positions.push_back(pos);
-        pos += self.node_at(pos).subtree_size;
       }
+      const index_t num_children = child_positions.size() - base;
       array_t<index_t> order(num_children);
       std::iota(order.begin(), order.end(), 0);
       if (num_children > 1) {
@@ -409,13 +429,13 @@ namespace silva {
     array_t<tree_branch_t> path;
     array_t<index_t> child_positions;
     const auto visit = [&](this const auto& visit) -> void {
-      const index_t node_index   = path.back().node_index;
-      const index_t num_children = self.node_at(node_index).num_children;
-      const index_t base         = child_positions.size();
-      for (index_t i = 0, pos = node_index + 1; i < num_children; ++i) {
+      const index_t node_index = path.back().node_index;
+      const index_t base       = child_positions.size();
+      const index_t node_end   = node_index + self.node_at(node_index).subtree_size;
+      for (index_t pos = node_index + 1; pos < node_end; pos += self.node_at(pos).subtree_size) {
         child_positions.push_back(pos);
-        pos += self.node_at(pos).subtree_size;
       }
+      const index_t num_children = child_positions.size() - base;
       for (index_t child_index = num_children - 1; child_index >= 0; --child_index) {
         path.push_back({
             .node_index  = child_positions[base + child_index],
@@ -471,13 +491,13 @@ namespace silva {
         if constexpr (TopDown) {
           emit_line();
         }
-        const index_t node_index   = path.back().node_index;
-        const index_t num_children = self.node_at(node_index).num_children;
-        const index_t base         = child_positions.size();
-        for (index_t i = 0, pos = node_index + 1; i < num_children; ++i) {
+        const index_t node_index = path.back().node_index;
+        const index_t base       = child_positions.size();
+        const index_t node_end   = node_index + self.node_at(node_index).subtree_size;
+        for (index_t pos = node_index + 1; pos < node_end; pos += self.node_at(pos).subtree_size) {
           child_positions.push_back(pos);
-          pos += self.node_at(pos).subtree_size;
         }
+        const index_t num_children = child_positions.size() - base;
         for (index_t k = 0; k < num_children; ++k) {
           const index_t child_index = TopDown ? k : (num_children - 1 - k);
           optional_t<index_t> child_branch;

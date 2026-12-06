@@ -14,7 +14,7 @@ namespace silva::lox {
 
   index_t function_t::arity() const
   {
-    const index_t arity = pts.node_at(2).num_children;
+    const index_t arity = pts.subspan_at(2).count_num_children();
     return arity;
   }
   parse_tree_span_t function_t::parameters() const

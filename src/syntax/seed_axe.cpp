@@ -199,7 +199,7 @@ namespace silva::seed::impl {
       if (axe_op_type == lexicon.ti_prefix_n.token_id ||
           axe_op_type == lexicon.ti_ternary.token_id ||
           axe_op_type == lexicon.ti_postfix_n.token_id) {
-        const index_t num_op_tokens = pts_ops.num_children() - it.child_index;
+        const index_t num_op_tokens = pts_ops.count_num_children() - it.child_index;
         SILVA_EXPECT(num_op_tokens % 2 == 0,
                      MINOR,
                      "{} for operations [ atom_nest atom_nest_transparent prefix_nest ternary "
@@ -439,7 +439,7 @@ namespace silva::seed::impl {
       retval.atom_rule = pts_axe_atom_nt;
       ++it;
 
-      level_index_t curr_level = pts_axe.num_children();
+      level_index_t curr_level = pts_axe.count_num_children();
       while (it != end) {
         curr_level -= 1;
         SILVA_EXPECT_FWD(level(curr_level, *it));
@@ -576,13 +576,13 @@ namespace silva::seed::impl {
       auto ss = nursery.stake();
       ss.add_proto_node(SILVA_EXPECT_FWD(rule_parser(rule_name)));
       SILVA_EXPECT(
-          ss.proto_node.num_children == 1,
+          ss.proto_node.subtree_size > 0 &&
+              nursery.tree[ss.orig_state.tree_size].subtree_size == ss.proto_node.subtree_size,
           MAJOR,
           "The 'atom' or 'oper' function given to seed::axe_t must always parse a single child");
       const index_t tree_index = ss.orig_state.tree_size;
       parse_tree_node_t ptn    = ss.commit();
       expr_node_t tn;
-      tn.num_children       = 0;
       tn.subtree_size       = 1;
       tn.fragment_begin     = ptn.fragment_begin;
       tn.fragment_end       = ptn.fragment_end;
@@ -756,7 +756,6 @@ namespace silva::seed::impl {
         open_expr_stack.resize(open_expr_stack.size() - cr.num_atoms);
         open_expr_stack.push_back(expr_tree.size());
         expr_node_t tn;
-        tn.num_children       = child_indexes.size();
         tn.subtree_size       = subtree_size;
         tn.rule_name          = cr.joint_level_name;
         tn.fragment_begin     = cr.fragment_begin;
@@ -797,7 +796,6 @@ namespace silva::seed::impl {
       expr_node_t tn;
       tn.rule_name          = lexicon.ni_none;
       tn.token_id           = token_id_uncached;
-      tn.num_children       = 0;
       tn.subtree_size       = 1;
       tn.fragment_begin     = nursery.fragment_index;
       tn.fragment_end       = nursery.fragment_index;
