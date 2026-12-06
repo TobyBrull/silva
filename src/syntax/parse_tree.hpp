@@ -11,7 +11,7 @@ namespace silva {
     index_t fragment_begin = std::numeric_limits<index_t>::max();
     index_t fragment_end   = std::numeric_limits<index_t>::min();
 
-    mutable token_id_t token_id = token_id_invalid;
+    token_id_t token_id = token_id_invalid;
 
     friend auto operator<=>(const parse_tree_node_t&, const parse_tree_node_t&) = default;
     friend void pretty_write_impl(const parse_tree_node_t&, byte_sink_t*);

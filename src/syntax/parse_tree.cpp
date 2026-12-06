@@ -81,14 +81,7 @@ namespace silva {
 
   expected_t<token_id_t> parse_tree_span_t::token() const
   {
-    if (root->token_id < token_id_min_valid) {
-      auto& sf = *ptp->fp->sfp;
-      SILVA_EXPECT(root->token_id == token_id_uncached,
-                   MINOR,
-                   "token should only be obtain from twig-rules, not from {}",
-                   sf.name_id_wrap(root->rule_name, token_id_default_name_sep));
-      root->token_id = sf.token_id(fragment_span());
-    }
+    SILVA_EXPECT(root->token_id >= token_id_min_valid, MINOR, "invalid token");
     return root->token_id;
   }
   fragment_span_t parse_tree_span_t::fragment_span() const

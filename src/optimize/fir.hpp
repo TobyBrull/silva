@@ -11,13 +11,13 @@ language Fir:
 
   @ = Function *
 
-  type = identifier.snakeCase ending_with '_t'
-  bbName = identifier.pascalCase
-  vreg = identifier.snakeCase
+  type = $token identifier.snakeCase ending_with '_t'
+  bbName = $token identifier.pascalCase
+  vreg = $token identifier.snakeCase
 
   Function:
     @ = name '=' "func" ~ Params '->' Params ':' newline Body
-    name = identifier.snakeCase
+    name = $token identifier.snakeCase
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
     Param = vreg ':' type
     Body = indent Attributes ? StackSlot * BasicBlock + dedent
@@ -36,7 +36,7 @@ language Fir:
     Const = value "as" type
     Cast = vreg "as" type
     Binary = vreg binaryOp vreg
-    binaryOp = [ '<=' '>=' '==' '!=' '<' '>' \
+    binaryOp = $token [ '<=' '>=' '==' '!=' '<' '>' \
                  '+' '-' '*' '/' '%' \
                  '&' '|' '^' '<<' '>>' ]
     Target = vreg ( ':' ( mutable type ? | type ) ) ?
@@ -49,6 +49,6 @@ language Fir:
     Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
     Return = "return"
 
-  value = "nan" | number | boolean
+  value = $token "nan" | number | boolean
 )'";
 }

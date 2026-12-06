@@ -142,9 +142,10 @@ f"Hello { x } World" »), and skipped some whitespace (here the " " just before 
 whitespace needs to be unskipped, so that the second part of the f-string is " World" and not just
 "World".
 
-A node derived from a twig-rule allows a token to be derived, i.e., the `token_id` member is not
-`token_id_invalid`. It starts out as `token_id_uncached` and is computed on the first call to
-`parse_tree_span_t::token()`. It is not allowed to derive tokens from branch-rules.
+A twig-rule can use the "$token" qualifier, in which case the token-id of each node it creates is
+computed from the node's fragment-range during parsing and stored in the node's `token_id` member.
+For all other nodes, `token_id` is `token_id_invalid`, and `parse_tree_span_t::token()` fails. The
+"$token" qualifier is not allowed for branch-rules, for axes, or together with "$no_node".
 
 Only twig-rules may directly refer to fragments via their ALL_CAPS fragment category name. Like
 branch-rules, twig-rules may also use string literals. Two additional ALL_CAPS identifiers exist:
@@ -177,7 +178,7 @@ the last matched codepoint (if it exists) is NOT text (i.e., not
 silva::is_fragment_category_id_continue()). So, the literal "language" doesn't match the beginning
 of « language_name » but 'language' does. Both types of literal (single and double quoted) do not
 generate nodes in the resulting parse-tree by default; the "$literal_nodes" qualifier can be
-specified, though, to change this.
+specified, though, to change this. Such literal nodes always have their token-id computed.
 
 ### The prefix directive and the commit operator
 

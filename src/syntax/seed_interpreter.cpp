@@ -601,7 +601,8 @@ namespace silva::seed::impl {
           }
           ss.add_proto_node(*result);
           if (curr_rule->is_literal_nodes) {
-            ss.create_node(name_id_literal, true);
+            ss.create_node(name_id_literal);
+            compute_token_id(ss.proto_node);
           }
           auto retval = ss.commit();
           if (twig_rule_depth == 0) {
@@ -628,7 +629,7 @@ namespace silva::seed::impl {
               t_rule_name,
               twig_rule_depth == 0,
               "the 'language' token-category may not be used inside other token rules");
-          ss.create_node(name_id_language, false);
+          ss.create_node(name_id_language);
           SILVA_EXPECT_PARSE(t_rule_name,
                              fragment_category_by() == fragment_category_t::LANG_BEGIN,
                              "expected token of category LANG_BEGIN; got {}",
@@ -660,7 +661,8 @@ namespace silva::seed::impl {
                                            fragment_location_by(),
                                            sfp->token_id_wrap(expected_ft.token_id)));
         if (curr_rule->is_literal_nodes) {
-          ss.create_node(name_id_literal, true);
+          ss.create_node(name_id_literal);
+          compute_token_id(ss.proto_node);
         }
         auto retval = ss.commit();
         if (twig_rule_depth == 0) {
@@ -1162,7 +1164,7 @@ namespace silva::seed::impl {
         rule_expr_data_scope_t rule_scope(*this, &rule_data);
         auto ss = stake();
         if (!rule_data.is_no_node) {
-          ss.create_node(t_rule_name, false);
+          ss.create_node(t_rule_name);
         }
         auto result = SILVA_EXPECT_PARSE_FWD(t_rule_name, s_expr(rule_data.expr, t_rule_name));
         ss.add_proto_node(std::move(result.node));
@@ -1183,7 +1185,7 @@ namespace silva::seed::impl {
 
       auto ss = stake();
       if (!rule_data.is_no_node) {
-        ss.create_node(t_rule_name, true);
+        ss.create_node(t_rule_name);
       }
       auto result = SILVA_EXPECT_PARSE_FWD(t_rule_name, s_expr(rule_data.expr, t_rule_name));
       ss.add_proto_node(std::move(result.node));

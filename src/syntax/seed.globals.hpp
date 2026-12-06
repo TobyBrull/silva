@@ -6,7 +6,7 @@ namespace silva::seed {
 
   const string_view_t globals_str = R"'(
 string:
-  @ = MULTILINE_STRING | single | double
+  @ = $token MULTILINE_STRING | single | double
   single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
   double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
 
@@ -16,7 +16,7 @@ operator:
   greedy = $no_node OPERATOR +
 
 identifier:
-  @ = ID_START ID_CONTINUE *
+  @ = $token ID_START ID_CONTINUE *
   withDashes  = $no_node ID_START ( ID_CONTINUE | '-' ) *
   kebabCase   = $no_node ID_LOWER [ '-' ID_LOWER DIGIT ] *           !ID_CONTINUE
   snakeCase   = $no_node [ '_' ID_LOWER ] [ '_' ID_LOWER DIGIT ] *   !ID_CONTINUE
@@ -57,7 +57,7 @@ number:
     special = plusMinus ? unsigned.float.special
     @ = plusMinus ? unsigned.float
 
-  @ = [ float float.special integer ]
+  @ = $token [ float float.special integer ]
 
 # date:               2026-03-07
 date = DIGIT{4} '-' DIGIT{2} '-' DIGIT{2} !DIGIT

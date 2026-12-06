@@ -9,8 +9,8 @@ language Fern:
 
   @ = '[' LabeledItem * ']'
   LabeledItem = ( label ':' ) ? ( Fern | value )
-  label = string | identifier
-  value = none | boolean | number | string
+  label = $token string | identifier
+  value = $token none | boolean | number | string
 )'";
 
   // Object-oriented interface

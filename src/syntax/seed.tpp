@@ -9,7 +9,7 @@ namespace silva::seed::test {
   TEST_CASE("seed-parse-root", "[seed][seed::interpreter_t]")
   {
     syntax_farm_t sf;
-    const auto spr = standard_seed_interpreter(sf.ptr());
+    const auto spr                        = standard_seed_interpreter(sf.ptr());
     for (const auto txt: {seed_str, globals_str}) {
       const auto fp    = SILVA_REQUIRE(fragmentize(sf.ptr(), "sf.code", string_t{txt}));
       const auto pts_1 = SILVA_REQUIRE(bootstrap_interpreter_t{sf.ptr()}.parse(fp));
@@ -151,19 +151,19 @@ language SimpleFern:
 [0] SimpleFern                                    [ 'ab ...  ;]<NEWLINE><DEDENT>¦
   [0] SimpleFern.LabeledItem                      'abc' ¦
     [0] SimpleFern.Item                           'abc' ¦
-      [0] string                                  ｢'abc'｣
+      [0] string                                  'abc'¦
   [1] SimpleFern.LabeledItem                      [ 'de ... 23 ] ¦
     [0] SimpleFern.Item                           [ 'de ... 23 ] ¦
       [0] SimpleFern                              [ 'de ... 23 ] ¦
         [0] SimpleFern.LabeledItem                'def' ¦
           [0] SimpleFern.Item                     'def' ¦
-            [0] string                            ｢'def'｣
+            [0] string                            'def'¦
         [1] SimpleFern.LabeledItem                123 ¦
           [0] SimpleFern.Item                     123 ¦
-            [0] number                            ｢123｣
+            [0] number                            123¦
   [2] SimpleFern.LabeledItem                      'jkl' ¦
     [0] SimpleFern.Item                           'jkl' ¦
-      [0] string                                  ｢'jkl'｣
+      [0] string                                  'jkl'¦
 )";
       const string_t result{SILVA_REQUIRE(sfpt->span().to_string())};
       CHECK(result == expected_parse_tree.substr(1));
@@ -204,7 +204,7 @@ language SimpleFern:
       SILVA_REQUIRE(si->add_seed_text("t.seed", R"'(
 language Test:
   @ = val *
-  val = ( boolean | number | identifier )
+  val = $token ( boolean | number | identifier )
   skip.@ = freeForm
 )'"));
 

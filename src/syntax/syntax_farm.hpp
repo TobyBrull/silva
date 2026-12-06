@@ -22,7 +22,6 @@ namespace silva {
   };
 
   constexpr inline token_id_t token_id_invalid{0};
-  constexpr inline token_id_t token_id_uncached{1};
 
   constexpr inline token_id_t token_id_min_valid{8};
 

@@ -1,8 +1,9 @@
 # TODO
 
 * Seed:
-    * remove the mutable token_id; don't do any caching/dynamic computation
+    * remove $token qualifiers in seed.global.hpp (keep seed.cpp in sync)
     * only tokenize string content for literals
+    * no explicit 'nan' in Fir.value
 
 * Fir:
     * supported nested funcs

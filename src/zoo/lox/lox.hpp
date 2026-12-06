@@ -46,7 +46,7 @@ language Lox:
     Atom = literal | number | string \
          | "super" '.' identifier | identifier \
          | '(' Expr ')'
-    literal = "true" | "false" | "nil" | "this"
+    literal = $token "true" | "false" | "nil" | "this"
     Arguments = ( Expr ( ',' Expr ) * ) ?
   Function:
     @ = identifier '(' Parameters ')' Stmt.Block

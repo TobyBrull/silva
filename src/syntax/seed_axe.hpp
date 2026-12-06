@@ -13,12 +13,12 @@ namespace silva::seed {
 Seed.Axe:
   @ = Seed.Nonterminal newline indent ( Level newline ) * dedent
   Level = ruleName '=' assoc Ops *
-  assoc = "ltr" | "rtl"
+  assoc = $token "ltr" | "rtl"
   Ops = opType ( '->' Seed.Nonterminal ) ? op *
-  opType = "prefix_nest" | "prefix" \
+  opType = $token "prefix_nest" | "prefix" \
          | "infix_flat" | "infix_open" | "infix" | "ternary" \
          | "postfix_nest" | "postfix"
-  op = string | "concat" | "none"
+  op = $token string | "concat" | "none"
 )'";
 
   struct axe_t {

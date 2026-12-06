@@ -795,7 +795,6 @@ namespace silva::seed::impl {
     {
       expr_node_t tn;
       tn.rule_name          = lexicon.ni_none;
-      tn.token_id           = token_id_uncached;
       tn.subtree_size       = 1;
       tn.fragment_begin     = nursery.fragment_index;
       tn.fragment_end       = nursery.fragment_index;
@@ -1088,7 +1087,7 @@ namespace silva::seed::impl {
     {
       auto ps              = nursery.pure_stake();
       const auto& ets_node = ets.node_at(0);
-      ps.create_node(ets_node.rule_name, ets_node.token_id != token_id_invalid);
+      ps.create_node(ets_node.rule_name);
       if (ets_node.nursery_tree_index.has_value()) {
         nursery.tree.pop_back();
         const parse_tree_span_t to_implant =
@@ -1105,6 +1104,7 @@ namespace silva::seed::impl {
         }
         ps.proto_node.fragment_begin = ets_node.fragment_begin;
         ps.proto_node.fragment_end   = ets_node.fragment_end;
+        ps.proto_node.token_id       = ets_node.token_id;
       }
       return ps.commit();
     }
@@ -1113,12 +1113,12 @@ namespace silva::seed::impl {
     {
       auto ss = nursery.stake();
       if (!is_no_node) {
-        ss.create_node(axe.name, false);
+        ss.create_node(axe.name);
       }
       const index_t parsed_trees_idx = nursery.tree.size();
       {
         auto ss_rule = nursery.stake();
-        ss_rule.create_node(name_id_t{}, false);
+        ss_rule.create_node(name_id_t{});
         ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(axe.name, shunting_yard()));
 
         const auto& root_node = expr_tree.back();

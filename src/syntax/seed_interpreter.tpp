@@ -129,32 +129,32 @@ language Frog:
     [0] Frog.Keyword                              keyword1 ¦
     [1] Frog.Expr                                 a b c<NEWLINE>¦
       [0] Frog.Primary                            a ¦
-        [0] Frog.identifier                       ｢a｣
+        [0] Frog.identifier                       a¦
       [1] Frog.Primary                            b ¦
-        [0] Frog.identifier                       ｢b｣
+        [0] Frog.identifier                       b¦
       [2] Frog.Primary                            c<NEWLINE>¦
-        [0] Frog.identifier                       ｢c｣
+        [0] Frog.identifier                       c¦
   [1] Frog.Rule                                   keywo ...  d e<NEWLINE>¦
     [0] Frog.Keyword                              keyword2 ¦
     [1] Frog.Expr                                 d e<NEWLINE>¦
       [0] Frog.Primary                            d ¦
-        [0] Frog.identifier                       ｢d｣
+        [0] Frog.identifier                       d¦
       [1] Frog.Primary                            e<NEWLINE>¦
-        [0] Frog.identifier                       ｢e｣
+        [0] Frog.identifier                       e¦
   [2] Frog.Rule                                   keywo ... d1 f<NEWLINE>¦
     [0] Frog.Keyword                              keyword1 ¦
     [1] Frog.Expr                                 f<NEWLINE>¦
       [0] Frog.Primary                            f<NEWLINE>¦
-        [0] Frog.identifier                       ｢f｣
+        [0] Frog.identifier                       f¦
   [3] Frog.Rule                                   keywo ... h i<NEWLINE><DEDENT>¦
     [0] Frog.Keyword                              keyword3 ¦
     [1] Frog.Expr                                 g h i<NEWLINE><DEDENT>¦
       [0] Frog.Primary                            g ¦
-        [0] Frog.identifier                       ｢g｣
+        [0] Frog.identifier                       g¦
       [1] Frog.Primary                            h ¦
-        [0] Frog.identifier                       ｢h｣
+        [0] Frog.identifier                       h¦
       [2] Frog.Primary                            i<NEWLINE><DEDENT>¦
-        [0] Frog.identifier                       ｢i｣
+        [0] Frog.identifier                       i¦
 )";
     const string_t frog_pt_str{SILVA_REQUIRE(frog_pt->span().to_string())};
     CHECK(frog_pt_str == expected.substr(1));
@@ -282,14 +282,14 @@ language Fstr:
     const auto pt = SILVA_REQUIRE(se->apply_text("", text, sf.name_id_of(name_id_seed, "Fstr")));
     const string_view_t expected = R"(
 [0] Fstr                                          \" _ { ...  _ \"<NEWLINE>¦
-  [0] Fstr.fstring                                ｢" _ { x : a { y + y1 : b { z } } } _ "｣
-    [0] Fstr.chunk                                ｢ _ ｣
+  [0] Fstr.fstring                                \" _ { ... } _ \"¦
+    [0] Fstr.chunk                                 _ ¦
     [1] Fstr.Field                                { x : ... } } }¦
       [0] Fstr.Sum                                x ¦
         [0] Fstr.Sum.Atom                         x ¦
           [0] identifier                          ｢x｣
-      [1] Fstr.formatSpec                         ｢: a { y + y1 : b { z } } ｣
-        [0] Fstr.formatChunk                      ｢ a ｣
+      [1] Fstr.formatSpec                         : a { ...  } } ¦
+        [0] Fstr.formatChunk                       a ¦
         [1] Fstr.Field                            { y + ... z } }¦
           [0] Fstr.Sum                            y + y1 ¦
             [0] Fstr.Sum.Add.+                    y + y1 ¦
@@ -297,15 +297,15 @@ language Fstr:
                 [0] identifier                    ｢y｣
               [1] Fstr.Sum.Atom                   y1 ¦
                 [0] identifier                    ｢y1｣
-          [1] Fstr.formatSpec                     ｢: b { z } ｣
-            [0] Fstr.formatChunk                  ｢ b ｣
+          [1] Fstr.formatSpec                     : b { z } ¦
+            [0] Fstr.formatChunk                   b ¦
             [1] Fstr.Field                        { z }¦
               [0] Fstr.Sum                        z ¦
                 [0] Fstr.Sum.Atom                 z ¦
                   [0] identifier                  ｢z｣
-            [2] Fstr.formatChunk                  ｢ ｣
-        [2] Fstr.formatChunk                      ｢ ｣
-    [2] Fstr.chunk                                ｢ _ ｣
+            [2] Fstr.formatChunk                   ¦
+        [2] Fstr.formatChunk                       ¦
+    [2] Fstr.chunk                                 _ ¦
 )";
     const string_t result        = SILVA_REQUIRE(pt->span().to_string());
     CHECK(result == expected.substr(1));
@@ -328,7 +328,7 @@ language Unskip:
         SILVA_REQUIRE(se->apply_text("", "a x z\n", sf.name_id_of(name_id_seed, "Unskip")));
     const string_view_t expected = R"(
 [0] Unskip                                        a x z<NEWLINE>¦
-  [0] Unskip.backtrack                            ｢a x z｣
+  [0] Unskip.backtrack                            a x z¦
     [0] Unskip.Backtrack                          a¦
 )";
     const string_t result        = SILVA_REQUIRE(pt->span().to_string());
@@ -353,9 +353,9 @@ language Unskip:
         SILVA_REQUIRE(se->apply_text("", "a x\n", sf.name_id_of(name_id_seed, "Unskip")));
     const string_view_t expected = R"(
 [0] Unskip                                        a x<NEWLINE>¦
-  [0] Unskip.zeroWidth                            ｢a x｣
+  [0] Unskip.zeroWidth                            a x¦
     [0] Unskip.ZeroWidth                          a ¦
-      [0] Unskip.maybeY                           ｢｣
+      [0] Unskip.maybeY                           ¦
 )";
     const string_t result        = SILVA_REQUIRE(pt->span().to_string());
     CHECK(result == expected.substr(1));

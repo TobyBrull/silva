@@ -37,7 +37,7 @@ language Seed:
     Quantifier = $literal_nodes number ? ',' number ? | number
     NoNode = Expr
   Terminal = "literals_of" Nonterminal | [ keyword string fragName ]
-  keyword = [ "ε" "language" '~' ]
+  keyword = $token [ "ε" "language" '~' ]
   Nonterminal = $literal_nodes '.' ? ( Name '.' ) * [ Name '@' ]
   Name = $no_node [ ruleName tokenCategoryName ]
 )'";

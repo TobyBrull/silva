@@ -147,23 +147,23 @@ language Test:
 [0] Test                                          1<NEWLINE>¦
   [0] Test.Atom                                   1<NEWLINE>¦
     [0] number                                    ｢1｣
-      [0] number.integer                          ｢1｣
-        [0] number.integer.decimal                ｢1｣
-          [0] number.unsigned.integer.decimal     ｢1｣
+      [0] number.integer                          1¦
+        [0] number.integer.decimal                1¦
+          [0] number.unsigned.integer.decimal     1¦
 )");
     test::test_axe(*se, sa, "1 + 2\n", R"(
 [0] Test                                          1 + 2<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
       [0] number                                  ｢1｣
-        [0] number.integer                        ｢1｣
-          [0] number.integer.decimal              ｢1｣
-            [0] number.unsigned.integer.decimal   ｢1｣
+        [0] number.integer                        1¦
+          [0] number.integer.decimal              1¦
+            [0] number.unsigned.integer.decimal   1¦
     [1] Test.Atom                                 2<NEWLINE>¦
       [0] number                                  ｢2｣
-        [0] number.integer                        ｢2｣
-          [0] number.integer.decimal              ｢2｣
-            [0] number.unsigned.integer.decimal   ｢2｣
+        [0] number.integer                        2¦
+          [0] number.integer.decimal              2¦
+            [0] number.unsigned.integer.decimal   2¦
 )");
     test::test_axe(*se, sa, "1 + 2 + 3\n", R"(
 [0] Test                                          1 + 2 + 3<NEWLINE>¦
@@ -171,33 +171,33 @@ language Test:
     [0] Test.Add.+                                1 + 2 ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
     [1] Test.Atom                                 3<NEWLINE>¦
       [0] number                                  ｢3｣
-        [0] number.integer                        ｢3｣
-          [0] number.integer.decimal              ｢3｣
-            [0] number.unsigned.integer.decimal   ｢3｣
+        [0] number.integer                        3¦
+          [0] number.integer.decimal              3¦
+            [0] number.unsigned.integer.decimal   3¦
 )");
     test::test_axe(*se, sa, "1 - 2\n", R"(
 [0] Test                                          1 - 2<NEWLINE>¦
   [0] Test.Add.-                                  1 - 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
       [0] number                                  ｢1｣
-        [0] number.integer                        ｢1｣
-          [0] number.integer.decimal              ｢1｣
-            [0] number.unsigned.integer.decimal   ｢1｣
+        [0] number.integer                        1¦
+          [0] number.integer.decimal              1¦
+            [0] number.unsigned.integer.decimal   1¦
     [1] Test.Atom                                 2<NEWLINE>¦
       [0] number                                  ｢2｣
-        [0] number.integer                        ｢2｣
-          [0] number.integer.decimal              ｢2｣
-            [0] number.unsigned.integer.decimal   ｢2｣
+        [0] number.integer                        2¦
+          [0] number.integer.decimal              2¦
+            [0] number.unsigned.integer.decimal   2¦
 )");
     test::test_axe(*se, sa, "1 + 2 * 3 + 4\n", R"(
 [0] Test                                          1 + 2 ...  + 4<NEWLINE>¦
@@ -205,25 +205,25 @@ language Test:
     [0] Test.Add.+                                1 + 2 * 3 ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Mul.*                              2 * 3 ¦
         [0] Test.Atom                             2 ¦
           [0] number                              ｢2｣
-            [0] number.integer                    ｢2｣
-              [0] number.integer.decimal          ｢2｣
-                [0] number.unsigned.integer.decimal ｢2｣
+            [0] number.integer                    2¦
+              [0] number.integer.decimal          2¦
+                [0] number.unsigned.integer.decimal 2¦
         [1] Test.Atom                             3 ¦
           [0] number                              ｢3｣
-            [0] number.integer                    ｢3｣
-              [0] number.integer.decimal          ｢3｣
-                [0] number.unsigned.integer.decimal ｢3｣
+            [0] number.integer                    3¦
+              [0] number.integer.decimal          3¦
+                [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
       [0] number                                  ｢4｣
-        [0] number.integer                        ｢4｣
-          [0] number.integer.decimal              ｢4｣
-            [0] number.unsigned.integer.decimal   ｢4｣
+        [0] number.integer                        4¦
+          [0] number.integer.decimal              4¦
+            [0] number.unsigned.integer.decimal   4¦
 )");
     test::test_axe(*se, sa, "1 - 2 + f . g . h * 3 / 4\n", R"(
 [0] Test                                          1 - 2 ...  / 4<NEWLINE>¦
@@ -231,14 +231,14 @@ language Test:
     [0] Test.Add.-                                1 - 2 ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
     [1] Test.Mul./                                f . g ...  / 4<NEWLINE>¦
       [0] Test.Mul.*                              f . g ...  * 3 ¦
         [0] Test.Dot..                            f . g . h ¦
@@ -251,14 +251,14 @@ language Test:
               [0] identifier                      ｢h｣
         [1] Test.Atom                             3 ¦
           [0] number                              ｢3｣
-            [0] number.integer                    ｢3｣
-              [0] number.integer.decimal          ｢3｣
-                [0] number.unsigned.integer.decimal ｢3｣
+            [0] number.integer                    3¦
+              [0] number.integer.decimal          3¦
+                [0] number.unsigned.integer.decimal 3¦
       [1] Test.Atom                               4<NEWLINE>¦
         [0] number                                ｢4｣
-          [0] number.integer                      ｢4｣
-            [0] number.integer.decimal            ｢4｣
-              [0] number.unsigned.integer.decimal ｢4｣
+          [0] number.integer                      4¦
+            [0] number.integer.decimal            4¦
+              [0] number.unsigned.integer.decimal 4¦
 )");
     test::test_axe(*se, sa, "2 ! + 3\n", R"(
 [0] Test                                          2 ! + 3<NEWLINE>¦
@@ -266,14 +266,14 @@ language Test:
     [0] Test.Exc.!                                2 ! ¦
       [0] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
     [1] Test.Atom                                 3<NEWLINE>¦
       [0] number                                  ｢3｣
-        [0] number.integer                        ｢3｣
-          [0] number.integer.decimal              ｢3｣
-            [0] number.unsigned.integer.decimal   ｢3｣
+        [0] number.integer                        3¦
+          [0] number.integer.decimal              3¦
+            [0] number.unsigned.integer.decimal   3¦
 )");
     test::test_axe(*se, sa, " - + 1\n", R"(
 [0] Test                                          - + 1<NEWLINE><DEDENT>¦
@@ -281,9 +281,9 @@ language Test:
     [0] Test.Prf.+                                + 1<NEWLINE><DEDENT>¦
       [0] Test.Atom                               1<NEWLINE><DEDENT>¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
 )");
     test::test_axe(*se, sa, "a + - + 1\n", R"(
 [0] Test                                          a + - + 1<NEWLINE>¦
@@ -294,9 +294,9 @@ language Test:
       [0] Test.Prf.+                              + 1<NEWLINE>¦
         [0] Test.Atom                             1<NEWLINE>¦
           [0] number                              ｢1｣
-            [0] number.integer                    ｢1｣
-              [0] number.integer.decimal          ｢1｣
-                [0] number.unsigned.integer.decimal ｢1｣
+            [0] number.integer                    1¦
+              [0] number.integer.decimal          1¦
+                [0] number.unsigned.integer.decimal 1¦
 )");
     test::test_axe(*se, sa, "- - 1 * 2\n", R"(
 [0] Test                                          - - 1 * 2<NEWLINE>¦
@@ -305,14 +305,14 @@ language Test:
       [0] Test.Prf.-                              - 1 ¦
         [0] Test.Atom                             1 ¦
           [0] number                              ｢1｣
-            [0] number.integer                    ｢1｣
-              [0] number.integer.decimal          ｢1｣
-                [0] number.unsigned.integer.decimal ｢1｣
+            [0] number.integer                    1¦
+              [0] number.integer.decimal          1¦
+                [0] number.unsigned.integer.decimal 1¦
     [1] Test.Atom                                 2<NEWLINE>¦
       [0] number                                  ｢2｣
-        [0] number.integer                        ｢2｣
-          [0] number.integer.decimal              ｢2｣
-            [0] number.unsigned.integer.decimal   ｢2｣
+        [0] number.integer                        2¦
+          [0] number.integer.decimal              2¦
+            [0] number.unsigned.integer.decimal   2¦
 )");
     test::test_axe(*se, sa, "- - 1 . 2\n", R"(
 [0] Test                                          - - 1 . 2<NEWLINE>¦
@@ -321,14 +321,14 @@ language Test:
       [0] Test.Dot..                              1 . 2<NEWLINE>¦
         [0] Test.Atom                             1 ¦
           [0] number                              ｢1｣
-            [0] number.integer                    ｢1｣
-              [0] number.integer.decimal          ｢1｣
-                [0] number.unsigned.integer.decimal ｢1｣
+            [0] number.integer                    1¦
+              [0] number.integer.decimal          1¦
+                [0] number.unsigned.integer.decimal 1¦
         [1] Test.Atom                             2<NEWLINE>¦
           [0] number                              ｢2｣
-            [0] number.integer                    ｢2｣
-              [0] number.integer.decimal          ｢2｣
-                [0] number.unsigned.integer.decimal ｢2｣
+            [0] number.integer                    2¦
+              [0] number.integer.decimal          2¦
+                [0] number.unsigned.integer.decimal 2¦
 )");
     test::test_axe(*se, sa, "1 . 2 !\n", R"(
 [0] Test                                          1 . 2 !<NEWLINE>¦
@@ -336,29 +336,29 @@ language Test:
     [0] Test.Dot..                                1 . 2 ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
 )");
     test::test_axe(*se, sa, "1 + 2 !\n", R"(
 [0] Test                                          1 + 2 !<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2 !<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
       [0] number                                  ｢1｣
-        [0] number.integer                        ｢1｣
-          [0] number.integer.decimal              ｢1｣
-            [0] number.unsigned.integer.decimal   ｢1｣
+        [0] number.integer                        1¦
+          [0] number.integer.decimal              1¦
+            [0] number.unsigned.integer.decimal   1¦
     [1] Test.Exc.!                                2 !<NEWLINE>¦
       [0] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
 )");
     test::test_axe(*se, sa, "2 ! . 3\n", {none});
     test::test_axe(*se, sa, "2 . - 3\n", {none});
@@ -368,9 +368,9 @@ language Test:
     [0] Test.Dol.$                                2 $ ¦
       [0] Test.Atom                               2 ¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
 )");
     test::test_axe(*se, sa, "2 ! $\n", {none});
     test::test_axe(*se, sa, "+ ~ 2\n", R"(
@@ -379,9 +379,9 @@ language Test:
     [0] Test.Til.~                                ~ 2<NEWLINE>¦
       [0] Test.Atom                               2<NEWLINE>¦
         [0] number                                ｢2｣
-          [0] number.integer                      ｢2｣
-            [0] number.integer.decimal            ｢2｣
-              [0] number.unsigned.integer.decimal ｢2｣
+          [0] number.integer                      2¦
+            [0] number.integer.decimal            2¦
+              [0] number.unsigned.integer.decimal 2¦
 )");
     test::test_axe(*se, sa, "~ + 2\n", {none});
     test::test_axe(*se, sa, "( ( 0 ) )\n", R"(
@@ -392,9 +392,9 @@ language Test:
         [0] Test                                  0 ¦
           [0] Test.Atom                           0 ¦
             [0] number                            ｢0｣
-              [0] number.integer                  ｢0｣
-                [0] number.integer.decimal        ｢0｣
-                  [0] number.unsigned.integer.decimal ｢0｣
+              [0] number.integer                  0¦
+                [0] number.integer.decimal        0¦
+                  [0] number.unsigned.integer.decimal 0¦
 )");
     test::test_axe(*se, sa, "1 * ( 2 + 3 ) * 4\n", R"(
 [0] Test                                          1 * ( ...  * 4<NEWLINE>¦
@@ -402,27 +402,27 @@ language Test:
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               ( 2 + 3 ) ¦
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
               [0] number                          ｢2｣
-                [0] number.integer                ｢2｣
-                  [0] number.integer.decimal      ｢2｣
-                    [0] number.unsigned.integer.decimal ｢2｣
+                [0] number.integer                2¦
+                  [0] number.integer.decimal      2¦
+                    [0] number.unsigned.integer.decimal 2¦
             [1] Test.Atom                         3 ¦
               [0] number                          ｢3｣
-                [0] number.integer                ｢3｣
-                  [0] number.integer.decimal      ｢3｣
-                    [0] number.unsigned.integer.decimal ｢3｣
+                [0] number.integer                3¦
+                  [0] number.integer.decimal      3¦
+                    [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
       [0] number                                  ｢4｣
-        [0] number.integer                        ｢4｣
-          [0] number.integer.decimal              ｢4｣
-            [0] number.unsigned.integer.decimal   ｢4｣
+        [0] number.integer                        4¦
+          [0] number.integer.decimal              4¦
+            [0] number.unsigned.integer.decimal   4¦
 )");
     test::test_axe(*se, sa, "1 * ( 2 + 3 ) * 4\n", R"(
 [0] Test                                          1 * ( ...  * 4<NEWLINE>¦
@@ -430,27 +430,27 @@ language Test:
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               ( 2 + 3 ) ¦
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
               [0] number                          ｢2｣
-                [0] number.integer                ｢2｣
-                  [0] number.integer.decimal      ｢2｣
-                    [0] number.unsigned.integer.decimal ｢2｣
+                [0] number.integer                2¦
+                  [0] number.integer.decimal      2¦
+                    [0] number.unsigned.integer.decimal 2¦
             [1] Test.Atom                         3 ¦
               [0] number                          ｢3｣
-                [0] number.integer                ｢3｣
-                  [0] number.integer.decimal      ｢3｣
-                    [0] number.unsigned.integer.decimal ｢3｣
+                [0] number.integer                3¦
+                  [0] number.integer.decimal      3¦
+                    [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
       [0] number                                  ｢4｣
-        [0] number.integer                        ｢4｣
-          [0] number.integer.decimal              ｢4｣
-            [0] number.unsigned.integer.decimal   ｢4｣
+        [0] number.integer                        4¦
+          [0] number.integer.decimal              4¦
+            [0] number.unsigned.integer.decimal   4¦
 )");
     test::test_axe(*se, sa, "a [ 0 ]\n", R"(
 [0] Test                                          a [ 0 ]<NEWLINE>¦
@@ -460,9 +460,9 @@ language Test:
     [1] Test                                      0 ¦
       [0] Test.Atom                               0 ¦
         [0] number                                ｢0｣
-          [0] number.integer                      ｢0｣
-            [0] number.integer.decimal            ｢0｣
-              [0] number.unsigned.integer.decimal ｢0｣
+          [0] number.integer                      0¦
+            [0] number.integer.decimal            0¦
+              [0] number.unsigned.integer.decimal 0¦
 )");
     test::test_axe(*se, sa, "a [ 0 ] [ 1 ]\n", R"(
 [0] Test                                          a [ 0 ...  1 ]<NEWLINE>¦
@@ -473,15 +473,15 @@ language Test:
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
           [0] number                              ｢0｣
-            [0] number.integer                    ｢0｣
-              [0] number.integer.decimal          ｢0｣
-                [0] number.unsigned.integer.decimal ｢0｣
+            [0] number.integer                    0¦
+              [0] number.integer.decimal          0¦
+                [0] number.unsigned.integer.decimal 0¦
     [1] Test                                      1 ¦
       [0] Test.Atom                               1 ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
 )");
     test::test_axe(*se, sa, "a [ 0 ] . b [ 1 ]\n", {none});
     test::test_axe(*se, sa, "a [ 0 ] + b [ 1 ]\n", R"(
@@ -493,18 +493,18 @@ language Test:
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
           [0] number                              ｢0｣
-            [0] number.integer                    ｢0｣
-              [0] number.integer.decimal          ｢0｣
-                [0] number.unsigned.integer.decimal ｢0｣
+            [0] number.integer                    0¦
+              [0] number.integer.decimal          0¦
+                [0] number.unsigned.integer.decimal 0¦
     [1] Test.Sub.[                                b [ 1 ]<NEWLINE>¦
       [0] Test.Atom                               b ¦
         [0] identifier                            ｢b｣
       [1] Test                                    1 ¦
         [0] Test.Atom                             1 ¦
           [0] number                              ｢1｣
-            [0] number.integer                    ｢1｣
-              [0] number.integer.decimal          ｢1｣
-                [0] number.unsigned.integer.decimal ｢1｣
+            [0] number.integer                    1¦
+              [0] number.integer.decimal          1¦
+                [0] number.unsigned.integer.decimal 1¦
 )");
     test::test_axe(*se, sa, "a ? b : c\n", R"(
 [0] Test                                          a ? b : c<NEWLINE>¦
@@ -720,9 +720,9 @@ language Test:
         [0] identifier                            ｢a｣
       [1] Test.Atom                               1 + ¦
         [0] number                                ｢1｣
-          [0] number.integer                      ｢1｣
-            [0] number.integer.decimal            ｢1｣
-              [0] number.unsigned.integer.decimal ｢1｣
+          [0] number.integer                      1¦
+            [0] number.integer.decimal            1¦
+              [0] number.unsigned.integer.decimal 1¦
     [1] Test.Atom                                 z<NEWLINE>¦
       [0] identifier                              ｢z｣
 )");
@@ -918,13 +918,13 @@ language Test:
     test::test_axe(*se, sa, "..\n", R"(
 [0] Test                                          ..<NEWLINE>¦
   [0] Test.Range...                               ..<NEWLINE>¦
-    [0] none                                      ｢｣
-    [1] none                                      ｢｣
+    [0] none                                      ¦
+    [1] none                                      ¦
 )");
     test::test_axe(*se, sa, ".. b\n", R"(
 [0] Test                                          .. b<NEWLINE>¦
   [0] Test.Range...                               .. b<NEWLINE>¦
-    [0] none                                      ｢｣
+    [0] none                                      ¦
     [1] Test.Atom                                 b<NEWLINE>¦
       [0] identifier                              ｢b｣
 )");
@@ -933,7 +933,7 @@ language Test:
   [0] Test.Range...                               a ..<NEWLINE>¦
     [0] Test.Atom                                 a ¦
       [0] identifier                              ｢a｣
-    [1] none                                      ｢｣
+    [1] none                                      ¦
 )");
     test::test_axe(*se, sa, "a .. b\n", R"(
 [0] Test                                          a .. b<NEWLINE>¦
@@ -962,7 +962,7 @@ language Test:
     [1] Test.Range...                             b ..<NEWLINE>¦
       [0] Test.Atom                               b ¦
         [0] identifier                            ｢b｣
-      [1] none                                    ｢｣
+      [1] none                                    ¦
 )");
     test::test_axe(*se, sa, "( a .. ) b\n", R"(
 [0] Test                                          ( a . ...  ) b<NEWLINE>¦
@@ -971,7 +971,7 @@ language Test:
       [0] Test.Range...                           a .. ¦
         [0] Test.Atom                             a ¦
           [0] identifier                          ｢a｣
-        [1] none                                  ｢｣
+        [1] none                                  ¦
     [1] Test.Atom                                 b<NEWLINE>¦
       [0] identifier                              ｢b｣
 )");
