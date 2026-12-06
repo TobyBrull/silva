@@ -1,7 +1,6 @@
 #include "fir_interpreter.hpp"
 
 #include "fir.lexicon.hpp"
-#include "fir_types.hpp"
 
 #include "canopy/enum.hpp"
 #include "canopy/expected.hpp"
@@ -14,69 +13,40 @@
 using enum silva::error_level_t;
 
 namespace silva::fir::impl {
-  template<typename T>
-  vreg_value_t encode(const T x)
+  expected_t<vreg_type_t>
+  get_type(const syntax_farm_ptr_t& sfp, const lexicon_t& lexicon, const parse_tree_span_t& pts)
   {
-    static_assert(sizeof(T) <= sizeof(uint64_t));
-    vreg_value_t retval;
-    std::memcpy(&retval.val, &x, sizeof(T));
-    return retval;
+    SILVA_EXPECT(pts.rule_name() == lexicon.ni_type, MINOR, "{} expected type", pts);
+    const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
+    const auto& hm      = enum_hashmap_from_string<vreg_type_t>();
+    const auto it       = hm.find(string_t{sfp->get(ti).str});
+    SILVA_EXPECT(it != hm.end() && it->second != vreg_type_t::none, MINOR, "{} unknown type", pts);
+    return it->second;
   }
 
-  template<typename T>
-  T decode(const vreg_value_t x)
+  expected_t<array_t<vreg_param_t>> get_params(const syntax_farm_ptr_t& sfp,
+                                               const lexicon_t& lexicon,
+                                               const parse_tree_span_t& pts_params)
   {
-    static_assert(sizeof(T) <= sizeof(uint64_t));
-    T retval;
-    std::memcpy(&retval, &x.val, sizeof(T));
-    return retval;
-  }
-
-  template<typename F>
-  expected_t<vreg_value_t> visit_type(const vreg_type_t type, F&& f)
-  {
-    switch (type) {
-      case vreg_type_t::bool_t:
-        return f(std::type_identity<bool>{});
-      case vreg_type_t::ptr_t:
-        return f(std::type_identity<uint64_t>{});
-      case vreg_type_t::ptrdiff_t:
-        return f(std::type_identity<int64_t>{});
-      case vreg_type_t::u64_t:
-        return f(std::type_identity<uint64_t>{});
-      case vreg_type_t::u32_t:
-        return f(std::type_identity<uint32_t>{});
-      case vreg_type_t::u16_t:
-        return f(std::type_identity<uint16_t>{});
-      case vreg_type_t::u8_t:
-        return f(std::type_identity<uint8_t>{});
-      case vreg_type_t::i64_t:
-        return f(std::type_identity<int64_t>{});
-      case vreg_type_t::i32_t:
-        return f(std::type_identity<int32_t>{});
-      case vreg_type_t::i16_t:
-        return f(std::type_identity<int16_t>{});
-      case vreg_type_t::i8_t:
-        return f(std::type_identity<int8_t>{});
-      case vreg_type_t::f64_t:
-        return f(std::type_identity<double>{});
-      case vreg_type_t::f32_t:
-        return f(std::type_identity<float>{});
-      case vreg_type_t::none:
-        break;
+    SILVA_EXPECT(pts_params.rule_name() == lexicon.ni_params,
+                 MINOR,
+                 "{} expected params",
+                 pts_params);
+    array_t<vreg_param_t> retval;
+    for (const auto pts_param: pts_params.children_range()) {
+      const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
+      SILVA_EXPECT(pts_vreg.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts_vreg);
+      retval.push_back(vreg_param_t{
+          .vreg_type = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type)),
+          .name      = SILVA_EXPECT_FWD(pts_vreg.token()),
+      });
     }
-    SILVA_EXPECT(false, MINOR, "invalid vreg type {}", std::to_underlying(type));
-    return vreg_value_t{};
+    return retval;
   }
-
-  struct typed_value_t {
-    vreg_type_t type = vreg_type_t::none;
-    vreg_value_t value;
-  };
 
   struct jump_t {
     token_id_t target;
-    array_t<typed_value_t> args;
+    array_t<vreg_t> args;
   };
 
   struct executor_t {
@@ -84,7 +54,7 @@ namespace silva::fir::impl {
     const lexicon_t& lexicon;
     const interpreter_t::func_def_t& func_def;
 
-    hash_map_t<token_id_t, typed_value_t> vregs;
+    hash_map_t<token_id_t, vreg_t> vregs;
     array_t<uint64_t> stack_memory;
 
     executor_t(syntax_farm_ptr_t sfp, const interpreter_t::func_def_t& func_def)
@@ -96,18 +66,10 @@ namespace silva::fir::impl {
 
     expected_t<vreg_type_t> get_type(const parse_tree_span_t& pts) const
     {
-      SILVA_EXPECT(pts.rule_name() == lexicon.ni_type, MINOR, "{} expected type", pts);
-      const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
-      const auto& hm      = enum_hashmap_from_string<vreg_type_t>();
-      const auto it       = hm.find(string_t{token_str(ti)});
-      SILVA_EXPECT(it != hm.end() && it->second != vreg_type_t::none,
-                   MINOR,
-                   "{} unknown type",
-                   pts);
-      return it->second;
+      return impl::get_type(sfp, lexicon, pts);
     }
 
-    expected_t<typed_value_t> get_vreg(const parse_tree_span_t& pts) const
+    expected_t<vreg_t> get_vreg(const parse_tree_span_t& pts) const
     {
       SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts);
       const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
@@ -116,7 +78,7 @@ namespace silva::fir::impl {
       return it->second;
     }
 
-    expected_t<void> set_vreg(const parse_tree_span_t& pts, const typed_value_t tv)
+    expected_t<void> set_vreg(const parse_tree_span_t& pts, const vreg_t tv)
     {
       SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts);
       const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
@@ -124,22 +86,23 @@ namespace silva::fir::impl {
       return {};
     }
 
-    expected_t<int64_t> as_int64(const typed_value_t tv) const
+    expected_t<int64_t> as_int64(const vreg_t tv) const
     {
       const vreg_value_t vv = SILVA_EXPECT_FWD(
           visit_type(tv.type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
             if constexpr (std::is_integral_v<T> && !std::is_same_v<T, bool>) {
-              return encode<int64_t>(static_cast<int64_t>(decode<T>(tv.value)));
+              return vreg_encode_value<int64_t>(
+                  static_cast<int64_t>(vreg_decode_value<T>(tv.value)));
             }
             else {
               SILVA_EXPECT(false, MINOR, "expected integer type");
               return vreg_value_t{};
             }
           }));
-      return decode<int64_t>(vv);
+      return vreg_decode_value<int64_t>(vv);
     }
 
-    expected_t<typed_value_t> eval_const(const parse_tree_span_t& pts)
+    expected_t<vreg_t> eval_const(const parse_tree_span_t& pts)
     {
       const auto [pts_value, pts_type] = SILVA_EXPECT_FWD(pts.get_children<2>());
       SILVA_EXPECT(pts_value.rule_name() == lexicon.ni_value, MINOR);
@@ -149,158 +112,165 @@ namespace silva::fir::impl {
           visit_type(type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
             if (ti == lexicon.ti_nan) {
               if constexpr (std::is_floating_point_v<T>) {
-                return encode<T>(std::numeric_limits<T>::quiet_NaN());
+                return vreg_encode_value<T>(std::numeric_limits<T>::quiet_NaN());
               }
               SILVA_EXPECT(false, MINOR, "{} nan requires floating point type", pts);
             }
             if (ti == lexicon.ti_true || ti == lexicon.ti_false) {
               SILVA_EXPECT((std::is_same_v<T, bool>), MINOR, "{} boolean requires bool_t", pts);
-              return encode<bool>(ti == lexicon.ti_true);
+              return vreg_encode_value<bool>(ti == lexicon.ti_true);
             }
             const double d = SILVA_EXPECT_FWD(sfp->get(ti).number_as_double(), MINOR);
-            return encode<T>(static_cast<T>(d));
+            return vreg_encode_value<T>(static_cast<T>(d));
           }));
-      return typed_value_t{type, value};
+      return vreg_t{type, value};
     }
 
-    expected_t<typed_value_t> eval_cast(const parse_tree_span_t& pts)
+    expected_t<vreg_t> eval_cast(const parse_tree_span_t& pts)
     {
       const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts.get_children<2>());
-      const typed_value_t src         = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
+      const vreg_t src                = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
       const vreg_type_t dst_type      = SILVA_EXPECT_FWD(get_type(pts_type));
       const auto value                = SILVA_EXPECT_FWD(
           visit_type(src.type, [&]<typename S>(std::type_identity<S>) -> expected_t<vreg_value_t> {
-            const S x = decode<S>(src.value);
+            const S x = vreg_decode_value<S>(src.value);
             return visit_type(dst_type,
                               [&]<typename D>(std::type_identity<D>) -> expected_t<vreg_value_t> {
-                                return encode<D>(static_cast<D>(x));
+                                return vreg_encode_value<D>(static_cast<D>(x));
                               });
           }));
-      return typed_value_t{dst_type, value};
+      return vreg_t{dst_type, value};
     }
 
-    expected_t<typed_value_t> eval_load(const parse_tree_span_t& pts)
+    expected_t<vreg_t> eval_load(const parse_tree_span_t& pts)
     {
       const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts.get_children<2>());
       const vreg_type_t type          = SILVA_EXPECT_FWD(get_type(pts_type));
-      const typed_value_t ptr         = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
+      const vreg_t ptr                = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
       SILVA_EXPECT(ptr.type == vreg_type_t::ptr_t, MINOR, "{} load from non-pointer", pts);
       const void* addr = reinterpret_cast<const void*>(static_cast<uintptr_t>(ptr.value.val));
       const auto value = SILVA_EXPECT_FWD(
           visit_type(type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
             T x;
             std::memcpy(&x, addr, sizeof(T));
-            return encode<T>(x);
+            return vreg_encode_value<T>(x);
           }));
-      return typed_value_t{type, value};
+      return vreg_t{type, value};
     }
 
     expected_t<void> exec_store(const parse_tree_span_t& pts)
     {
       const auto [pts_src, pts_ptr] = SILVA_EXPECT_FWD(pts.get_children<2>());
-      const typed_value_t src       = SILVA_EXPECT_FWD(get_vreg(pts_src));
-      const typed_value_t ptr       = SILVA_EXPECT_FWD(get_vreg(pts_ptr));
+      const vreg_t src              = SILVA_EXPECT_FWD(get_vreg(pts_src));
+      const vreg_t ptr              = SILVA_EXPECT_FWD(get_vreg(pts_ptr));
       SILVA_EXPECT(ptr.type == vreg_type_t::ptr_t, MINOR, "{} store to non-pointer", pts);
       void* addr = reinterpret_cast<void*>(static_cast<uintptr_t>(ptr.value.val));
       SILVA_EXPECT_FWD(
           visit_type(src.type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
-            const T x = decode<T>(src.value);
+            const T x = vreg_decode_value<T>(src.value);
             std::memcpy(addr, &x, sizeof(T));
             return vreg_value_t{};
           }));
       return {};
     }
 
-    expected_t<typed_value_t> eval_binary(const parse_tree_span_t& pts)
+    expected_t<vreg_t> eval_binary(const parse_tree_span_t& pts)
     {
       const auto [pts_lhs, pts_op, pts_rhs] = SILVA_EXPECT_FWD(pts.get_children<3>());
       SILVA_EXPECT(pts_op.rule_name() == lexicon.ni_binary_op, MINOR);
-      const typed_value_t lhs = SILVA_EXPECT_FWD(get_vreg(pts_lhs));
-      const typed_value_t rhs = SILVA_EXPECT_FWD(get_vreg(pts_rhs));
-      const string_view_t op  = token_str(SILVA_EXPECT_FWD(pts_op.token()));
-      const bool is_cmp =
-          (op == "<" || op == ">" || op == "<=" || op == ">=" || op == "==" || op == "!=");
+      const vreg_t lhs    = SILVA_EXPECT_FWD(get_vreg(pts_lhs));
+      const vreg_t rhs    = SILVA_EXPECT_FWD(get_vreg(pts_rhs));
+      const token_id_t op = SILVA_EXPECT_FWD(pts_op.token());
+      const bool is_cmp   = (op == lexicon.ti_lt || op == lexicon.ti_gt || op == lexicon.ti_le ||
+                             op == lexicon.ti_ge || op == lexicon.ti_eq || op == lexicon.ti_ne);
 
       if (!is_cmp && lhs.type == vreg_type_t::ptr_t && rhs.type != vreg_type_t::ptr_t) {
-        SILVA_EXPECT(op == "+" || op == "-", MINOR, "{} unsupported pointer arithmetic", pts);
+        SILVA_EXPECT(op == lexicon.ti_add || op == lexicon.ti_sub,
+                     MINOR,
+                     "{} unsupported pointer arithmetic",
+                     pts);
         const int64_t offset = SILVA_EXPECT_FWD(as_int64(rhs));
         const uint64_t base  = lhs.value.val;
-        const uint64_t ptr   = (op == "+") ? base + static_cast<uint64_t>(offset)
-                                           : base - static_cast<uint64_t>(offset);
-        return typed_value_t{vreg_type_t::ptr_t, vreg_value_t{ptr}};
+        const uint64_t ptr   = (op == lexicon.ti_add) ? base + static_cast<uint64_t>(offset)
+                                                      : base - static_cast<uint64_t>(offset);
+        return vreg_t{vreg_type_t::ptr_t, vreg_value_t{ptr}};
       }
 
       SILVA_EXPECT(lhs.type == rhs.type, MINOR, "{} operand types differ", pts);
       const vreg_type_t result_type = is_cmp ? vreg_type_t::bool_t : lhs.type;
       const auto value              = SILVA_EXPECT_FWD(
           visit_type(lhs.type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
-            const T x = decode<T>(lhs.value);
-            const T y = decode<T>(rhs.value);
-            if (op == "<") {
-              return encode<bool>(x < y);
+            const T x = vreg_decode_value<T>(lhs.value);
+            const T y = vreg_decode_value<T>(rhs.value);
+            if (op == lexicon.ti_lt) {
+              return vreg_encode_value<bool>(x < y);
             }
-            if (op == ">") {
-              return encode<bool>(x > y);
+            if (op == lexicon.ti_gt) {
+              return vreg_encode_value<bool>(x > y);
             }
-            if (op == "<=") {
-              return encode<bool>(x <= y);
+            if (op == lexicon.ti_le) {
+              return vreg_encode_value<bool>(x <= y);
             }
-            if (op == ">=") {
-              return encode<bool>(x >= y);
+            if (op == lexicon.ti_ge) {
+              return vreg_encode_value<bool>(x >= y);
             }
-            if (op == "==") {
-              return encode<bool>(x == y);
+            if (op == lexicon.ti_eq) {
+              return vreg_encode_value<bool>(x == y);
             }
-            if (op == "!=") {
-              return encode<bool>(x != y);
+            if (op == lexicon.ti_ne) {
+              return vreg_encode_value<bool>(x != y);
             }
             if constexpr (std::is_integral_v<T>) {
-              if (op == "&") {
-                return encode<T>(static_cast<T>(x & y));
+              if (op == lexicon.ti_and) {
+                return vreg_encode_value<T>(static_cast<T>(x & y));
               }
-              if (op == "|") {
-                return encode<T>(static_cast<T>(x | y));
+              if (op == lexicon.ti_or) {
+                return vreg_encode_value<T>(static_cast<T>(x | y));
               }
-              if (op == "^") {
-                return encode<T>(static_cast<T>(x ^ y));
+              if (op == lexicon.ti_xor) {
+                return vreg_encode_value<T>(static_cast<T>(x ^ y));
               }
             }
             if constexpr (!std::is_same_v<T, bool>) {
-              if (op == "+") {
-                return encode<T>(static_cast<T>(x + y));
+              if (op == lexicon.ti_add) {
+                return vreg_encode_value<T>(static_cast<T>(x + y));
               }
-              if (op == "-") {
-                return encode<T>(static_cast<T>(x - y));
+              if (op == lexicon.ti_sub) {
+                return vreg_encode_value<T>(static_cast<T>(x - y));
               }
-              if (op == "*") {
-                return encode<T>(static_cast<T>(x * y));
+              if (op == lexicon.ti_mul) {
+                return vreg_encode_value<T>(static_cast<T>(x * y));
               }
-              if (op == "/") {
+              if (op == lexicon.ti_div) {
                 if constexpr (std::is_integral_v<T>) {
                   SILVA_EXPECT(y != 0, MINOR, "{} division by zero", pts);
                 }
-                return encode<T>(static_cast<T>(x / y));
+                return vreg_encode_value<T>(static_cast<T>(x / y));
               }
               if constexpr (std::is_integral_v<T>) {
-                if (op == "%") {
+                if (op == lexicon.ti_mod) {
                   SILVA_EXPECT(y != 0, MINOR, "{} division by zero", pts);
-                  return encode<T>(static_cast<T>(x % y));
+                  return vreg_encode_value<T>(static_cast<T>(x % y));
                 }
-                if (op == "<<") {
-                  return encode<T>(static_cast<T>(x << y));
+                if (op == lexicon.ti_shl) {
+                  return vreg_encode_value<T>(static_cast<T>(x << y));
                 }
-                if (op == ">>") {
-                  return encode<T>(static_cast<T>(x >> y));
+                if (op == lexicon.ti_shr) {
+                  return vreg_encode_value<T>(static_cast<T>(x >> y));
                 }
               }
             }
-            SILVA_EXPECT(false, MINOR, "{} unsupported operator '{}' for this type", pts, op);
+            SILVA_EXPECT(false,
+                         MINOR,
+                         "{} unsupported operator '{}' for this type",
+                         pts,
+                         token_str(op));
             return vreg_value_t{};
           }));
-      return typed_value_t{result_type, value};
+      return vreg_t{result_type, value};
     }
 
-    expected_t<typed_value_t> eval_phi(const parse_tree_span_t& pts, const token_id_t prev_bb)
+    expected_t<vreg_t> eval_phi(const parse_tree_span_t& pts, const token_id_t prev_bb)
     {
       SILVA_EXPECT(prev_bb.is_valid(), MINOR, "{} phi in entry block", pts);
       for (const auto pts_arg: pts.children_range()) {
@@ -315,10 +285,10 @@ namespace silva::fir::impl {
                    "{} phi has no argument for predecessor {}",
                    pts,
                    token_str(prev_bb));
-      return typed_value_t{};
+      return vreg_t{};
     }
 
-    expected_t<typed_value_t> eval_rhs(const parse_tree_span_t& pts, const token_id_t prev_bb)
+    expected_t<vreg_t> eval_rhs(const parse_tree_span_t& pts, const token_id_t prev_bb)
     {
       const name_id_t rn = pts.rule_name();
       if (rn == lexicon.ni_const) {
@@ -337,7 +307,7 @@ namespace silva::fir::impl {
         return eval_phi(pts, prev_bb);
       }
       SILVA_EXPECT(false, MINOR, "{} unknown instruction", pts);
-      return typed_value_t{};
+      return vreg_t{};
     }
 
     expected_t<void> check_target_type(const parse_tree_span_t& pts_target, const vreg_type_t type)
@@ -353,7 +323,7 @@ namespace silva::fir::impl {
 
     expected_t<jump_t> run_block(const parse_tree_span_t& pts_bb, const token_id_t prev_bb)
     {
-      array_t<pair_t<parse_tree_span_t, typed_value_t>> pending_phis;
+      array_t<pair_t<parse_tree_span_t, vreg_t>> pending_phis;
       const auto flush_phis = [&]() -> expected_t<void> {
         for (const auto& [pts_vreg, tv]: pending_phis) {
           SILVA_EXPECT_FWD(set_vreg(pts_vreg, tv));
@@ -382,7 +352,7 @@ namespace silva::fir::impl {
           if (!is_phi) {
             SILVA_EXPECT_FWD(flush_phis());
           }
-          const typed_value_t tv = SILVA_EXPECT_FWD(eval_rhs(pts_rhs, prev_bb));
+          const vreg_t tv = SILVA_EXPECT_FWD(eval_rhs(pts_rhs, prev_bb));
           SILVA_EXPECT_FWD(check_target_type(pts_target, tv.type));
           if (is_phi) {
             pending_phis.emplace_back(pts_target_vreg, tv);
@@ -402,12 +372,12 @@ namespace silva::fir::impl {
         const auto pts_jump_children = SILVA_EXPECT_FWD(pts_term.get_children_up_to<3>());
         parse_tree_span_t pts_dest   = pts_jump_children[0];
         if (pts_jump_children.size == 3) {
-          const typed_value_t cond = SILVA_EXPECT_FWD(get_vreg(pts_jump_children[1]));
+          const vreg_t cond = SILVA_EXPECT_FWD(get_vreg(pts_jump_children[1]));
           SILVA_EXPECT(cond.type == vreg_type_t::bool_t,
                        MINOR,
                        "{} condition not bool_t",
                        pts_term);
-          if (!decode<bool>(cond.value)) {
+          if (!vreg_decode_value<bool>(cond.value)) {
             pts_dest = pts_jump_children[2];
           }
         }
@@ -439,7 +409,7 @@ namespace silva::fir::impl {
     }
 
     expected_t<void> bind_params(const parse_tree_span_t& pts_params,
-                                 const span_t<const typed_value_t> values)
+                                 const span_t<const vreg_t> values)
     {
       SILVA_EXPECT(pts_params.rule_name() == lexicon.ni_params, MINOR);
       SILVA_EXPECT(pts_params.num_children() == values.size(),
@@ -462,7 +432,7 @@ namespace silva::fir::impl {
       const auto [pts_name, pts_in, pts_out, pts_body] =
           SILVA_EXPECT_FWD(func_def.pts.get_children<4>());
 
-      array_t<typed_value_t> inputs;
+      array_t<vreg_t> inputs;
       SILVA_EXPECT(pts_in.num_children() == params.size(),
                    MINOR,
                    "{} expected {} parameters, got {}",
@@ -472,7 +442,7 @@ namespace silva::fir::impl {
       for (const auto [pts_param, idx]: pts_in.children_range_idx()) {
         const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
         const vreg_type_t type          = SILVA_EXPECT_FWD(get_type(pts_type));
-        inputs.push_back(typed_value_t{type, params[idx]});
+        inputs.push_back(vreg_t{type, params[idx]});
       }
       SILVA_EXPECT_FWD(bind_params(pts_in, inputs));
 
@@ -485,8 +455,7 @@ namespace silva::fir::impl {
           const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
           SILVA_EXPECT_FWD(get_type(pts_type));
           const auto addr = reinterpret_cast<uintptr_t>(&stack_memory[stack_slot_idx++]);
-          SILVA_EXPECT_FWD(
-              set_vreg(pts_vreg, typed_value_t{vreg_type_t::ptr_t, vreg_value_t{addr}}));
+          SILVA_EXPECT_FWD(set_vreg(pts_vreg, vreg_t{vreg_type_t::ptr_t, vreg_value_t{addr}}));
         }
         else if (pts_child.rule_name() == lexicon.ni_bb && pts_entry.root == nullptr) {
           pts_entry = pts_child;
@@ -523,7 +492,7 @@ namespace silva::fir::impl {
       for (const auto pts_param: pts_out.children_range()) {
         const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
         const vreg_type_t type          = SILVA_EXPECT_FWD(get_type(pts_type));
-        const typed_value_t tv          = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
+        const vreg_t tv                 = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
         SILVA_EXPECT(tv.type == type, MINOR, "{} return type mismatch", pts_param);
         params.push_back(tv.value);
       }
@@ -545,7 +514,11 @@ namespace silva::fir {
           SILVA_EXPECT_FWD(pts_func.get_children<4>());
       SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_func_name, MINOR);
       SILVA_EXPECT(pts_body.rule_name() == lexicon.ni_body, MINOR);
-      func_def_t func_def{.pts = pts_func};
+      func_def_t func_def{
+          .pts        = pts_func,
+          .in_params  = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_in)),
+          .out_params = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_out)),
+      };
       for (const auto pts_child: pts_body.children_range()) {
         if (pts_child.rule_name() != lexicon.ni_bb) {
           continue;

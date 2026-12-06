@@ -1,15 +1,16 @@
 #pragma once
 
 #include "fir.hpp"
+#include "fir_types.hpp"
 
 namespace silva::fir {
-  SILVA_TYPE_SAFE_WRAPPER(vreg_value_t, uint64_t);
-
   struct interpreter_t {
     syntax_farm_ptr_t sfp;
 
     struct func_def_t {
       parse_tree_span_t pts;
+      array_t<vreg_param_t> in_params;
+      array_t<vreg_param_t> out_params;
       hash_map_t<token_id_t, parse_tree_span_t> basic_blocks;
     };
     using def_t = variant_t<func_def_t>;

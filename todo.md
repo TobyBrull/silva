@@ -1,10 +1,11 @@
 # TODO
 
-* Runtime:
-    * ??
-    * Lox:
-        * Unify: object_pool_t, cactus_t?
-            * get rid of object_t::clear_scopes()
+* Fir:
+    * supported nested funcs
+
+* Implement Lox on top of Fir?:
+    * Unify: object_pool_t, cactus_t?
+        * get rid of object_t::clear_scopes()
 
 
 ## Long Term

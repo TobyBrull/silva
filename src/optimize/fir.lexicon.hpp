@@ -15,6 +15,22 @@ namespace silva::fir {
     const token_id_t ti_nan   = sfp->token_id("nan");
     const token_id_t ti_true  = sfp->token_id("true");
     const token_id_t ti_false = sfp->token_id("false");
+    const token_id_t ti_lt    = sfp->token_id("<");
+    const token_id_t ti_gt    = sfp->token_id(">");
+    const token_id_t ti_le    = sfp->token_id("<=");
+    const token_id_t ti_ge    = sfp->token_id(">=");
+    const token_id_t ti_eq    = sfp->token_id("==");
+    const token_id_t ti_ne    = sfp->token_id("!=");
+    const token_id_t ti_add   = sfp->token_id("+");
+    const token_id_t ti_sub   = sfp->token_id("-");
+    const token_id_t ti_mul   = sfp->token_id("*");
+    const token_id_t ti_div   = sfp->token_id("/");
+    const token_id_t ti_mod   = sfp->token_id("%");
+    const token_id_t ti_and   = sfp->token_id("&");
+    const token_id_t ti_or    = sfp->token_id("|");
+    const token_id_t ti_xor   = sfp->token_id("^");
+    const token_id_t ti_shl   = sfp->token_id("<<");
+    const token_id_t ti_shr   = sfp->token_id(">>");
 
     const name_id_t ni_fir        = sfp->name_id_of(name_id_seed, "Fir");
     const name_id_t ni_vreg       = sfp->name_id_of(ni_fir, "vreg");
