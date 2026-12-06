@@ -29,7 +29,7 @@ namespace silva {
           const auto pts = this->subspan_at(path.back().node_index);
           curr_line += sf.name_id_str(pts.rule_name(), token_id_default_name_sep, name_id_seed);
           string_pad(curr_line, fragment_indent);
-          if (pts.allow_token()) {
+          if (pts.root->token_id != token_id_invalid) {
             const auto ti = SILVA_EXPECT_FWD(pts.token());
             curr_line += fmt::format("｢{}｣", sf.get(ti).str);
           }
@@ -81,12 +81,15 @@ namespace silva {
 
   expected_t<token_id_t> parse_tree_span_t::token() const
   {
-    auto& sf = *ptp->fp->sfp;
-    SILVA_EXPECT(root->allow_token,
-                 MINOR,
-                 "token should only be obtain from twig-rules, not from {}",
-                 sf.name_id_wrap(root->rule_name, token_id_default_name_sep));
-    return sf.token_id(fragment_span());
+    if (root->token_id < token_id_min_valid) {
+      auto& sf = *ptp->fp->sfp;
+      SILVA_EXPECT(root->token_id == token_id_uncached,
+                   MINOR,
+                   "token should only be obtain from twig-rules, not from {}",
+                   sf.name_id_wrap(root->rule_name, token_id_default_name_sep));
+      root->token_id = sf.token_id(fragment_span());
+    }
+    return root->token_id;
   }
   fragment_span_t parse_tree_span_t::fragment_span() const
   {

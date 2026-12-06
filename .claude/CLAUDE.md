@@ -7,8 +7,9 @@
 - Format C++ changes using the `.clang-format` file. You can use `bash tools/task_format.sh check`
   to check or `bash tools/task_format.sh update` to fix all formatting.
 - Compile via `ninja -C build/`.
-- Run tests via `./build/cpp/silva_test`.
-- Run the regession tests via `bash src/regression_test.sh release`. This writes a file
-  `tmp/regression_test.sh.output` which is meant to be compared against
+- Run tests via `./build/src/silva_test`.
+- Run the regression tests via
+  `bash src/regression_test.sh build > tmp/regression_test.sh.output`. The output in
+  `tmp/regression_test.sh.output` is meant to be compared against
   `src/regression_test.sh.output`. Some diffs here are usually fine.
 - Keep comments in the generated code to a minimum.

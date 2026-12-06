@@ -65,8 +65,8 @@ namespace silva {
                                                   const name_id_t rule_name,
                                                   const bool allow_token) const
   {
-    proto_node.rule_name   = rule_name;
-    proto_node.allow_token = allow_token;
+    proto_node.rule_name = rule_name;
+    proto_node.token_id  = allow_token ? token_id_uncached : token_id_invalid;
   }
 
   void parse_tree_nursery_t::on_stake_add_proto_node(parse_tree_node_t& proto_node,

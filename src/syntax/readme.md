@@ -90,7 +90,7 @@ a very specific data-type, which is described by the types `parse_tree_t` or mor
 In short, a parse-tree is a contiguous array or span of nodes with the nodes stored in pre-order.
 The tree structure is maintained by two integers (`num_children` and `subtree_size`) in each node.
 Furthermore, each node stores some semantic information (a rule-name, the fragment-range that it
-corresponds to, and whether this node is understood to represent a token via the `allow_token`
+corresponds to, and whether this node is understood to represent a token via the `token_id`
 member).
 
 The parse-tree data-structure is meant to be built into Silva as a fundamental data type, with
@@ -142,8 +142,9 @@ f"Hello { x } World" »), and skipped some whitespace (here the " " just before 
 whitespace needs to be unskipped, so that the second part of the f-string is " World" and not just
 "World".
 
-A node derived from a twig-rule allows a token to be derived, i.e., the `allow_token` member is
-true. It is not allowed to derive tokens from branch-rules.
+A node derived from a twig-rule allows a token to be derived, i.e., the `token_id` member is not
+`token_id_invalid`. It starts out as `token_id_uncached` and is computed on the first call to
+`parse_tree_span_t::token()`. It is not allowed to derive tokens from branch-rules.
 
 Only twig-rules may directly refer to fragments via their ALL_CAPS fragment category name. Like
 branch-rules, twig-rules may also use string literals. Two additional ALL_CAPS identifiers exist:

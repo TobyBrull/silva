@@ -21,10 +21,15 @@ namespace silva {
     bool is_parent_of(name_id_t, const syntax_farm_t&) const;
   };
 
-  constexpr inline token_id_t token_id_language{1};
-  constexpr inline token_id_t token_id_literal{2};
-  constexpr inline token_id_t token_id_dot{3};
-  constexpr inline token_id_t token_id_seed{4};
+  constexpr inline token_id_t token_id_invalid{0};
+  constexpr inline token_id_t token_id_uncached{1};
+
+  constexpr inline token_id_t token_id_min_valid{8};
+
+  constexpr inline token_id_t token_id_language{8};
+  constexpr inline token_id_t token_id_literal{9};
+  constexpr inline token_id_t token_id_dot{10};
+  constexpr inline token_id_t token_id_seed{11};
   constexpr inline name_id_t name_id_seed{1};
   constexpr inline name_id_t name_id_language{2};
   constexpr inline name_id_t name_id_literal{3};

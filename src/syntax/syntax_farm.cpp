@@ -58,9 +58,8 @@ namespace silva {
 
   syntax_farm_t::syntax_farm_t()
   {
-    {
+    while (token_infos.size() < token_id_min_valid.val) {
       token_infos.emplace_back();
-      token_lookup[""] = token_id_t{};
     }
     {
       SILVA_ASSERT(token_infos.size() == token_id_language.val);

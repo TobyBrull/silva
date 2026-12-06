@@ -586,7 +586,7 @@ namespace silva::seed::impl {
       tn.subtree_size       = 1;
       tn.fragment_begin     = ptn.fragment_begin;
       tn.fragment_end       = ptn.fragment_end;
-      tn.allow_token        = ptn.allow_token;
+      tn.token_id           = ptn.token_id;
       tn.nursery_tree_index = tree_index;
       return rule_parser_result_t{.ptn = std::move(ptn), .tn = std::move(tn)};
     }
@@ -796,7 +796,7 @@ namespace silva::seed::impl {
     {
       expr_node_t tn;
       tn.rule_name          = lexicon.ni_none;
-      tn.allow_token        = true;
+      tn.token_id           = token_id_uncached;
       tn.num_children       = 0;
       tn.subtree_size       = 1;
       tn.fragment_begin     = nursery.fragment_index;
@@ -1090,7 +1090,7 @@ namespace silva::seed::impl {
     {
       auto ps              = nursery.pure_stake();
       const auto& ets_node = ets.node_at(0);
-      ps.create_node(ets_node.rule_name, ets_node.allow_token);
+      ps.create_node(ets_node.rule_name, ets_node.token_id != token_id_invalid);
       if (ets_node.nursery_tree_index.has_value()) {
         nursery.tree.pop_back();
         const parse_tree_span_t to_implant =
