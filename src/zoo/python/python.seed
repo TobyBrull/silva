@@ -97,7 +97,7 @@ language Python:
 
   TypeParams:
     @ = '[' Singular ( ε ',' Singular ) * ',' ? ']' | ε
-    Singular = no_node Normal | Star2 | Star1
+    Singular = $no_node Normal | Star2 | Star1
     Normal = identifier ( ':' Expr ) ? Default ?
     Star1 = '*' identifier ( '=' StarExpr ) ?
     Star2 = '**' identifier Default ?
@@ -118,7 +118,7 @@ language Python:
   ForIfClause = "async" ? "for" StarTargets "in" ~ Expr.Disjunction ( "if" Expr.Disjunction ) *
 
   Expr:
-    @ = no_node axe Atom
+    @ = $no_node axe Atom
       Primary     = ltr  postfix_nest -> Arguments '(' ')' \
                          postfix_nest -> Slices '[' ']' \
                          infix '.'
@@ -175,7 +175,7 @@ language Python:
       prefix = [ 'f' 'F' 't' 'T' ]
       doubleChunk = ( escape | ![ '"' '{' '}' ] ANY ) +
       singleChunk = ( escape | ![ '\'' '{' '}' ] ANY ) +
-      escape = no_node '{{' | '}}' | ε '\\' ![ '{' '}' ] ANY
+      escape = $no_node '{{' | '}}' | ε '\\' ![ '{' '}' ] ANY
       Field = '{' ( Expr.Yield | StarExprs ) '=' ? conversion ? formatSpec ? '}'
       conversion = '!' [ 'r' 's' 'a' ]
       formatSpec = ':' ( Field | formatChunk ) *

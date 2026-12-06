@@ -25,21 +25,21 @@
 language Rust:
   skip.@ = whitespace
 
-  whitespace = no_node [ comment NEWLINE SPACE LINE_CONTINUATION INDENT DEDENT INDENTATION_BROKEN ] *
+  whitespace = $no_node [ comment NEWLINE SPACE LINE_CONTINUATION INDENT DEDENT INDENTATION_BROKEN ] *
   comment:
-    @ = no_node line | block
-    line = no_node '//' ( LANGUAGE | ANY ) *
-    block = no_node '/*' ( block | !'*/' anyFragment ) * '*/'
-  anyFragment = no_node [ ANY NEWLINE INDENT DEDENT INDENTATION_BROKEN LINE_CONTINUATION ]
+    @ = $no_node line | block
+    line = $no_node '//' ( LANGUAGE | ANY ) *
+    block = $no_node '/*' ( block | !'*/' anyFragment ) * '*/'
+  anyFragment = $no_node [ ANY NEWLINE INDENT DEDENT INDENTATION_BROKEN LINE_CONTINUATION ]
 
   @ = InnerAttr * Item *
 
   # Lexical structure
 
   identifier = rawIdentifier | !keyword anyIdentifier
-  rawIdentifier = no_node ε 'r#' anyIdentifier
-  anyIdentifier = no_node ID_START ID_CONTINUE *
-  keyword = no_node [ "as" "async" "await" "break" "const" "continue" "crate" "dyn" "else" "enum" \
+  rawIdentifier = $no_node ε 'r#' anyIdentifier
+  anyIdentifier = $no_node ID_START ID_CONTINUE *
+  keyword = $no_node [ "as" "async" "await" "break" "const" "continue" "crate" "dyn" "else" "enum" \
                       "extern" "false" "fn" "for" "if" "impl" "in" "let" "loop" "match" "mod" \
                       "move" "mut" "pub" "ref" "return" "self" "Self" "static" "struct" "super" \
                       "trait" "true" "type" "unsafe" "use" "where" "while" "_" ]
@@ -49,34 +49,34 @@ language Rust:
   mut = "mut"
   ref = "ref"
   underscore = "_"
-  colon = no_node ε ':' !':'
+  colon = $no_node ε ':' !':'
   lifetime = ε '\'' anyIdentifier !'\''
 
-  literal = no_node [ string char number boolean ]
+  literal = $no_node [ string char number boolean ]
   boolean = [ "true" "false" ]
 
   string:
-    @ = no_node [ plain byte cRaw c raw byteRaw ]
+    @ = $no_node [ plain byte cRaw c raw byteRaw ]
     plain = quoted
     byte = ε 'b' quoted
     c = ε 'c' quoted
     cRaw = ε 'cr' rawQuoted
     raw = ε 'r' rawQuoted
     byteRaw = ε 'br' rawQuoted
-    quoted = no_node '"' ( '\\' ANY | !'"' anyFragment ) * '"'
-    rawQuoted = no_node '##"' ( !'"##' anyFragment ) * '"##' \
+    quoted = $no_node '"' ( '\\' ANY | !'"' anyFragment ) * '"'
+    rawQuoted = $no_node '##"' ( !'"##' anyFragment ) * '"##' \
                       | '#"' ( !'"#' anyFragment ) * '"#' \
                       | '"' ( !'"' anyFragment ) * '"'
 
   char:
-    @ = no_node [ plain byte ]
+    @ = $no_node [ plain byte ]
     plain = ε '\'' body '\''
     byte = ε 'b\'' body '\''
-    body = no_node '\\' ( 'u{' ( !'}' ANY ) * '}' | ANY ) | ![ '\'' '\\' ] ANY
+    body = $no_node '\\' ( 'u{' ( !'}' ANY ) * '}' | ANY ) | ![ '\'' '\\' ] ANY
 
   number:
     @ = body suffix ? !ID_CONTINUE
-    body = no_node [ binary octal hexadecimal float decimal ]
+    body = $no_node [ binary octal hexadecimal float decimal ]
     binary = '0b' [ '0' '1' '_' ] +
     octal = '0o' [ DIGIT '_' ] +
     hexadecimal = '0x' [ DIGIT 'a' 'b' 'c' 'd' 'e' 'f' 'A' 'B' 'C' 'D' 'E' 'F' '_' ] +
@@ -100,7 +100,7 @@ language Rust:
 
   SimplePath = '::' ? simplePathSegment ( ε '::' simplePathSegment ) *
   simplePathSegment = identifier | pathKeyword | '$' "crate"
-  PathIdentSegment = no_node identifier | pathKeyword | '$' "crate"
+  PathIdentSegment = $no_node identifier | pathKeyword | '$' "crate"
 
   PathInExpr = '::' ? PathExprSegment ( ε '::' PathExprSegment ) *
   PathExprSegment = PathIdentSegment ( ε '::' GenericArgs ) ?
@@ -122,7 +122,7 @@ language Rust:
   # Items
 
   Item = OuterAttr * ( MacroRules | MacroItem | Visibility ? VisItem )
-  VisItem = no_node [ Module ExternCrate Use Function TypeAlias Struct Enum Union Const Static Trait \
+  VisItem = $no_node [ Module ExternCrate Use Function TypeAlias Struct Enum Union Const Static Trait \
               Impl ExternBlock ]
 
   Visibility = "pub" ( ε '(' pathKeyword ')' | ε '(' "in" SimplePath ')' ) ?
@@ -140,7 +140,7 @@ language Rust:
   Function:
     @ = Qualifiers "fn" ~ identifier GenericParams ? '(' Params ? ')' ( '->' Type ) ? Where ? \
         ( Block | ';' )
-    Qualifiers = no_node constness ? asyncness ? safety ? ( "extern" abi ? ) ?
+    Qualifiers = $no_node constness ? asyncness ? safety ? ( "extern" abi ? ) ?
     constness = "const"
     asyncness = "async"
     abi = string
@@ -222,8 +222,8 @@ language Rust:
   # Types
 
   Type:
-    @ = no_node [ ImplTrait TraitObject NoBounds ]
-    NoBounds = no_node [ ImplTraitOneBound TraitObjectOneBound never Ref Pointer Array Slice Paren \
+    @ = $no_node [ ImplTrait TraitObject NoBounds ]
+    NoBounds = $no_node [ ImplTraitOneBound TraitObjectOneBound never Ref Pointer Array Slice Paren \
                          Tuple underscore BareFunction QualifiedPathInType Macro TypePath ]
     ImplTrait = "impl" Bounds
     TraitObject = "dyn" Bounds
@@ -252,7 +252,7 @@ language Rust:
     Let = OuterAttr * "let" ~ Pattern.Bind ( colon Type ) ? ( '=' Expr ( "else" Block ) ? ) ? ';'
     ExprStmt = OuterAttr * ( BlockLike ![ '.' '?' ] ';' ? | Expr ';' )
 
-  BlockLike = no_node [ Expr.Unsafe Expr.ConstBlock Expr.Labeled Block Expr.If \
+  BlockLike = $no_node [ Expr.Unsafe Expr.ConstBlock Expr.Labeled Block Expr.If \
                         Expr.Match Expr.Loop Expr.While Expr.For ]
 
   # Expressions
@@ -279,7 +279,7 @@ language Rust:
       Range   = rtl  infix_open '..=' '..'
       Assign  = rtl  infix '=' '+=' '-=' '*=' '/=' '%=' '&=' '|=' '^=' '<<=' '>>='
 
-    Atom = no_node [ literal Closure Async Unsafe ConstBlock Labeled Block If Match Loop While \
+    Atom = $no_node [ literal Closure Async Unsafe ConstBlock Labeled Block If Match Loop While \
                      For Return Break Continue Paren Tuple Array Macro Struct \
                      QualifiedPathInExpr PathInExpr ]
 
@@ -334,7 +334,7 @@ language Rust:
       Bind  = rtl  infix '@'
       Alt   = ltr  infix_flat '|'
 
-    Atom = no_node [ Literal underscore Macro Struct TupleStruct Ident Grouped Tuple Slice \
+    Atom = $no_node [ Literal underscore Macro Struct TupleStruct Ident Grouped Tuple Slice \
                      QualifiedPathInExpr PathInExpr ]
     Literal = '-' ? literal
     RefKind = mut ?

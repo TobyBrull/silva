@@ -610,7 +610,7 @@ namespace silva::seed::impl {
 
   axe_t make_bootstrap_seed_expr_axe(syntax_farm_ptr_t sfp, const lexicon_t& lexicon)
   {
-    const auto axe_text = find_subsection(seed_str, "= axe ", "    Atom = no_node");
+    const auto axe_text = find_subsection(seed_str, "= axe ", "    Atom = $no_node");
     const auto axe_frag = SILVA_EXPECT_ASSERT(fragmentize(sfp, "seed.axe", string_t{axe_text}));
     impl::base_parse_tree_nursery_t nursery(axe_frag, lexicon);
     SILVA_EXPECT_ASSERT(nursery.init(nursery.lexicon.ni_axe, nursery.lexicon));
@@ -756,11 +756,11 @@ namespace silva::seed::impl {
       }
     }
 
-    expected_t<parse_tree_node_t> qualifier()
+    expected_t<parse_tree_node_t> qualifier_name()
     {
       auto ss_rule                = stake();
       const index_t orig_frag_idx = fragment_index;
-      ss_rule.create_node(lexicon.ni_qualifier, true);
+      ss_rule.create_node(lexicon.ni_qual_name, true);
       error_nursery_t error_nursery;
       for (const auto& ft: {
                lexicon.ti_no_node,
@@ -778,7 +778,16 @@ namespace silva::seed::impl {
                                  .finish_short(error_level_t::MINOR,
                                                "[{}] {}",
                                                fragment_location_at(orig_frag_idx),
-                                               lexicon.name_id_wrap(lexicon.ni_qualifier)));
+                                               lexicon.name_id_wrap(lexicon.ni_qual_name)));
+    }
+
+    expected_t<parse_tree_node_t> qualifier()
+    {
+      auto ss_rule = stake();
+      ss_rule.add_proto_node(
+          SILVA_EXPECT_PARSE_FWD(lexicon.ni_qualifier, literal(lexicon.ti_dollar)));
+      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_qualifier, qualifier_name()));
+      return ss_rule.commit();
     }
 
     expected_t<parse_tree_node_t> expr()

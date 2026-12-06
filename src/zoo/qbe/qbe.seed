@@ -11,8 +11,8 @@
 
 language Qbe:
   skip.@ = horizontal
-  horizontal = no_node [ SPACE LINE_CONTINUATION comment INDENT DEDENT INDENTATION_BROKEN ] *
-  newline = no_node NEWLINE ( horizontal NEWLINE ) *
+  horizontal = $no_node [ SPACE LINE_CONTINUATION comment INDENT DEDENT INDENTATION_BROKEN ] *
+  newline = $no_node NEWLINE ( horizontal NEWLINE ) *
 
   @ = newline ? ( Definition newline ? ) *
   Definition = [ TypeDef DataDef FuncDef ]
@@ -69,8 +69,8 @@ language Qbe:
                "sar" "shr" "shl" comparison ]
     store = [ "stored" "stores" "storel" "storew" "storeh" "storeb" ]
     comparison = 'c' ( intCmp [ 'w' 'l' ] | floatCmp [ 's' 'd' ] ) !ID_CONTINUE
-    intCmp = no_node [ 'eq' 'ne' 'sle' 'slt' 'sge' 'sgt' 'ule' 'ult' 'uge' 'ugt' ]
-    floatCmp = no_node [ 'eq' 'ne' 'le' 'lt' 'ge' 'gt' 'o' 'uo' ]
+    intCmp = $no_node [ 'eq' 'ne' 'sle' 'slt' 'sge' 'sgt' 'ule' 'ult' 'uge' 'ugt' ]
+    floatCmp = $no_node [ 'eq' 'ne' 'le' 'lt' 'ge' 'gt' 'o' 'uo' ]
 
   Val = DynConst | temporary
   DynConst = Const | "thread" global | "extern" "thread" global | "extern" global
@@ -81,7 +81,7 @@ language Qbe:
   subwTy = [ "sb" "ub" "sh" "uh" ]
   abiTy = baseTy | subwTy | aggregate
 
-  ident = no_node [ ID_START '_' '.' ] [ ID_CONTINUE '_' '.' '$' ] *
+  ident = $no_node [ ID_START '_' '.' ] [ ID_CONTINUE '_' '.' '$' ] *
   aggregate = ':' ident
   global = '$' ident
   temporary = '%' ident
@@ -92,10 +92,10 @@ language Qbe:
 
   float:
     @ = [ 's_' 'd_' ] sign ? ( hex | decimal | special )
-    sign = no_node [ '+' '-' ]
-    hex = no_node [ '0x' '0X' ] hexDigit * ( '.' hexDigit * ) ? \
+    sign = $no_node [ '+' '-' ]
+    hex = $no_node [ '0x' '0X' ] hexDigit * ( '.' hexDigit * ) ? \
           ( [ 'p' 'P' ] sign ? DIGIT + ) ?
-    hexDigit = no_node [ DIGIT 'a' 'b' 'c' 'd' 'e' 'f' 'A' 'B' 'C' 'D' 'E' 'F' ]
-    decimal = no_node ( DIGIT + ( '.' DIGIT * ) ? | '.' DIGIT + ) \
+    hexDigit = $no_node [ DIGIT 'a' 'b' 'c' 'd' 'e' 'f' 'A' 'B' 'C' 'D' 'E' 'F' ]
+    decimal = $no_node ( DIGIT + ( '.' DIGIT * ) ? | '.' DIGIT + ) \
               ( [ 'e' 'E' ] sign ? DIGIT + ) ?
-    special = no_node [ 'inf' 'nan' 'INF' 'NAN' ]
+    special = $no_node [ 'inf' 'nan' 'INF' 'NAN' ]

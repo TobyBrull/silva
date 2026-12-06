@@ -7,22 +7,22 @@ namespace silva::seed {
   const string_view_t globals_str = R"'(
 string:
   @ = MULTILINE_STRING | single | double
-  single = no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
-  double = no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
+  single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
+  double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
 
 parenthesis = PARENTHESIS
 operator:
-  single = no_node OPERATOR
-  greedy = no_node OPERATOR +
+  single = $no_node OPERATOR
+  greedy = $no_node OPERATOR +
 
 identifier:
   @ = ID_START ID_CONTINUE *
-  withDashes  = no_node ID_START ( ID_CONTINUE | '-' ) *
-  kebabCase   = no_node ID_LOWER [ '-' ID_LOWER DIGIT ] *           !ID_CONTINUE
-  snakeCase   = no_node [ '_' ID_LOWER ] [ '_' ID_LOWER DIGIT ] *   !ID_CONTINUE
-  camelCase   = no_node ID_LOWER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
-  pascalCase  = no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
-  macroCase   = no_node ID_UPPER [ '_' ID_UPPER DIGIT ] +           !ID_CONTINUE
+  withDashes  = $no_node ID_START ( ID_CONTINUE | '-' ) *
+  kebabCase   = $no_node ID_LOWER [ '-' ID_LOWER DIGIT ] *           !ID_CONTINUE
+  snakeCase   = $no_node [ '_' ID_LOWER ] [ '_' ID_LOWER DIGIT ] *   !ID_CONTINUE
+  camelCase   = $no_node ID_LOWER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
+  pascalCase  = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
+  macroCase   = $no_node ID_UPPER [ '_' ID_UPPER DIGIT ] +           !ID_CONTINUE
 
 none = "none"
 
@@ -31,7 +31,7 @@ boolean = [ "true" "false" ]
 number:
   unsigned:
     integer:
-      grouping = no_node '_'
+      grouping = $no_node '_'
       binary = '0b' ( DIGIT | grouping ) *
       octal = '0o' ( DIGIT | grouping ) *
       hexadecimal = '0x' ( DIGIT | ID_LOWER | ID_UPPER | grouping ) *
@@ -85,19 +85,19 @@ time:
       rfc = date ( 'T' | ' ' ) time.ofDay.rfc
       any = time.point.local | time.point.local.rfc
 
-comment = no_node '#' ( LANGUAGE | ANY ) *
+comment = $no_node '#' ( LANGUAGE | ANY ) *
 
-indent  = no_node INDENT offSide.blankLines
-dedent  = no_node DEDENT offSide.blankLines
-newline = no_node NEWLINE offSide.blankLines
+indent  = $no_node INDENT offSide.blankLines
+dedent  = $no_node DEDENT offSide.blankLines
+newline = $no_node NEWLINE offSide.blankLines
 
 offSide:
   @ = horizontal
   initial = blankLines
-  horizontal = no_node [ SPACE LINE_CONTINUATION comment ] *
-  blankLines = no_node ( horizontal NEWLINE ) *
+  horizontal = $no_node [ SPACE LINE_CONTINUATION comment ] *
+  blankLines = $no_node ( horizontal NEWLINE ) *
 
-freeForm = no_node [ comment \
+freeForm = $no_node [ comment \
                      NEWLINE SPACE LINE_CONTINUATION \
                      INDENT DEDENT INDENTATION_BROKEN ] *
 

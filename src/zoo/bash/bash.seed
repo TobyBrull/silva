@@ -21,35 +21,35 @@
 
 language Bash:
   skip.@ = skipHorizontal
-  skipHorizontal = no_node [ comment SPACE LINE_CONTINUATION \
+  skipHorizontal = $no_node [ comment SPACE LINE_CONTINUATION \
                              INDENT DEDENT INDENTATION_BROKEN ] *
 
   @ = Linebreak ( CompleteCommand ( NewlineList CompleteCommand ) * NewlineList ? ) ?
 
   # Line structure and separators. Newlines are significant, so they are not skipped.
-  newline       = no_node NEWLINE
-  Linebreak     = no_node newline *
-  NewlineList   = no_node newline +
+  newline       = $no_node NEWLINE
+  Linebreak     = $no_node newline *
+  NewlineList   = $no_node newline +
   separatorOp   = [ '&' ';' ] ![ '&' ';' ]
   semi          = ε ';' !';'
   dsemi         = ';;'
-  Separator     = no_node separatorOp Linebreak | NewlineList
-  SequentialSep = no_node semi Linebreak | NewlineList
+  Separator     = $no_node separatorOp Linebreak | NewlineList
+  SequentialSep = $no_node semi Linebreak | NewlineList
 
   CompleteCommand = List separatorOp ?
   List            = AndOr ( separatorOp !newline AndOr ) *
 
   AndOr:
-    @ = no_node axe Operand
+    @ = $no_node axe Operand
       Pipe  = ltr  infix_flat '|'
       Bang  = rtl  prefix '!'
       Logic = ltr  infix '&&' '||'
-    Operand = no_node Linebreak Command
+    Operand = $no_node Linebreak Command
 
   Command = FunctionDefinition | CompoundCommand RedirectList ? | SimpleCommand
 
   CompoundCommand = [ BraceGroup Subshell ForClause CaseClause IfClause WhileClause UntilClause ]
-  CompoundList    = no_node Linebreak Term Separator ?
+  CompoundList    = $no_node Linebreak Term Separator ?
   Term            = AndOr ( Separator AndOr ) *
 
   BraceGroup = '{' CompoundList '}'
@@ -70,7 +70,7 @@ language Bash:
 
   FunctionDefinition = "function" fname ( ε '(' ')' ) ? Linebreak FunctionBody \
                      | fname '(' ')' Linebreak FunctionBody
-  FunctionBody       = no_node CompoundCommand RedirectList ?
+  FunctionBody       = $no_node CompoundCommand RedirectList ?
   fname              = identifier
 
   SimpleCommand = CmdPrefix ( ε CmdName CmdSuffix ? ) ? | CmdName CmdSuffix ?
@@ -78,16 +78,16 @@ language Bash:
   CmdSuffix     = ( IoRedirect | Word ) +
   CmdName       = !reservedWord Word
   Assignment    = assignWord
-  assignWord    = no_node assignName word ?
-  assignName    = no_node identifier '='
+  assignWord    = $no_node assignName word ?
+  assignName    = $no_node identifier '='
 
   RedirectList = IoRedirect +
   IoRedirect   = ioRedir Word
-  ioRedir      = no_node ioNumber ? ioOp
+  ioRedir      = $no_node ioNumber ? ioOp
   ioNumber     = DIGIT +
   ioOp         = [ '>>' '>&' '>|' '<<-' '<<' '<&' '<>' '>' '<' ]
 
-  reservedWord = no_node keyword !wordChar
+  reservedWord = $no_node keyword !wordChar
   keyword      = [ "if" "then" "elif" "else" "fi" "do" "done" "case" "esac" \
                    "while" "until" "for" "in" "function" "select" "time" ]
 
@@ -95,20 +95,20 @@ language Bash:
   Word                = word
   CommandSubstitution = '$(' CompoundList ')'
   word                = wordPart +
-  wordPart            = no_node [ arithExpansion CommandSubstitution braceParam dollarParam \
+  wordPart            = $no_node [ arithExpansion CommandSubstitution braceParam dollarParam \
                                   singleQuoted doubleQuoted bareChunk ]
   arithExpansion      = '$((' [ wordChar SPACE ] + '))'
   braceParam          = '${' wordChar + '}'
   dollarParam         = ε '$' [ identifier DIGIT specialParam ]
   specialParam        = [ '?' '@' '*' '$' '!' '-' ]
-  bareChunk           = no_node wordChar +
-  wordChar            = no_node [ ID_START ID_CONTINUE DIGIT '[' ']' ] | wordOperator
-  wordOperator        = no_node ![ '|' '&' ';' '<' '>' '$' '`' '\'' '"' ] OPERATOR
+  bareChunk           = $no_node wordChar +
+  wordChar            = $no_node [ ID_START ID_CONTINUE DIGIT '[' ']' ] | wordOperator
+  wordOperator        = $no_node ![ '|' '&' ';' '<' '>' '$' '`' '\'' '"' ] OPERATOR
   varName             = identifier
 
   # Strings. Single-quoted strings are literal; double-quoted strings may contain expansions.
   singleQuoted        = '\'' ( !'\'' ANY ) * '\''
   doubleQuoted        = '"' dqPart * '"'
-  dqPart              = no_node [ arithExpansion CommandSubstitution braceParam dollarParam \
+  dqPart              = $no_node [ arithExpansion CommandSubstitution braceParam dollarParam \
                                   dqChunk '$' ]
   dqChunk             = ( '\\' ANY | ![ '"' '$' '\\' ] ANY ) +

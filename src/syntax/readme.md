@@ -106,7 +106,7 @@ within the PEG idiom. For this, Seed defines two types of rules: branch-rules (n
 PEG rules) and twig-rules (basically tokenization rules). A branch-rule is identified by the
 basename of the rule's name being in PascalCase whereas a twig-rule is in camelCase. Both types of
 rules (if successfully parsed) create nodes in the resulting parse_tree_t (unless they use the
-"no_node" qualifier).
+"$no_node" qualifier).
 
 [seed.hpp](seed.hpp)
 
@@ -176,7 +176,7 @@ one by one. With double-quotes it does that, too, but then also checks that the 
 the last matched codepoint (if it exists) is NOT text (i.e., not
 silva::is_fragment_category_id_continue()). So, the literal "language" doesn't match the beginning
 of « language_name » but 'language' does. Both types of literal (single and double quoted) do not
-generate nodes in the resulting parse-tree by default; the "literal_nodes" qualifier can be
+generate nodes in the resulting parse-tree by default; the "$literal_nodes" qualifier can be
 specified, though, to change this.
 
 ### The prefix directive and the commit operator

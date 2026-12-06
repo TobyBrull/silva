@@ -229,7 +229,7 @@ namespace silva::seed::impl {
       bool is_no_node       = false;
       bool is_no_whitespace = false;
       bool is_literal_nodes = false;
-      while (it != end && (*it).rule_name() == lexicon.ni_qualifier) {
+      while (it != end && (*it).rule_name() == lexicon.ni_qual_name) {
         const auto pts_qual    = *it;
         const token_id_t q_tok = SILVA_EXPECT_FWD(pts_qual.token());
         if (q_tok == lexicon.ti_no_node.token_id) {
@@ -260,8 +260,8 @@ namespace silva::seed::impl {
       if (pts_rhs_0.rule_name() == lexicon.ni_axe) {
         // The axe of an '@' rule is named after its scope, like the parse-tree nodes it creates.
         const name_id_t axe_name = is_main ? ni.parent_name : curr_rule_name;
-        SILVA_EXPECT(!is_no_whitespace, MINOR, "'no_whitespace' not supported for axes");
-        SILVA_EXPECT(!is_literal_nodes, MINOR, "'literal_nodes' not supported for axes (TODO)");
+        SILVA_EXPECT(!is_no_whitespace, MINOR, "'$no_whitespace' not supported for axes");
+        SILVA_EXPECT(!is_literal_nodes, MINOR, "'$literal_nodes' not supported for axes (TODO)");
         SILVA_EXPECT_FWD(register_axe(curr_rule_name, axe_name, pts_rhs_0, is_no_node));
       }
       else {
@@ -850,7 +850,7 @@ namespace silva::seed::impl {
           if (curr_rule->is_no_whitespace && prev_fragment_end >= 0 && curr_has_fragments) {
             SILVA_EXPECT_PARSE(t_rule_name,
                                prev_fragment_end == result_node.fragment_begin,
-                               "no_whitespace: gap between {} and {}",
+                               "$no_whitespace: gap between {} and {}",
                                fragment_location_at(prev_fragment_end),
                                fragment_location_at(result_node.fragment_begin));
           }

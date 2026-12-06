@@ -14,7 +14,7 @@ language Frog:
   skip.@ = ( SPACE | LINE_CONTINUATION | INDENT | DEDENT | NEWLINE ) *
   identifier = ID_START ID_CONTINUE *
   Rule = RuleName Expr
-  RuleName = no_node Keyword
+  RuleName = $no_node Keyword
   Expr = Primary +
   Primary = !literals_of Keyword identifier
   Keyword:
@@ -75,7 +75,7 @@ language Frog:
     [5] Seed.Rule                                 RuleN ... word<NEWLINE>¦
       [0] Seed.Nonterminal                        RuleName ¦
         [0] Seed.ruleName                         ｢RuleName｣
-      [1] Seed.qualifier                          ｢no_node｣
+      [1] Seed.qualifier.name                     ｢no_node｣
       [2] Seed.Expr                               Keyword¦
         [0] Seed.Nonterminal                      Keyword¦
           [0] Seed.ruleName                       ｢Keyword｣

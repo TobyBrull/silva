@@ -18,9 +18,11 @@ language Seed:
   @ = [ Language Scope Rule ] *
   Language = "language" ruleName ':' ScopeImpl
   Scope = Nonterminal ':' ScopeImpl
-  ScopeImpl = no_node newline indent ( Scope | Rule ) * dedent
+  ScopeImpl = $no_node newline indent ( Scope | Rule ) * dedent
   Rule = Nonterminal '=' qualifier * ( "axe" Axe | Expr newline )
-  qualifier = [ "no_node" "no_whitespace" "literal_nodes" ]
+  qualifier:
+    @ = $no_node '$' name
+    name = [ "no_node" "no_whitespace" "literal_nodes" ]
   Expr:
     @ = axe Atom
       Affix         = ltr   infix "ending_with" "starting_with"
@@ -30,14 +32,14 @@ language Seed:
       Concat        = ltr   infix_flat concat
       Followup      = ltr   infix_flat '⇒'
       Choice        = ltr   infix_flat '|'
-    Atom = no_node Terminal | Nonterminal | '(' Expr ')' | Alternation
+    Atom = $no_node Terminal | Nonterminal | '(' Expr ')' | Alternation
     Alternation = '[' ( Terminal | Nonterminal ) + ']'
-    Quantifier = literal_nodes number ? ',' number ? | number
+    Quantifier = $literal_nodes number ? ',' number ? | number
     NoNode = Expr
   Terminal = "literals_of" Nonterminal | [ keyword string fragName ]
   keyword = [ "ε" "language" '~' ]
-  Nonterminal = literal_nodes '.' ? ( Name '.' ) * [ Name '@' ]
-  Name = no_node [ ruleName tokenCategoryName ]
+  Nonterminal = $literal_nodes '.' ? ( Name '.' ) * [ Name '@' ]
+  Name = $no_node [ ruleName tokenCategoryName ]
 )'";
 
   // Handcrafted Seed parser for bootstrapping purposes.

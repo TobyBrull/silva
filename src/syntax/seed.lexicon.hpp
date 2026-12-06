@@ -59,6 +59,7 @@ namespace silva::seed {
     const fragmented_token_t ti_skip          = *fragmented_token(sfp, "skip", true);
     const fragmented_token_t ti_initial       = *fragmented_token(sfp, "initial", true);
     const fragmented_token_t ti_at            = *fragmented_token(sfp, "@");
+    const fragmented_token_t ti_dollar        = *fragmented_token(sfp, "$");
 
     const fragmented_token_t ti_ID_START    = *fragmented_token(sfp, "ID_START");
     const fragmented_token_t ti_ID_CONTINUE = *fragmented_token(sfp, "ID_CONTINUE");
@@ -96,6 +97,7 @@ namespace silva::seed {
     const name_id_t ni_scope       = sfp->name_id_of(ni_seed, "Scope");
     const name_id_t ni_rule        = sfp->name_id_of(ni_seed, "Rule");
     const name_id_t ni_qualifier   = sfp->name_id_of(ni_seed, "qualifier");
+    const name_id_t ni_qual_name   = sfp->name_id_of(ni_qualifier, "name");
     const name_id_t ni_expr        = sfp->name_id_of(ni_seed, "Expr");
     const name_id_t ni_atom        = sfp->name_id_of(ni_expr, "Atom");
     const name_id_t ni_alternation = sfp->name_id_of(ni_expr, "Alternation");

@@ -1,5 +1,9 @@
 # TODO
 
+* Seed:
+    * add "token" attribute
+    * only tokenize string content for literals
+
 * Fir:
     * supported nested funcs
 
