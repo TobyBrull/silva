@@ -9,7 +9,7 @@ namespace silva::seed::test {
   TEST_CASE("seed-parse-root", "[seed][seed::interpreter_t]")
   {
     syntax_farm_t sf;
-    const auto spr                        = standard_seed_interpreter(sf.ptr());
+    const auto spr = standard_seed_interpreter(sf.ptr());
     for (const auto txt: {seed_str, globals_str}) {
       const auto fp    = SILVA_REQUIRE(fragmentize(sf.ptr(), "sf.code", string_t{txt}));
       const auto pts_1 = SILVA_REQUIRE(bootstrap_interpreter_t{sf.ptr()}.parse(fp));

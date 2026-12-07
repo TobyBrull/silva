@@ -211,7 +211,6 @@ namespace silva::seed::impl {
       auto ss = stake();
       ss.create_node(lexicon.ni_number);
       ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_number, number_integer()));
-      compute_token_id(ss.proto_node);
       return ss.commit();
     }
 

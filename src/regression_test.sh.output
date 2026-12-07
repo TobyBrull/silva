@@ -840,7 +840,7 @@ Mr Jane
                 [0] Python.StarExpr                                             10¦
                   [0] Python.Expr.Atom                                          10¦
                     [0] Python.number                                           10¦
-                      [0] number                                                ｢10｣
+                      [0] number                                                10¦
                         [0] number.integer                                      10¦
                           [0] number.integer.decimal                            10¦
                             [0] number.unsigned.integer.decimal                 10¦
@@ -865,7 +865,7 @@ Mr Jane
                               [0] string                                        ｢"a"｣
                           [1] Python.Expr.Atom                                  1¦
                             [0] Python.number                                   1¦
-                              [0] number                                        ｢1｣
+                              [0] number                                        1¦
                                 [0] number.integer                              1¦
                                   [0] number.integer.decimal                    1¦
                                     [0] number.unsigned.integer.decimal         1¦
@@ -875,7 +875,7 @@ Mr Jane
                               [0] string                                        ｢"b"｣
                           [1] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number                                        ｢2｣
+                              [0] number                                        2¦
                                 [0] number.integer                              2¦
                                   [0] number.integer.decimal                    2¦
                                     [0] number.unsigned.integer.decimal         2¦
@@ -889,7 +889,7 @@ Mr Jane
                                       [0] string                                ｢"c"｣
                                   [1] Python.Expr.Atom                          3¦
                                     [0] Python.number                           3¦
-                                      [0] number                                ｢3｣
+                                      [0] number                                3¦
                                         [0] number.integer                      3¦
                                           [0] number.integer.decimal            3¦
                                             [0] number.unsigned.integer.decimal 3¦
@@ -912,7 +912,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 0¦
                             [0] Python.Expr.Atom                                0¦
                               [0] Python.number                                 0¦
-                                [0] number                                      ｢0｣
+                                [0] number                                      0¦
                                   [0] number.integer                            0¦
                                     [0] number.integer.decimal                  0¦
                                       [0] number.unsigned.integer.decimal       0¦
@@ -920,7 +920,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1_000¦
                             [0] Python.Expr.Atom                                1_000¦
                               [0] Python.number                                 1_000¦
-                                [0] number                                      ｢1_000｣
+                                [0] number                                      1_000¦
                                   [0] number.integer                            1_000¦
                                     [0] number.integer.decimal                  1_000¦
                                       [0] number.unsigned.integer.decimal       1_000¦
@@ -928,7 +928,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 0b1010¦
                             [0] Python.Expr.Atom                                0b1010¦
                               [0] Python.number                                 0b1010¦
-                                [0] number                                      ｢0b1010｣
+                                [0] number                                      0b1010¦
                                   [0] number.integer                            0b1010¦
                                     [0] number.integer.binary                   0b1010¦
                                       [0] number.unsigned.integer.binary        0b1010¦
@@ -936,7 +936,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 0o755¦
                             [0] Python.Expr.Atom                                0o755¦
                               [0] Python.number                                 0o755¦
-                                [0] number                                      ｢0o755｣
+                                [0] number                                      0o755¦
                                   [0] number.integer                            0o755¦
                                     [0] number.integer.octal                    0o755¦
                                       [0] number.unsigned.integer.octal         0o755¦
@@ -944,7 +944,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 0xdeadBEEF¦
                             [0] Python.Expr.Atom                                0xdeadBEEF¦
                               [0] Python.number                                 0xdeadBEEF¦
-                                [0] number                                      ｢0xdeadBEEF｣
+                                [0] number                                      0xdeadBEEF¦
                                   [0] number.integer                            0xdeadBEEF¦
                                     [0] number.integer.hexadecimal              0xdeadBEEF¦
                                       [0] number.unsigned.integer.hexadecimal   0xdeadBEEF¦
@@ -952,7 +952,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1.5¦
                             [0] Python.Expr.Atom                                1.5¦
                               [0] Python.number                                 1.5¦
-                                [0] number                                      ｢1.5｣
+                                [0] number                                      1.5¦
                                   [0] number.float                              1.5¦
                                     [0] number.unsigned.float                   1.5¦
                                       [0] number.unsigned.float.integerPart     1¦
@@ -963,7 +963,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 2.0¦
                             [0] Python.Expr.Atom                                2.0¦
                               [0] Python.number                                 2.0¦
-                                [0] number                                      ｢2.0｣
+                                [0] number                                      2.0¦
                                   [0] number.float                              2.0¦
                                     [0] number.unsigned.float                   2.0¦
                                       [0] number.unsigned.float.integerPart     2¦
@@ -974,7 +974,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1e-9¦
                             [0] Python.Expr.Atom                                1e-9¦
                               [0] Python.number                                 1e-9¦
-                                [0] number                                      ｢1e-9｣
+                                [0] number                                      1e-9¦
                                   [0] number.float                              1e-9¦
                                     [0] number.unsigned.float                   1e-9¦
                                       [0] number.unsigned.float.integerPart     1¦
@@ -986,7 +986,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 3j¦
                             [0] Python.Expr.Atom                                3j¦
                               [0] Python.number                                 3j¦
-                                [0] number                                      ｢3｣
+                                [0] number                                      3¦
                                   [0] number.integer                            3¦
                                     [0] number.integer.decimal                  3¦
                                       [0] number.unsigned.integer.decimal       3¦
@@ -995,7 +995,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 123e4 ... 6_789¦
                             [0] Python.Expr.Atom                                123e4 ... 6_789¦
                               [0] Python.number                                 123e4 ... 6_789¦
-                                [0] number                                      ｢123e456_789｣
+                                [0] number                                      123e4 ... 6_789¦
                                   [0] number.float                              123e4 ... 6_789¦
                                     [0] number.unsigned.float                   123e4 ... 6_789¦
                                       [0] number.unsigned.float.integerPart     123¦
@@ -1035,7 +1035,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1¦
                             [0] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number                                      ｢1｣
+                                [0] number                                      1¦
                                   [0] number.integer                            1¦
                                     [0] number.integer.decimal                  1¦
                                       [0] number.unsigned.integer.decimal       1¦
@@ -1053,14 +1053,14 @@ Mr Jane
                 [0] Python.StarExpr                                             1¦
                   [0] Python.Expr.Atom                                          1¦
                     [0] Python.number                                           1¦
-                      [0] number                                                ｢1｣
+                      [0] number                                                1¦
                         [0] number.integer                                      1¦
                           [0] number.integer.decimal                            1¦
                             [0] number.unsigned.integer.decimal                 1¦
                 [1] Python.StarExpr                                             2¦
                   [0] Python.Expr.Atom                                          2¦
                     [0] Python.number                                           2¦
-                      [0] number                                                ｢2｣
+                      [0] number                                                2¦
                         [0] number.integer                                      2¦
                           [0] number.integer.decimal                            2¦
                             [0] number.unsigned.integer.decimal                 2¦
@@ -1083,7 +1083,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1¦
                             [0] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number                                      ｢1｣
+                                [0] number                                      1¦
                                   [0] number.integer                            1¦
                                     [0] number.integer.decimal                  1¦
                                       [0] number.unsigned.integer.decimal       1¦
@@ -1091,7 +1091,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 2¦
                             [0] Python.Expr.Atom                                2¦
                               [0] Python.number                                 2¦
-                                [0] number                                      ｢2｣
+                                [0] number                                      2¦
                                   [0] number.integer                            2¦
                                     [0] number.integer.decimal                  2¦
                                       [0] number.unsigned.integer.decimal       2¦
@@ -1099,7 +1099,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 3¦
                             [0] Python.Expr.Atom                                3¦
                               [0] Python.number                                 3¦
-                                [0] number                                      ｢3｣
+                                [0] number                                      3¦
                                   [0] number.integer                            3¦
                                     [0] number.integer.decimal                  3¦
                                       [0] number.unsigned.integer.decimal       3¦
@@ -1299,7 +1299,7 @@ Mr Jane
               [0] identifier                                                    ｢b｣
               [1] Python.Expr.Atom                                              2¦
                 [0] Python.number                                               2¦
-                  [0] number                                                    ｢2｣
+                  [0] number                                                    2¦
                     [0] number.integer                                          2¦
                       [0] number.integer.decimal                                2¦
                         [0] number.unsigned.integer.decimal                     2¦
@@ -1309,7 +1309,7 @@ Mr Jane
               [0] identifier                                                    ｢c｣
               [1] Python.Expr.Atom                                              3¦
                 [0] Python.number                                               3¦
-                  [0] number                                                    ｢3｣
+                  [0] number                                                    3¦
                     [0] number.integer                                          3¦
                       [0] number.integer.decimal                                3¦
                         [0] number.unsigned.integer.decimal                     3¦
@@ -1319,7 +1319,7 @@ Mr Jane
               [0] identifier                                                    ｢d｣
               [1] Python.Expr.Atom                                              4¦
                 [0] Python.number                                               4¦
-                  [0] number                                                    ｢4｣
+                  [0] number                                                    4¦
                     [0] number.integer                                          4¦
                       [0] number.integer.decimal                                4¦
                         [0] number.unsigned.integer.decimal                     4¦
@@ -1404,7 +1404,7 @@ Mr Jane
                         [0] Python.StarExpr                                     2¦
                           [0] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number                                        ｢2｣
+                              [0] number                                        2¦
                                 [0] number.integer                              2¦
                                   [0] number.integer.decimal                    2¦
                                     [0] number.unsigned.integer.decimal         2¦
@@ -1442,7 +1442,7 @@ Mr Jane
                                       [0] identifier                            ｢a｣
                                     [1] Python.Expr.Atom                        2¦
                                       [0] Python.number                         2¦
-                                        [0] number                              ｢2｣
+                                        [0] number                              2¦
                                           [0] number.integer                    2¦
                                             [0] number.integer.decimal          2¦
                                               [0] number.unsigned.integer.decimal 2¦
@@ -1456,7 +1456,7 @@ Mr Jane
                                           [0] identifier                        ｢b｣
                                         [1] Python.Expr.Atom                    1¦
                                           [0] Python.number                     1¦
-                                            [0] number                          ｢1｣
+                                            [0] number                          1¦
                                               [0] number.integer                1¦
                                                 [0] number.integer.decimal      1¦
                                                   [0] number.unsigned.integer.decimal 1¦
@@ -1516,7 +1516,7 @@ Mr Jane
                             [0] identifier                                      ｢b｣
                         [1] Python.Expr.Atom                                    10 ¦
                           [0] Python.number                                     10¦
-                            [0] number                                          ｢10｣
+                            [0] number                                          10¦
                               [0] number.integer                                10¦
                                 [0] number.integer.decimal                      10¦
                                   [0] number.unsigned.integer.decimal           10¦
@@ -1605,7 +1605,7 @@ Mr Jane
                             [0] identifier                                      ｢b｣
                         [1] Python.Expr.Atom                                    0¦
                           [0] Python.number                                     0¦
-                            [0] number                                          ｢0｣
+                            [0] number                                          0¦
                               [0] number.integer                                0¦
                                 [0] number.integer.decimal                      0¦
                                   [0] number.unsigned.integer.decimal           0¦
@@ -1628,7 +1628,7 @@ Mr Jane
                       [0] identifier                                            ｢n｣
                     [1] Python.Expr.Atom                                        0¦
                       [0] Python.number                                         0¦
-                        [0] number                                              ｢0｣
+                        [0] number                                              0¦
                           [0] number.integer                                    0¦
                             [0] number.integer.decimal                          0¦
                               [0] number.unsigned.integer.decimal               0¦
@@ -1648,7 +1648,7 @@ Mr Jane
                                   [0] Python.Expr.Unary.-                       -1¦
                                     [0] Python.Expr.Atom                        1¦
                                       [0] Python.number                         1¦
-                                        [0] number                              ｢1｣
+                                        [0] number                              1¦
                                           [0] number.integer                    1¦
                                             [0] number.integer.decimal          1¦
                                               [0] number.unsigned.integer.decimal 1¦
@@ -1659,7 +1659,7 @@ Mr Jane
                         [0] identifier                                          ｢n｣
                       [1] Python.Expr.Atom                                      0¦
                         [0] Python.number                                       0¦
-                          [0] number                                            ｢0｣
+                          [0] number                                            0¦
                             [0] number.integer                                  0¦
                               [0] number.integer.decimal                        0¦
                                 [0] number.unsigned.integer.decimal             0¦
@@ -1678,7 +1678,7 @@ Mr Jane
                                   [0] Python.StarExpr                           0¦
                                     [0] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number                              ｢0｣
+                                        [0] number                              0¦
                                           [0] number.integer                    0¦
                                             [0] number.integer.decimal          0¦
                                               [0] number.unsigned.integer.decimal 0¦
@@ -1698,7 +1698,7 @@ Mr Jane
                                   [0] Python.StarExpr                           1¦
                                     [0] Python.Expr.Atom                        1¦
                                       [0] Python.number                         1¦
-                                        [0] number                              ｢1｣
+                                        [0] number                              1¦
                                           [0] number.integer                    1¦
                                             [0] number.integer.decimal          1¦
                                               [0] number.unsigned.integer.decimal 1¦
@@ -1711,7 +1711,7 @@ Mr Jane
                       [0] identifier                                            ｢n｣
                     [1] Python.Expr.Atom                                        0¦
                       [0] Python.number                                         0¦
-                        [0] number                                              ｢0｣
+                        [0] number                                              0¦
                           [0] number.integer                                    0¦
                             [0] number.integer.decimal                          0¦
                               [0] number.unsigned.integer.decimal               0¦
@@ -1729,7 +1729,7 @@ Mr Jane
                                 [0] Python.StarExpr                             1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number                                ｢1｣
+                                      [0] number                                1¦
                                         [0] number.integer                      1¦
                                           [0] number.integer.decimal            1¦
                                             [0] number.unsigned.integer.decimal 1¦
@@ -1742,7 +1742,7 @@ Mr Jane
                               [0] identifier                                    ｢n｣
                             [1] Python.Expr.Atom                                3¦
                               [0] Python.number                                 3¦
-                                [0] number                                      ｢3｣
+                                [0] number                                      3¦
                                   [0] number.integer                            3¦
                                     [0] number.integer.decimal                  3¦
                                       [0] number.unsigned.integer.decimal       3¦
@@ -1760,7 +1760,7 @@ Mr Jane
                               [0] identifier                                    ｢n｣
                             [1] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number                                      ｢1｣
+                                [0] number                                      1¦
                                   [0] number.integer                            1¦
                                     [0] number.integer.decimal                  1¦
                                       [0] number.unsigned.integer.decimal       1¦
@@ -1886,7 +1886,7 @@ Mr Jane
                                   [0] Python.Expr.Named                         0¦
                                     [0] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number                              ｢0｣
+                                        [0] number                              0¦
                                           [0] number.integer                    0¦
                                             [0] number.integer.decimal          0¦
                                               [0] number.unsigned.integer.decimal 0¦
@@ -1924,7 +1924,7 @@ Mr Jane
                                         [0] Python.Expr.Named                   10¦
                                           [0] Python.Expr.Atom                  10¦
                                             [0] Python.number                   10¦
-                                              [0] number                        ｢10｣
+                                              [0] number                        10¦
                                                 [0] number.integer              10¦
                                                   [0] number.integer.decimal    10¦
                                                     [0] number.unsigned.integer.decimal 10¦
@@ -1934,13 +1934,13 @@ Mr Jane
                                         [0] identifier                          ｢x｣
                                       [1] Python.Expr.Atom                      2 ¦
                                         [0] Python.number                       2¦
-                                          [0] number                            ｢2｣
+                                          [0] number                            2¦
                                             [0] number.integer                  2¦
                                               [0] number.integer.decimal        2¦
                                                 [0] number.unsigned.integer.decimal 2¦
                                     [1] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number                              ｢0｣
+                                        [0] number                              0¦
                                           [0] number.integer                    0¦
                                             [0] number.integer.decimal          0¦
                                               [0] number.unsigned.integer.decimal 0¦
@@ -2069,7 +2069,7 @@ Mr Jane
                                         [0] Python.Expr.Named                   3¦
                                           [0] Python.Expr.Atom                  3¦
                                             [0] Python.number                   3¦
-                                              [0] number                        ｢3｣
+                                              [0] number                        3¦
                                                 [0] number.integer              3¦
                                                   [0] number.integer.decimal    3¦
                                                     [0] number.unsigned.integer.decimal 3¦
@@ -2086,7 +2086,7 @@ Mr Jane
                                         [0] Python.Expr.Named                   3¦
                                           [0] Python.Expr.Atom                  3¦
                                             [0] Python.number                   3¦
-                                              [0] number                        ｢3｣
+                                              [0] number                        3¦
                                                 [0] number.integer              3¦
                                                   [0] number.integer.decimal    3¦
                                                     [0] number.unsigned.integer.decimal 3¦
@@ -2367,7 +2367,7 @@ Mr Jane
                         [0] Python.StarExpr                                     0¦
                           [0] Python.Expr.Atom                                  0¦
                             [0] Python.number                                   0¦
-                              [0] number                                        ｢0｣
+                              [0] number                                        0¦
                                 [0] number.integer                              0¦
                                   [0] number.integer.decimal                    0¦
                                     [0] number.unsigned.integer.decimal         0¦
@@ -2396,7 +2396,7 @@ Mr Jane
                                 [0] Python.StarExpr                             1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number                                ｢1｣
+                                      [0] number                                1¦
                                         [0] number.integer                      1¦
                                           [0] number.integer.decimal            1¦
                                             [0] number.unsigned.integer.decimal 1¦
@@ -2446,7 +2446,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           0¦
                                   [0] Python.Expr.Atom                          0¦
                                     [0] Python.number                           0¦
-                                      [0] number                                ｢0｣
+                                      [0] number                                0¦
                                         [0] number.integer                      0¦
                                           [0] number.integer.decimal            0¦
                                             [0] number.unsigned.integer.decimal 0¦
@@ -2469,7 +2469,7 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number                                  ｢1｣
+                                    [0] number                                  1¦
                                       [0] number.integer                        1¦
                                         [0] number.integer.decimal              1¦
                                           [0] number.unsigned.integer.decimal   1¦
@@ -2492,14 +2492,14 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:-1¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number                                  ｢1｣
+                                    [0] number                                  1¦
                                       [0] number.integer                        1¦
                                         [0] number.integer.decimal              1¦
                                           [0] number.unsigned.integer.decimal   1¦
                                 [1] Python.Expr.Unary.-                         -1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number                                ｢1｣
+                                      [0] number                                1¦
                                         [0] number.integer                      1¦
                                           [0] number.integer.decimal            1¦
                                             [0] number.unsigned.integer.decimal 1¦
@@ -2522,7 +2522,7 @@ Mr Jane
                               [0] Python.Expr.Slice                             ::2¦
                                 [0] Python.Expr.Atom                            2¦
                                   [0] Python.number                             2¦
-                                    [0] number                                  ｢2｣
+                                    [0] number                                  2¦
                                       [0] number.integer                        2¦
                                         [0] number.integer.decimal              2¦
                                           [0] number.unsigned.integer.decimal   2¦
@@ -2545,19 +2545,19 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:5:2¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number                                  ｢1｣
+                                    [0] number                                  1¦
                                       [0] number.integer                        1¦
                                         [0] number.integer.decimal              1¦
                                           [0] number.unsigned.integer.decimal   1¦
                                 [1] Python.Expr.Atom                            5¦
                                   [0] Python.number                             5¦
-                                    [0] number                                  ｢5｣
+                                    [0] number                                  5¦
                                       [0] number.integer                        5¦
                                         [0] number.integer.decimal              5¦
                                           [0] number.unsigned.integer.decimal   5¦
                                 [2] Python.Expr.Atom                            2¦
                                   [0] Python.number                             2¦
-                                    [0] number                                  ｢2｣
+                                    [0] number                                  2¦
                                       [0] number.integer                        2¦
                                         [0] number.integer.decimal              2¦
                                           [0] number.unsigned.integer.decimal   2¦
@@ -2581,7 +2581,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           0¦
                                   [0] Python.Expr.Atom                          0¦
                                     [0] Python.number                           0¦
-                                      [0] number                                ｢0｣
+                                      [0] number                                0¦
                                         [0] number.integer                      0¦
                                           [0] number.integer.decimal            0¦
                                             [0] number.unsigned.integer.decimal 0¦
@@ -2589,7 +2589,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number                                ｢1｣
+                                      [0] number                                1¦
                                         [0] number.integer                      1¦
                                           [0] number.integer.decimal            1¦
                                             [0] number.unsigned.integer.decimal 1¦
@@ -2614,7 +2614,7 @@ Mr Jane
                                 [0] Python.Expr.Unary.-                         -1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number                                ｢1｣
+                                      [0] number                                1¦
                                         [0] number.integer                      1¦
                                           [0] number.integer.decimal            1¦
                                             [0] number.unsigned.integer.decimal 1¦
@@ -2692,7 +2692,7 @@ Mr Jane
                             [0] Python.Expr.LambdaParams                        ¦
                             [1] Python.Expr.Atom                                0¦
                               [0] Python.number                                 0¦
-                                [0] number                                      ｢0｣
+                                [0] number                                      0¦
                                   [0] number.integer                            0¦
                                     [0] number.integer.decimal                  0¦
                                       [0] number.unsigned.integer.decimal       0¦
@@ -2753,7 +2753,7 @@ Mr Jane
                                   [0] identifier                                ｢x｣
                                 [1] Python.Expr.Atom                            10 ¦
                                   [0] Python.number                             10¦
-                                    [0] number                                  ｢10｣
+                                    [0] number                                  10¦
                                       [0] number.integer                        10¦
                                         [0] number.integer.decimal              10¦
                                           [0] number.unsigned.integer.decimal   10¦
@@ -2988,7 +2988,7 @@ Mr Jane
                                     [0] identifier                              ｢values｣
                     [1] Python.Expr.Atom                                        3¦
                       [0] Python.number                                         3¦
-                        [0] number                                              ｢3｣
+                        [0] number                                              3¦
                           [0] number.integer                                    3¦
                             [0] number.integer.decimal                          3¦
                               [0] number.unsigned.integer.decimal               3¦
@@ -3039,7 +3039,7 @@ Mr Jane
                             [0] Python.Expr.Slice                               :2¦
                               [0] Python.Expr.Atom                              2¦
                                 [0] Python.number                               2¦
-                                  [0] number                                    ｢2｣
+                                  [0] number                                    2¦
                                     [0] number.integer                          2¦
                                       [0] number.integer.decimal                2¦
                                         [0] number.unsigned.integer.decimal     2¦
@@ -3063,7 +3063,7 @@ Mr Jane
                                       [0] Python.Expr.Slice                     2:¦
                                         [0] Python.Expr.Atom                    2¦
                                           [0] Python.number                     2¦
-                                            [0] number                          ｢2｣
+                                            [0] number                          2¦
                                               [0] number.integer                2¦
                                                 [0] number.integer.decimal      2¦
                                                   [0] number.unsigned.integer.decimal 2¦
@@ -3096,13 +3096,13 @@ Mr Jane
                                           [0] identifier                        ｢x｣
                                         [1] Python.Expr.Atom                    2¦
                                           [0] Python.number                     2¦
-                                            [0] number                          ｢2｣
+                                            [0] number                          2¦
                                               [0] number.integer                2¦
                                                 [0] number.integer.decimal      2¦
                                                   [0] number.unsigned.integer.decimal 2¦
                                 [1] Python.Expr.Atom                            0¦
                                   [0] Python.number                             0¦
-                                    [0] number                                  ｢0｣
+                                    [0] number                                  0¦
                                       [0] number.integer                        0¦
                                         [0] number.integer.decimal              0¦
                                           [0] number.unsigned.integer.decimal   0¦
@@ -3144,7 +3144,7 @@ Mr Jane
                       [0] identifier                                            ｢y｣
                       [1] Python.Expr.Atom                                      0¦
                         [0] Python.number                                       0¦
-                          [0] number                                            ｢0｣
+                          [0] number                                            0¦
                             [0] number.integer                                  0¦
                               [0] number.integer.decimal                        0¦
                                 [0] number.unsigned.integer.decimal             0¦
@@ -3216,7 +3216,7 @@ Mr Jane
                                               [0] identifier                    ｢x｣
                                           [1] Python.Expr.Atom                  2 ¦
                                             [0] Python.number                   2¦
-                                              [0] number                        ｢2｣
+                                              [0] number                        2¦
                                                 [0] number.integer              2¦
                                                   [0] number.integer.decimal    2¦
                                                     [0] number.unsigned.integer.decimal 2¦
@@ -3228,13 +3228,13 @@ Mr Jane
                                               [0] identifier                    ｢y｣
                                           [1] Python.Expr.Atom                  2¦
                                             [0] Python.number                   2¦
-                                              [0] number                        ｢2｣
+                                              [0] number                        2¦
                                                 [0] number.integer              2¦
                                                   [0] number.integer.decimal    2¦
                                                     [0] number.unsigned.integer.decimal 2¦
                                 [1] Python.Expr.Atom                            0.5¦
                                   [0] Python.number                             0.5¦
-                                    [0] number                                  ｢0.5｣
+                                    [0] number                                  0.5¦
                                       [0] number.float                          0.5¦
                                         [0] number.unsigned.float               0.5¦
                                           [0] number.unsigned.float.integerPart 0¦
@@ -3266,7 +3266,7 @@ Mr Jane
                                     [0] Python.Expr.Named                       0¦
                                       [0] Python.Expr.Atom                      0¦
                                         [0] Python.number                       0¦
-                                          [0] number                            ｢0｣
+                                          [0] number                            0¦
                                             [0] number.integer                  0¦
                                               [0] number.integer.decimal        0¦
                                                 [0] number.unsigned.integer.decimal 0¦
@@ -3274,7 +3274,7 @@ Mr Jane
                                     [0] Python.Expr.Named                       0¦
                                       [0] Python.Expr.Atom                      0¦
                                         [0] Python.number                       0¦
-                                          [0] number                            ｢0｣
+                                          [0] number                            0¦
                                             [0] number.integer                  0¦
                                               [0] number.integer.decimal        0¦
                                                 [0] number.unsigned.integer.decimal 0¦
@@ -3583,7 +3583,7 @@ Mr Jane
                             [0] Python.Expr.Term.*                              2 * n¦
                               [0] Python.Expr.Atom                              2 ¦
                                 [0] Python.number                               2¦
-                                  [0] number                                    ｢2｣
+                                  [0] number                                    2¦
                                     [0] number.integer                          2¦
                                       [0] number.integer.decimal                2¦
                                         [0] number.unsigned.integer.decimal     2¦
@@ -3639,7 +3639,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           3¦
                                   [0] Python.Expr.Atom                          3¦
                                     [0] Python.number                           3¦
-                                      [0] number                                ｢3｣
+                                      [0] number                                3¦
                                         [0] number.integer                      3¦
                                           [0] number.integer.decimal            3¦
                                             [0] number.unsigned.integer.decimal 3¦
@@ -3647,7 +3647,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           4¦
                                   [0] Python.Expr.Atom                          4¦
                                     [0] Python.number                           4¦
-                                      [0] number                                ｢4｣
+                                      [0] number                                4¦
                                         [0] number.integer                      4¦
                                           [0] number.integer.decimal            4¦
                                             [0] number.unsigned.integer.decimal 4¦
@@ -3732,7 +3732,7 @@ Mr Jane
                         [0] Python.StarExpr                                     1¦
                           [0] Python.Expr.Atom                                  1¦
                             [0] Python.number                                   1¦
-                              [0] number                                        ｢1｣
+                              [0] number                                        1¦
                                 [0] number.integer                              1¦
                                   [0] number.integer.decimal                    1¦
                                     [0] number.unsigned.integer.decimal         1¦
@@ -3748,7 +3748,7 @@ Mr Jane
                         [0] Python.StarExpr                                     2¦
                           [0] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number                                        ｢2｣
+                              [0] number                                        2¦
                                 [0] number.integer                              2¦
                                   [0] number.integer.decimal                    2¦
                                     [0] number.unsigned.integer.decimal         2¦
@@ -8494,7 +8494,7 @@ Mr Jane
     [0] Toml.Key                                                                positive ¦
       [0] Toml.SimpleKey                                                        positive ¦
     [1] Toml.Val                                                                +99<NEWLINE>¦
-      [0] number                                                                ｢+99｣
+      [0] number                                                                +99¦
         [0] number.integer                                                      +99¦
           [0] number.integer.decimal                                            +99¦
             [0] number.plusMinus                                                +¦
@@ -8503,7 +8503,7 @@ Mr Jane
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -17<NEWLINE>¦
-      [0] number                                                                ｢-17｣
+      [0] number                                                                -17¦
         [0] number.integer                                                      -17¦
           [0] number.integer.decimal                                            -17¦
             [0] number.plusMinus                                                -¦
@@ -8512,7 +8512,7 @@ Mr Jane
     [0] Toml.Key                                                                zero ¦
       [0] Toml.SimpleKey                                                        zero ¦
     [1] Toml.Val                                                                0<NEWLINE>¦
-      [0] number                                                                ｢0｣
+      [0] number                                                                0¦
         [0] number.integer                                                      0¦
           [0] number.integer.decimal                                            0¦
             [0] number.unsigned.integer.decimal                                 0¦
@@ -8520,7 +8520,7 @@ Mr Jane
     [0] Toml.Key                                                                zero_plus ¦
       [0] Toml.SimpleKey                                                        zero_plus ¦
     [1] Toml.Val                                                                +0<NEWLINE>¦
-      [0] number                                                                ｢+0｣
+      [0] number                                                                +0¦
         [0] number.integer                                                      +0¦
           [0] number.integer.decimal                                            +0¦
             [0] number.plusMinus                                                +¦
@@ -8529,7 +8529,7 @@ Mr Jane
     [0] Toml.Key                                                                zero_ ... inus ¦
       [0] Toml.SimpleKey                                                        zero_ ... inus ¦
     [1] Toml.Val                                                                -0<NEWLINE><NEWLINE># ... ions<NEWLINE>¦
-      [0] number                                                                ｢-0｣
+      [0] number                                                                -0¦
         [0] number.integer                                                      -0¦
           [0] number.integer.decimal                                            -0¦
             [0] number.plusMinus                                                -¦
@@ -8538,7 +8538,7 @@ Mr Jane
     [0] Toml.Key                                                                hexad ... imal ¦
       [0] Toml.SimpleKey                                                        hexad ... imal ¦
     [1] Toml.Val                                                                0xDEA ... BEEF<NEWLINE>¦
-      [0] number                                                                ｢0xDEADBEEF｣
+      [0] number                                                                0xDEADBEEF¦
         [0] number.integer                                                      0xDEADBEEF¦
           [0] number.integer.hexadecimal                                        0xDEADBEEF¦
             [0] number.unsigned.integer.hexadecimal                             0xDEADBEEF¦
@@ -8546,7 +8546,7 @@ Mr Jane
     [0] Toml.Key                                                                hex_l ... case ¦
       [0] Toml.SimpleKey                                                        hex_l ... case ¦
     [1] Toml.Val                                                                0xdea ... beef<NEWLINE>¦
-      [0] number                                                                ｢0xdeadbeef｣
+      [0] number                                                                0xdeadbeef¦
         [0] number.integer                                                      0xdeadbeef¦
           [0] number.integer.hexadecimal                                        0xdeadbeef¦
             [0] number.unsigned.integer.hexadecimal                             0xdeadbeef¦
@@ -8554,7 +8554,7 @@ Mr Jane
     [0] Toml.Key                                                                octal ¦
       [0] Toml.SimpleKey                                                        octal ¦
     [1] Toml.Val                                                                0o755<NEWLINE>¦
-      [0] number                                                                ｢0o755｣
+      [0] number                                                                0o755¦
         [0] number.integer                                                      0o755¦
           [0] number.integer.octal                                              0o755¦
             [0] number.unsigned.integer.octal                                   0o755¦
@@ -8562,7 +8562,7 @@ Mr Jane
     [0] Toml.Key                                                                binary ¦
       [0] Toml.SimpleKey                                                        binary ¦
     [1] Toml.Val                                                                0b110 ... ====<NEWLINE>¦
-      [0] number                                                                ｢0b11010010｣
+      [0] number                                                                0b11010010¦
         [0] number.integer                                                      0b11010010¦
           [0] number.integer.binary                                             0b11010010¦
             [0] number.unsigned.integer.binary                                  0b11010010¦
@@ -8574,7 +8574,7 @@ Mr Jane
     [0] Toml.Key                                                                normal ¦
       [0] Toml.SimpleKey                                                        normal ¦
     [1] Toml.Val                                                                +3.14159<NEWLINE>¦
-      [0] number                                                                ｢+3.14159｣
+      [0] number                                                                +3.14159¦
         [0] number.float                                                        +3.14159¦
           [0] number.plusMinus                                                  +¦
           [1] number.unsigned.float                                             3.14159¦
@@ -8586,7 +8586,7 @@ Mr Jane
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -0.01<NEWLINE>¦
-      [0] number                                                                ｢-0.01｣
+      [0] number                                                                -0.01¦
         [0] number.float                                                        -0.01¦
           [0] number.plusMinus                                                  -¦
           [1] number.unsigned.float                                             0.01¦
@@ -8598,7 +8598,7 @@ Mr Jane
     [0] Toml.Key                                                                fract ... zero ¦
       [0] Toml.SimpleKey                                                        fract ... zero ¦
     [1] Toml.Val                                                                5.0<NEWLINE><NEWLINE> ... ents<NEWLINE>¦
-      [0] number                                                                ｢5.0｣
+      [0] number                                                                5.0¦
         [0] number.float                                                        5.0¦
           [0] number.unsigned.float                                             5.0¦
             [0] number.unsigned.float.integerPart                               5¦
@@ -8609,7 +8609,7 @@ Mr Jane
     [0] Toml.Key                                                                expon ... arge ¦
       [0] Toml.SimpleKey                                                        expon ... arge ¦
     [1] Toml.Val                                                                5e+22<NEWLINE>¦
-      [0] number                                                                ｢5e+22｣
+      [0] number                                                                5e+22¦
         [0] number.float                                                        5e+22¦
           [0] number.unsigned.float                                             5e+22¦
             [0] number.unsigned.float.integerPart                               5¦
@@ -8621,7 +8621,7 @@ Mr Jane
     [0] Toml.Key                                                                expon ... mall ¦
       [0] Toml.SimpleKey                                                        expon ... mall ¦
     [1] Toml.Val                                                                1e-14<NEWLINE>¦
-      [0] number                                                                ｢1e-14｣
+      [0] number                                                                1e-14¦
         [0] number.float                                                        1e-14¦
           [0] number.unsigned.float                                             1e-14¦
             [0] number.unsigned.float.integerPart                               1¦
@@ -8633,7 +8633,7 @@ Mr Jane
     [0] Toml.Key                                                                expon ... ixed ¦
       [0] Toml.SimpleKey                                                        expon ... ixed ¦
     [1] Toml.Val                                                                -6.23 ... ase)<NEWLINE>¦
-      [0] number                                                                ｢-6.23e-4｣
+      [0] number                                                                -6.23e-4¦
         [0] number.float                                                        -6.23e-4¦
           [0] number.plusMinus                                                  -¦
           [1] number.unsigned.float                                             6.23e-4¦
@@ -8648,7 +8648,7 @@ Mr Jane
     [0] Toml.Key                                                                infinity ¦
       [0] Toml.SimpleKey                                                        infinity ¦
     [1] Toml.Val                                                                inf<NEWLINE>¦
-      [0] number                                                                ｢inf｣
+      [0] number                                                                inf¦
         [0] number.float                                                        inf¦
           [0] number.unsigned.float                                             inf¦
             [0] number.unsigned.float.special                                   inf¦
@@ -8656,7 +8656,7 @@ Mr Jane
     [0] Toml.Key                                                                posit ... nity ¦
       [0] Toml.SimpleKey                                                        posit ... nity ¦
     [1] Toml.Val                                                                +inf<NEWLINE>¦
-      [0] number                                                                ｢+inf｣
+      [0] number                                                                +inf¦
         [0] number.float                                                        +inf¦
           [0] number.plusMinus                                                  +¦
           [1] number.unsigned.float                                             inf¦
@@ -8665,7 +8665,7 @@ Mr Jane
     [0] Toml.Key                                                                negat ... nity ¦
       [0] Toml.SimpleKey                                                        negat ... nity ¦
     [1] Toml.Val                                                                -inf<NEWLINE>¦
-      [0] number                                                                ｢-inf｣
+      [0] number                                                                -inf¦
         [0] number.float                                                        -inf¦
           [0] number.plusMinus                                                  -¦
           [1] number.unsigned.float                                             inf¦
@@ -8674,7 +8674,7 @@ Mr Jane
     [0] Toml.Key                                                                not_a ... mber ¦
       [0] Toml.SimpleKey                                                        not_a ... mber ¦
     [1] Toml.Val                                                                nan<NEWLINE><NEWLINE> ... ====<NEWLINE>¦
-      [0] number                                                                ｢nan｣
+      [0] number                                                                nan¦
         [0] number.float                                                        nan¦
           [0] number.unsigned.float                                             nan¦
             [0] number.unsigned.float.special                                   nan¦
@@ -8775,17 +8775,17 @@ Mr Jane
     [1] Toml.Val                                                                [1, 2, 3]<NEWLINE>¦
       [0] Toml.Array                                                            [1, 2, 3]<NEWLINE>¦
         [0] Toml.Val                                                            1¦
-          [0] number                                                            ｢1｣
+          [0] number                                                            1¦
             [0] number.integer                                                  1¦
               [0] number.integer.decimal                                        1¦
                 [0] number.unsigned.integer.decimal                             1¦
         [1] Toml.Val                                                            2¦
-          [0] number                                                            ｢2｣
+          [0] number                                                            2¦
             [0] number.integer                                                  2¦
               [0] number.integer.decimal                                        2¦
                 [0] number.unsigned.integer.decimal                             2¦
         [2] Toml.Val                                                            3¦
-          [0] number                                                            ｢3｣
+          [0] number                                                            3¦
             [0] number.integer                                                  3¦
               [0] number.integer.decimal                                        3¦
                 [0] number.unsigned.integer.decimal                             3¦
@@ -8808,29 +8808,29 @@ Mr Jane
         [0] Toml.Val                                                            [1, 2]¦
           [0] Toml.Array                                                        [1, 2]¦
             [0] Toml.Val                                                        1¦
-              [0] number                                                        ｢1｣
+              [0] number                                                        1¦
                 [0] number.integer                                              1¦
                   [0] number.integer.decimal                                    1¦
                     [0] number.unsigned.integer.decimal                         1¦
             [1] Toml.Val                                                        2¦
-              [0] number                                                        ｢2｣
+              [0] number                                                        2¦
                 [0] number.integer                                              2¦
                   [0] number.integer.decimal                                    2¦
                     [0] number.unsigned.integer.decimal                         2¦
         [1] Toml.Val                                                            [3, 4, 5]¦
           [0] Toml.Array                                                        [3, 4, 5]¦
             [0] Toml.Val                                                        3¦
-              [0] number                                                        ｢3｣
+              [0] number                                                        3¦
                 [0] number.integer                                              3¦
                   [0] number.integer.decimal                                    3¦
                     [0] number.unsigned.integer.decimal                         3¦
             [1] Toml.Val                                                        4¦
-              [0] number                                                        ｢4｣
+              [0] number                                                        4¦
                 [0] number.integer                                              4¦
                   [0] number.integer.decimal                                    4¦
                     [0] number.unsigned.integer.decimal                         4¦
             [2] Toml.Val                                                        5¦
-              [0] number                                                        ｢5｣
+              [0] number                                                        5¦
                 [0] number.integer                                              5¦
                   [0] number.integer.decimal                                    5¦
                     [0] number.unsigned.integer.decimal                         5¦
@@ -8853,12 +8853,12 @@ Mr Jane
     [1] Toml.Val                                                                [1, 2 ... ====<NEWLINE>¦
       [0] Toml.Array                                                            [1, 2 ... ====<NEWLINE>¦
         [0] Toml.Val                                                            1¦
-          [0] number                                                            ｢1｣
+          [0] number                                                            1¦
             [0] number.integer                                                  1¦
               [0] number.integer.decimal                                        1¦
                 [0] number.unsigned.integer.decimal                             1¦
         [1] Toml.Val                                                            2¦
-          [0] number                                                            ｢2｣
+          [0] number                                                            2¦
             [0] number.integer                                                  2¦
               [0] number.integer.decimal                                        2¦
                 [0] number.unsigned.integer.decimal                             2¦
@@ -8869,12 +8869,12 @@ Mr Jane
             [0] Toml.Val                                                        \"four\"¦
               [0] string                                                        ｢"four"｣
             [1] Toml.Val                                                        5¦
-              [0] number                                                        ｢5｣
+              [0] number                                                        5¦
                 [0] number.integer                                              5¦
                   [0] number.integer.decimal                                    5¦
                     [0] number.unsigned.integer.decimal                         5¦
         [4] Toml.Val                                                            6.0¦
-          [0] number                                                            ｢6.0｣
+          [0] number                                                            6.0¦
             [0] number.float                                                    6.0¦
               [0] number.unsigned.float                                         6.0¦
                 [0] number.unsigned.float.integerPart                           6¦
@@ -8911,7 +8911,7 @@ Mr Jane
           [0] Toml.Key                                                          x ¦
             [0] Toml.SimpleKey                                                  x ¦
           [1] Toml.Val                                                          1¦
-            [0] number                                                          ｢1｣
+            [0] number                                                          1¦
               [0] number.integer                                                1¦
                 [0] number.integer.decimal                                      1¦
                   [0] number.unsigned.integer.decimal                           1¦
@@ -8919,7 +8919,7 @@ Mr Jane
           [0] Toml.Key                                                          y ¦
             [0] Toml.SimpleKey                                                  y ¦
           [1] Toml.Val                                                          2¦
-            [0] number                                                          ｢2｣
+            [0] number                                                          2¦
               [0] number.integer                                                2¦
                 [0] number.integer.decimal                                      2¦
                   [0] number.unsigned.integer.decimal                           2¦
@@ -8927,7 +8927,7 @@ Mr Jane
           [0] Toml.Key                                                          z ¦
             [0] Toml.SimpleKey                                                  z ¦
           [1] Toml.Val                                                          3 ¦
-            [0] number                                                          ｢3｣
+            [0] number                                                          3¦
               [0] number.integer                                                3¦
                 [0] number.integer.decimal                                      3¦
                   [0] number.unsigned.integer.decimal                           3¦
@@ -8945,7 +8945,7 @@ Mr Jane
                 [0] Toml.Key                                                    id ¦
                   [0] Toml.SimpleKey                                            id ¦
                 [1] Toml.Val                                                    42¦
-                  [0] number                                                    ｢42｣
+                  [0] number                                                    42¦
                     [0] number.integer                                          42¦
                       [0] number.integer.decimal                                42¦
                         [0] number.unsigned.integer.decimal                     42¦
@@ -9010,7 +9010,7 @@ Mr Jane
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                73859 ... wed)<NEWLINE>¦
-      [0] number                                                                ｢738594937｣
+      [0] number                                                                738594937¦
         [0] number.integer                                                      738594937¦
           [0] number.integer.decimal                                            738594937¦
             [0] number.unsigned.integer.decimal                                 738594937¦
@@ -9031,7 +9031,7 @@ Mr Jane
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                28475 ... 393<NEWLINE><NEWLINE>¦
-      [0] number                                                                ｢284758393｣
+      [0] number                                                                284758393¦
         [0] number.integer                                                      284758393¦
           [0] number.integer.decimal                                            284758393¦
             [0] number.unsigned.integer.decimal                                 284758393¦
@@ -9899,7 +9899,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... f64_t¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -9912,7 +9912,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... table¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -9924,7 +9924,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -9953,7 +9953,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     ｢4｣
-                [0] number                                                      ｢4｣
+                [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
                       [0] number.unsigned.integer.decimal                       4¦
@@ -10011,7 +10011,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     ｢1｣
-                [0] number                                                      ｢1｣
+                [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
                       [0] number.unsigned.integer.decimal                       1¦
@@ -10100,7 +10100,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10115,7 +10115,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10181,7 +10181,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     ｢4｣
-                [0] number                                                      ｢4｣
+                [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
                       [0] number.unsigned.integer.decimal                       4¦
@@ -10261,7 +10261,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_5¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     ｢1｣
-                [0] number                                                      ｢1｣
+                [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
                       [0] number.unsigned.integer.decimal                       1¦
@@ -10339,7 +10339,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10350,7 +10350,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10361,7 +10361,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_2¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     ｢1｣
-                [0] number                                                      ｢1｣
+                [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
                       [0] number.unsigned.integer.decimal                       1¦
@@ -10372,7 +10372,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     ｢4｣
-                [0] number                                                      ｢4｣
+                [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
                       [0] number.unsigned.integer.decimal                       4¦
@@ -10524,7 +10524,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10535,7 +10535,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     ｢0｣
-                [0] number                                                      ｢0｣
+                [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
                       [0] number.unsigned.integer.decimal                       0¦
@@ -10588,7 +10588,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     ｢4｣
-                [0] number                                                      ｢4｣
+                [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
                       [0] number.unsigned.integer.decimal                       4¦
@@ -10599,7 +10599,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     ｢1｣
-                [0] number                                                      ｢1｣
+                [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
                       [0] number.unsigned.integer.decimal                       1¦

@@ -2,6 +2,7 @@
 #include "fern.lexicon.hpp"
 
 #include "canopy/expected.hpp"
+#include "canopy/string_convert.hpp"
 
 #include "syntax/syntax_farm.hpp"
 
@@ -190,7 +191,9 @@ namespace silva::fern {
                 string_t{SILVA_EXPECT_FWD(tinfo->string_as_plain_contained(), MAJOR)};
           }
           else if (pts_value_child.rule_name() == lexicon.ni_number) {
-            retval.item.value = SILVA_EXPECT_FWD(tinfo->number_as_double(), MAJOR);
+            retval.item.value = SILVA_EXPECT_FWD(
+                convert_to_number<double>(pts_value_child.fragment_span().as_string_view()),
+                MAJOR);
           }
           else {
             SILVA_EXPECT(false, MINOR, "Unknown item '{}'", tinfo->str);

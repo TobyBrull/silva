@@ -57,7 +57,7 @@ number:
     special = plusMinus ? unsigned.float.special
     @ = plusMinus ? unsigned.float
 
-  @ = $token [ float float.special integer ]
+  @ = [ float float.special integer ]
 
 # date:               2026-03-07
 date = DIGIT{4} '-' DIGIT{2} '-' DIGIT{2} !DIGIT

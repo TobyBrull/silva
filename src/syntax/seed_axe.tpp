@@ -146,7 +146,7 @@ language Test:
     test::test_axe(*se, sa, "1\n", R"(
 [0] Test                                          1<NEWLINE>¦
   [0] Test.Atom                                   1<NEWLINE>¦
-    [0] number                                    ｢1｣
+    [0] number                                    1¦
       [0] number.integer                          1¦
         [0] number.integer.decimal                1¦
           [0] number.unsigned.integer.decimal     1¦
@@ -155,12 +155,12 @@ language Test:
 [0] Test                                          1 + 2<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number                                  ｢1｣
+      [0] number                                  1¦
         [0] number.integer                        1¦
           [0] number.integer.decimal              1¦
             [0] number.unsigned.integer.decimal   1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number                                  ｢2｣
+      [0] number                                  2¦
         [0] number.integer                        2¦
           [0] number.integer.decimal              2¦
             [0] number.unsigned.integer.decimal   2¦
@@ -170,17 +170,17 @@ language Test:
   [0] Test.Add.+                                  1 + 2 + 3<NEWLINE>¦
     [0] Test.Add.+                                1 + 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
     [1] Test.Atom                                 3<NEWLINE>¦
-      [0] number                                  ｢3｣
+      [0] number                                  3¦
         [0] number.integer                        3¦
           [0] number.integer.decimal              3¦
             [0] number.unsigned.integer.decimal   3¦
@@ -189,12 +189,12 @@ language Test:
 [0] Test                                          1 - 2<NEWLINE>¦
   [0] Test.Add.-                                  1 - 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number                                  ｢1｣
+      [0] number                                  1¦
         [0] number.integer                        1¦
           [0] number.integer.decimal              1¦
             [0] number.unsigned.integer.decimal   1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number                                  ｢2｣
+      [0] number                                  2¦
         [0] number.integer                        2¦
           [0] number.integer.decimal              2¦
             [0] number.unsigned.integer.decimal   2¦
@@ -204,23 +204,23 @@ language Test:
   [0] Test.Add.+                                  1 + 2 ...  + 4<NEWLINE>¦
     [0] Test.Add.+                                1 + 2 * 3 ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
       [1] Test.Mul.*                              2 * 3 ¦
         [0] Test.Atom                             2 ¦
-          [0] number                              ｢2｣
+          [0] number                              2¦
             [0] number.integer                    2¦
               [0] number.integer.decimal          2¦
                 [0] number.unsigned.integer.decimal 2¦
         [1] Test.Atom                             3 ¦
-          [0] number                              ｢3｣
+          [0] number                              3¦
             [0] number.integer                    3¦
               [0] number.integer.decimal          3¦
                 [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number                                  ｢4｣
+      [0] number                                  4¦
         [0] number.integer                        4¦
           [0] number.integer.decimal              4¦
             [0] number.unsigned.integer.decimal   4¦
@@ -230,12 +230,12 @@ language Test:
   [0] Test.Add.+                                  1 - 2 ...  / 4<NEWLINE>¦
     [0] Test.Add.-                                1 - 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
@@ -250,12 +250,12 @@ language Test:
             [1] Test.Atom                         h ¦
               [0] identifier                      ｢h｣
         [1] Test.Atom                             3 ¦
-          [0] number                              ｢3｣
+          [0] number                              3¦
             [0] number.integer                    3¦
               [0] number.integer.decimal          3¦
                 [0] number.unsigned.integer.decimal 3¦
       [1] Test.Atom                               4<NEWLINE>¦
-        [0] number                                ｢4｣
+        [0] number                                4¦
           [0] number.integer                      4¦
             [0] number.integer.decimal            4¦
               [0] number.unsigned.integer.decimal 4¦
@@ -265,12 +265,12 @@ language Test:
   [0] Test.Add.+                                  2 ! + 3<NEWLINE>¦
     [0] Test.Exc.!                                2 ! ¦
       [0] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
     [1] Test.Atom                                 3<NEWLINE>¦
-      [0] number                                  ｢3｣
+      [0] number                                  3¦
         [0] number.integer                        3¦
           [0] number.integer.decimal              3¦
             [0] number.unsigned.integer.decimal   3¦
@@ -280,7 +280,7 @@ language Test:
   [0] Test.Prf.-                                  - + 1<NEWLINE><DEDENT>¦
     [0] Test.Prf.+                                + 1<NEWLINE><DEDENT>¦
       [0] Test.Atom                               1<NEWLINE><DEDENT>¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
@@ -293,7 +293,7 @@ language Test:
     [1] Test.Prf.-                                - + 1<NEWLINE>¦
       [0] Test.Prf.+                              + 1<NEWLINE>¦
         [0] Test.Atom                             1<NEWLINE>¦
-          [0] number                              ｢1｣
+          [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
@@ -304,12 +304,12 @@ language Test:
     [0] Test.Prf.-                                - - 1 ¦
       [0] Test.Prf.-                              - 1 ¦
         [0] Test.Atom                             1 ¦
-          [0] number                              ｢1｣
+          [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number                                  ｢2｣
+      [0] number                                  2¦
         [0] number.integer                        2¦
           [0] number.integer.decimal              2¦
             [0] number.unsigned.integer.decimal   2¦
@@ -320,12 +320,12 @@ language Test:
     [0] Test.Prf.-                                - 1 . 2<NEWLINE>¦
       [0] Test.Dot..                              1 . 2<NEWLINE>¦
         [0] Test.Atom                             1 ¦
-          [0] number                              ｢1｣
+          [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
         [1] Test.Atom                             2<NEWLINE>¦
-          [0] number                              ｢2｣
+          [0] number                              2¦
             [0] number.integer                    2¦
               [0] number.integer.decimal          2¦
                 [0] number.unsigned.integer.decimal 2¦
@@ -335,12 +335,12 @@ language Test:
   [0] Test.Exc.!                                  1 . 2 !<NEWLINE>¦
     [0] Test.Dot..                                1 . 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
       [1] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
@@ -349,13 +349,13 @@ language Test:
 [0] Test                                          1 + 2 !<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2 !<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number                                  ｢1｣
+      [0] number                                  1¦
         [0] number.integer                        1¦
           [0] number.integer.decimal              1¦
             [0] number.unsigned.integer.decimal   1¦
     [1] Test.Exc.!                                2 !<NEWLINE>¦
       [0] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
@@ -367,7 +367,7 @@ language Test:
   [0] Test.Exc.!                                  2 $ !<NEWLINE>¦
     [0] Test.Dol.$                                2 $ ¦
       [0] Test.Atom                               2 ¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
@@ -378,7 +378,7 @@ language Test:
   [0] Test.Prf.+                                  + ~ 2<NEWLINE>¦
     [0] Test.Til.~                                ~ 2<NEWLINE>¦
       [0] Test.Atom                               2<NEWLINE>¦
-        [0] number                                ｢2｣
+        [0] number                                2¦
           [0] number.integer                      2¦
             [0] number.integer.decimal            2¦
               [0] number.unsigned.integer.decimal 2¦
@@ -391,7 +391,7 @@ language Test:
       [0] Test.Atom                               ( 0 ) ¦
         [0] Test                                  0 ¦
           [0] Test.Atom                           0 ¦
-            [0] number                            ｢0｣
+            [0] number                            0¦
               [0] number.integer                  0¦
                 [0] number.integer.decimal        0¦
                   [0] number.unsigned.integer.decimal 0¦
@@ -401,7 +401,7 @@ language Test:
   [0] Test.Mul.*                                  1 * ( ...  * 4<NEWLINE>¦
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
@@ -409,17 +409,17 @@ language Test:
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
-              [0] number                          ｢2｣
+              [0] number                          2¦
                 [0] number.integer                2¦
                   [0] number.integer.decimal      2¦
                     [0] number.unsigned.integer.decimal 2¦
             [1] Test.Atom                         3 ¦
-              [0] number                          ｢3｣
+              [0] number                          3¦
                 [0] number.integer                3¦
                   [0] number.integer.decimal      3¦
                     [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number                                  ｢4｣
+      [0] number                                  4¦
         [0] number.integer                        4¦
           [0] number.integer.decimal              4¦
             [0] number.unsigned.integer.decimal   4¦
@@ -429,7 +429,7 @@ language Test:
   [0] Test.Mul.*                                  1 * ( ...  * 4<NEWLINE>¦
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
@@ -437,17 +437,17 @@ language Test:
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
-              [0] number                          ｢2｣
+              [0] number                          2¦
                 [0] number.integer                2¦
                   [0] number.integer.decimal      2¦
                     [0] number.unsigned.integer.decimal 2¦
             [1] Test.Atom                         3 ¦
-              [0] number                          ｢3｣
+              [0] number                          3¦
                 [0] number.integer                3¦
                   [0] number.integer.decimal      3¦
                     [0] number.unsigned.integer.decimal 3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number                                  ｢4｣
+      [0] number                                  4¦
         [0] number.integer                        4¦
           [0] number.integer.decimal              4¦
             [0] number.unsigned.integer.decimal   4¦
@@ -459,7 +459,7 @@ language Test:
       [0] identifier                              ｢a｣
     [1] Test                                      0 ¦
       [0] Test.Atom                               0 ¦
-        [0] number                                ｢0｣
+        [0] number                                0¦
           [0] number.integer                      0¦
             [0] number.integer.decimal            0¦
               [0] number.unsigned.integer.decimal 0¦
@@ -472,13 +472,13 @@ language Test:
         [0] identifier                            ｢a｣
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
-          [0] number                              ｢0｣
+          [0] number                              0¦
             [0] number.integer                    0¦
               [0] number.integer.decimal          0¦
                 [0] number.unsigned.integer.decimal 0¦
     [1] Test                                      1 ¦
       [0] Test.Atom                               1 ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦
@@ -492,7 +492,7 @@ language Test:
         [0] identifier                            ｢a｣
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
-          [0] number                              ｢0｣
+          [0] number                              0¦
             [0] number.integer                    0¦
               [0] number.integer.decimal          0¦
                 [0] number.unsigned.integer.decimal 0¦
@@ -501,7 +501,7 @@ language Test:
         [0] identifier                            ｢b｣
       [1] Test                                    1 ¦
         [0] Test.Atom                             1 ¦
-          [0] number                              ｢1｣
+          [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
@@ -719,7 +719,7 @@ language Test:
       [0] Test.Atom                               a ¦
         [0] identifier                            ｢a｣
       [1] Test.Atom                               1 + ¦
-        [0] number                                ｢1｣
+        [0] number                                1¦
           [0] number.integer                      1¦
             [0] number.integer.decimal            1¦
               [0] number.unsigned.integer.decimal 1¦

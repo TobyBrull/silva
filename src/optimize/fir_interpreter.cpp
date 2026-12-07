@@ -4,6 +4,7 @@
 
 #include "canopy/enum.hpp"
 #include "canopy/expected.hpp"
+#include "canopy/string_convert.hpp"
 #include "syntax/syntax_farm.hpp"
 
 #include <cstring>
@@ -120,8 +121,16 @@ namespace silva::fir::impl {
               SILVA_EXPECT((std::is_same_v<T, bool>), MINOR, "{} boolean requires bool_t", pts);
               return vreg_encode_value<bool>(ti == lexicon.ti_true);
             }
-            const double d = SILVA_EXPECT_FWD(sfp->get(ti).number_as_double(), MINOR);
-            return vreg_encode_value<T>(static_cast<T>(d));
+            if constexpr (std::same_as<T, bool>) {
+              SILVA_EXPECT(false, MINOR, "{} number requires non-bool type", pts);
+            }
+            else {
+              const auto [pts_number] = SILVA_EXPECT_FWD(pts_value.get_children<1>());
+              const T x               = SILVA_EXPECT_FWD(
+                  convert_to_number<T>(pts_number.fragment_span().as_string_view()),
+                  MINOR);
+              return vreg_encode_value<T>(x);
+            }
           }));
       return vreg_t{type, value};
     }

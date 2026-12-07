@@ -3,6 +3,8 @@
 #include "bytecode.hpp"
 #include "lox.hpp"
 
+#include "canopy/string_convert.hpp"
+
 namespace silva::lox {
 
   // functions
@@ -115,7 +117,6 @@ namespace silva::lox {
   {
     SILVA_EXPECT(pts.rule_name() == lexicon.ni_expr_atom, ASSERT);
     const auto token = SILVA_EXPECT_FWD(atom_token(pts, lexicon));
-    const auto tinfo = &lexicon.sfp->get(token.token_id);
     if (token.token_id == lexicon.ti_nil) {
       return object_pool.make(none);
     }
@@ -126,11 +127,14 @@ namespace silva::lox {
       return object_pool.make(false);
     }
     else if (token.category == lexicon.ni_string) {
-      const auto sov = SILVA_EXPECT_FWD(tinfo->string_as_plain_contained());
+      const auto sov =
+          SILVA_EXPECT_FWD(lexicon.sfp->get(token.token_id).string_as_plain_contained());
       return object_pool.make(string_t{sov});
     }
     else if (token.category == lexicon.ni_number) {
-      const auto dd = SILVA_EXPECT_FWD(tinfo->number_as_double());
+      const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());
+      const auto dd =
+          SILVA_EXPECT_FWD(convert_to_number<double>(pts_child.fragment_span().as_string_view()));
       return object_pool.make(double{dd});
     }
     SILVA_EXPECT(false,

@@ -46,11 +46,6 @@ namespace silva {
     return {std::move(retval)};
   }
 
-  expected_t<double> token_info_t::number_as_double() const
-  {
-    return convert_to<double>(str);
-  }
-
   hash_value_t hash_impl(const name_info_t& x)
   {
     return hash(tuple_t<name_id_t, token_id_t>{x.parent_name, x.base_name});

@@ -5,6 +5,7 @@
 #include "canopy/exec_trace.hpp"
 #include "canopy/expected.hpp"
 #include "canopy/scope_exit.hpp"
+#include "canopy/string_convert.hpp"
 #include "parse_tree.hpp"
 #include "parse_tree_nursery.hpp"
 #include "seed.hpp"
@@ -763,9 +764,7 @@ namespace silva::seed::impl {
       index_t max_repeat         = std::numeric_limits<index_t>::max();
       const auto pts_children    = SILVA_EXPECT_FWD(quant_pts.get_children_up_to<3>());
       const auto child_as_number = [&](const index_t idx) -> expected_t<index_t> {
-        const token_id_t ti = SILVA_EXPECT_FWD(pts_children[idx].token());
-        const double value  = SILVA_EXPECT_FWD(sfp->get(ti).number_as_double());
-        return static_cast<index_t>(value);
+        return convert_to_number<index_t>(pts_children[idx].fragment_span().as_string_view());
       };
       optional_t<index_t> comma_pos;
       for (index_t i = 0; i < pts_children.size; ++i) {

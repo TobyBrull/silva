@@ -21,4 +21,24 @@ namespace silva::test {
     CHECK(convert_to<foo_t>("ABC") == foo_t::ABC);
     CHECK(convert_to<foo_t>("XYZ") == foo_t::XYZ);
   }
+
+  TEST_CASE("number-conversion")
+  {
+    CHECK(convert_to_number<int64_t>("42") == 42);
+    CHECK(convert_to_number<int64_t>("-1_000") == -1000);
+    CHECK(convert_to_number<int64_t>("+0x_fF") == 255);
+    CHECK(convert_to_number<int64_t>("-0b101") == -5);
+    CHECK(convert_to_number<int64_t>("0o17") == 15);
+    CHECK(convert_to_number<int8_t>("-128") == -128);
+    CHECK(!convert_to_number<int8_t>("128").has_value());
+    CHECK(convert_to_number<uint8_t>("255") == 255);
+    CHECK(!convert_to_number<uint8_t>("-1").has_value());
+    CHECK(!convert_to_number<int64_t>("1.5").has_value());
+    CHECK(convert_to_number<double>("1.5") == 1.5);
+    CHECK(convert_to_number<double>("-2.5e-1") == -0.25);
+    CHECK(convert_to_number<double>("1_000.0") == 1000.0);
+    CHECK(convert_to_number<double>("0x10") == 16.0);
+    CHECK(convert_to_number<double>("-inf") == -std::numeric_limits<double>::infinity());
+    CHECK(std::isnan(*convert_to_number<double>("nan")));
+  }
 }

@@ -43,7 +43,7 @@ namespace silva::fern::test {
       [0] string                                  ｢'Hello'｣
   [3] Fern.LabeledItem                            42<NEWLINE>¦
     [0] Fern.value                                ｢42｣
-      [0] number                                  ｢42｣
+      [0] number                                  42¦
         [0] number.integer                        42¦
           [0] number.integer.decimal              42¦
             [0] number.unsigned.integer.decimal   42¦
@@ -53,7 +53,7 @@ namespace silva::fern::test {
     [0] Fern                                      [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                        1<NEWLINE>¦
         [0] Fern.value                            ｢1｣
-          [0] number                              ｢1｣
+          [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
@@ -61,13 +61,13 @@ namespace silva::fern::test {
         [0] Fern.label                            ｢'two'｣
           [0] string                              ｢'two'｣
         [1] Fern.value                            ｢2｣
-          [0] number                              ｢2｣
+          [0] number                              2¦
             [0] number.integer                    2¦
               [0] number.integer.decimal          2¦
                 [0] number.unsigned.integer.decimal 2¦
       [2] Fern.LabeledItem                        3<NEWLINE><DEDENT>¦
         [0] Fern.value                            ｢3｣
-          [0] number                              ｢3｣
+          [0] number                              3¦
             [0] number.integer                    3¦
               [0] number.integer.decimal          3¦
                 [0] number.unsigned.integer.decimal 3¦
