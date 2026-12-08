@@ -44,9 +44,9 @@ namespace silva::seed {
         variant_t<language_data_t, scope_data_t, rule_data_t, axe_data_t, axe_level_data_t>;
     hash_map_t<name_id_t, definition_t> definitions;
 
-    // Maps a token of the form ['word'] (i.e., of category: string) to a token of the form [word]
-    // (i.e., of category: identifier or operator).
-    hash_map_t<token_id_t, fragmented_token_t> string_to_ft;
+    // Maps each string node of the form 'word' in a .Seed.Terminal to the token [word] (i.e., of
+    // category: identifier or operator).
+    hash_map_t<parse_tree_span_t, fragmented_token_t> string_to_ft;
 
     struct sub_expr_data_t {
       // If a concat expression contains a '~', this member contains the index of the '~' in that

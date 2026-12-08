@@ -121,21 +121,29 @@ namespace silva::seed::impl {
       return {};
     }
 
-    expected_t<void>
+    struct op_t {
+      token_id_t token_id;
+      bool is_special = false;
+    };
+    expected_t<op_t>
     op(const token_id_t axe_op_type, const parse_tree_span_t pts_op, const bool allow_none = false)
     {
-      const auto op_tok = SILVA_EXPECT_FWD(pts_op.token());
       SILVA_EXPECT(pts_op.rule_name() == lexicon.ni_axe_op, BROKEN_SEED);
-      const auto sub_ptses = SILVA_EXPECT_FWD(pts_op.get_children_up_to<1>());
-      if (sub_ptses.size == 0) {
-        SILVA_EXPECT(op_tok == lexicon.ti_concat.token_id || op_tok == lexicon.ti_none.token_id,
-                     BROKEN_SEED);
+      const auto [sub_pts] = SILVA_EXPECT_FWD(pts_op.get_children<1>());
+      if (sub_pts.rule_name() == lexicon.ni_string) {
+        auto ft = SILVA_EXPECT_FWD(
+            fragment_token_in_quoted_string(sfp, sub_pts.fragment_span().as_string_view()));
+        const token_id_t ti = ft.token_id;
+        const auto op_it =
+            std::ranges::find_if(retval.op_literals,
+                                 [&](const fragmented_token_t& x) { return x.token_id == ti; });
+        if (const bool already_present = op_it != retval.op_literals.end(); !already_present) {
+          retval.op_literals.push_back(std::move(ft));
+        }
+        return op_t{.token_id = ti};
       }
-      else {
-        SILVA_EXPECT(sub_ptses.size == 1, BROKEN_SEED);
-        const parse_tree_span_t sub_pts = sub_ptses[0];
-        SILVA_EXPECT(sub_pts.rule_name() == lexicon.ni_string, BROKEN_SEED);
-      }
+      SILVA_EXPECT(sub_pts.rule_name() == lexicon.ni_axe_op_spec, BROKEN_SEED);
+      const token_id_t op_tok = SILVA_EXPECT_FWD(sub_pts.token());
       if (op_tok == lexicon.ti_concat.token_id) {
         SILVA_EXPECT(
             axe_op_type == lexicon.ti_infix.token_id ||
@@ -152,16 +160,9 @@ namespace silva::seed::impl {
                      pts_op);
       }
       else {
-        auto ft = SILVA_EXPECT_FWD(fragment_token_from_string(sfp, op_tok));
-        const auto op_it =
-            std::ranges::find_if(retval.op_literals, [&](const fragmented_token_t& x) {
-              return x.token_id == ft.token_id;
-            });
-        if (const bool already_present = op_it != retval.op_literals.end(); !already_present) {
-          retval.op_literals.push_back(std::move(ft));
-        }
+        SILVA_EXPECT(false, BROKEN_SEED);
       }
-      return {};
+      return op_t{.token_id = op_tok, .is_special = true};
     }
 
     expected_t<void> ops(const level_index_t level_index,
@@ -249,37 +250,35 @@ namespace silva::seed::impl {
           .assoc       = assoc,
       };
 
-      const auto& get_next_not_concat =
+      const auto& get_next_not_special =
           [&]() -> expected_t<tuple_t<token_id_t, parse_tree_span_t>> {
         SILVA_EXPECT(it != end, ASSERT);
         const auto pts_op = *it;
-        SILVA_EXPECT_FWD(op(axe_op_type, pts_op));
-        const token_id_t ti = SILVA_EXPECT_FWD(pts_op.token());
+        const op_t op_res = SILVA_EXPECT_FWD(op(axe_op_type, pts_op));
+        SILVA_EXPECT(!op_res.is_special, ASSERT);
         ++it;
-        SILVA_EXPECT(ti != lexicon.ti_concat.token_id, ASSERT);
-        const token_id_t retval = SILVA_EXPECT_FWD(sfp->token_id_in_string(ti));
-        return {{retval, pts_op}};
+        return {{op_res.token_id, pts_op}};
       };
 
       const auto& get_next_or = [&](const token_id_t special)
           -> expected_t<tuple_t<optional_t<token_id_t>, parse_tree_span_t>> {
         SILVA_EXPECT(it != end, ASSERT);
         const auto pts_op = *it;
-        SILVA_EXPECT_FWD(op(axe_op_type, pts_op, special == lexicon.ti_none.token_id));
-        const token_id_t ti = SILVA_EXPECT_FWD(pts_op.token());
+        const op_t op_res =
+            SILVA_EXPECT_FWD(op(axe_op_type, pts_op, special == lexicon.ti_none.token_id));
         ++it;
-        if (ti == special) {
+        if (op_res.is_special) {
+          SILVA_EXPECT(op_res.token_id == special, ASSERT);
           return {{std::nullopt, pts_op}};
         }
-        const token_id_t retval = SILVA_EXPECT_FWD(sfp->token_id_in_string(ti));
-        return {{retval, pts_op}};
+        return {{op_res.token_id, pts_op}};
       };
 
       // Conceptually, it would make more sense to lower the "while" loop into each of the "if-else"
       // conditions, but the code is a bit shorter this way.
       while (it != end) {
         if (axe_op_type == lexicon.ti_prefix.token_id) {
-          const auto [ti_op, pts_op] = SILVA_EXPECT_FWD(get_next_not_concat());
+          const auto [ti_op, pts_op] = SILVA_EXPECT_FWD(get_next_not_special());
           SILVA_EXPECT_FWD(register_op(ti_op,
                                        prefix_t{
                                            .token_id = ti_op,
@@ -289,7 +288,7 @@ namespace silva::seed::impl {
                                        pts_op));
         }
         else if (axe_op_type == lexicon.ti_prefix_n.token_id) {
-          const auto [ti_left, pts_left] = SILVA_EXPECT_FWD(get_next_not_concat());
+          const auto [ti_left, pts_left] = SILVA_EXPECT_FWD(get_next_not_special());
           const auto [ti_right, pts_right] =
               SILVA_EXPECT_FWD(get_next_or(lexicon.ti_none.token_id));
           SILVA_EXPECT_FWD(register_op(ti_left,
@@ -348,8 +347,8 @@ namespace silva::seed::impl {
           }
         }
         else if (axe_op_type == lexicon.ti_ternary.token_id) {
-          const auto [ti_first, pts_first]   = SILVA_EXPECT_FWD(get_next_not_concat());
-          const auto [ti_second, pts_second] = SILVA_EXPECT_FWD(get_next_not_concat());
+          const auto [ti_first, pts_first]   = SILVA_EXPECT_FWD(get_next_not_special());
+          const auto [ti_second, pts_second] = SILVA_EXPECT_FWD(get_next_not_special());
           SILVA_EXPECT_FWD(register_op(ti_first,
                                        ternary_t{
                                            .first          = ti_first,
@@ -362,7 +361,7 @@ namespace silva::seed::impl {
           SILVA_EXPECT_FWD(register_right_op(ti_second, pts_second));
         }
         else if (axe_op_type == lexicon.ti_postfix.token_id) {
-          const auto [ti_op, pts_op] = SILVA_EXPECT_FWD(get_next_not_concat());
+          const auto [ti_op, pts_op] = SILVA_EXPECT_FWD(get_next_not_special());
           SILVA_EXPECT_FWD(register_op(ti_op,
                                        postfix_t{
                                            .token_id = ti_op,
@@ -372,7 +371,7 @@ namespace silva::seed::impl {
                                        pts_op));
         }
         else if (axe_op_type == lexicon.ti_postfix_n.token_id) {
-          const auto [ti_left, pts_left] = SILVA_EXPECT_FWD(get_next_not_concat());
+          const auto [ti_left, pts_left] = SILVA_EXPECT_FWD(get_next_not_special());
           const auto [ti_right, pts_right] =
               SILVA_EXPECT_FWD(get_next_or(lexicon.ti_none.token_id));
           SILVA_EXPECT_FWD(register_op(ti_left,

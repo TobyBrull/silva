@@ -47,17 +47,17 @@ language SimpleFern:
     [1] Seed.Expr                                 '\\''  ...  '\\''¦
       [0] Seed.Expr.Concat.concat                 '\\''  ...  '\\''¦
         [0] Seed.Terminal                         '\\'' ¦
-          [0] string                              ｢'\''｣
+          [0] string                              '\\''¦
         [1] Seed.Expr.Repetition.*                ( !'\\ ...  ) * ¦
           [0] Seed.Expr                           !'\\'' ANY ¦
             [0] Seed.Expr.Concat.concat           !'\\'' ANY ¦
               [0] Seed.Expr.Lookahead.!           !'\\'' ¦
                 [0] Seed.Terminal                 '\\'' ¦
-                  [0] string                      ｢'\''｣
+                  [0] string                      '\\''¦
               [1] Seed.Terminal                   ANY ¦
                 [0] Seed.fragName                 ｢ANY｣
         [2] Seed.Terminal                         '\\''¦
-          [0] string                              ｢'\''｣
+          [0] string                              '\\''¦
   [1] Seed.Rule                                   numbe ... T +<NEWLINE><NEWLINE>¦
     [0] Seed.Nonterminal                          number ¦
       [0] Seed.tokenCategoryName                  ｢number｣
@@ -73,7 +73,7 @@ language SimpleFern:
       [1] Seed.Expr                               '[' ( ... * ']'¦
         [0] Seed.Expr.Concat.concat               '[' ( ... * ']'¦
           [0] Seed.Terminal                       '[' ¦
-            [0] string                            ｢'['｣
+            [0] string                            '['¦
           [1] Seed.Expr.Repetition.*              ( Lab ...  ) * ¦
             [0] Seed.Expr                         Label ... ;' ? ¦
               [0] Seed.Expr.Concat.concat         Label ... ;' ? ¦
@@ -81,9 +81,9 @@ language SimpleFern:
                   [0] Seed.ruleName               ｢LabeledItem｣
                 [1] Seed.Expr.Repetition.?        ';' ? ¦
                   [0] Seed.Terminal               ';' ¦
-                    [0] string                    ｢';'｣
+                    [0] string                    ';'¦
           [2] Seed.Terminal                       ']'¦
-            [0] string                            ｢']'｣
+            [0] string                            ']'¦
     [2] Seed.Rule                                 skip. ... ) *<NEWLINE><NEWLINE>¦
       [0] Seed.Nonterminal                        skip.@ ¦
         [0] Seed.tokenCategoryName                ｢skip｣
@@ -114,7 +114,7 @@ language SimpleFern:
                 [0] Seed.Nonterminal              Label ¦
                   [0] Seed.ruleName               ｢Label｣
                 [1] Seed.Terminal                 ':' ¦
-                  [0] string                      ｢':'｣
+                  [0] string                      ':'¦
           [1] Seed.Nonterminal                    Item¦
             [0] Seed.ruleName                     ｢Item｣
     [4] Seed.Rule                                 Label ... ring<NEWLINE>¦

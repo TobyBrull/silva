@@ -162,7 +162,7 @@ namespace silva::fern {
           const name_id_t rn           = pts_label_child.rule_name();
           const token_info_t* tinfo    = &sfp->get(SILVA_EXPECT_FWD(pts_label.token()));
           if (rn == lexicon.ni_string) {
-            retval.label = string_t{SILVA_EXPECT_FWD(tinfo->string_as_plain_contained(), MAJOR)};
+            retval.label = SILVA_EXPECT_FWD(contained_string(tinfo->str), MAJOR);
           }
           else {
             retval.label = tinfo->str;
@@ -187,8 +187,7 @@ namespace silva::fern {
             retval.item.value = false;
           }
           else if (pts_value_child.rule_name() == lexicon.ni_string) {
-            retval.item.value =
-                string_t{SILVA_EXPECT_FWD(tinfo->string_as_plain_contained(), MAJOR)};
+            retval.item.value = SILVA_EXPECT_FWD(contained_string(tinfo->str), MAJOR);
           }
           else if (pts_value_child.rule_name() == lexicon.ni_number) {
             retval.item.value = SILVA_EXPECT_FWD(

@@ -18,7 +18,9 @@ Seed.Axe:
   opType = $token "prefix_nest" | "prefix" \
          | "infix_flat" | "infix_open" | "infix" | "ternary" \
          | "postfix_nest" | "postfix"
-  op = $token string | "concat" | "none"
+  op:
+    @ = string | special
+    special = $token "concat" | "none"
 )'";
 
   struct axe_t {

@@ -6,9 +6,10 @@ namespace silva::seed {
 
   const string_view_t globals_str = R"'(
 string:
-  @ = $token MULTILINE_STRING | single | double
+  @ = multiline | single | double
   single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
   double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
+  multiline = $no_node MULTILINE_STRING
 
 parenthesis = PARENTHESIS
 operator:

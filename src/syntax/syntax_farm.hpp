@@ -38,11 +38,9 @@ namespace silva {
   struct token_info_t {
     string_t str;
 
-    expected_t<string_view_t> string_as_plain_contained() const;
-    expected_t<string_t> contained_string() const;
-
     friend auto operator<=>(const token_info_t&, const token_info_t&) = default;
   };
+  expected_t<string_t> contained_string(string_view_t);
 
   struct name_info_t {
     name_id_t parent_name;
@@ -89,8 +87,6 @@ namespace silva {
 
     token_id_t token_id(string_view_t);
     token_id_t token_id(fragment_span_t);
-
-    expected_t<token_id_t> token_id_in_string(token_id_t);
 
     name_id_t name_id(name_id_t parent_name, token_id_t base_name);
     name_id_t name_id_span(name_id_t parent_name, span_t<const token_id_t>);

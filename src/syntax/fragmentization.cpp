@@ -526,14 +526,11 @@ namespace silva {
     };
   }
 
-  expected_t<fragmented_token_t> fragment_token_from_string(syntax_farm_ptr_t sfp,
-                                                            const token_id_t quoted)
+  expected_t<fragmented_token_t> fragment_token_in_quoted_string(syntax_farm_ptr_t sfp,
+                                                                 const string_view_t quoted)
   {
-    const auto& quoted_info     = sfp->get(quoted);
-    const bool is_double_quoted = (quoted_info.str[0] == '"');
-    const token_id_t plain_ti   = SILVA_EXPECT_FWD(sfp->token_id_in_string(quoted));
-    const auto& plain_info      = sfp->get(plain_ti);
-    return fragmented_token(sfp, plain_info.str, is_double_quoted);
+    const string_t plain = SILVA_EXPECT_FWD(contained_string(quoted));
+    return fragmented_token(sfp, plain, quoted.starts_with('"'));
   }
 
   expected_t<bool> fragment_span_starts_with(const fragment_span_t& fs,

@@ -646,7 +646,7 @@ language Test:
 [0] Test                                          <: 'f ... :> a<NEWLINE>¦
   [0] Test.PrfLo.<:                               <: 'f ... :> a<NEWLINE>¦
     [0] Test.Args                                 'foo' ¦
-      [0] string                                  ｢'foo'｣
+      [0] string                                  'foo'¦
     [1] Test.Atom                                 a<NEWLINE>¦
       [0] identifier                              ｢a｣
 )");
@@ -654,9 +654,9 @@ language Test:
 [0] Test                                          <: 'f ... :> a<NEWLINE>¦
   [0] Test.PrfLo.<:                               <: 'f ... :> a<NEWLINE>¦
     [0] Test.Args                                 'foo' ... baz' ¦
-      [0] string                                  ｢'foo'｣
-      [1] string                                  ｢'bar'｣
-      [2] string                                  ｢'baz'｣
+      [0] string                                  'foo'¦
+      [1] string                                  'bar'¦
+      [2] string                                  'baz'¦
     [1] Test.Atom                                 a<NEWLINE>¦
       [0] identifier                              ｢a｣
 )");
@@ -667,9 +667,9 @@ language Test:
       [0] identifier                              ｢a｣
     [1] Test.PrfLo.<:                             <: 'f ... :> a<NEWLINE>¦
       [0] Test.Args                               'foo' ... baz' ¦
-        [0] string                                ｢'foo'｣
-        [1] string                                ｢'bar'｣
-        [2] string                                ｢'baz'｣
+        [0] string                                'foo'¦
+        [1] string                                'bar'¦
+        [2] string                                'baz'¦
       [1] Test.Atom                               a<NEWLINE>¦
         [0] identifier                            ｢a｣
 )");

@@ -91,7 +91,8 @@
 ]
 
 ERROR (MAJOR):
-    ┌─expected token of category token[ MULTILINE_STRING ]; got token[ PARENTHESIS ]
+      expected token of category token[ MULTILINE_STRING ]; got token[ PARENTHESIS ]
+    ┌─[example.broken.fern:9:3] .Seed.string.multiline
     │ [example.broken.fern:9:3] expected token[ ' ]
     │ [example.broken.fern:9:3] while matching token[ ' ]
     │ [example.broken.fern:9:3] .Seed.string.single: expected sequence[ '\\''  ...  '\\'' ]
@@ -100,7 +101,7 @@ ERROR (MAJOR):
     │ [example.broken.fern:9:3] while matching token[ " ]
     │ [example.broken.fern:9:3] .Seed.string.double: expected sequence[ '\"' ~ ... * '\"' ]
     ├─[example.broken.fern:9:3] .Seed.string.double
-    [example.broken.fern:9:3] .Seed.string: expected alternation[ MULTI ... ouble ]
+    [example.broken.fern:9:3] .Seed.string: expected alternation[ multi ... ouble ]
   ┌─[example.broken.fern:9:3] .Seed.string
   │ expected token of category ID_START; got token[ ID_START ]
   │ [example.broken.fern:9:3] .Seed.identifier: expected sequence[ ID_ST ... NUE * ]
@@ -209,7 +210,8 @@ ERROR (MAJOR):
 │ │   │ │ ├─[example.broken.fern:10:5] .Seed.number.integer
 │ │   │ │ [example.broken.fern:10:5] .Seed.number: expected alternation[ [ flo ... ger ] ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.number
-│ │   │ │ ┌─expected token of category token[ MULTILINE_STRING ]; got token[ ID_LOWER ]
+│ │   │ │   expected token of category token[ MULTILINE_STRING ]; got token[ ID_LOWER ]
+│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.string.multiline
 │ │   │ │ │ [example.broken.fern:10:5] expected token[ ' ]
 │ │   │ │ │ [example.broken.fern:10:5] while matching token[ ' ]
 │ │   │ │ │ [example.broken.fern:10:5] .Seed.string.single: expected sequence[ '\\''  ...  '\\'' ]
@@ -218,7 +220,7 @@ ERROR (MAJOR):
 │ │   │ │ │ [example.broken.fern:10:5] while matching token[ " ]
 │ │   │ │ │ [example.broken.fern:10:5] .Seed.string.double: expected sequence[ '\"' ~ ... * '\"' ]
 │ │   │ │ ├─[example.broken.fern:10:5] .Seed.string.double
-│ │   │ │ [example.broken.fern:10:5] .Seed.string: expected alternation[ MULTI ... ouble ]
+│ │   │ │ [example.broken.fern:10:5] .Seed.string: expected alternation[ multi ... ouble ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.string
 │ │   │ [example.broken.fern:10:5] .Seed.Fern.value: expected alternation[ none  ... tring ]
 │ │   ├─[example.broken.fern:10:5] .Seed.Fern.value
@@ -260,8 +262,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
     [1] .Seed.Fern.LabeledItem                                                       true      example.simplest.fern:2:3
       [0] .Seed.Fern.label                                                           true      example.simplest.fern:2:3
         [0] .Seed.string                                                             false     example.simplest.fern:2:3
-          [0] .Seed.string.single                                                    false     example.simplest.fern:2:3
-          [1] .Seed.string.double                                                    false     example.simplest.fern:2:3
+          [0] .Seed.string.multiline                                                 false     example.simplest.fern:2:3
+          [1] .Seed.string.single                                                    false     example.simplest.fern:2:3
+          [2] .Seed.string.double                                                    false     example.simplest.fern:2:3
         [1] .Seed.identifier                                                         true      example.simplest.fern:2:3
         [2] .Seed.freeForm                                                           true      example.simplest.fern:2:7
           [0] .Seed.comment                                                          false     example.simplest.fern:2:7
@@ -275,8 +278,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
     [2] .Seed.Fern.LabeledItem                                                       true      example.simplest.fern:3:3
       [0] .Seed.Fern.label                                                           false     example.simplest.fern:3:3
         [0] .Seed.string                                                             false     example.simplest.fern:3:3
-          [0] .Seed.string.single                                                    false     example.simplest.fern:3:3
-          [1] .Seed.string.double                                                    false     example.simplest.fern:3:3
+          [0] .Seed.string.multiline                                                 false     example.simplest.fern:3:3
+          [1] .Seed.string.single                                                    false     example.simplest.fern:3:3
+          [2] .Seed.string.double                                                    false     example.simplest.fern:3:3
         [1] .Seed.identifier                                                         false     example.simplest.fern:3:3
       [1] .Seed.Fern                                                                 true      example.simplest.fern:3:3
         [0] .Seed.freeForm                                                           true      example.simplest.fern:3:4
@@ -284,8 +288,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
         [1] .Seed.Fern.LabeledItem                                                   false     example.simplest.fern:3:4
           [0] .Seed.Fern.label                                                       false     example.simplest.fern:3:4
             [0] .Seed.string                                                         false     example.simplest.fern:3:4
-              [0] .Seed.string.single                                                false     example.simplest.fern:3:4
-              [1] .Seed.string.double                                                false     example.simplest.fern:3:4
+              [0] .Seed.string.multiline                                             false     example.simplest.fern:3:4
+              [1] .Seed.string.single                                                false     example.simplest.fern:3:4
+              [2] .Seed.string.double                                                false     example.simplest.fern:3:4
             [1] .Seed.identifier                                                     false     example.simplest.fern:3:4
           [1] .Seed.Fern                                                             false     example.simplest.fern:3:4
           [2] .Seed.Fern.value                                                       false     example.simplest.fern:3:4
@@ -315,16 +320,18 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                   [0] .Seed.number.plusMinus                                         false     example.simplest.fern:3:4
                   [1] .Seed.number.unsigned.integer.decimal                          false     example.simplest.fern:3:4
             [3] .Seed.string                                                         false     example.simplest.fern:3:4
-              [0] .Seed.string.single                                                false     example.simplest.fern:3:4
-              [1] .Seed.string.double                                                false     example.simplest.fern:3:4
+              [0] .Seed.string.multiline                                             false     example.simplest.fern:3:4
+              [1] .Seed.string.single                                                false     example.simplest.fern:3:4
+              [2] .Seed.string.double                                                false     example.simplest.fern:3:4
         [2] .Seed.freeForm                                                           true      example.simplest.fern:3:5
           [0] .Seed.comment                                                          false     example.simplest.fern:3:5
           [1] .Seed.comment                                                          false     example.simplest.fern:4:3
     [3] .Seed.Fern.LabeledItem                                                       true      example.simplest.fern:4:3
       [0] .Seed.Fern.label                                                           false     example.simplest.fern:4:3
         [0] .Seed.string                                                             false     example.simplest.fern:4:3
-          [0] .Seed.string.single                                                    false     example.simplest.fern:4:3
-          [1] .Seed.string.double                                                    false     example.simplest.fern:4:3
+          [0] .Seed.string.multiline                                                 false     example.simplest.fern:4:3
+          [1] .Seed.string.single                                                    false     example.simplest.fern:4:3
+          [2] .Seed.string.double                                                    false     example.simplest.fern:4:3
         [1] .Seed.identifier                                                         false     example.simplest.fern:4:3
       [1] .Seed.Fern                                                                 true      example.simplest.fern:4:3
         [0] .Seed.freeForm                                                           true      example.simplest.fern:4:4
@@ -334,8 +341,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
         [1] .Seed.Fern.LabeledItem                                                   true      example.simplest.fern:5:5
           [0] .Seed.Fern.label                                                       true      example.simplest.fern:5:5
             [0] .Seed.string                                                         false     example.simplest.fern:5:5
-              [0] .Seed.string.single                                                false     example.simplest.fern:5:5
-              [1] .Seed.string.double                                                false     example.simplest.fern:5:5
+              [0] .Seed.string.multiline                                             false     example.simplest.fern:5:5
+              [1] .Seed.string.single                                                false     example.simplest.fern:5:5
+              [2] .Seed.string.double                                                false     example.simplest.fern:5:5
             [1] .Seed.identifier                                                     true      example.simplest.fern:5:5
             [2] .Seed.freeForm                                                       true      example.simplest.fern:5:9
               [0] .Seed.comment                                                      false     example.simplest.fern:5:9
@@ -351,8 +359,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
         [2] .Seed.Fern.LabeledItem                                                   false     example.simplest.fern:6:3
           [0] .Seed.Fern.label                                                       false     example.simplest.fern:6:3
             [0] .Seed.string                                                         false     example.simplest.fern:6:3
-              [0] .Seed.string.single                                                false     example.simplest.fern:6:3
-              [1] .Seed.string.double                                                false     example.simplest.fern:6:3
+              [0] .Seed.string.multiline                                             false     example.simplest.fern:6:3
+              [1] .Seed.string.single                                                false     example.simplest.fern:6:3
+              [2] .Seed.string.double                                                false     example.simplest.fern:6:3
             [1] .Seed.identifier                                                     false     example.simplest.fern:6:3
           [1] .Seed.Fern                                                             false     example.simplest.fern:6:3
           [2] .Seed.Fern.value                                                       false     example.simplest.fern:6:3
@@ -382,8 +391,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                   [0] .Seed.number.plusMinus                                         false     example.simplest.fern:6:3
                   [1] .Seed.number.unsigned.integer.decimal                          false     example.simplest.fern:6:3
             [3] .Seed.string                                                         false     example.simplest.fern:6:3
-              [0] .Seed.string.single                                                false     example.simplest.fern:6:3
-              [1] .Seed.string.double                                                false     example.simplest.fern:6:3
+              [0] .Seed.string.multiline                                             false     example.simplest.fern:6:3
+              [1] .Seed.string.single                                                false     example.simplest.fern:6:3
+              [2] .Seed.string.double                                                false     example.simplest.fern:6:3
         [3] .Seed.freeForm                                                           true      example.simplest.fern:6:4
           [0] .Seed.comment                                                          false     example.simplest.fern:6:4
           [1] .Seed.comment                                                          false     example.simplest.fern:7:1
@@ -391,8 +401,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
     [4] .Seed.Fern.LabeledItem                                                       false     example.simplest.fern:7:1
       [0] .Seed.Fern.label                                                           false     example.simplest.fern:7:1
         [0] .Seed.string                                                             false     example.simplest.fern:7:1
-          [0] .Seed.string.single                                                    false     example.simplest.fern:7:1
-          [1] .Seed.string.double                                                    false     example.simplest.fern:7:1
+          [0] .Seed.string.multiline                                                 false     example.simplest.fern:7:1
+          [1] .Seed.string.single                                                    false     example.simplest.fern:7:1
+          [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
         [1] .Seed.identifier                                                         false     example.simplest.fern:7:1
       [1] .Seed.Fern                                                                 false     example.simplest.fern:7:1
       [2] .Seed.Fern.value                                                           false     example.simplest.fern:7:1
@@ -422,8 +433,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [0] .Seed.number.plusMinus                                             false     example.simplest.fern:7:1
               [1] .Seed.number.unsigned.integer.decimal                              false     example.simplest.fern:7:1
         [3] .Seed.string                                                             false     example.simplest.fern:7:1
-          [0] .Seed.string.single                                                    false     example.simplest.fern:7:1
-          [1] .Seed.string.double                                                    false     example.simplest.fern:7:1
+          [0] .Seed.string.multiline                                                 false     example.simplest.fern:7:1
+          [1] .Seed.string.single                                                    false     example.simplest.fern:7:1
+          [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
     [5] .Seed.freeForm                                                               true      example.simplest.fern:7:2
       [0] .Seed.comment                                                              false     example.simplest.fern:7:2
       [1] .Seed.comment                                                              false     example.simplest.fern:8:1
@@ -534,7 +546,7 @@ Mr Jane
                             [0] C.Expr.Atom                                     stdout¦
                               [0] identifier                                    ｢stdout｣
                             [1] C.Expr.Atom                                     \"[%d] ... %s\\n\"¦
-                              [0] string                                        ｢"[%d] = %s\n"｣
+                              [0] string                                        \"[%d] ... %s\\n\"¦
                             [2] C.Expr.Atom                                     i¦
                               [0] identifier                                    ｢i｣
                             [3] C.Expr.Postfix.[                                argv[i]¦
@@ -757,9 +769,9 @@ Mr Jane
           [0] Python.StarExpr                                                   \"\"\"A  ... r.\"\"\"¦
             [0] Python.Expr.Atom                                                \"\"\"A  ... r.\"\"\"¦
               [0] Python.Strings                                                \"\"\"A  ... r.\"\"\"¦
-                [0] string                                                      ｢""｣
-                [1] string                                                      ｢"A small tour through the Python grammar."｣
-                [2] string                                                      ｢""｣
+                [0] string                                                      \"\"¦
+                [1] string                                                      \"A sm ... mar.\"¦
+                [2] string                                                      \"\"¦
   [1] Python.Stmt                                                               import os<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     import os<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    import os¦
@@ -825,7 +837,7 @@ Mr Jane
                 [0] Python.StarExpr                                             \"hello\"¦
                   [0] Python.Expr.Atom                                          \"hello\"¦
                     [0] Python.Strings                                          \"hello\"¦
-                      [0] string                                                ｢"hello"｣
+                      [0] string                                                \"hello\"¦
   [7] Python.Stmt                                                               LIMIT ... = 10<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     LIMIT ... = 10<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    LIMIT ...  = 10¦
@@ -862,7 +874,7 @@ Mr Jane
                         [0] Python.Expr.KvPair                                  \"a\": 1¦
                           [0] Python.Expr.Atom                                  \"a\"¦
                             [0] Python.Strings                                  \"a\"¦
-                              [0] string                                        ｢"a"｣
+                              [0] string                                        \"a\"¦
                           [1] Python.Expr.Atom                                  1¦
                             [0] Python.number                                   1¦
                               [0] number                                        1¦
@@ -872,7 +884,7 @@ Mr Jane
                         [1] Python.Expr.KvPair                                  \"b\": 2¦
                           [0] Python.Expr.Atom                                  \"b\"¦
                             [0] Python.Strings                                  \"b\"¦
-                              [0] string                                        ｢"b"｣
+                              [0] string                                        \"b\"¦
                           [1] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
                               [0] number                                        2¦
@@ -886,7 +898,7 @@ Mr Jane
                                 [0] Python.Expr.KvPair                          \"c\": 3¦
                                   [0] Python.Expr.Atom                          \"c\"¦
                                     [0] Python.Strings                          \"c\"¦
-                                      [0] string                                ｢"c"｣
+                                      [0] string                                \"c\"¦
                                   [1] Python.Expr.Atom                          3¦
                                     [0] Python.number                           3¦
                                       [0] number                                3¦
@@ -1141,7 +1153,7 @@ Mr Jane
               [0] identifier                                                    ｢sep｣
               [1] Python.Expr.Atom                                              \", \"¦
                 [0] Python.Strings                                              \", \"¦
-                  [0] string                                                    ｢", "｣
+                  [0] string                                                    \", \"¦
           [3] Python.Stmt.Function.Param                                        **kwargs¦
             [0] Python.Stmt.Function.ParamDef                                   kwargs¦
               [0] identifier                                                    ｢kwargs｣
@@ -1153,9 +1165,9 @@ Mr Jane
                   [0] Python.StarExpr                                           \"\"\"Re ... n.\"\"\"¦
                     [0] Python.Expr.Atom                                        \"\"\"Re ... n.\"\"\"¦
                       [0] Python.Strings                                        \"\"\"Re ... n.\"\"\"¦
-                        [0] string                                              ｢""｣
-                        [1] string                                              ｢"Return a printable description."｣
-                        [2] string                                              ｢""｣
+                        [0] string                                              \"\"¦
+                        [1] string                                              \"Retu ... ion.\"¦
+                        [2] string                                              \"\"¦
           [1] Python.Stmt                                                       parts ... ue)]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             parts ... ue)]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            parts ... lue)]¦
@@ -1253,7 +1265,7 @@ Mr Jane
                                           [0] identifier                        ｢key｣
                                         [1] Python.Expr.Atom                    \"=\" ¦
                                           [0] Python.Strings                    \"=\" ¦
-                                            [0] string                          ｢"="｣
+                                            [0] string                          \"=\"¦
                                       [1] Python.Expr.Primary.(                 repr( ... key])¦
                                         [0] Python.Expr.Atom                    repr¦
                                           [0] identifier                        ｢repr｣
@@ -2169,7 +2181,7 @@ Mr Jane
                                   [0] Python.Expr.Named                         \"missing\"¦
                                     [0] Python.Expr.Atom                        \"missing\"¦
                                       [0] Python.Strings                        \"missing\"¦
-                                        [0] string                              ｢"missing"｣
+                                        [0] string                              \"missing\"¦
                             [1] Python.Expr.Atom                                exc¦
                               [0] identifier                                    ｢exc｣
                 [2] Python.Stmt.Try.Except                                      excep ... one<NEWLINE><DEDENT>¦
@@ -2283,7 +2295,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 \"rb\"¦
                             [0] Python.Expr.Atom                                \"rb\"¦
                               [0] Python.Strings                                \"rb\"¦
-                                [0] string                                      ｢"rb"｣
+                                [0] string                                      \"rb\"¦
                     [1] Python.StarTarget                                       raw¦
                       [0] Python.Expr.Atom                                      raw¦
                         [0] identifier                                          ｢raw｣
@@ -2299,7 +2311,7 @@ Mr Jane
                               [0] identifier                                    ｢raw｣
                           [1] Python.Expr.Atom                                  \"dist ... dles\"¦
                             [0] Python.Strings                                  \"dist ... dles\"¦
-                              [0] string                                        ｢"distinct handles"｣
+                              [0] string                                        \"dist ... dles\"¦
           [3] Python.Stmt                                                       with  ... ass<NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            with  ... ass<NEWLINE><DEDENT>¦
               [0] Python.Stmt.With                                              with  ... ass<NEWLINE><DEDENT>¦
@@ -2747,7 +2759,7 @@ Mr Jane
                             [1] Python.Expr.Conditional.if                      \"big\" ... mall\"¦
                               [0] Python.Expr.Atom                              \"big\" ¦
                                 [0] Python.Strings                              \"big\" ¦
-                                  [0] string                                    ｢"big"｣
+                                  [0] string                                    \"big\"¦
                               [1] Python.Expr.Comparison.>                      x > 10 ¦
                                 [0] Python.Expr.Atom                            x ¦
                                   [0] identifier                                ｢x｣
@@ -2759,7 +2771,7 @@ Mr Jane
                                           [0] number.unsigned.integer.decimal   10¦
                               [2] Python.Expr.Atom                              \"small\"¦
                                 [0] Python.Strings                              \"small\"¦
-                                  [0] string                                    ｢"small"｣
+                                  [0] string                                    \"small\"¦
           [4] Python.Stmt                                                       retur ... ry<NEWLINE><NEWLINE><NEWLINE>¦
             [0] Python.Stmt.Simples                                             retur ... ry<NEWLINE><NEWLINE><NEWLINE>¦
               [0] Python.Stmt.Simple                                            retur ... rnary¦
@@ -2913,7 +2925,7 @@ Mr Jane
                                             [0] Python.Expr.Named               \"key\"¦
                                               [0] Python.Expr.Atom              \"key\"¦
                                                 [0] Python.Strings              \"key\"¦
-                                                  [0] string                    ｢"key"｣
+                                                  [0] string                    \"key\"¦
           [3] Python.Stmt                                                       c = f ... ain\"<NEWLINE>¦
             [0] Python.Stmt.Simples                                             c = f ... ain\"<NEWLINE>¦
               [0] Python.Stmt.Simple                                            c = f ... lain\"¦
@@ -2944,7 +2956,7 @@ Mr Jane
                                     [0] Python.StarExpr                         name¦
                                       [0] Python.Expr.Atom                      name¦
                                         [0] identifier                          ｢name｣
-                              [2] string                                        ｢"plain"｣
+                              [2] string                                        \"plain\"¦
           [4] Python.Stmt                                                       retur ...  c<NEWLINE><NEWLINE><NEWLINE>¦
             [0] Python.Stmt.Simples                                             retur ...  c<NEWLINE><NEWLINE><NEWLINE>¦
               [0] Python.Stmt.Simple                                            retur ...  b, c¦
@@ -3018,12 +3030,12 @@ Mr Jane
                                   [0] Python.Expr.Named                         \"are  ... enty\"¦
                                     [0] Python.Expr.Atom                        \"are  ... enty\"¦
                                       [0] Python.Strings                        \"are  ... enty\"¦
-                                        [0] string                              ｢"are plenty"｣
+                                        [0] string                              \"are  ... enty\"¦
                                 [2] Python.Argument                             sep=\" \"¦
                                   [0] identifier                                ｢sep｣
                                   [1] Python.Expr.Atom                          \" \"¦
                                     [0] Python.Strings                          \" \"¦
-                                      [0] string                                ｢" "｣
+                                      [0] string                                \" \"¦
           [1] Python.Stmt                                                       while ... 2:]<NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            while ... 2:]<NEWLINE><DEDENT>¦
               [0] Python.Stmt.While                                             while ... 2:]<NEWLINE><DEDENT>¦
@@ -3126,7 +3138,7 @@ Mr Jane
                         [0] Python.StarExpr                                     \"point\"¦
                           [0] Python.Expr.Atom                                  \"point\"¦
                             [0] Python.Strings                                  \"point\"¦
-                              [0] string                                        ｢"point"｣
+                              [0] string                                        \"point\"¦
           [1] Python.Stmt                                                       def _ ...  y<NEWLINE><NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            def _ ...  y<NEWLINE><NEWLINE><DEDENT>¦
               [0] Python.Stmt.Function                                          def _ ...  y<NEWLINE><NEWLINE><DEDENT>¦
@@ -3300,7 +3312,7 @@ Mr Jane
                                     [0] Python.Expr.Sum.+                       \"Poin ... f.x) ¦
                                       [0] Python.Expr.Atom                      \"Point(\" ¦
                                         [0] Python.Strings                      \"Point(\" ¦
-                                          [0] string                            ｢"Point("｣
+                                          [0] string                            \"Point(\"¦
                                       [1] Python.Expr.Primary.(                 str(s ... f.x) ¦
                                         [0] Python.Expr.Atom                    str¦
                                           [0] identifier                        ｢str｣
@@ -3314,7 +3326,7 @@ Mr Jane
                                                   [0] identifier                ｢x｣
                                     [1] Python.Expr.Atom                        \", \" ¦
                                       [0] Python.Strings                        \", \" ¦
-                                        [0] string                              ｢", "｣
+                                        [0] string                              \", \"¦
                                   [1] Python.Expr.Primary.(                     str(s ... f.y) ¦
                                     [0] Python.Expr.Atom                        str¦
                                       [0] identifier                            ｢str｣
@@ -3328,7 +3340,7 @@ Mr Jane
                                               [0] identifier                    ｢y｣
                                 [1] Python.Expr.Atom                            \")\"¦
                                   [0] Python.Strings                            \")\"¦
-                                    [0] string                                  ｢")"｣
+                                    [0] string                                  \")\"¦
   [28] Python.Stmt                                                              class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Python.Stmt.Compound                                                    class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
       [0] Python.Stmt.Class                                                     class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
@@ -3367,7 +3379,7 @@ Mr Jane
                               [0] Python.Expr.Term.%                            \"%s\"  ... .kind¦
                                 [0] Python.Expr.Atom                            \"%s\" ¦
                                   [0] Python.Strings                            \"%s\" ¦
-                                    [0] string                                  ｢"%s"｣
+                                    [0] string                                  \"%s\"¦
                                 [1] Python.Expr.Primary..                       self.kind¦
                                   [0] Python.Expr.Atom                          self¦
                                     [0] identifier                              ｢self｣
@@ -3617,7 +3629,7 @@ Mr Jane
               [0] identifier                                                    ｢__name__｣
             [1] Python.Expr.Atom                                                \"__main__\"¦
               [0] Python.Strings                                                \"__main__\"¦
-                [0] string                                                      ｢"__main__"｣
+                [0] string                                                      \"__main__\"¦
         [1] Python.Stmt.Block                                                   <NEWLINE><INDENT>poi ...  y)<NEWLINE><DEDENT>¦
           [0] Python.Stmt                                                       point ... , 4)<NEWLINE>¦
             [0] Python.Stmt.Simples                                             point ... , 4)<NEWLINE>¦
@@ -3696,7 +3708,7 @@ Mr Jane
                                   [0] Python.Expr.Named                         \"quit\"¦
                                     [0] Python.Expr.Atom                        \"quit\"¦
                                       [0] Python.Strings                        \"quit\"¦
-                                        [0] string                              ｢"quit"｣
+                                        [0] string                              \"quit\"¦
                         [1] Python.Argument                                     class ... th\"])¦
                           [0] Python.Expr.Named                                 class ... th\"])¦
                             [0] Python.Expr.Primary.(                           class ... th\"])¦
@@ -3712,12 +3724,12 @@ Mr Jane
                                             [0] Python.Expr.Named               \"move\"¦
                                               [0] Python.Expr.Atom              \"move\"¦
                                                 [0] Python.Strings              \"move\"¦
-                                                  [0] string                    ｢"move"｣
+                                                  [0] string                    \"move\"¦
                                           [1] Python.StarNamedExpr              \"north\"¦
                                             [0] Python.Expr.Named               \"north\"¦
                                               [0] Python.Expr.Atom              \"north\"¦
                                                 [0] Python.Strings              \"north\"¦
-                                                  [0] string                    ｢"north"｣
+                                                  [0] string                    \"north\"¦
           [3] Python.Stmt                                                       x = 1 ... , y)<NEWLINE>¦
             [0] Python.Stmt.Simples                                             x = 1 ... , y)<NEWLINE>¦
               [0] Python.Stmt.Simple                                            x = 1¦
@@ -8429,49 +8441,49 @@ Mr Jane
     [0] Toml.Key                                                                bare_key ¦
       [0] Toml.SimpleKey                                                        bare_key ¦
     [1] Toml.Val                                                                \"Alph ... wed\"<NEWLINE>¦
-      [0] string                                                                ｢"Alphanumeric, underscores, and dashes allowed"｣
+      [0] string                                                                \"Alph ... owed\"¦
   [1] Toml.Keyval                                                               bare- ... gal\"<NEWLINE>¦
     [0] Toml.Key                                                                bare- ... dash ¦
       [0] Toml.SimpleKey                                                        bare- ... dash ¦
     [1] Toml.Val                                                                \"Dash ... gal\"<NEWLINE>¦
-      [0] string                                                                ｢"Dashes are completely legal"｣
+      [0] string                                                                \"Dash ... egal\"¦
   [2] Toml.Keyval                                                               bare_ ... ed\"<NEWLINE><NEWLINE>¦
     [0] Toml.Key                                                                bare_ ... _123 ¦
       [0] Toml.SimpleKey                                                        bare_ ... _123 ¦
     [1] Toml.Val                                                                \"Numb ... ed\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"Numbers are allowed"｣
+      [0] string                                                                \"Numb ... owed\"¦
   [3] Toml.Keyval                                                               \"quot ... ers\"<NEWLINE>¦
     [0] Toml.Key                                                                \"quot ... key\" ¦
       [0] Toml.SimpleKey                                                        \"quot ... key\" ¦
-        [0] string                                                              ｢"quoted key"｣
+        [0] string                                                              \"quot ...  key\"¦
     [1] Toml.Val                                                                \"Allo ... ers\"<NEWLINE>¦
-      [0] string                                                                ｢"Allows spaces and special characters"｣
+      [0] string                                                                \"Allo ... ters\"¦
   [4] Toml.Keyval                                                               'lite ... ame\"<NEWLINE>¦
     [0] Toml.Key                                                                'lite ... key' ¦
       [0] Toml.SimpleKey                                                        'lite ... key' ¦
-        [0] string                                                              ｢'literal key'｣
+        [0] string                                                              'lite ...  key'¦
     [1] Toml.Val                                                                \"No e ... ame\"<NEWLINE>¦
-      [0] string                                                                ｢"No escaping processed inside the key name"｣
+      [0] string                                                                \"No e ... name\"¦
   [5] Toml.Keyval                                                               \"\" =  ... ble)<NEWLINE>¦
     [0] Toml.Key                                                                \"\" ¦
       [0] Toml.SimpleKey                                                        \"\" ¦
-        [0] string                                                              ｢""｣
+        [0] string                                                              \"\"¦
     [1] Toml.Val                                                                \"Empt ... ble)<NEWLINE>¦
-      [0] string                                                                ｢"Empty string keys are explicitly valid"｣
+      [0] string                                                                \"Empt ... alid\"¦
   [6] Toml.Keyval                                                               physi ... lue\"<NEWLINE>¦
     [0] Toml.Key                                                                physi ... olor ¦
       [0] Toml.SimpleKey                                                        physical¦
       [1] Toml.SimpleKey                                                        property¦
       [2] Toml.SimpleKey                                                        color ¦
     [1] Toml.Val                                                                \"blue\"<NEWLINE>¦
-      [0] string                                                                ｢"blue"｣
+      [0] string                                                                \"blue\"¦
   [7] Toml.Keyval                                                               physi ... ====<NEWLINE>¦
     [0] Toml.Key                                                                physi ... hape ¦
       [0] Toml.SimpleKey                                                        physical¦
       [1] Toml.SimpleKey                                                        property¦
       [2] Toml.SimpleKey                                                        shape ¦
     [1] Toml.Val                                                                \"roun ... ====<NEWLINE>¦
-      [0] string                                                                ｢"round"｣
+      [0] string                                                                \"round\"¦
   [8] Toml.Table                                                                [stri ... ers)<NEWLINE>¦
     [0] Toml.StdTable                                                           [stri ... ers)<NEWLINE>¦
       [0] Toml.Key                                                              strings¦
@@ -8480,12 +8492,12 @@ Mr Jane
     [0] Toml.Key                                                                basic ¦
       [0] Toml.SimpleKey                                                        basic ¦
     [1] Toml.Val                                                                \"The  ... \\t.\"<NEWLINE>¦
-      [0] string                                                                ｢"The quick brown fox jumps over the lazy dog.\nWith a newline and a tab:\t."｣
+      [0] string                                                                \"The  ... :\\t.\"¦
   [10] Toml.Keyval                                                              escap ... ====<NEWLINE>¦
     [0] Toml.Key                                                                escaped ¦
       [0] Toml.SimpleKey                                                        escaped ¦
     [1] Toml.Val                                                                \"Quot ... ====<NEWLINE>¦
-      [0] string                                                                ｢"Quote: \", Backslash: \\, Backspace: \b, Formfeed: \f, CarriageReturn: \r"｣
+      [0] string                                                                \"Quot ... : \\r\"¦
   [11] Toml.Table                                                               [inte ... ers]<NEWLINE>¦
     [0] Toml.StdTable                                                           [inte ... ers]<NEWLINE>¦
       [0] Toml.Key                                                              integers¦
@@ -8795,11 +8807,11 @@ Mr Jane
     [1] Toml.Val                                                                [\"red ... en\"]<NEWLINE>¦
       [0] Toml.Array                                                            [\"red ... en\"]<NEWLINE>¦
         [0] Toml.Val                                                            \"red\"¦
-          [0] string                                                            ｢"red"｣
+          [0] string                                                            \"red\"¦
         [1] Toml.Val                                                            \"yellow\"¦
-          [0] string                                                            ｢"yellow"｣
+          [0] string                                                            \"yellow\"¦
         [2] Toml.Val                                                            \"green\"¦
-          [0] string                                                            ｢"green"｣
+          [0] string                                                            \"green\"¦
   [48] Toml.Keyval                                                              neste ... ents<NEWLINE>¦
     [0] Toml.Key                                                                neste ... rays ¦
       [0] Toml.SimpleKey                                                        neste ... rays ¦
@@ -8840,13 +8852,13 @@ Mr Jane
     [1] Toml.Val                                                                [<NEWLINE><INDENT>\"a ... 0.0)<NEWLINE>¦
       [0] Toml.Array                                                            [<NEWLINE><INDENT>\"a ... 0.0)<NEWLINE>¦
         [0] Toml.Val                                                            \"allowed\"¦
-          [0] string                                                            ｢"allowed"｣
+          [0] string                                                            \"allowed\"¦
         [1] Toml.Val                                                            \"across\"¦
-          [0] string                                                            ｢"across"｣
+          [0] string                                                            \"across\"¦
         [2] Toml.Val                                                            \"multiple\"¦
-          [0] string                                                            ｢"multiple"｣
+          [0] string                                                            \"multiple\"¦
         [3] Toml.Val                                                            \"lines\"¦
-          [0] string                                                            ｢"lines"｣
+          [0] string                                                            \"lines\"¦
   [50] Toml.Keyval                                                              mixed ... ====<NEWLINE>¦
     [0] Toml.Key                                                                mixed ... ypes ¦
       [0] Toml.SimpleKey                                                        mixed ... ypes ¦
@@ -8863,11 +8875,11 @@ Mr Jane
               [0] number.integer.decimal                                        2¦
                 [0] number.unsigned.integer.decimal                             2¦
         [2] Toml.Val                                                            \"three\"¦
-          [0] string                                                            ｢"three"｣
+          [0] string                                                            \"three\"¦
         [3] Toml.Val                                                            [\"fou ... \", 5]¦
           [0] Toml.Array                                                        [\"fou ... \", 5]¦
             [0] Toml.Val                                                        \"four\"¦
-              [0] string                                                        ｢"four"｣
+              [0] string                                                        \"four\"¦
             [1] Toml.Val                                                        5¦
               [0] number                                                        5¦
                 [0] number.integer                                              5¦
@@ -8896,12 +8908,12 @@ Mr Jane
           [0] Toml.Key                                                          first ¦
             [0] Toml.SimpleKey                                                  first ¦
           [1] Toml.Val                                                          \"Tom\"¦
-            [0] string                                                          ｢"Tom"｣
+            [0] string                                                          \"Tom\"¦
         [1] Toml.Keyval                                                         last  ... ner\" ¦
           [0] Toml.Key                                                          last ¦
             [0] Toml.SimpleKey                                                  last ¦
           [1] Toml.Val                                                          \"Pres ... ner\" ¦
-            [0] string                                                          ｢"Preston-Werner"｣
+            [0] string                                                          \"Pres ... rner\"¦
   [53] Toml.Keyval                                                              point ... able<NEWLINE>¦
     [0] Toml.Key                                                                point ¦
       [0] Toml.SimpleKey                                                        point ¦
@@ -8953,7 +8965,7 @@ Mr Jane
                 [0] Toml.Key                                                    role ¦
                   [0] Toml.SimpleKey                                            role ¦
                 [1] Toml.Val                                                    \"admin\" ¦
-                  [0] string                                                    ｢"admin"｣
+                  [0] string                                                    \"admin\"¦
         [1] Toml.Keyval                                                         activ ... true ¦
           [0] Toml.Key                                                          active ¦
             [0] Toml.SimpleKey                                                  active ¦
@@ -8971,7 +8983,7 @@ Mr Jane
     [0] Toml.Key                                                                key_a ¦
       [0] Toml.SimpleKey                                                        key_a ¦
     [1] Toml.Val                                                                \"Valu ... _1\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"Value inside explicit_table_1"｣
+      [0] string                                                                \"Valu ... le_1\"¦
   [58] Toml.Table                                                               [expl ... ild]<NEWLINE>¦
     [0] Toml.StdTable                                                           [expl ... ild]<NEWLINE>¦
       [0] Toml.Key                                                              expli ... child¦
@@ -8981,7 +8993,7 @@ Mr Jane
     [0] Toml.Key                                                                key_b ¦
       [0] Toml.SimpleKey                                                        key_b ¦
     [1] Toml.Val                                                                \"Valu ... egal<NEWLINE>¦
-      [0] string                                                                ｢"Value inside nested_child"｣
+      [0] string                                                                \"Valu ... hild\"¦
   [60] Toml.Table                                                               [expl ... ader<NEWLINE>¦
     [0] Toml.StdTable                                                           [expl ... ader<NEWLINE>¦
       [0] Toml.Key                                                              expli ... ble_2¦
@@ -8996,7 +9008,7 @@ Mr Jane
     [0] Toml.Key                                                                final_key ¦
       [0] Toml.SimpleKey                                                        final_key ¦
     [1] Toml.Val                                                                \"Reso ... rray<NEWLINE>¦
-      [0] string                                                                ｢"Resolves deep nesting paths cleanly"｣
+      [0] string                                                                \"Reso ... anly\"¦
   [63] Toml.Table                                                               [[pro ... ts]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... ts]]<NEWLINE>¦
       [0] Toml.Key                                                              products¦
@@ -9005,7 +9017,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Hammer\"<NEWLINE>¦
-      [0] string                                                                ｢"Hammer"｣
+      [0] string                                                                \"Hammer\"¦
   [65] Toml.Keyval                                                              sku = ... wed)<NEWLINE>¦
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
@@ -9026,7 +9038,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Nail\"<NEWLINE>¦
-      [0] string                                                                ｢"Nail"｣
+      [0] string                                                                \"Nail\"¦
   [69] Toml.Keyval                                                              sku = ... 393<NEWLINE><NEWLINE>¦
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
@@ -9044,7 +9056,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Fast ... ture<NEWLINE>¦
-      [0] string                                                                ｢"Fasteners"｣
+      [0] string                                                                \"Fast ... ners\"¦
   [72] Toml.Table                                                               [[fruit]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fruit]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit¦
@@ -9053,7 +9065,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"apple\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"apple"｣
+      [0] string                                                                \"apple\"¦
   [74] Toml.Table                                                               [frui ... cal]<NEWLINE>¦
     [0] Toml.StdTable                                                           [frui ... cal]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... sical¦
@@ -9063,7 +9075,7 @@ Mr Jane
     [0] Toml.Key                                                                color ¦
       [0] Toml.SimpleKey                                                        color ¦
     [1] Toml.Val                                                                \"red\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"red"｣
+      [0] string                                                                \"red\"¦
   [76] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -9073,7 +9085,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"gala\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"gala"｣
+      [0] string                                                                \"gala\"¦
   [78] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -9083,7 +9095,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"fuji\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"fuji"｣
+      [0] string                                                                \"fuji\"¦
   [80] Toml.Table                                                               [[fruit]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fruit]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit¦
@@ -9092,7 +9104,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"banana\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                ｢"banana"｣
+      [0] string                                                                \"banana\"¦
   [82] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -9102,7 +9114,7 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"cave ... ish\"<NEWLINE>¦
-      [0] string                                                                ｢"cavendish"｣
+      [0] string                                                                \"cave ... dish\"¦
 
 [0] Qbe                                                                         <NEWLINE><NEWLINE># D ... y<NEWLINE><DEDENT>}<NEWLINE>¦
   [0] Qbe.Definition                                                            data  ... b 0 }¦

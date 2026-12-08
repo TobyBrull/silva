@@ -106,11 +106,11 @@ language Frog:
         [1] Seed.Expr                             'keyw ... ord3'¦
           [0] Seed.Expr.Choice.|                  'keyw ... ord3'¦
             [0] Seed.Terminal                     'keyw ... rd1' ¦
-              [0] string                          ｢'keyword1'｣
+              [0] string                          'keyword1'¦
             [1] Seed.Terminal                     'keyw ... rd2' ¦
-              [0] string                          ｢'keyword2'｣
+              [0] string                          'keyword2'¦
             [2] Seed.Terminal                     'keyword3'¦
-              [0] string                          ｢'keyword3'｣
+              [0] string                          'keyword3'¦
 )";
     const string_t seed_pt_str{SILVA_REQUIRE(ptp->span().to_string())};
     CHECK(seed_pt_str == expected_seed_pt.substr(1));

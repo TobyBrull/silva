@@ -123,7 +123,6 @@ namespace silva::seed::impl {
                          "expected string; reached end of fragment-stream");
       if (fragment_category_by() == MULTILINE_STRING) {
         fragment_index += 1;
-        compute_token_id(ss.proto_node);
         return ss.commit();
       }
       const unicode::codepoint_t delim = fragment_unique_codepoint_or_zero_by();
@@ -151,7 +150,6 @@ namespace silva::seed::impl {
                    fragment_location_by(),
                    lexicon.name_id_wrap(lexicon.ni_string));
       fragment_index += 1;
-      compute_token_id(ss.proto_node);
       return ss.commit();
     }
 
@@ -453,6 +451,28 @@ namespace silva::seed::impl {
                                                lexicon.name_id_wrap(lexicon.ni_nt)));
     }
 
+    expected_t<parse_tree_node_t> axe_op_special()
+    {
+      auto ss_rule                = stake();
+      const index_t orig_frag_idx = fragment_index;
+      ss_rule.create_node(lexicon.ni_axe_op_spec);
+      error_nursery_t error_nursery;
+      for (const auto& ft: {lexicon.ti_concat, lexicon.ti_none}) {
+        auto result = parse_literal(ft);
+        if (result) {
+          ss_rule.add_proto_node(*result);
+          compute_token_id(ss_rule.proto_node);
+          return ss_rule.commit();
+        }
+        error_nursery.add_child_error(std::move(result).error());
+      }
+      return std::unexpected(std::move(error_nursery)
+                                 .finish_short(error_level_t::MINOR,
+                                               "[{}] {}",
+                                               fragment_location_at(orig_frag_idx),
+                                               lexicon.name_id_wrap(lexicon.ni_axe_op_spec)));
+    }
+
     expected_t<parse_tree_node_t> axe_op()
     {
       auto ss_rule                = stake();
@@ -463,16 +483,14 @@ namespace silva::seed::impl {
         auto result = string();
         if (result) {
           ss_rule.add_proto_node(*result);
-          compute_token_id(ss_rule.proto_node);
           return ss_rule.commit();
         }
         error_nursery.add_child_error(std::move(result).error());
       }
-      for (const auto& ft: {lexicon.ti_concat, lexicon.ti_none}) {
-        auto result = parse_literal(ft);
+      {
+        auto result = axe_op_special();
         if (result) {
           ss_rule.add_proto_node(*result);
-          compute_token_id(ss_rule.proto_node);
           return ss_rule.commit();
         }
         error_nursery.add_child_error(std::move(result).error());

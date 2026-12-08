@@ -321,10 +321,11 @@ namespace silva::seed::impl {
       for (index_t i = 0; i < pts_rhs_0.subtree_size(); ++i) {
         const parse_tree_span_t pts_node = pts_rhs_0.subspan_at(i);
         if (is_string_terminal(lexicon, pts_node)) {
-          const token_id_t str_ti = SILVA_EXPECT_FWD(pts_rhs_0.subspan_at(i + 1).token());
-          auto ft                 = SILVA_EXPECT_FWD(fragment_token_from_string(sfp, str_ti));
+          const auto pts_str = pts_rhs_0.subspan_at(i + 1);
+          auto ft            = SILVA_EXPECT_FWD(
+              fragment_token_in_quoted_string(sfp, pts_str.fragment_span().as_string_view()));
           SILVA_EXPECT_FWD(recognize_literal(curr_rule_name, ft));
-          se->string_to_ft[str_ti] = std::move(ft);
+          se->string_to_ft[pts_str] = std::move(ft);
         }
         else if (lexicon.ni_expr_concat.is_parent_of(pts_node.rule_name(), *sfp)) {
           SILVA_EXPECT_FWD(handle_concat_expr(pts_node));
@@ -617,6 +618,24 @@ namespace silva::seed::impl {
                                                  fragment_location_by(),
                                                  lexicon.name_id_wrap(literal_scope)));
       }
+      if (s_token_pts.rule_name() == lexicon.ni_string) {
+        const auto it = se->string_to_ft.find(s_token_pts);
+        SILVA_EXPECT(it != se->string_to_ft.end(), MAJOR, "{} couldn't find token", s_token_pts);
+        const fragmented_token_t& expected_ft = it->second;
+        ss.add_proto_node(SILVA_EXPECT_FWD(parse_literal(expected_ft),
+                                           "[{}] while matching {}",
+                                           fragment_location_by(),
+                                           sfp->token_id_wrap(expected_ft.token_id)));
+        if (curr_rule->is_literal_nodes) {
+          ss.create_node(name_id_literal);
+          compute_token_id(ss.proto_node);
+        }
+        auto retval = ss.commit();
+        if (twig_rule_depth == 0) {
+          SILVA_EXPECT_FWD(skip());
+        }
+        return retval;
+      }
       const token_id_t s_token_id = SILVA_EXPECT_FWD(s_token_pts.token());
       if (s_token_pts.rule_name() == lexicon.ni_keyword) {
         SILVA_EXPECT(s_token_id != lexicon.ti_commit.token_id,
@@ -650,28 +669,7 @@ namespace silva::seed::impl {
                          "Reached end of fragment-stream when looking for {}",
                          sfp->token_id_wrap(s_token_id));
 
-      if (s_token_pts.rule_name() == lexicon.ni_string) {
-        const auto it = se->string_to_ft.find(s_token_id);
-        SILVA_EXPECT(it != se->string_to_ft.end(),
-                     MAJOR,
-                     "couldn't find token for {}",
-                     sfp->token_id_wrap(s_token_id));
-        const fragmented_token_t& expected_ft = it->second;
-        ss.add_proto_node(SILVA_EXPECT_FWD(parse_literal(expected_ft),
-                                           "[{}] while matching {}",
-                                           fragment_location_by(),
-                                           sfp->token_id_wrap(expected_ft.token_id)));
-        if (curr_rule->is_literal_nodes) {
-          ss.create_node(name_id_literal);
-          compute_token_id(ss.proto_node);
-        }
-        auto retval = ss.commit();
-        if (twig_rule_depth == 0) {
-          SILVA_EXPECT_FWD(skip());
-        }
-        return retval;
-      }
-      else if (s_token_pts.rule_name() == lexicon.ni_frag_name) {
+      if (s_token_pts.rule_name() == lexicon.ni_frag_name) {
         const token_id_t expected_frag_cat_ti = s_token_id;
         if (expected_frag_cat_ti == lexicon.ti_LANGUAGE.token_id) {
           SILVA_EXPECT(fragment_category_by() == fragment_category_t::LANG_BEGIN,
@@ -944,12 +942,8 @@ namespace silva::seed::impl {
                    op_name);
       auto retval = SILVA_EXPECT_FWD(s_expr(pts_expr, t_rule_name));
       {
-        const auto affix_token = SILVA_EXPECT_FWD(pts_affix_str.token());
-        const auto it          = se->string_to_ft.find(affix_token);
-        SILVA_EXPECT(it != se->string_to_ft.end(),
-                     MAJOR,
-                     "couldn't find token for {}",
-                     sfp->token_id_wrap(affix_token));
+        const auto it = se->string_to_ft.find(pts_affix_str);
+        SILVA_EXPECT(it != se->string_to_ft.end(), MAJOR, "{} couldn't find token", pts_affix_str);
         const fragmented_token_t& ft = it->second;
         const fragment_span_t fs{fp, retval.node.fragment_begin, retval.node.fragment_end};
         if (is_ending) {

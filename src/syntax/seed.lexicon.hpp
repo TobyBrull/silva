@@ -124,6 +124,7 @@ namespace silva::seed {
     const name_id_t ni_axe_ops     = sfp->name_id_of(ni_axe, "Ops");
     const name_id_t ni_axe_op_type = sfp->name_id_of(ni_axe, "opType");
     const name_id_t ni_axe_op      = sfp->name_id_of(ni_axe, "op");
+    const name_id_t ni_axe_op_spec = sfp->name_id_of(ni_axe_op, "special");
   };
   using lexicon_ptr_t = ptr_t<const lexicon_t>;
 }

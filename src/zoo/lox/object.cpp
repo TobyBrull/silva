@@ -127,9 +127,9 @@ namespace silva::lox {
       return object_pool.make(false);
     }
     else if (token.category == lexicon.ni_string) {
-      const auto sov =
-          SILVA_EXPECT_FWD(lexicon.sfp->get(token.token_id).string_as_plain_contained());
-      return object_pool.make(string_t{sov});
+      const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());
+      string_t str = SILVA_EXPECT_FWD(contained_string(pts_child.fragment_span().as_string_view()));
+      return object_pool.make(std::move(str));
     }
     else if (token.category == lexicon.ni_number) {
       const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());

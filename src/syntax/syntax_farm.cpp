@@ -9,21 +9,7 @@ namespace silva {
     return sf.name_id_is_parent(*this, child);
   }
 
-  expected_t<string_view_t> token_info_t::string_as_plain_contained() const
-  {
-    SILVA_EXPECT(str.size() >= 2, MINOR);
-    SILVA_EXPECT((str.front() == '\'' && str.back() == '\'') ||
-                     (str.front() == '"' && str.back() == '"'),
-                 MINOR,
-                 "token must start and end with quotation marks, but got [{}]",
-                 str);
-    for (index_t i = 1; i < str.size() - 2; ++i) {
-      SILVA_EXPECT(str[i] != '\\', MINOR);
-    }
-    return string_view_t{str}.substr(1, str.size() - 2);
-  }
-
-  expected_t<string_t> token_info_t::contained_string() const
+  expected_t<string_t> contained_string(const string_view_t str)
   {
     SILVA_EXPECT(str.size() >= 2, MINOR);
     SILVA_EXPECT((str.front() == '\'' && str.back() == '\'') ||
@@ -129,15 +115,6 @@ namespace silva {
   token_id_t syntax_farm_t::token_id(const fragment_span_t fs)
   {
     return token_id(fs.as_string_view());
-  }
-
-  expected_t<token_id_t> syntax_farm_t::token_id_in_string(const token_id_t ti)
-  {
-    const auto& token_info = get(ti);
-    const string_t str     = SILVA_EXPECT_FWD(token_info.contained_string(),
-                                              "{} not a string containing a token",
-                                              token_id_wrap(ti));
-    return token_id(str);
   }
 
   name_id_t syntax_farm_t::name_id(const name_id_t parent_name, const token_id_t base_name)

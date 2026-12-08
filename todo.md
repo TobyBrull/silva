@@ -1,9 +1,9 @@
 # TODO
 
 * Seed:
-    * remove $token qualifiers in seed.global.hpp (keep seed.cpp in sync)
     * only tokenize string content for literals
     * no explicit 'nan' in Fir.value
+    * make all sub-number nodes $no_node
 
 * Fir:
     * supported nested funcs

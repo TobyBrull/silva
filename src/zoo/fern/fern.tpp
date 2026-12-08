@@ -38,9 +38,9 @@ namespace silva::fern::test {
       [0] boolean                                 true¦
   [2] Fern.LabeledItem                            'test ... llo'<NEWLINE>¦
     [0] Fern.label                                ｢'test'｣
-      [0] string                                  ｢'test'｣
+      [0] string                                  'test'¦
     [1] Fern.value                                ｢'Hello'｣
-      [0] string                                  ｢'Hello'｣
+      [0] string                                  'Hello'¦
   [3] Fern.LabeledItem                            42<NEWLINE>¦
     [0] Fern.value                                ｢42｣
       [0] number                                  42¦
@@ -59,7 +59,7 @@ namespace silva::fern::test {
                 [0] number.unsigned.integer.decimal 1¦
       [1] Fern.LabeledItem                        'two' : 2<NEWLINE>¦
         [0] Fern.label                            ｢'two'｣
-          [0] string                              ｢'two'｣
+          [0] string                              'two'¦
         [1] Fern.value                            ｢2｣
           [0] number                              2¦
             [0] number.integer                    2¦
