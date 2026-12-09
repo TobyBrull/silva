@@ -153,10 +153,15 @@ namespace silva::seed::impl {
       return ss.commit();
     }
 
-    expected_t<parse_tree_node_t> number_uint_dec()
+    expected_t<parse_tree_node_t> number()
     {
       auto ss = stake();
-      ss.create_node(lexicon.ni_num_uint_dec);
+      ss.create_node(lexicon.ni_number);
+      if (num_fragments_left() >= 1 &&
+          (fragment_unique_codepoint_or_zero_by() == U'+' ||
+           fragment_unique_codepoint_or_zero_by() == U'-')) {
+        fragment_index += 1;
+      }
       SILVA_EXPECT_PARSE(lexicon.ni_number,
                          num_fragments_left() >= 1 && fragment_category_by() == DIGIT,
                          "expected fragment with category DIGIT; got {}",
@@ -165,50 +170,6 @@ namespace silva::seed::impl {
       while (num_fragments_left() >= 1 && fragment_category_by() == DIGIT) {
         fragment_index += 1;
       }
-      return ss.commit();
-    }
-
-    expected_t<parse_tree_node_t> number_plus_minus()
-    {
-      auto ss = stake();
-      ss.create_node(lexicon.ni_num_pm);
-      SILVA_EXPECT_PARSE(lexicon.ni_num_pm,
-                         num_fragments_left() >= 1 &&
-                             (fragment_unique_codepoint_or_zero_by() == U'+' ||
-                              fragment_unique_codepoint_or_zero_by() == U'-'),
-                         "expected '+' or '-'; got {}",
-                         fragment_category_by());
-      fragment_index += 1;
-      return ss.commit();
-    }
-
-    expected_t<parse_tree_node_t> number_integer_decimal()
-    {
-      auto ss = stake();
-      ss.create_node(lexicon.ni_num_int_dec);
-      {
-        auto result = number_plus_minus();
-        if (result) {
-          ss.add_proto_node(std::move(*result));
-        }
-      }
-      ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_num_int_dec, number_uint_dec()));
-      return ss.commit();
-    }
-
-    expected_t<parse_tree_node_t> number_integer()
-    {
-      auto ss = stake();
-      ss.create_node(lexicon.ni_num_integer);
-      ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_num_integer, number_integer_decimal()));
-      return ss.commit();
-    }
-
-    expected_t<parse_tree_node_t> number()
-    {
-      auto ss = stake();
-      ss.create_node(lexicon.ni_number);
-      ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_number, number_integer()));
       return ss.commit();
     }
 

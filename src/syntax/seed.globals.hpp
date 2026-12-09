@@ -33,30 +33,30 @@ number:
   unsigned:
     integer:
       grouping = $no_node '_'
-      binary = '0b' ( DIGIT | grouping ) *
-      octal = '0o' ( DIGIT | grouping ) *
-      hexadecimal = '0x' ( DIGIT | ID_LOWER | ID_UPPER | grouping ) *
-      decimal = DIGIT ( DIGIT | grouping ) *
+      binary = $no_node '0b' ( DIGIT | grouping ) *
+      octal = $no_node '0o' ( DIGIT | grouping ) *
+      hexadecimal = $no_node '0x' ( DIGIT | ID_LOWER | ID_UPPER | grouping ) *
+      decimal = $no_node DIGIT ( DIGIT | grouping ) *
 
     float:
-      special = [ 'inf' 'nan' ]
-      @ = special | integerPart ( exponent | fraction exponent ? )
-      integerPart = integer.decimal
-      fraction = '.' integer.decimal
-      exponent = 'e' plusMinus ? integer.decimal
+      special = $no_node [ 'inf' 'nan' ]
+      @ = $no_node special | integerPart ( exponent | fraction exponent ? )
+      integerPart = $no_node integer.decimal
+      fraction = $no_node '.' integer.decimal
+      exponent = $no_node 'e' plusMinus ? integer.decimal
 
-  plusMinus = [ '+' '-' ]
+  plusMinus = $no_node [ '+' '-' ]
 
   integer:
-    binary = plusMinus ? unsigned.integer.binary
-    octal = plusMinus ? unsigned.integer.octal
-    hexadecimal = plusMinus ? unsigned.integer.hexadecimal
-    decimal = plusMinus ? unsigned.integer.decimal
-    @ = [ binary octal hexadecimal decimal ]
+    binary = $no_node plusMinus ? unsigned.integer.binary
+    octal = $no_node plusMinus ? unsigned.integer.octal
+    hexadecimal = $no_node plusMinus ? unsigned.integer.hexadecimal
+    decimal = $no_node plusMinus ? unsigned.integer.decimal
+    @ = $no_node [ binary octal hexadecimal decimal ]
 
   float:
-    special = plusMinus ? unsigned.float.special
-    @ = plusMinus ? unsigned.float
+    special = $no_node plusMinus ? unsigned.float.special
+    @ = $no_node plusMinus ? unsigned.float
 
   @ = [ float float.special integer ]
 
