@@ -25,9 +25,9 @@ identifier:
   pascalCase  = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
   macroCase   = $no_node ID_UPPER [ '_' ID_UPPER DIGIT ] +           !ID_CONTINUE
 
-none = "none"
+none = $token "none"
 
-boolean = [ "true" "false" ]
+boolean = $token [ "true" "false" ]
 
 number:
   unsigned:

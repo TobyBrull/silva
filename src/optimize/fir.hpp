@@ -49,6 +49,6 @@ language Fir:
     Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
     Return = "return"
 
-  value = $token "nan" | number | boolean
+  value = number | boolean
 )'";
 }

@@ -241,15 +241,15 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
 
 [0] Fern                                                                        [<NEWLINE><INDENT>no ... ]<NEWLINE><DEDENT>]<NEWLINE>¦
   [0] Fern.LabeledItem                                                          none<NEWLINE>¦
-    [0] Fern.value                                                              ｢none｣
-      [0] none                                                                  none¦
+    [0] Fern.value                                                              none¦
+      [0] none                                                                  ｢none｣
   [1] Fern.LabeledItem                                                          []<NEWLINE>¦
     [0] Fern                                                                    []<NEWLINE>¦
   [2] Fern.LabeledItem                                                          [<NEWLINE><INDENT>no ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
     [0] Fern                                                                    [<NEWLINE><INDENT>no ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                                                      none<NEWLINE><DEDENT>¦
-        [0] Fern.value                                                          ｢none｣
-          [0] none                                                              none¦
+        [0] Fern.value                                                          none¦
+          [0] none                                                              ｢none｣
 
 [0]                                                                                  false     unknown token-location
   [0] .Seed.freeForm                                                                 true      example.simplest.fern:1:1
@@ -9910,7 +9910,7 @@ Mr Jane
         [1] Fir.Inst                                                            0 as  ... 64_t<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... f64_t¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -9923,7 +9923,7 @@ Mr Jane
         [2] Fir.Inst                                                            0 as  ... able<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... table¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -9935,7 +9935,7 @@ Mr Jane
         [3] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -9964,7 +9964,7 @@ Mr Jane
         [1] Fir.Inst                                                            4 as  ...  c_4<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     ｢4｣
+              [0] Fir.value                                                     4¦
                 [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
@@ -10022,7 +10022,7 @@ Mr Jane
         [8] Fir.Inst                                                            1 as  ...  c_1<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   1 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     ｢1｣
+              [0] Fir.value                                                     1¦
                 [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
@@ -10111,7 +10111,7 @@ Mr Jane
         [3] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10126,7 +10126,7 @@ Mr Jane
         [5] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10192,7 +10192,7 @@ Mr Jane
         [3] Fir.Inst                                                            4 as  ...  c_4<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     ｢4｣
+              [0] Fir.value                                                     4¦
                 [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
@@ -10272,7 +10272,7 @@ Mr Jane
         [2] Fir.Inst                                                            1 as  ...  c_5<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   1 as  ... > c_5¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     ｢1｣
+              [0] Fir.value                                                     1¦
                 [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
@@ -10350,7 +10350,7 @@ Mr Jane
         [1] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10361,7 +10361,7 @@ Mr Jane
         [2] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10372,7 +10372,7 @@ Mr Jane
         [3] Fir.Inst                                                            1 as  ...  c_2<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   1 as  ... > c_2¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     ｢1｣
+              [0] Fir.value                                                     1¦
                 [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦
@@ -10383,7 +10383,7 @@ Mr Jane
         [4] Fir.Inst                                                            4 as  ...  c_3<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     ｢4｣
+              [0] Fir.value                                                     4¦
                 [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
@@ -10535,7 +10535,7 @@ Mr Jane
         [1] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10546,7 +10546,7 @@ Mr Jane
         [2] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     ｢0｣
+              [0] Fir.value                                                     0¦
                 [0] number                                                      0¦
                   [0] number.integer                                            0¦
                     [0] number.integer.decimal                                  0¦
@@ -10580,7 +10580,11 @@ Mr Jane
         [1] Fir.Inst                                                            nan a ...  c_2<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   nan a ... > c_2¦
             [0] Fir.Inst.Const                                                  nan a ... t    ¦
-              [0] Fir.value                                                     ｢nan｣
+              [0] Fir.value                                                     nan¦
+                [0] number                                                      nan¦
+                  [0] number.float                                              nan¦
+                    [0] number.unsigned.float                                   nan¦
+                      [0] number.unsigned.float.special                         nan¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 c_2¦
               [0] Fir.vreg                                                      ｢c_2｣
@@ -10599,7 +10603,7 @@ Mr Jane
         [2] Fir.Inst                                                            4 as  ...  c_3<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     ｢4｣
+              [0] Fir.value                                                     4¦
                 [0] number                                                      4¦
                   [0] number.integer                                            4¦
                     [0] number.integer.decimal                                  4¦
@@ -10610,7 +10614,7 @@ Mr Jane
         [3] Fir.Inst                                                            1 as  ...  c_4<NEWLINE>¦
           [0] Fir.Inst.Assign                                                   1 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     ｢1｣
+              [0] Fir.value                                                     1¦
                 [0] number                                                      1¦
                   [0] number.integer                                            1¦
                     [0] number.integer.decimal                                  1¦

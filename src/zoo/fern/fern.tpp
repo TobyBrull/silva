@@ -31,18 +31,18 @@ namespace silva::fern::test {
     const string_view_t expected_parse_tree_str = R"(
 [0] Fern                                          [<NEWLINE><INDENT>no ... ]<NEWLINE><DEDENT>]<NEWLINE>¦
   [0] Fern.LabeledItem                            none<NEWLINE>¦
-    [0] Fern.value                                ｢none｣
-      [0] none                                    none¦
+    [0] Fern.value                                none¦
+      [0] none                                    ｢none｣
   [1] Fern.LabeledItem                            true<NEWLINE>¦
-    [0] Fern.value                                ｢true｣
-      [0] boolean                                 true¦
+    [0] Fern.value                                true¦
+      [0] boolean                                 ｢true｣
   [2] Fern.LabeledItem                            'test ... llo'<NEWLINE>¦
-    [0] Fern.label                                ｢'test'｣
+    [0] Fern.label                                'test'¦
       [0] string                                  'test'¦
-    [1] Fern.value                                ｢'Hello'｣
+    [1] Fern.value                                'Hello'¦
       [0] string                                  'Hello'¦
   [3] Fern.LabeledItem                            42<NEWLINE>¦
-    [0] Fern.value                                ｢42｣
+    [0] Fern.value                                42¦
       [0] number                                  42¦
         [0] number.integer                        42¦
           [0] number.integer.decimal              42¦
@@ -52,21 +52,21 @@ namespace silva::fern::test {
   [5] Fern.LabeledItem                            [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
     [0] Fern                                      [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                        1<NEWLINE>¦
-        [0] Fern.value                            ｢1｣
+        [0] Fern.value                            1¦
           [0] number                              1¦
             [0] number.integer                    1¦
               [0] number.integer.decimal          1¦
                 [0] number.unsigned.integer.decimal 1¦
       [1] Fern.LabeledItem                        'two' : 2<NEWLINE>¦
-        [0] Fern.label                            ｢'two'｣
+        [0] Fern.label                            'two'¦
           [0] string                              'two'¦
-        [1] Fern.value                            ｢2｣
+        [1] Fern.value                            2¦
           [0] number                              2¦
             [0] number.integer                    2¦
               [0] number.integer.decimal          2¦
                 [0] number.unsigned.integer.decimal 2¦
       [2] Fern.LabeledItem                        3<NEWLINE><DEDENT>¦
-        [0] Fern.value                            ｢3｣
+        [0] Fern.value                            3¦
           [0] number                              3¦
             [0] number.integer                    3¦
               [0] number.integer.decimal          3¦

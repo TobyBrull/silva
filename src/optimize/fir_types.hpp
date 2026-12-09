@@ -20,6 +20,8 @@ namespace silva::fir {
     i8_t,
     f64_t,
     f32_t,
+    ieee_f64_t,
+    ieee_f32_t,
   };
 
   SILVA_TYPE_SAFE_WRAPPER(vreg_value_t, uint64_t);
@@ -92,8 +94,10 @@ namespace silva::fir {
       case vreg_type_t::i8_t:
         return f(std::type_identity<int8_t>{});
       case vreg_type_t::f64_t:
+      case vreg_type_t::ieee_f64_t:
         return f(std::type_identity<double>{});
       case vreg_type_t::f32_t:
+      case vreg_type_t::ieee_f32_t:
         return f(std::type_identity<float>{});
       case vreg_type_t::none:
         break;

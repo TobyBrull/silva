@@ -108,27 +108,21 @@ namespace silva::fir::impl {
       const auto [pts_value, pts_type] = SILVA_EXPECT_FWD(pts.get_children<2>());
       SILVA_EXPECT(pts_value.rule_name() == lexicon.ni_value, MINOR);
       const vreg_type_t type = SILVA_EXPECT_FWD(get_type(pts_type));
-      const token_id_t ti    = SILVA_EXPECT_FWD(pts_value.token());
+      const auto [pts_child] = SILVA_EXPECT_FWD(pts_value.get_children<1>());
+      const name_id_t ni     = pts_child.rule_name();
+      const string_view_t sv = pts_child.fragment_span().as_string_view();
       const auto value       = SILVA_EXPECT_FWD(
           visit_type(type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
-            if (ti == lexicon.ti_nan) {
-              if constexpr (std::is_floating_point_v<T>) {
-                return vreg_encode_value<T>(std::numeric_limits<T>::quiet_NaN());
-              }
-              SILVA_EXPECT(false, MINOR, "{} nan requires floating point type", pts);
-            }
-            if (ti == lexicon.ti_true || ti == lexicon.ti_false) {
+            if (ni == lexicon.ni_boolean) {
               SILVA_EXPECT((std::is_same_v<T, bool>), MINOR, "{} boolean requires bool_t", pts);
-              return vreg_encode_value<bool>(ti == lexicon.ti_true);
+              return vreg_encode_value<bool>(sv == "true");
             }
+            SILVA_EXPECT(ni == lexicon.ni_number, MINOR, "{} unexpected value", pts);
             if constexpr (std::same_as<T, bool>) {
               SILVA_EXPECT(false, MINOR, "{} number requires non-bool type", pts);
             }
             else {
-              const auto [pts_number] = SILVA_EXPECT_FWD(pts_value.get_children<1>());
-              const T x               = SILVA_EXPECT_FWD(
-                  convert_to_number<T>(pts_number.fragment_span().as_string_view()),
-                  MINOR);
+              const T x = SILVA_EXPECT_FWD(convert_to_number<T>(sv), MINOR);
               return vreg_encode_value<T>(x);
             }
           }));

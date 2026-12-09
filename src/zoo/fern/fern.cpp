@@ -159,13 +159,13 @@ namespace silva::fern {
           const auto pts_label = pts_children[0];
           SILVA_EXPECT(pts_label.rule_name() == lexicon.ni_label, MINOR);
           const auto [pts_label_child] = SILVA_EXPECT_FWD(pts_label.get_children<1>());
-          const name_id_t rn           = pts_label_child.rule_name();
-          const token_info_t* tinfo    = &sfp->get(SILVA_EXPECT_FWD(pts_label.token()));
-          if (rn == lexicon.ni_string) {
-            retval.label = SILVA_EXPECT_FWD(contained_string(tinfo->str), MAJOR);
+          if (pts_label_child.rule_name() == lexicon.ni_string) {
+            retval.label =
+                SILVA_EXPECT_FWD(contained_string(pts_label_child.fragment_span().as_string_view()),
+                                 MAJOR);
           }
           else {
-            retval.label = tinfo->str;
+            retval.label = sfp->get(SILVA_EXPECT_FWD(pts_label_child.token())).str;
           }
         }
         const auto pts_item = pts_children.back();
@@ -174,28 +174,23 @@ namespace silva::fern {
           retval.item.value = std::make_unique<fern_t>(std::move(sub_fern));
         }
         else if (pts_item.rule_name() == lexicon.ni_value) {
-          const token_id_t ti          = SILVA_EXPECT_FWD(pts_item.token());
           const auto [pts_value_child] = SILVA_EXPECT_FWD(pts_item.get_children<1>());
-          const token_info_t* tinfo    = &sfp->get(ti);
-          if (ti == lexicon.ti_none) {
+          const name_id_t rn           = pts_value_child.rule_name();
+          const string_view_t sv       = pts_value_child.fragment_span().as_string_view();
+          if (rn == lexicon.ni_none) {
             retval.item.value = none;
           }
-          else if (ti == lexicon.ti_true) {
-            retval.item.value = true;
+          else if (rn == lexicon.ni_boolean) {
+            retval.item.value = (SILVA_EXPECT_FWD(pts_value_child.token()) == lexicon.ti_true);
           }
-          else if (ti == lexicon.ti_false) {
-            retval.item.value = false;
+          else if (rn == lexicon.ni_string) {
+            retval.item.value = SILVA_EXPECT_FWD(contained_string(sv), MAJOR);
           }
-          else if (pts_value_child.rule_name() == lexicon.ni_string) {
-            retval.item.value = SILVA_EXPECT_FWD(contained_string(tinfo->str), MAJOR);
-          }
-          else if (pts_value_child.rule_name() == lexicon.ni_number) {
-            retval.item.value = SILVA_EXPECT_FWD(
-                convert_to_number<double>(pts_value_child.fragment_span().as_string_view()),
-                MAJOR);
+          else if (rn == lexicon.ni_number) {
+            retval.item.value = SILVA_EXPECT_FWD(convert_to_number<double>(sv), MAJOR);
           }
           else {
-            SILVA_EXPECT(false, MINOR, "Unknown item '{}'", tinfo->str);
+            SILVA_EXPECT(false, MINOR, "Unknown item '{}'", sv);
           }
         }
         else {

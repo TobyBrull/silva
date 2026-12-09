@@ -1,9 +1,8 @@
 # TODO
 
 * Seed:
-    * only tokenize string content for literals
-    * no explicit 'nan' in Fir.value
     * make all sub-number nodes $no_node
+    * all nodes below "none" in seed.globals.hpp should be parsable by the "env" string parsing
 
 * Fir:
     * supported nested funcs
