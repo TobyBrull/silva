@@ -160,9 +160,9 @@ namespace silva::fern {
           SILVA_EXPECT(pts_label.rule_name() == lexicon.ni_label, MINOR);
           const auto [pts_label_child] = SILVA_EXPECT_FWD(pts_label.get_children<1>());
           if (pts_label_child.rule_name() == lexicon.ni_string) {
-            retval.label =
-                SILVA_EXPECT_FWD(contained_string(pts_label_child.fragment_span().as_string_view()),
-                                 MAJOR);
+            retval.label = SILVA_EXPECT_FWD(
+                string_unescaped_quoted(pts_label_child.fragment_span().as_string_view()),
+                MAJOR);
           }
           else {
             retval.label = sfp->get(SILVA_EXPECT_FWD(pts_label_child.token())).str;
@@ -184,7 +184,7 @@ namespace silva::fern {
             retval.item.value = (SILVA_EXPECT_FWD(pts_value_child.token()) == lexicon.ti_true);
           }
           else if (rn == lexicon.ni_string) {
-            retval.item.value = SILVA_EXPECT_FWD(contained_string(sv), MAJOR);
+            retval.item.value = SILVA_EXPECT_FWD(string_unescaped_quoted(sv), MAJOR);
           }
           else if (rn == lexicon.ni_number) {
             retval.item.value = SILVA_EXPECT_FWD(convert_to_number<double>(sv), MAJOR);

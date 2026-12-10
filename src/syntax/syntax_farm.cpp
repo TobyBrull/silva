@@ -9,29 +9,6 @@ namespace silva {
     return sf.name_id_is_parent(*this, child);
   }
 
-  expected_t<string_t> contained_string(const string_view_t str)
-  {
-    SILVA_EXPECT(str.size() >= 2, MINOR);
-    SILVA_EXPECT((str.front() == '\'' && str.back() == '\'') ||
-                     (str.front() == '"' && str.back() == '"'),
-                 MINOR);
-    string_t retval;
-    retval.reserve(str.size() - 2);
-    index_t i = 1;
-    while (i < str.size() - 1) {
-      if (str[i] == '\\') {
-        SILVA_EXPECT(i + 1 < str.size() - 1, MINOR);
-        retval.push_back(str[i + 1]);
-        i += 2;
-      }
-      else {
-        retval.push_back(str[i]);
-        i += 1;
-      }
-    }
-    return {std::move(retval)};
-  }
-
   hash_value_t hash_impl(const name_info_t& x)
   {
     return hash(tuple_t<name_id_t, token_id_t>{x.parent_name, x.base_name});

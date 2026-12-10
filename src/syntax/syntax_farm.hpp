@@ -40,7 +40,6 @@ namespace silva {
 
     friend auto operator<=>(const token_info_t&, const token_info_t&) = default;
   };
-  expected_t<string_t> contained_string(string_view_t);
 
   struct name_info_t {
     name_id_t parent_name;

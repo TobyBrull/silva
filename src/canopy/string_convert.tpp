@@ -8,7 +8,11 @@ namespace silva::test {
     CHECK(string_escaped("Hello world") == R"(Hello world)");
     CHECK(string_escaped("abc\ndef\rghi\"jkl\\mno") == R"(abc\ndef\rghi\"jkl\\mno)");
     CHECK(string_escaped("abc\ndef\rghi\"jkl\\mno\\n") == R"(abc\ndef\rghi\"jkl\\mno\\n)");
-    CHECK(string_unescaped(R"(abc\ndef\rghi\"jkl\\mno\\n)") == "abc\ndef\rghi\"jkl\\mno\\n");
+    CHECK(SILVA_REQUIRE(string_unescaped(R"(abc\ndef\rghi\"jkl\\mno\\n)")) ==
+          "abc\ndef\rghi\"jkl\\mno\\n");
+    CHECK(SILVA_REQUIRE(string_unescaped(R"(\')")) == "'");
+    CHECK(!string_unescaped(R"(abc\x)").has_value());
+    CHECK(!string_unescaped(R"(abc\)").has_value());
   }
 
   TEST_CASE("enum-conversion")

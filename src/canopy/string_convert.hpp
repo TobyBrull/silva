@@ -10,16 +10,17 @@
 
 namespace silva {
   void string_append_escaped(string_t& output_buffer, string_view_t unescaped_string);
-  void string_append_unescaped(string_t& output_buffer, string_view_t escaped_string);
+  expected_t<void> string_append_unescaped(string_t& output_buffer, string_view_t escaped_string);
 
   bool string_escape_is_trivial(string_view_t unescaped_string);
   bool string_unescape_is_trivial(string_view_t escaped_string);
 
   string_t string_escaped(string_view_t unescaped_string);
-  string_t string_unescaped(string_view_t escaped_string);
+  expected_t<string_t> string_unescaped(string_view_t escaped_string);
+  expected_t<string_t> string_unescaped_quoted(string_view_t quoted_escaped_string);
 
   string_or_view_t string_or_view_escaped(string_view_t unescaped_string);
-  string_or_view_t string_or_view_unescaped(string_view_t escaped_string);
+  expected_t<string_or_view_t> string_or_view_unescaped(string_view_t escaped_string);
 
   // Converts a string matching the Seed "number" rule into a value of type T.
   template<typename T>

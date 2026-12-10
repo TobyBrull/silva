@@ -529,7 +529,7 @@ namespace silva {
   expected_t<fragmented_token_t> fragment_token_in_quoted_string(syntax_farm_ptr_t sfp,
                                                                  const string_view_t quoted)
   {
-    const string_t plain = SILVA_EXPECT_FWD(contained_string(quoted));
+    const string_t plain = SILVA_EXPECT_FWD(string_unescaped_quoted(quoted));
     return fragmented_token(sfp, plain, quoted.starts_with('"'));
   }
 
