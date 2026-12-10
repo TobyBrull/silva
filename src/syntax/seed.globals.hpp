@@ -96,19 +96,19 @@ time:
 
   ofDay:
     @ = silva | rfc
-    silva = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '/' DIGIT{3} ⇒ '.' DIGIT{3} ⇒ '.' DIGIT{3} ) ![ DIGIT '.' ]
-    rfc = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
+    silva = $no_node ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '/' DIGIT{3} ⇒ '.' DIGIT{3} ⇒ '.' DIGIT{3} ) ![ DIGIT '.' ]
+    rfc = $no_node ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
 
-  zone = ( "Z" | "UTC" | ( '+' | '-' ) DIGIT{2} ':' DIGIT{2} !DIGIT )
+  zone = $no_node ( "Z" | "UTC" | ( '+' | '-' ) DIGIT{2} ':' DIGIT{2} !DIGIT )
 
   point:
-    @ = silva | rfc
-    silva = local '/' time.zone
-    rfc = local.rfc time.zone
+    @ = $no_node silva | rfc
+    silva = $no_node local '/' time.zone
+    rfc = $no_node local.rfc time.zone
 
     local:
-      @ = silva | rfc
-      silva = date '/' time.ofDay
-      rfc = date ( 'T' | ' ' ) time.ofDay.rfc
+      @ = $no_node silva | rfc
+      silva = $no_node date '/' time.ofDay
+      rfc = $no_node date ( 'T' | ' ' ) time.ofDay.rfc
 )'";
 }

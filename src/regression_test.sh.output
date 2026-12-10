@@ -8536,68 +8536,42 @@ Mr Jane
     [1] Toml.Val                                                                1979- ... :00Z<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 2:00Z¦
         [0] time                                                                1979- ... 2:00Z¦
-          [0] time.point                                                        1979- ... 2:00Z¦
-            [0] time.point.rfc                                                  1979- ... 2:00Z¦
-              [0] time.point.local.rfc                                          1979- ... 32:00¦
-                [0] date                                                        1979-05-27¦
-                [1] time.ofDay.rfc                                              07:32:00¦
-              [1] time.zone                                                     Z¦
+          [0] date                                                              1979-05-27¦
   [37] Toml.Keyval                                                              offse ... 7:00<NEWLINE>¦
     [0] Toml.Key                                                                offse ... eric ¦
       [0] Toml.SimpleKey                                                        offse ... eric ¦
     [1] Toml.Val                                                                1979- ... 7:00<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 07:00¦
         [0] time                                                                1979- ... 07:00¦
-          [0] time.point                                                        1979- ... 07:00¦
-            [0] time.point.rfc                                                  1979- ... 07:00¦
-              [0] time.point.local.rfc                                          1979- ... 32:00¦
-                [0] date                                                        1979-05-27¦
-                [1] time.ofDay.rfc                                              00:32:00¦
-              [1] time.zone                                                     -07:00¦
+          [0] date                                                              1979-05-27¦
   [38] Toml.Keyval                                                              offse ... 7:00<NEWLINE>¦
     [0] Toml.Key                                                                offse ... h_ms ¦
       [0] Toml.SimpleKey                                                        offse ... h_ms ¦
     [1] Toml.Val                                                                1979- ... 7:00<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 07:00¦
         [0] time                                                                1979- ... 07:00¦
-          [0] time.point                                                        1979- ... 07:00¦
-            [0] time.point.rfc                                                  1979- ... 07:00¦
-              [0] time.point.local.rfc                                          1979- ... 99999¦
-                [0] date                                                        1979-05-27¦
-                [1] time.ofDay.rfc                                              00:32 ... 99999¦
-              [1] time.zone                                                     -07:00¦
+          [0] date                                                              1979-05-27¦
   [39] Toml.Keyval                                                              offse ... set)<NEWLINE>¦
     [0] Toml.Key                                                                offse ... ator ¦
       [0] Toml.SimpleKey                                                        offse ... ator ¦
     [1] Toml.Val                                                                1979- ... set)<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 2:00Z¦
         [0] time                                                                1979- ... 2:00Z¦
-          [0] time.point                                                        1979- ... 2:00Z¦
-            [0] time.point.rfc                                                  1979- ... 2:00Z¦
-              [0] time.point.local.rfc                                          1979- ... 32:00¦
-                [0] date                                                        1979-05-27¦
-                [1] time.ofDay.rfc                                              07:32:00¦
-              [1] time.zone                                                     Z¦
+          [0] date                                                              1979-05-27¦
   [40] Toml.Keyval                                                              local ... 2:00<NEWLINE>¦
     [0] Toml.Key                                                                local ... time ¦
       [0] Toml.SimpleKey                                                        local ... time ¦
     [1] Toml.Val                                                                1979- ... 2:00<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 32:00¦
         [0] time                                                                1979- ... 32:00¦
-          [0] time.point.local                                                  1979- ... 32:00¦
-            [0] time.point.local.rfc                                            1979- ... 32:00¦
-              [0] date                                                          1979-05-27¦
-              [1] time.ofDay.rfc                                                07:32:00¦
+          [0] date                                                              1979-05-27¦
   [41] Toml.Keyval                                                              local ... ely)<NEWLINE>¦
     [0] Toml.Key                                                                local ... e_ms ¦
       [0] Toml.SimpleKey                                                        local ... e_ms ¦
     [1] Toml.Val                                                                1979- ... ely)<NEWLINE>¦
       [0] scalarLiteral                                                         1979- ... 99999¦
         [0] time                                                                1979- ... 99999¦
-          [0] time.point.local                                                  1979- ... 99999¦
-            [0] time.point.local.rfc                                            1979- ... 99999¦
-              [0] date                                                          1979-05-27¦
-              [1] time.ofDay.rfc                                                07:32 ... 99999¦
+          [0] date                                                              1979-05-27¦
   [42] Toml.Keyval                                                              local ... ely)<NEWLINE>¦
     [0] Toml.Key                                                                local ... date ¦
       [0] Toml.SimpleKey                                                        local ... date ¦
@@ -8610,14 +8584,12 @@ Mr Jane
     [1] Toml.Val                                                                07:32:00<NEWLINE>¦
       [0] scalarLiteral                                                         07:32:00¦
         [0] time.ofDay                                                          07:32:00¦
-          [0] time.ofDay.silva                                                  07:32:00¦
   [44] Toml.Keyval                                                              local ... ====<NEWLINE>¦
     [0] Toml.Key                                                                local ... e_ms ¦
       [0] Toml.SimpleKey                                                        local ... e_ms ¦
     [1] Toml.Val                                                                00:32 ... ====<NEWLINE>¦
       [0] scalarLiteral                                                         00:32 ... 99999¦
         [0] time.ofDay                                                          00:32 ... 99999¦
-          [0] time.ofDay.rfc                                                    00:32 ... 99999¦
   [45] Toml.Table                                                               [arrays]<NEWLINE>¦
     [0] Toml.StdTable                                                           [arrays]<NEWLINE>¦
       [0] Toml.Key                                                              arrays¦
