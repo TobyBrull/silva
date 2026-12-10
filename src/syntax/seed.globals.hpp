@@ -37,13 +37,7 @@ freeForm = $no_node [ comment \
 
 Epsilon = ε
 
-# Literals
-
-string:
-  @ = multiline | single | double
-  single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
-  double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
-  multiline = $no_node MULTILINE_STRING
+scalarLiteral = none | boolean | time | date | time.ofDay | number | string
 
 none = $token "none"
 
@@ -59,7 +53,7 @@ number:
       decimal = $no_node DIGIT ( DIGIT | grouping ) *
 
     float:
-      special = $no_node [ 'inf' 'nan' ]
+      special = $no_node [ "inf" "nan" ]
       @ = $no_node special | integerPart ( exponent | fraction exponent ? )
       integerPart = $no_node integer.decimal
       fraction = $no_node '.' integer.decimal
@@ -80,30 +74,41 @@ number:
 
   @ = [ float float.special integer ]
 
+string:
+  @ = multiline | single | double
+  single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
+  double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
+  multiline = $no_node MULTILINE_STRING
+
 # date:               2026-03-07
 date = DIGIT{4} '-' DIGIT{2} '-' DIGIT{2} !DIGIT
 
 # time.ofDay:         23:56:04/123.456
+# time.ofDay.rfc:     23:56:00.123456
 # time.zone:          America/New_York
+#                     UTC
 # time.point.local:   2026-03-07/23:56:04/123.456
 # time.point:         2026-03-07/23:56:04/123.456/America/New_York
+#                     2026-03-07/23:56:04/123.456/UTC
+#                     2026-03-07/23:56:04/123.456/Z
 time:
-  ofDay:
-    @ = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '/' DIGIT{3} ⇒ '.' DIGIT{3} ⇒ '.' DIGIT{3} ) !DIGIT
-    # time_of_day_rfc:  23:56:00.123456
-    rfc     = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
-    any     = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ ( '.' | '/' ) DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
+  @ = point | point.local
 
-  zone = ( 'Z' | 'UTC' | ( '+' | '-' ) DIGIT{2} ':' DIGIT{2} !DIGIT )
+  ofDay:
+    @ = silva | rfc
+    silva = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '/' DIGIT{3} ⇒ '.' DIGIT{3} ⇒ '.' DIGIT{3} ) ![ DIGIT '.' ]
+    rfc = ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
+
+  zone = ( "Z" | "UTC" | ( '+' | '-' ) DIGIT{2} ':' DIGIT{2} !DIGIT )
 
   point:
-    @ = local '/' time.zone
+    @ = silva | rfc
+    silva = local '/' time.zone
     rfc = local.rfc time.zone
-    any = time.point | time.point.rfc
 
     local:
-      @ = date '/' time.ofDay
+      @ = silva | rfc
+      silva = date '/' time.ofDay
       rfc = date ( 'T' | ' ' ) time.ofDay.rfc
-      any = time.point.local | time.point.local.rfc
 )'";
 }

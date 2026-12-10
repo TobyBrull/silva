@@ -5,9 +5,7 @@ language Toml:
   Keyval = Key '=' Val
   Key = SimpleKey ( '.' SimpleKey ) *
   SimpleKey = string | identifier.withDashes
-  Val = string | "true" | "false" | Array | InlineTable \
-      | time.point.any | time.point.local.any | date | time.ofDay.any \
-      | number
+  Val = scalarLiteral | Array | InlineTable
   Array = '[' ( Val ( ε ',' Val ) * ',' ? ) ? ']'
   Table = ArrayTable | StdTable
   StdTable = '[' Key ']'

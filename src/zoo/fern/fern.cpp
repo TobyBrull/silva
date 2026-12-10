@@ -173,7 +173,7 @@ namespace silva::fern {
           fern_t sub_fern   = SILVA_EXPECT_FWD(fern(pts_item));
           retval.item.value = std::make_unique<fern_t>(std::move(sub_fern));
         }
-        else if (pts_item.rule_name() == lexicon.ni_value) {
+        else if (pts_item.rule_name() == lexicon.ni_scalar_literal) {
           const auto [pts_value_child] = SILVA_EXPECT_FWD(pts_item.get_children<1>());
           const name_id_t rn           = pts_value_child.rule_name();
           const string_view_t sv       = pts_value_child.fragment_span().as_string_view();

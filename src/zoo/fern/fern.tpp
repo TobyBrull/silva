@@ -31,33 +31,33 @@ namespace silva::fern::test {
     const string_view_t expected_parse_tree_str = R"(
 [0] Fern                                          [<NEWLINE><INDENT>no ... ]<NEWLINE><DEDENT>]<NEWLINE>¦
   [0] Fern.LabeledItem                            none<NEWLINE>¦
-    [0] Fern.value                                none¦
+    [0] scalarLiteral                             none¦
       [0] none                                    ｢none｣
   [1] Fern.LabeledItem                            true<NEWLINE>¦
-    [0] Fern.value                                true¦
+    [0] scalarLiteral                             true¦
       [0] boolean                                 ｢true｣
   [2] Fern.LabeledItem                            'test ... llo'<NEWLINE>¦
     [0] Fern.label                                'test'¦
       [0] string                                  'test'¦
-    [1] Fern.value                                'Hello'¦
+    [1] scalarLiteral                             'Hello'¦
       [0] string                                  'Hello'¦
   [3] Fern.LabeledItem                            42<NEWLINE>¦
-    [0] Fern.value                                42¦
+    [0] scalarLiteral                             42¦
       [0] number                                  42¦
   [4] Fern.LabeledItem                            []<NEWLINE>¦
     [0] Fern                                      []<NEWLINE>¦
   [5] Fern.LabeledItem                            [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
     [0] Fern                                      [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                        1<NEWLINE>¦
-        [0] Fern.value                            1¦
+        [0] scalarLiteral                         1¦
           [0] number                              1¦
       [1] Fern.LabeledItem                        'two' : 2<NEWLINE>¦
         [0] Fern.label                            'two'¦
           [0] string                              'two'¦
-        [1] Fern.value                            2¦
+        [1] scalarLiteral                         2¦
           [0] number                              2¦
       [2] Fern.LabeledItem                        3<NEWLINE><DEDENT>¦
-        [0] Fern.value                            3¦
+        [0] scalarLiteral                         3¦
           [0] number                              3¦
 )";
 
@@ -70,13 +70,13 @@ digraph parse_tree {
   "/" -> "/0/"
   "/0/" [label="[0]Fern.LabeledItem\nnone<NEWLINE>"]
   "/0/" -> "/0/0/"
-  "/0/0/" [label="[0]Fern.value\nnone"]
+  "/0/0/" [label="[0]scalarLiteral\nnone"]
   "/0/0/" -> "/0/0/0/"
   "/0/0/0/" [label="[0]none\nnone"]
   "/" -> "/1/"
   "/1/" [label="[1]Fern.LabeledItem\ntrue<NEWLINE>"]
   "/1/" -> "/1/0/"
-  "/1/0/" [label="[0]Fern.value\ntrue"]
+  "/1/0/" [label="[0]scalarLiteral\ntrue"]
   "/1/0/" -> "/1/0/0/"
   "/1/0/0/" [label="[0]boolean\ntrue"]
   "/" -> "/2/"
@@ -86,13 +86,13 @@ digraph parse_tree {
   "/2/0/" -> "/2/0/0/"
   "/2/0/0/" [label="[0]string\n'test'"]
   "/2/" -> "/2/1/"
-  "/2/1/" [label="[1]Fern.value\n'Hello'"]
+  "/2/1/" [label="[1]scalarLiteral\n'Hello'"]
   "/2/1/" -> "/2/1/0/"
   "/2/1/0/" [label="[0]string\n'Hello'"]
   "/" -> "/3/"
   "/3/" [label="[3]Fern.LabeledItem\n42<NEWLINE>"]
   "/3/" -> "/3/0/"
-  "/3/0/" [label="[0]Fern.value\n42"]
+  "/3/0/" [label="[0]scalarLiteral\n42"]
   "/3/0/" -> "/3/0/0/"
   "/3/0/0/" [label="[0]number\n42"]
   "/" -> "/4/"
@@ -106,7 +106,7 @@ digraph parse_tree {
   "/5/0/" -> "/5/0/0/"
   "/5/0/0/" [label="[0]Fern.LabeledItem\n1<NEWLINE>"]
   "/5/0/0/" -> "/5/0/0/0/"
-  "/5/0/0/0/" [label="[0]Fern.value\n1"]
+  "/5/0/0/0/" [label="[0]scalarLiteral\n1"]
   "/5/0/0/0/" -> "/5/0/0/0/0/"
   "/5/0/0/0/0/" [label="[0]number\n1"]
   "/5/0/" -> "/5/0/1/"
@@ -116,13 +116,13 @@ digraph parse_tree {
   "/5/0/1/0/" -> "/5/0/1/0/0/"
   "/5/0/1/0/0/" [label="[0]string\n'two'"]
   "/5/0/1/" -> "/5/0/1/1/"
-  "/5/0/1/1/" [label="[1]Fern.value\n2"]
+  "/5/0/1/1/" [label="[1]scalarLiteral\n2"]
   "/5/0/1/1/" -> "/5/0/1/1/0/"
   "/5/0/1/1/0/" [label="[0]number\n2"]
   "/5/0/" -> "/5/0/2/"
   "/5/0/2/" [label="[2]Fern.LabeledItem\n3<NEWLINE><DEDENT>"]
   "/5/0/2/" -> "/5/0/2/0/"
-  "/5/0/2/0/" [label="[0]Fern.value\n3"]
+  "/5/0/2/0/" [label="[0]scalarLiteral\n3"]
   "/5/0/2/0/" -> "/5/0/2/0/0/"
   "/5/0/2/0/0/" [label="[0]number\n3"]
 })";

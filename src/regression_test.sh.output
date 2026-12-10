@@ -124,6 +124,64 @@ ERROR (MAJOR):
 │ │   │ │ ├─[example.broken.fern:10:5] while matching token[ false ]
 │ │   │ │ [example.broken.fern:10:5] .Seed.boolean: expected alternation[ [ \"tr ... se\" ] ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.boolean
+│ │   │ │       expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │       min-repeat (=4) not reached, only found 0
+│ │   │ │       [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ │       [example.broken.fern:10:5] .Seed.date
+│ │   │ │       [example.broken.fern:10:5] .Seed.time.point.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │ │     ┌─[example.broken.fern:10:5] .Seed.time.point.local.silva
+│ │   │ │     │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │     │ min-repeat (=4) not reached, only found 0
+│ │   │ │     │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ │     │ [example.broken.fern:10:5] .Seed.date
+│ │   │ │     │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │     ├─[example.broken.fern:10:5] .Seed.time.point.local.rfc
+│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.local: expected alternation[ silva ... | rfc ]
+│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.local
+│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ local ... .zone ]
+│ │   │ │   ┌─[example.broken.fern:10:5] .Seed.time.point.silva
+│ │   │ │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │   │ min-repeat (=4) not reached, only found 0
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.date
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.local.rfc
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.rfc: expected sequence[ local ... .zone ]
+│ │   │ │   ├─[example.broken.fern:10:5] .Seed.time.point.rfc
+│ │   │ │   [example.broken.fern:10:5] .Seed.time.point: expected alternation[ silva ... | rfc ]
+│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.time.point
+│ │   │ │ │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │ │   min-repeat (=4) not reached, only found 0
+│ │   │ │ │   [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ │ │   [example.broken.fern:10:5] .Seed.date
+│ │   │ │ │   [example.broken.fern:10:5] .Seed.time.point.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │ │ │ ┌─[example.broken.fern:10:5] .Seed.time.point.local.silva
+│ │   │ │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │ │ │ min-repeat (=4) not reached, only found 0
+│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date
+│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.time.point.local.rfc
+│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.point.local: expected alternation[ silva ... | rfc ]
+│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.point.local
+│ │   │ │ [example.broken.fern:10:5] .Seed.time: expected alternation[ point ... local ]
+│ │   │ ├─[example.broken.fern:10:5] .Seed.time
+│ │   │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │ min-repeat (=4) not reached, only found 0
+│ │   │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │ ├─[example.broken.fern:10:5] .Seed.date
+│ │   │ │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │   min-repeat (=2) not reached, only found 0
+│ │   │ │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ DIGIT ... T{2}  ]
+│ │   │ │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ ( DIG ... '.' ] ]
+│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.time.ofDay.silva
+│ │   │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │ │ │ min-repeat (=2) not reached, only found 0
+│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ DIGIT ... T{2}  ]
+│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ ( DIG ... DIGIT ]
+│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.ofDay.rfc
+│ │   │ │ [example.broken.fern:10:5] .Seed.time.ofDay: expected alternation[ silva ... | rfc ]
+│ │   │ ├─[example.broken.fern:10:5] .Seed.time.ofDay
 │ │   │ │       [example.broken.fern:10:5] expected token[ + ]
 │ │   │ │     ┌─[example.broken.fern:10:5] while matching token[ + ]
 │ │   │ │     │ [example.broken.fern:10:5] expected token[ - ]
@@ -134,7 +192,7 @@ ERROR (MAJOR):
 │ │   │ │   │   ┌─[example.broken.fern:10:5] while matching token[ inf ]
 │ │   │ │   │   │ [example.broken.fern:10:5] expected token[ nan ]
 │ │   │ │   │   ├─[example.broken.fern:10:5] while matching token[ nan ]
-│ │   │ │   │   [example.broken.fern:10:5] .Seed.number.unsigned.float.special: expected alternation[ [ 'in ... an' ] ]
+│ │   │ │   │   [example.broken.fern:10:5] .Seed.number.unsigned.float.special: expected alternation[ [ \"in ... an\" ] ]
 │ │   │ │   │ ┌─[example.broken.fern:10:5] .Seed.number.unsigned.float.special
 │ │   │ │   │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
 │ │   │ │   │ │ [example.broken.fern:10:5] .Seed.number.unsigned.integer.decimal: expected sequence[ DIGIT ... g ) * ]
@@ -155,7 +213,7 @@ ERROR (MAJOR):
 │ │   │ │ │ │ ┌─[example.broken.fern:10:5] while matching token[ inf ]
 │ │   │ │ │ │ │ [example.broken.fern:10:5] expected token[ nan ]
 │ │   │ │ │ │ ├─[example.broken.fern:10:5] while matching token[ nan ]
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.number.unsigned.float.special: expected alternation[ [ 'in ... an' ] ]
+│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.number.unsigned.float.special: expected alternation[ [ \"in ... an\" ] ]
 │ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.number.unsigned.float.special
 │ │   │ │ │ [example.broken.fern:10:5] .Seed.number.float.special: expected sequence[ plusM ... ecial ]
 │ │   │ │ ├─[example.broken.fern:10:5] .Seed.number.float.special
@@ -222,18 +280,18 @@ ERROR (MAJOR):
 │ │   │ │ ├─[example.broken.fern:10:5] .Seed.string.double
 │ │   │ │ [example.broken.fern:10:5] .Seed.string: expected alternation[ multi ... ouble ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.string
-│ │   │ [example.broken.fern:10:5] .Seed.Fern.value: expected alternation[ none  ... tring ]
-│ │   ├─[example.broken.fern:10:5] .Seed.Fern.value
-│ │ ┌─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... alue  ]
+│ │   │ [example.broken.fern:10:5] .Seed.scalarLiteral: expected alternation[ none  ... tring ]
+│ │   ├─[example.broken.fern:10:5] .Seed.scalarLiteral
+│ │ ┌─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... eral  ]
 │ │ │ [example.broken.fern:11:5] expected token[ : ]
 │ │ │ [example.broken.fern:11:5] while matching token[ : ]
 │ │ ├─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ label ':'  ]
-│ │ [example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... lue ) ]
+│ │ [example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ral ) ]
 │ ├─[example.broken.fern:10:5] .Seed.Fern.LabeledItem
 │ [example.broken.fern:9:3] .Seed.Fern: expected sequence[ '[' L ... * ']' ]
 │ [example.broken.fern:9:3] .Seed.Fern
-├─[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... alue  ]
-[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... lue ) ]
+├─[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... eral  ]
+[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ral ) ]
 [example.broken.fern:9:3] .Seed.Fern.LabeledItem
 [example.broken.fern:1:1] .Seed.Fern: expected sequence[ '[' L ... * ']' ]
 [example.broken.fern:1:1] .Seed.Fern
@@ -241,14 +299,14 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
 
 [0] Fern                                                                        [<NEWLINE><INDENT>no ... ]<NEWLINE><DEDENT>]<NEWLINE>¦
   [0] Fern.LabeledItem                                                          none<NEWLINE>¦
-    [0] Fern.value                                                              none¦
+    [0] scalarLiteral                                                           none¦
       [0] none                                                                  ｢none｣
   [1] Fern.LabeledItem                                                          []<NEWLINE>¦
     [0] Fern                                                                    []<NEWLINE>¦
   [2] Fern.LabeledItem                                                          [<NEWLINE><INDENT>no ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
     [0] Fern                                                                    [<NEWLINE><INDENT>no ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                                                      none<NEWLINE><DEDENT>¦
-        [0] Fern.value                                                          none¦
+        [0] scalarLiteral                                                       none¦
           [0] none                                                              ｢none｣
 
 [0]                                                                                  false     unknown token-location
@@ -270,7 +328,7 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
           [0] .Seed.comment                                                          false     example.simplest.fern:2:7
           [1] .Seed.comment                                                          false     example.simplest.fern:3:3
       [1] .Seed.Fern                                                                 false     example.simplest.fern:2:3
-      [2] .Seed.Fern.value                                                           true      example.simplest.fern:2:3
+      [2] .Seed.scalarLiteral                                                        true      example.simplest.fern:2:3
         [0] .Seed.none                                                               true      example.simplest.fern:2:3
         [1] .Seed.freeForm                                                           true      example.simplest.fern:2:7
           [0] .Seed.comment                                                          false     example.simplest.fern:2:7
@@ -293,10 +351,30 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [2] .Seed.string.double                                                false     example.simplest.fern:3:4
             [1] .Seed.identifier                                                     false     example.simplest.fern:3:4
           [1] .Seed.Fern                                                             false     example.simplest.fern:3:4
-          [2] .Seed.Fern.value                                                       false     example.simplest.fern:3:4
+          [2] .Seed.scalarLiteral                                                    false     example.simplest.fern:3:4
             [0] .Seed.none                                                           false     example.simplest.fern:3:4
             [1] .Seed.boolean                                                        false     example.simplest.fern:3:4
-            [2] .Seed.number                                                         false     example.simplest.fern:3:4
+            [2] .Seed.time                                                           false     example.simplest.fern:3:4
+              [0] .Seed.time.point                                                   false     example.simplest.fern:3:4
+                [0] .Seed.time.point.silva                                           false     example.simplest.fern:3:4
+                  [0] .Seed.time.point.local                                         false     example.simplest.fern:3:4
+                    [0] .Seed.time.point.local.silva                                 false     example.simplest.fern:3:4
+                      [0] .Seed.date                                                 false     example.simplest.fern:3:4
+                    [1] .Seed.time.point.local.rfc                                   false     example.simplest.fern:3:4
+                      [0] .Seed.date                                                 false     example.simplest.fern:3:4
+                [1] .Seed.time.point.rfc                                             false     example.simplest.fern:3:4
+                  [0] .Seed.time.point.local.rfc                                     false     example.simplest.fern:3:4
+                    [0] .Seed.date                                                   false     example.simplest.fern:3:4
+              [1] .Seed.time.point.local                                             false     example.simplest.fern:3:4
+                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:3:4
+                  [0] .Seed.date                                                     false     example.simplest.fern:3:4
+                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:3:4
+                  [0] .Seed.date                                                     false     example.simplest.fern:3:4
+            [3] .Seed.date                                                           false     example.simplest.fern:3:4
+            [4] .Seed.time.ofDay                                                     false     example.simplest.fern:3:4
+              [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:3:4
+              [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:3:4
+            [5] .Seed.number                                                         false     example.simplest.fern:3:4
               [0] .Seed.number.float                                                 false     example.simplest.fern:3:4
                 [0] .Seed.number.plusMinus                                           false     example.simplest.fern:3:4
                 [1] .Seed.number.unsigned.float                                      false     example.simplest.fern:3:4
@@ -319,7 +397,7 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                 [3] .Seed.number.integer.decimal                                     false     example.simplest.fern:3:4
                   [0] .Seed.number.plusMinus                                         false     example.simplest.fern:3:4
                   [1] .Seed.number.unsigned.integer.decimal                          false     example.simplest.fern:3:4
-            [3] .Seed.string                                                         false     example.simplest.fern:3:4
+            [6] .Seed.string                                                         false     example.simplest.fern:3:4
               [0] .Seed.string.multiline                                             false     example.simplest.fern:3:4
               [1] .Seed.string.single                                                false     example.simplest.fern:3:4
               [2] .Seed.string.double                                                false     example.simplest.fern:3:4
@@ -350,7 +428,7 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [1] .Seed.comment                                                      false     example.simplest.fern:6:1
               [2] .Seed.comment                                                      false     example.simplest.fern:6:3
           [1] .Seed.Fern                                                             false     example.simplest.fern:5:5
-          [2] .Seed.Fern.value                                                       true      example.simplest.fern:5:5
+          [2] .Seed.scalarLiteral                                                    true      example.simplest.fern:5:5
             [0] .Seed.none                                                           true      example.simplest.fern:5:5
             [1] .Seed.freeForm                                                       true      example.simplest.fern:5:9
               [0] .Seed.comment                                                      false     example.simplest.fern:5:9
@@ -364,10 +442,30 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [2] .Seed.string.double                                                false     example.simplest.fern:6:3
             [1] .Seed.identifier                                                     false     example.simplest.fern:6:3
           [1] .Seed.Fern                                                             false     example.simplest.fern:6:3
-          [2] .Seed.Fern.value                                                       false     example.simplest.fern:6:3
+          [2] .Seed.scalarLiteral                                                    false     example.simplest.fern:6:3
             [0] .Seed.none                                                           false     example.simplest.fern:6:3
             [1] .Seed.boolean                                                        false     example.simplest.fern:6:3
-            [2] .Seed.number                                                         false     example.simplest.fern:6:3
+            [2] .Seed.time                                                           false     example.simplest.fern:6:3
+              [0] .Seed.time.point                                                   false     example.simplest.fern:6:3
+                [0] .Seed.time.point.silva                                           false     example.simplest.fern:6:3
+                  [0] .Seed.time.point.local                                         false     example.simplest.fern:6:3
+                    [0] .Seed.time.point.local.silva                                 false     example.simplest.fern:6:3
+                      [0] .Seed.date                                                 false     example.simplest.fern:6:3
+                    [1] .Seed.time.point.local.rfc                                   false     example.simplest.fern:6:3
+                      [0] .Seed.date                                                 false     example.simplest.fern:6:3
+                [1] .Seed.time.point.rfc                                             false     example.simplest.fern:6:3
+                  [0] .Seed.time.point.local.rfc                                     false     example.simplest.fern:6:3
+                    [0] .Seed.date                                                   false     example.simplest.fern:6:3
+              [1] .Seed.time.point.local                                             false     example.simplest.fern:6:3
+                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:6:3
+                  [0] .Seed.date                                                     false     example.simplest.fern:6:3
+                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:6:3
+                  [0] .Seed.date                                                     false     example.simplest.fern:6:3
+            [3] .Seed.date                                                           false     example.simplest.fern:6:3
+            [4] .Seed.time.ofDay                                                     false     example.simplest.fern:6:3
+              [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:6:3
+              [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:6:3
+            [5] .Seed.number                                                         false     example.simplest.fern:6:3
               [0] .Seed.number.float                                                 false     example.simplest.fern:6:3
                 [0] .Seed.number.plusMinus                                           false     example.simplest.fern:6:3
                 [1] .Seed.number.unsigned.float                                      false     example.simplest.fern:6:3
@@ -390,7 +488,7 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                 [3] .Seed.number.integer.decimal                                     false     example.simplest.fern:6:3
                   [0] .Seed.number.plusMinus                                         false     example.simplest.fern:6:3
                   [1] .Seed.number.unsigned.integer.decimal                          false     example.simplest.fern:6:3
-            [3] .Seed.string                                                         false     example.simplest.fern:6:3
+            [6] .Seed.string                                                         false     example.simplest.fern:6:3
               [0] .Seed.string.multiline                                             false     example.simplest.fern:6:3
               [1] .Seed.string.single                                                false     example.simplest.fern:6:3
               [2] .Seed.string.double                                                false     example.simplest.fern:6:3
@@ -406,10 +504,30 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
           [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
         [1] .Seed.identifier                                                         false     example.simplest.fern:7:1
       [1] .Seed.Fern                                                                 false     example.simplest.fern:7:1
-      [2] .Seed.Fern.value                                                           false     example.simplest.fern:7:1
+      [2] .Seed.scalarLiteral                                                        false     example.simplest.fern:7:1
         [0] .Seed.none                                                               false     example.simplest.fern:7:1
         [1] .Seed.boolean                                                            false     example.simplest.fern:7:1
-        [2] .Seed.number                                                             false     example.simplest.fern:7:1
+        [2] .Seed.time                                                               false     example.simplest.fern:7:1
+          [0] .Seed.time.point                                                       false     example.simplest.fern:7:1
+            [0] .Seed.time.point.silva                                               false     example.simplest.fern:7:1
+              [0] .Seed.time.point.local                                             false     example.simplest.fern:7:1
+                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:7:1
+                  [0] .Seed.date                                                     false     example.simplest.fern:7:1
+                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:7:1
+                  [0] .Seed.date                                                     false     example.simplest.fern:7:1
+            [1] .Seed.time.point.rfc                                                 false     example.simplest.fern:7:1
+              [0] .Seed.time.point.local.rfc                                         false     example.simplest.fern:7:1
+                [0] .Seed.date                                                       false     example.simplest.fern:7:1
+          [1] .Seed.time.point.local                                                 false     example.simplest.fern:7:1
+            [0] .Seed.time.point.local.silva                                         false     example.simplest.fern:7:1
+              [0] .Seed.date                                                         false     example.simplest.fern:7:1
+            [1] .Seed.time.point.local.rfc                                           false     example.simplest.fern:7:1
+              [0] .Seed.date                                                         false     example.simplest.fern:7:1
+        [3] .Seed.date                                                               false     example.simplest.fern:7:1
+        [4] .Seed.time.ofDay                                                         false     example.simplest.fern:7:1
+          [0] .Seed.time.ofDay.silva                                                 false     example.simplest.fern:7:1
+          [1] .Seed.time.ofDay.rfc                                                   false     example.simplest.fern:7:1
+        [5] .Seed.number                                                             false     example.simplest.fern:7:1
           [0] .Seed.number.float                                                     false     example.simplest.fern:7:1
             [0] .Seed.number.plusMinus                                               false     example.simplest.fern:7:1
             [1] .Seed.number.unsigned.float                                          false     example.simplest.fern:7:1
@@ -432,7 +550,7 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
             [3] .Seed.number.integer.decimal                                         false     example.simplest.fern:7:1
               [0] .Seed.number.plusMinus                                             false     example.simplest.fern:7:1
               [1] .Seed.number.unsigned.integer.decimal                              false     example.simplest.fern:7:1
-        [3] .Seed.string                                                             false     example.simplest.fern:7:1
+        [6] .Seed.string                                                             false     example.simplest.fern:7:1
           [0] .Seed.string.multiline                                                 false     example.simplest.fern:7:1
           [1] .Seed.string.single                                                    false     example.simplest.fern:7:1
           [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
@@ -8203,49 +8321,57 @@ Mr Jane
     [0] Toml.Key                                                                bare_key ¦
       [0] Toml.SimpleKey                                                        bare_key ¦
     [1] Toml.Val                                                                \"Alph ... wed\"<NEWLINE>¦
-      [0] string                                                                \"Alph ... owed\"¦
+      [0] scalarLiteral                                                         \"Alph ... owed\"¦
+        [0] string                                                              \"Alph ... owed\"¦
   [1] Toml.Keyval                                                               bare- ... gal\"<NEWLINE>¦
     [0] Toml.Key                                                                bare- ... dash ¦
       [0] Toml.SimpleKey                                                        bare- ... dash ¦
     [1] Toml.Val                                                                \"Dash ... gal\"<NEWLINE>¦
-      [0] string                                                                \"Dash ... egal\"¦
+      [0] scalarLiteral                                                         \"Dash ... egal\"¦
+        [0] string                                                              \"Dash ... egal\"¦
   [2] Toml.Keyval                                                               bare_ ... ed\"<NEWLINE><NEWLINE>¦
     [0] Toml.Key                                                                bare_ ... _123 ¦
       [0] Toml.SimpleKey                                                        bare_ ... _123 ¦
     [1] Toml.Val                                                                \"Numb ... ed\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"Numb ... owed\"¦
+      [0] scalarLiteral                                                         \"Numb ... owed\"¦
+        [0] string                                                              \"Numb ... owed\"¦
   [3] Toml.Keyval                                                               \"quot ... ers\"<NEWLINE>¦
     [0] Toml.Key                                                                \"quot ... key\" ¦
       [0] Toml.SimpleKey                                                        \"quot ... key\" ¦
         [0] string                                                              \"quot ...  key\"¦
     [1] Toml.Val                                                                \"Allo ... ers\"<NEWLINE>¦
-      [0] string                                                                \"Allo ... ters\"¦
+      [0] scalarLiteral                                                         \"Allo ... ters\"¦
+        [0] string                                                              \"Allo ... ters\"¦
   [4] Toml.Keyval                                                               'lite ... ame\"<NEWLINE>¦
     [0] Toml.Key                                                                'lite ... key' ¦
       [0] Toml.SimpleKey                                                        'lite ... key' ¦
         [0] string                                                              'lite ...  key'¦
     [1] Toml.Val                                                                \"No e ... ame\"<NEWLINE>¦
-      [0] string                                                                \"No e ... name\"¦
+      [0] scalarLiteral                                                         \"No e ... name\"¦
+        [0] string                                                              \"No e ... name\"¦
   [5] Toml.Keyval                                                               \"\" =  ... ble)<NEWLINE>¦
     [0] Toml.Key                                                                \"\" ¦
       [0] Toml.SimpleKey                                                        \"\" ¦
         [0] string                                                              \"\"¦
     [1] Toml.Val                                                                \"Empt ... ble)<NEWLINE>¦
-      [0] string                                                                \"Empt ... alid\"¦
+      [0] scalarLiteral                                                         \"Empt ... alid\"¦
+        [0] string                                                              \"Empt ... alid\"¦
   [6] Toml.Keyval                                                               physi ... lue\"<NEWLINE>¦
     [0] Toml.Key                                                                physi ... olor ¦
       [0] Toml.SimpleKey                                                        physical¦
       [1] Toml.SimpleKey                                                        property¦
       [2] Toml.SimpleKey                                                        color ¦
     [1] Toml.Val                                                                \"blue\"<NEWLINE>¦
-      [0] string                                                                \"blue\"¦
+      [0] scalarLiteral                                                         \"blue\"¦
+        [0] string                                                              \"blue\"¦
   [7] Toml.Keyval                                                               physi ... ====<NEWLINE>¦
     [0] Toml.Key                                                                physi ... hape ¦
       [0] Toml.SimpleKey                                                        physical¦
       [1] Toml.SimpleKey                                                        property¦
       [2] Toml.SimpleKey                                                        shape ¦
     [1] Toml.Val                                                                \"roun ... ====<NEWLINE>¦
-      [0] string                                                                \"round\"¦
+      [0] scalarLiteral                                                         \"round\"¦
+        [0] string                                                              \"round\"¦
   [8] Toml.Table                                                                [stri ... ers)<NEWLINE>¦
     [0] Toml.StdTable                                                           [stri ... ers)<NEWLINE>¦
       [0] Toml.Key                                                              strings¦
@@ -8254,12 +8380,14 @@ Mr Jane
     [0] Toml.Key                                                                basic ¦
       [0] Toml.SimpleKey                                                        basic ¦
     [1] Toml.Val                                                                \"The  ... \\t.\"<NEWLINE>¦
-      [0] string                                                                \"The  ... :\\t.\"¦
+      [0] scalarLiteral                                                         \"The  ... :\\t.\"¦
+        [0] string                                                              \"The  ... :\\t.\"¦
   [10] Toml.Keyval                                                              escap ... ====<NEWLINE>¦
     [0] Toml.Key                                                                escaped ¦
       [0] Toml.SimpleKey                                                        escaped ¦
     [1] Toml.Val                                                                \"Quot ... ====<NEWLINE>¦
-      [0] string                                                                \"Quot ... : \\r\"¦
+      [0] scalarLiteral                                                         \"Quot ... : \\r\"¦
+        [0] string                                                              \"Quot ... : \\r\"¦
   [11] Toml.Table                                                               [inte ... ers]<NEWLINE>¦
     [0] Toml.StdTable                                                           [inte ... ers]<NEWLINE>¦
       [0] Toml.Key                                                              integers¦
@@ -8268,47 +8396,56 @@ Mr Jane
     [0] Toml.Key                                                                positive ¦
       [0] Toml.SimpleKey                                                        positive ¦
     [1] Toml.Val                                                                +99<NEWLINE>¦
-      [0] number                                                                +99¦
+      [0] scalarLiteral                                                         +99¦
+        [0] number                                                              +99¦
   [13] Toml.Keyval                                                              negat ...  -17<NEWLINE>¦
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -17<NEWLINE>¦
-      [0] number                                                                -17¦
+      [0] scalarLiteral                                                         -17¦
+        [0] number                                                              -17¦
   [14] Toml.Keyval                                                              zero = 0<NEWLINE>¦
     [0] Toml.Key                                                                zero ¦
       [0] Toml.SimpleKey                                                        zero ¦
     [1] Toml.Val                                                                0<NEWLINE>¦
-      [0] number                                                                0¦
+      [0] scalarLiteral                                                         0¦
+        [0] number                                                              0¦
   [15] Toml.Keyval                                                              zero_ ... = +0<NEWLINE>¦
     [0] Toml.Key                                                                zero_plus ¦
       [0] Toml.SimpleKey                                                        zero_plus ¦
     [1] Toml.Val                                                                +0<NEWLINE>¦
-      [0] number                                                                +0¦
+      [0] scalarLiteral                                                         +0¦
+        [0] number                                                              +0¦
   [16] Toml.Keyval                                                              zero_ ... ions<NEWLINE>¦
     [0] Toml.Key                                                                zero_ ... inus ¦
       [0] Toml.SimpleKey                                                        zero_ ... inus ¦
     [1] Toml.Val                                                                -0<NEWLINE><NEWLINE># ... ions<NEWLINE>¦
-      [0] number                                                                -0¦
+      [0] scalarLiteral                                                         -0¦
+        [0] number                                                              -0¦
   [17] Toml.Keyval                                                              hexad ... BEEF<NEWLINE>¦
     [0] Toml.Key                                                                hexad ... imal ¦
       [0] Toml.SimpleKey                                                        hexad ... imal ¦
     [1] Toml.Val                                                                0xDEA ... BEEF<NEWLINE>¦
-      [0] number                                                                0xDEADBEEF¦
+      [0] scalarLiteral                                                         0xDEADBEEF¦
+        [0] number                                                              0xDEADBEEF¦
   [18] Toml.Keyval                                                              hex_l ... beef<NEWLINE>¦
     [0] Toml.Key                                                                hex_l ... case ¦
       [0] Toml.SimpleKey                                                        hex_l ... case ¦
     [1] Toml.Val                                                                0xdea ... beef<NEWLINE>¦
-      [0] number                                                                0xdeadbeef¦
+      [0] scalarLiteral                                                         0xdeadbeef¦
+        [0] number                                                              0xdeadbeef¦
   [19] Toml.Keyval                                                              octal ... o755<NEWLINE>¦
     [0] Toml.Key                                                                octal ¦
       [0] Toml.SimpleKey                                                        octal ¦
     [1] Toml.Val                                                                0o755<NEWLINE>¦
-      [0] number                                                                0o755¦
+      [0] scalarLiteral                                                         0o755¦
+        [0] number                                                              0o755¦
   [20] Toml.Keyval                                                              binar ... ====<NEWLINE>¦
     [0] Toml.Key                                                                binary ¦
       [0] Toml.SimpleKey                                                        binary ¦
     [1] Toml.Val                                                                0b110 ... ====<NEWLINE>¦
-      [0] number                                                                0b11010010¦
+      [0] scalarLiteral                                                         0b11010010¦
+        [0] number                                                              0b11010010¦
   [21] Toml.Table                                                               [floats]<NEWLINE>¦
     [0] Toml.StdTable                                                           [floats]<NEWLINE>¦
       [0] Toml.Key                                                              floats¦
@@ -8317,52 +8454,62 @@ Mr Jane
     [0] Toml.Key                                                                normal ¦
       [0] Toml.SimpleKey                                                        normal ¦
     [1] Toml.Val                                                                +3.14159<NEWLINE>¦
-      [0] number                                                                +3.14159¦
+      [0] scalarLiteral                                                         +3.14159¦
+        [0] number                                                              +3.14159¦
   [23] Toml.Keyval                                                              negat ... 0.01<NEWLINE>¦
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -0.01<NEWLINE>¦
-      [0] number                                                                -0.01¦
+      [0] scalarLiteral                                                         -0.01¦
+        [0] number                                                              -0.01¦
   [24] Toml.Keyval                                                              fract ... ents<NEWLINE>¦
     [0] Toml.Key                                                                fract ... zero ¦
       [0] Toml.SimpleKey                                                        fract ... zero ¦
     [1] Toml.Val                                                                5.0<NEWLINE><NEWLINE> ... ents<NEWLINE>¦
-      [0] number                                                                5.0¦
+      [0] scalarLiteral                                                         5.0¦
+        [0] number                                                              5.0¦
   [25] Toml.Keyval                                                              expon ... e+22<NEWLINE>¦
     [0] Toml.Key                                                                expon ... arge ¦
       [0] Toml.SimpleKey                                                        expon ... arge ¦
     [1] Toml.Val                                                                5e+22<NEWLINE>¦
-      [0] number                                                                5e+22¦
+      [0] scalarLiteral                                                         5e+22¦
+        [0] number                                                              5e+22¦
   [26] Toml.Keyval                                                              expon ... e-14<NEWLINE>¦
     [0] Toml.Key                                                                expon ... mall ¦
       [0] Toml.SimpleKey                                                        expon ... mall ¦
     [1] Toml.Val                                                                1e-14<NEWLINE>¦
-      [0] number                                                                1e-14¦
+      [0] scalarLiteral                                                         1e-14¦
+        [0] number                                                              1e-14¦
   [27] Toml.Keyval                                                              expon ... ase)<NEWLINE>¦
     [0] Toml.Key                                                                expon ... ixed ¦
       [0] Toml.SimpleKey                                                        expon ... ixed ¦
     [1] Toml.Val                                                                -6.23 ... ase)<NEWLINE>¦
-      [0] number                                                                -6.23e-4¦
+      [0] scalarLiteral                                                         -6.23e-4¦
+        [0] number                                                              -6.23e-4¦
   [28] Toml.Keyval                                                              infin ...  inf<NEWLINE>¦
     [0] Toml.Key                                                                infinity ¦
       [0] Toml.SimpleKey                                                        infinity ¦
     [1] Toml.Val                                                                inf<NEWLINE>¦
-      [0] number                                                                inf¦
+      [0] scalarLiteral                                                         inf¦
+        [0] number                                                              inf¦
   [29] Toml.Keyval                                                              posit ... +inf<NEWLINE>¦
     [0] Toml.Key                                                                posit ... nity ¦
       [0] Toml.SimpleKey                                                        posit ... nity ¦
     [1] Toml.Val                                                                +inf<NEWLINE>¦
-      [0] number                                                                +inf¦
+      [0] scalarLiteral                                                         +inf¦
+        [0] number                                                              +inf¦
   [30] Toml.Keyval                                                              negat ... -inf<NEWLINE>¦
     [0] Toml.Key                                                                negat ... nity ¦
       [0] Toml.SimpleKey                                                        negat ... nity ¦
     [1] Toml.Val                                                                -inf<NEWLINE>¦
-      [0] number                                                                -inf¦
+      [0] scalarLiteral                                                         -inf¦
+        [0] number                                                              -inf¦
   [31] Toml.Keyval                                                              not_a ... ====<NEWLINE>¦
     [0] Toml.Key                                                                not_a ... mber ¦
       [0] Toml.SimpleKey                                                        not_a ... mber ¦
     [1] Toml.Val                                                                nan<NEWLINE><NEWLINE> ... ====<NEWLINE>¦
-      [0] number                                                                nan¦
+      [0] scalarLiteral                                                         nan¦
+        [0] number                                                              nan¦
   [32] Toml.Table                                                               [bool ... ans]<NEWLINE>¦
     [0] Toml.StdTable                                                           [bool ... ans]<NEWLINE>¦
       [0] Toml.Key                                                              booleans¦
@@ -8371,10 +8518,14 @@ Mr Jane
     [0] Toml.Key                                                                true_ ... alue ¦
       [0] Toml.SimpleKey                                                        true_ ... alue ¦
     [1] Toml.Val                                                                true<NEWLINE>¦
+      [0] scalarLiteral                                                         true¦
+        [0] boolean                                                             ｢true｣
   [34] Toml.Keyval                                                              false ... ====<NEWLINE>¦
     [0] Toml.Key                                                                false ... alue ¦
       [0] Toml.SimpleKey                                                        false ... alue ¦
     [1] Toml.Val                                                                false ... ====<NEWLINE>¦
+      [0] scalarLiteral                                                         false¦
+        [0] boolean                                                             ｢false｣
   [35] Toml.Table                                                               [date ... mps)<NEWLINE>¦
     [0] Toml.StdTable                                                           [date ... mps)<NEWLINE>¦
       [0] Toml.Key                                                              datetimes¦
@@ -8383,73 +8534,90 @@ Mr Jane
     [0] Toml.Key                                                                offse ... _utc ¦
       [0] Toml.SimpleKey                                                        offse ... _utc ¦
     [1] Toml.Val                                                                1979- ... :00Z<NEWLINE>¦
-      [0] time.point.any                                                        1979- ... 2:00Z¦
-        [0] time.point.rfc                                                      1979- ... 2:00Z¦
-          [0] time.point.local.rfc                                              1979- ... 32:00¦
-            [0] date                                                            1979-05-27¦
-            [1] time.ofDay.rfc                                                  07:32:00¦
-          [1] time.zone                                                         Z¦
+      [0] scalarLiteral                                                         1979- ... 2:00Z¦
+        [0] time                                                                1979- ... 2:00Z¦
+          [0] time.point                                                        1979- ... 2:00Z¦
+            [0] time.point.rfc                                                  1979- ... 2:00Z¦
+              [0] time.point.local.rfc                                          1979- ... 32:00¦
+                [0] date                                                        1979-05-27¦
+                [1] time.ofDay.rfc                                              07:32:00¦
+              [1] time.zone                                                     Z¦
   [37] Toml.Keyval                                                              offse ... 7:00<NEWLINE>¦
     [0] Toml.Key                                                                offse ... eric ¦
       [0] Toml.SimpleKey                                                        offse ... eric ¦
     [1] Toml.Val                                                                1979- ... 7:00<NEWLINE>¦
-      [0] time.point.any                                                        1979- ... 07:00¦
-        [0] time.point.rfc                                                      1979- ... 07:00¦
-          [0] time.point.local.rfc                                              1979- ... 32:00¦
-            [0] date                                                            1979-05-27¦
-            [1] time.ofDay.rfc                                                  00:32:00¦
-          [1] time.zone                                                         -07:00¦
+      [0] scalarLiteral                                                         1979- ... 07:00¦
+        [0] time                                                                1979- ... 07:00¦
+          [0] time.point                                                        1979- ... 07:00¦
+            [0] time.point.rfc                                                  1979- ... 07:00¦
+              [0] time.point.local.rfc                                          1979- ... 32:00¦
+                [0] date                                                        1979-05-27¦
+                [1] time.ofDay.rfc                                              00:32:00¦
+              [1] time.zone                                                     -07:00¦
   [38] Toml.Keyval                                                              offse ... 7:00<NEWLINE>¦
     [0] Toml.Key                                                                offse ... h_ms ¦
       [0] Toml.SimpleKey                                                        offse ... h_ms ¦
     [1] Toml.Val                                                                1979- ... 7:00<NEWLINE>¦
-      [0] time.point.any                                                        1979- ... 07:00¦
-        [0] time.point.rfc                                                      1979- ... 07:00¦
-          [0] time.point.local.rfc                                              1979- ... 99999¦
-            [0] date                                                            1979-05-27¦
-            [1] time.ofDay.rfc                                                  00:32 ... 99999¦
-          [1] time.zone                                                         -07:00¦
+      [0] scalarLiteral                                                         1979- ... 07:00¦
+        [0] time                                                                1979- ... 07:00¦
+          [0] time.point                                                        1979- ... 07:00¦
+            [0] time.point.rfc                                                  1979- ... 07:00¦
+              [0] time.point.local.rfc                                          1979- ... 99999¦
+                [0] date                                                        1979-05-27¦
+                [1] time.ofDay.rfc                                              00:32 ... 99999¦
+              [1] time.zone                                                     -07:00¦
   [39] Toml.Keyval                                                              offse ... set)<NEWLINE>¦
     [0] Toml.Key                                                                offse ... ator ¦
       [0] Toml.SimpleKey                                                        offse ... ator ¦
     [1] Toml.Val                                                                1979- ... set)<NEWLINE>¦
-      [0] time.point.any                                                        1979- ... 2:00Z¦
-        [0] time.point.rfc                                                      1979- ... 2:00Z¦
-          [0] time.point.local.rfc                                              1979- ... 32:00¦
-            [0] date                                                            1979-05-27¦
-            [1] time.ofDay.rfc                                                  07:32:00¦
-          [1] time.zone                                                         Z¦
+      [0] scalarLiteral                                                         1979- ... 2:00Z¦
+        [0] time                                                                1979- ... 2:00Z¦
+          [0] time.point                                                        1979- ... 2:00Z¦
+            [0] time.point.rfc                                                  1979- ... 2:00Z¦
+              [0] time.point.local.rfc                                          1979- ... 32:00¦
+                [0] date                                                        1979-05-27¦
+                [1] time.ofDay.rfc                                              07:32:00¦
+              [1] time.zone                                                     Z¦
   [40] Toml.Keyval                                                              local ... 2:00<NEWLINE>¦
     [0] Toml.Key                                                                local ... time ¦
       [0] Toml.SimpleKey                                                        local ... time ¦
     [1] Toml.Val                                                                1979- ... 2:00<NEWLINE>¦
-      [0] time.point.local.any                                                  1979- ... 32:00¦
-        [0] time.point.local.rfc                                                1979- ... 32:00¦
-          [0] date                                                              1979-05-27¦
-          [1] time.ofDay.rfc                                                    07:32:00¦
+      [0] scalarLiteral                                                         1979- ... 32:00¦
+        [0] time                                                                1979- ... 32:00¦
+          [0] time.point.local                                                  1979- ... 32:00¦
+            [0] time.point.local.rfc                                            1979- ... 32:00¦
+              [0] date                                                          1979-05-27¦
+              [1] time.ofDay.rfc                                                07:32:00¦
   [41] Toml.Keyval                                                              local ... ely)<NEWLINE>¦
     [0] Toml.Key                                                                local ... e_ms ¦
       [0] Toml.SimpleKey                                                        local ... e_ms ¦
     [1] Toml.Val                                                                1979- ... ely)<NEWLINE>¦
-      [0] time.point.local.any                                                  1979- ... 99999¦
-        [0] time.point.local.rfc                                                1979- ... 99999¦
-          [0] date                                                              1979-05-27¦
-          [1] time.ofDay.rfc                                                    07:32 ... 99999¦
+      [0] scalarLiteral                                                         1979- ... 99999¦
+        [0] time                                                                1979- ... 99999¦
+          [0] time.point.local                                                  1979- ... 99999¦
+            [0] time.point.local.rfc                                            1979- ... 99999¦
+              [0] date                                                          1979-05-27¦
+              [1] time.ofDay.rfc                                                07:32 ... 99999¦
   [42] Toml.Keyval                                                              local ... ely)<NEWLINE>¦
     [0] Toml.Key                                                                local ... date ¦
       [0] Toml.SimpleKey                                                        local ... date ¦
     [1] Toml.Val                                                                1979- ... ely)<NEWLINE>¦
-      [0] date                                                                  1979-05-27¦
+      [0] scalarLiteral                                                         1979-05-27¦
+        [0] date                                                                1979-05-27¦
   [43] Toml.Keyval                                                              local ... 2:00<NEWLINE>¦
     [0] Toml.Key                                                                local ... time ¦
       [0] Toml.SimpleKey                                                        local ... time ¦
     [1] Toml.Val                                                                07:32:00<NEWLINE>¦
-      [0] time.ofDay.any                                                        07:32:00¦
+      [0] scalarLiteral                                                         07:32:00¦
+        [0] time.ofDay                                                          07:32:00¦
+          [0] time.ofDay.silva                                                  07:32:00¦
   [44] Toml.Keyval                                                              local ... ====<NEWLINE>¦
     [0] Toml.Key                                                                local ... e_ms ¦
       [0] Toml.SimpleKey                                                        local ... e_ms ¦
     [1] Toml.Val                                                                00:32 ... ====<NEWLINE>¦
-      [0] time.ofDay.any                                                        00:32 ... 99999¦
+      [0] scalarLiteral                                                         00:32 ... 99999¦
+        [0] time.ofDay                                                          00:32 ... 99999¦
+          [0] time.ofDay.rfc                                                    00:32 ... 99999¦
   [45] Toml.Table                                                               [arrays]<NEWLINE>¦
     [0] Toml.StdTable                                                           [arrays]<NEWLINE>¦
       [0] Toml.Key                                                              arrays¦
@@ -8460,22 +8628,28 @@ Mr Jane
     [1] Toml.Val                                                                [1, 2, 3]<NEWLINE>¦
       [0] Toml.Array                                                            [1, 2, 3]<NEWLINE>¦
         [0] Toml.Val                                                            1¦
-          [0] number                                                            1¦
+          [0] scalarLiteral                                                     1¦
+            [0] number                                                          1¦
         [1] Toml.Val                                                            2¦
-          [0] number                                                            2¦
+          [0] scalarLiteral                                                     2¦
+            [0] number                                                          2¦
         [2] Toml.Val                                                            3¦
-          [0] number                                                            3¦
+          [0] scalarLiteral                                                     3¦
+            [0] number                                                          3¦
   [47] Toml.Keyval                                                              strin ... en\"]<NEWLINE>¦
     [0] Toml.Key                                                                strings ¦
       [0] Toml.SimpleKey                                                        strings ¦
     [1] Toml.Val                                                                [\"red ... en\"]<NEWLINE>¦
       [0] Toml.Array                                                            [\"red ... en\"]<NEWLINE>¦
         [0] Toml.Val                                                            \"red\"¦
-          [0] string                                                            \"red\"¦
+          [0] scalarLiteral                                                     \"red\"¦
+            [0] string                                                          \"red\"¦
         [1] Toml.Val                                                            \"yellow\"¦
-          [0] string                                                            \"yellow\"¦
+          [0] scalarLiteral                                                     \"yellow\"¦
+            [0] string                                                          \"yellow\"¦
         [2] Toml.Val                                                            \"green\"¦
-          [0] string                                                            \"green\"¦
+          [0] scalarLiteral                                                     \"green\"¦
+            [0] string                                                          \"green\"¦
   [48] Toml.Keyval                                                              neste ... ents<NEWLINE>¦
     [0] Toml.Key                                                                neste ... rays ¦
       [0] Toml.SimpleKey                                                        neste ... rays ¦
@@ -8484,51 +8658,67 @@ Mr Jane
         [0] Toml.Val                                                            [1, 2]¦
           [0] Toml.Array                                                        [1, 2]¦
             [0] Toml.Val                                                        1¦
-              [0] number                                                        1¦
+              [0] scalarLiteral                                                 1¦
+                [0] number                                                      1¦
             [1] Toml.Val                                                        2¦
-              [0] number                                                        2¦
+              [0] scalarLiteral                                                 2¦
+                [0] number                                                      2¦
         [1] Toml.Val                                                            [3, 4, 5]¦
           [0] Toml.Array                                                        [3, 4, 5]¦
             [0] Toml.Val                                                        3¦
-              [0] number                                                        3¦
+              [0] scalarLiteral                                                 3¦
+                [0] number                                                      3¦
             [1] Toml.Val                                                        4¦
-              [0] number                                                        4¦
+              [0] scalarLiteral                                                 4¦
+                [0] number                                                      4¦
             [2] Toml.Val                                                        5¦
-              [0] number                                                        5¦
+              [0] scalarLiteral                                                 5¦
+                [0] number                                                      5¦
   [49] Toml.Keyval                                                              multi ... 0.0)<NEWLINE>¦
     [0] Toml.Key                                                                multi ... pace ¦
       [0] Toml.SimpleKey                                                        multi ... pace ¦
     [1] Toml.Val                                                                [<NEWLINE><INDENT>\"a ... 0.0)<NEWLINE>¦
       [0] Toml.Array                                                            [<NEWLINE><INDENT>\"a ... 0.0)<NEWLINE>¦
         [0] Toml.Val                                                            \"allowed\"¦
-          [0] string                                                            \"allowed\"¦
+          [0] scalarLiteral                                                     \"allowed\"¦
+            [0] string                                                          \"allowed\"¦
         [1] Toml.Val                                                            \"across\"¦
-          [0] string                                                            \"across\"¦
+          [0] scalarLiteral                                                     \"across\"¦
+            [0] string                                                          \"across\"¦
         [2] Toml.Val                                                            \"multiple\"¦
-          [0] string                                                            \"multiple\"¦
+          [0] scalarLiteral                                                     \"multiple\"¦
+            [0] string                                                          \"multiple\"¦
         [3] Toml.Val                                                            \"lines\"¦
-          [0] string                                                            \"lines\"¦
+          [0] scalarLiteral                                                     \"lines\"¦
+            [0] string                                                          \"lines\"¦
   [50] Toml.Keyval                                                              mixed ... ====<NEWLINE>¦
     [0] Toml.Key                                                                mixed ... ypes ¦
       [0] Toml.SimpleKey                                                        mixed ... ypes ¦
     [1] Toml.Val                                                                [1, 2 ... ====<NEWLINE>¦
       [0] Toml.Array                                                            [1, 2 ... ====<NEWLINE>¦
         [0] Toml.Val                                                            1¦
-          [0] number                                                            1¦
+          [0] scalarLiteral                                                     1¦
+            [0] number                                                          1¦
         [1] Toml.Val                                                            2¦
-          [0] number                                                            2¦
+          [0] scalarLiteral                                                     2¦
+            [0] number                                                          2¦
         [2] Toml.Val                                                            \"three\"¦
-          [0] string                                                            \"three\"¦
+          [0] scalarLiteral                                                     \"three\"¦
+            [0] string                                                          \"three\"¦
         [3] Toml.Val                                                            [\"fou ... \", 5]¦
           [0] Toml.Array                                                        [\"fou ... \", 5]¦
             [0] Toml.Val                                                        \"four\"¦
-              [0] string                                                        \"four\"¦
+              [0] scalarLiteral                                                 \"four\"¦
+                [0] string                                                      \"four\"¦
             [1] Toml.Val                                                        5¦
-              [0] number                                                        5¦
+              [0] scalarLiteral                                                 5¦
+                [0] number                                                      5¦
         [4] Toml.Val                                                            6.0¦
-          [0] number                                                            6.0¦
+          [0] scalarLiteral                                                     6.0¦
+            [0] number                                                          6.0¦
         [5] Toml.Val                                                            1979-05-27¦
-          [0] date                                                              1979-05-27¦
+          [0] scalarLiteral                                                     1979-05-27¦
+            [0] date                                                            1979-05-27¦
   [51] Toml.Table                                                               [inli ... aces<NEWLINE>¦
     [0] Toml.StdTable                                                           [inli ... aces<NEWLINE>¦
       [0] Toml.Key                                                              inlin ... ables¦
@@ -8542,12 +8732,14 @@ Mr Jane
           [0] Toml.Key                                                          first ¦
             [0] Toml.SimpleKey                                                  first ¦
           [1] Toml.Val                                                          \"Tom\"¦
-            [0] string                                                          \"Tom\"¦
+            [0] scalarLiteral                                                   \"Tom\"¦
+              [0] string                                                        \"Tom\"¦
         [1] Toml.Keyval                                                         last  ... ner\" ¦
           [0] Toml.Key                                                          last ¦
             [0] Toml.SimpleKey                                                  last ¦
           [1] Toml.Val                                                          \"Pres ... ner\" ¦
-            [0] string                                                          \"Pres ... rner\"¦
+            [0] scalarLiteral                                                   \"Pres ... rner\"¦
+              [0] string                                                        \"Pres ... rner\"¦
   [53] Toml.Keyval                                                              point ... able<NEWLINE>¦
     [0] Toml.Key                                                                point ¦
       [0] Toml.SimpleKey                                                        point ¦
@@ -8557,17 +8749,20 @@ Mr Jane
           [0] Toml.Key                                                          x ¦
             [0] Toml.SimpleKey                                                  x ¦
           [1] Toml.Val                                                          1¦
-            [0] number                                                          1¦
+            [0] scalarLiteral                                                   1¦
+              [0] number                                                        1¦
         [1] Toml.Keyval                                                         y = 2¦
           [0] Toml.Key                                                          y ¦
             [0] Toml.SimpleKey                                                  y ¦
           [1] Toml.Val                                                          2¦
-            [0] number                                                          2¦
+            [0] scalarLiteral                                                   2¦
+              [0] number                                                        2¦
         [2] Toml.Keyval                                                         z = 3 ¦
           [0] Toml.Key                                                          z ¦
             [0] Toml.SimpleKey                                                  z ¦
           [1] Toml.Val                                                          3 ¦
-            [0] number                                                          3¦
+            [0] scalarLiteral                                                   3¦
+              [0] number                                                        3¦
   [54] Toml.Keyval                                                              neste ... able<NEWLINE>¦
     [0] Toml.Key                                                                nested ¦
       [0] Toml.SimpleKey                                                        nested ¦
@@ -8582,16 +8777,20 @@ Mr Jane
                 [0] Toml.Key                                                    id ¦
                   [0] Toml.SimpleKey                                            id ¦
                 [1] Toml.Val                                                    42¦
-                  [0] number                                                    42¦
+                  [0] scalarLiteral                                             42¦
+                    [0] number                                                  42¦
               [1] Toml.Keyval                                                   role  ... min\" ¦
                 [0] Toml.Key                                                    role ¦
                   [0] Toml.SimpleKey                                            role ¦
                 [1] Toml.Val                                                    \"admin\" ¦
-                  [0] string                                                    \"admin\"¦
+                  [0] scalarLiteral                                             \"admin\"¦
+                    [0] string                                                  \"admin\"¦
         [1] Toml.Keyval                                                         activ ... true ¦
           [0] Toml.Key                                                          active ¦
             [0] Toml.SimpleKey                                                  active ¦
           [1] Toml.Val                                                          true ¦
+            [0] scalarLiteral                                                   true¦
+              [0] boolean                                                       ｢true｣
   [55] Toml.Keyval                                                              empty ... ====<NEWLINE>¦
     [0] Toml.Key                                                                empty ¦
       [0] Toml.SimpleKey                                                        empty ¦
@@ -8605,7 +8804,8 @@ Mr Jane
     [0] Toml.Key                                                                key_a ¦
       [0] Toml.SimpleKey                                                        key_a ¦
     [1] Toml.Val                                                                \"Valu ... _1\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"Valu ... le_1\"¦
+      [0] scalarLiteral                                                         \"Valu ... le_1\"¦
+        [0] string                                                              \"Valu ... le_1\"¦
   [58] Toml.Table                                                               [expl ... ild]<NEWLINE>¦
     [0] Toml.StdTable                                                           [expl ... ild]<NEWLINE>¦
       [0] Toml.Key                                                              expli ... child¦
@@ -8615,7 +8815,8 @@ Mr Jane
     [0] Toml.Key                                                                key_b ¦
       [0] Toml.SimpleKey                                                        key_b ¦
     [1] Toml.Val                                                                \"Valu ... egal<NEWLINE>¦
-      [0] string                                                                \"Valu ... hild\"¦
+      [0] scalarLiteral                                                         \"Valu ... hild\"¦
+        [0] string                                                              \"Valu ... hild\"¦
   [60] Toml.Table                                                               [expl ... ader<NEWLINE>¦
     [0] Toml.StdTable                                                           [expl ... ader<NEWLINE>¦
       [0] Toml.Key                                                              expli ... ble_2¦
@@ -8630,7 +8831,8 @@ Mr Jane
     [0] Toml.Key                                                                final_key ¦
       [0] Toml.SimpleKey                                                        final_key ¦
     [1] Toml.Val                                                                \"Reso ... rray<NEWLINE>¦
-      [0] string                                                                \"Reso ... anly\"¦
+      [0] scalarLiteral                                                         \"Reso ... anly\"¦
+        [0] string                                                              \"Reso ... anly\"¦
   [63] Toml.Table                                                               [[pro ... ts]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... ts]]<NEWLINE>¦
       [0] Toml.Key                                                              products¦
@@ -8639,12 +8841,14 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Hammer\"<NEWLINE>¦
-      [0] string                                                                \"Hammer\"¦
+      [0] scalarLiteral                                                         \"Hammer\"¦
+        [0] string                                                              \"Hammer\"¦
   [65] Toml.Keyval                                                              sku = ... wed)<NEWLINE>¦
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                73859 ... wed)<NEWLINE>¦
-      [0] number                                                                738594937¦
+      [0] scalarLiteral                                                         738594937¦
+        [0] number                                                              738594937¦
   [66] Toml.Table                                                               [[pro ... out)<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... out)<NEWLINE>¦
       [0] Toml.Key                                                              products¦
@@ -8657,12 +8861,14 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Nail\"<NEWLINE>¦
-      [0] string                                                                \"Nail\"¦
+      [0] scalarLiteral                                                         \"Nail\"¦
+        [0] string                                                              \"Nail\"¦
   [69] Toml.Keyval                                                              sku = ... 393<NEWLINE><NEWLINE>¦
     [0] Toml.Key                                                                sku ¦
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                28475 ... 393<NEWLINE><NEWLINE>¦
-      [0] number                                                                284758393¦
+      [0] scalarLiteral                                                         284758393¦
+        [0] number                                                              284758393¦
   [70] Toml.Table                                                               [[pro ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              produ ... ories¦
@@ -8672,7 +8878,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"Fast ... ture<NEWLINE>¦
-      [0] string                                                                \"Fast ... ners\"¦
+      [0] scalarLiteral                                                         \"Fast ... ners\"¦
+        [0] string                                                              \"Fast ... ners\"¦
   [72] Toml.Table                                                               [[fruit]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fruit]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit¦
@@ -8681,7 +8888,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"apple\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"apple\"¦
+      [0] scalarLiteral                                                         \"apple\"¦
+        [0] string                                                              \"apple\"¦
   [74] Toml.Table                                                               [frui ... cal]<NEWLINE>¦
     [0] Toml.StdTable                                                           [frui ... cal]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... sical¦
@@ -8691,7 +8899,8 @@ Mr Jane
     [0] Toml.Key                                                                color ¦
       [0] Toml.SimpleKey                                                        color ¦
     [1] Toml.Val                                                                \"red\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"red\"¦
+      [0] scalarLiteral                                                         \"red\"¦
+        [0] string                                                              \"red\"¦
   [76] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -8701,7 +8910,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"gala\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"gala\"¦
+      [0] scalarLiteral                                                         \"gala\"¦
+        [0] string                                                              \"gala\"¦
   [78] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -8711,7 +8921,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"fuji\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"fuji\"¦
+      [0] scalarLiteral                                                         \"fuji\"¦
+        [0] string                                                              \"fuji\"¦
   [80] Toml.Table                                                               [[fruit]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fruit]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit¦
@@ -8720,7 +8931,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"banana\"<NEWLINE><NEWLINE>¦
-      [0] string                                                                \"banana\"¦
+      [0] scalarLiteral                                                         \"banana\"¦
+        [0] string                                                              \"banana\"¦
   [82] Toml.Table                                                               [[fru ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[fru ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              fruit ... eties¦
@@ -8730,7 +8942,8 @@ Mr Jane
     [0] Toml.Key                                                                name ¦
       [0] Toml.SimpleKey                                                        name ¦
     [1] Toml.Val                                                                \"cave ... ish\"<NEWLINE>¦
-      [0] string                                                                \"cave ... dish\"¦
+      [0] scalarLiteral                                                         \"cave ... dish\"¦
+        [0] string                                                              \"cave ... dish\"¦
 
 [0] Qbe                                                                         <NEWLINE><NEWLINE># D ... y<NEWLINE><DEDENT>}<NEWLINE>¦
   [0] Qbe.Definition                                                            data  ... b 0 }¦

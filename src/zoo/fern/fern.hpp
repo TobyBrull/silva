@@ -8,9 +8,8 @@ language Fern:
   skip.@ = freeForm
 
   @ = '[' LabeledItem * ']'
-  LabeledItem = ( label ':' ) ? ( Fern | value )
+  LabeledItem = ( label ':' ) ? ( Fern | scalarLiteral )
   label = string | identifier
-  value = none | boolean | number | string
 )'";
 
   // Object-oriented interface
