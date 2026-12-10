@@ -5,12 +5,6 @@
 namespace silva::seed {
 
   const string_view_t globals_str = R"'(
-string:
-  @ = multiline | single | double
-  single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
-  double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
-  multiline = $no_node MULTILINE_STRING
-
 parenthesis = PARENTHESIS
 operator:
   single = $no_node OPERATOR
@@ -24,6 +18,32 @@ identifier:
   camelCase   = $no_node ID_LOWER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
   pascalCase  = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
   macroCase   = $no_node ID_UPPER [ '_' ID_UPPER DIGIT ] +           !ID_CONTINUE
+
+comment = $no_node '#' ( LANGUAGE | ANY ) *
+
+indent  = $no_node INDENT offSide.blankLines
+dedent  = $no_node DEDENT offSide.blankLines
+newline = $no_node NEWLINE offSide.blankLines
+
+offSide:
+  @ = horizontal
+  initial = blankLines
+  horizontal = $no_node [ SPACE LINE_CONTINUATION comment ] *
+  blankLines = $no_node ( horizontal NEWLINE ) *
+
+freeForm = $no_node [ comment \
+                     NEWLINE SPACE LINE_CONTINUATION \
+                     INDENT DEDENT INDENTATION_BROKEN ] *
+
+Epsilon = ε
+
+# Literals
+
+string:
+  @ = multiline | single | double
+  single = $no_node '\'' ~ ( '\\' ANY | !'\'' ANY ) * '\''
+  double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
+  multiline = $no_node MULTILINE_STRING
 
 none = $token "none"
 
@@ -85,23 +105,5 @@ time:
       @ = date '/' time.ofDay
       rfc = date ( 'T' | ' ' ) time.ofDay.rfc
       any = time.point.local | time.point.local.rfc
-
-comment = $no_node '#' ( LANGUAGE | ANY ) *
-
-indent  = $no_node INDENT offSide.blankLines
-dedent  = $no_node DEDENT offSide.blankLines
-newline = $no_node NEWLINE offSide.blankLines
-
-offSide:
-  @ = horizontal
-  initial = blankLines
-  horizontal = $no_node [ SPACE LINE_CONTINUATION comment ] *
-  blankLines = $no_node ( horizontal NEWLINE ) *
-
-freeForm = $no_node [ comment \
-                     NEWLINE SPACE LINE_CONTINUATION \
-                     INDENT DEDENT INDENTATION_BROKEN ] *
-
-Epsilon = ε
 )'";
 }

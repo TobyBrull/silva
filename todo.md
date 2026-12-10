@@ -30,6 +30,9 @@
           the same number of '#'.
         * support rules that use one of multiple matching parentheses. for example, something like
             « SubExpr = [ '(' '[' ] as OPEN Expr ClosingParenthesis(OPEN) »
+    * qualifiers:
+        * allow qualifiers at scope level, e.g., $no_node at "number:" scope
+        * make all qualifiers of the form $node=no $token=yes $whitespace=no $literal_nodes=yes
     * Axe:
         * add Seed Axe derivation (sub-Axe, super-Axe) mechanism?
         * support "literal_nodes" attribute
