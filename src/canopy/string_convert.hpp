@@ -3,7 +3,7 @@
 #include "enum.hpp"
 #include "expected.hpp"
 #include "string_or_view.hpp"
-#include "types.hpp"
+#include "time.hpp"
 
 #include <charconv>
 #include <utility>
@@ -25,10 +25,10 @@ namespace silva {
   // Converts a string matching the Seed "number" rule into a value of type T.
   template<typename T>
     requires(std::is_arithmetic_v<T> && !std::same_as<T, bool>)
-  expected_t<T> convert_to_number(string_view_t);
+  expected_t<T> string_to_number(string_view_t);
 
   template<typename T>
-  expected_t<T> convert_to(string_view_t);
+  expected_t<T> string_to(string_view_t);
 }
 
 // IMPLEMENTATION
@@ -36,7 +36,7 @@ namespace silva {
 namespace silva {
   template<typename T>
     requires(std::is_arithmetic_v<T> && !std::same_as<T, bool>)
-  expected_t<T> convert_to_number(const string_view_t text)
+  expected_t<T> string_to_number(const string_view_t text)
   {
     string_t buffer;
     buffer.reserve(text.size());
@@ -105,7 +105,7 @@ namespace silva {
   }
 
   template<typename T>
-  expected_t<T> convert_to(string_view_t value)
+  expected_t<T> string_to(string_view_t value)
   {
     if constexpr (std::same_as<bool, T>) {
       if (value == "true") {
@@ -119,7 +119,7 @@ namespace silva {
       }
     }
     else if constexpr (std::is_arithmetic_v<T>) {
-      return convert_to_number<T>(value);
+      return string_to_number<T>(value);
     }
     else if constexpr (std::is_enum_v<T>) {
       const auto& hm = enum_hashmap_from_string<T>();

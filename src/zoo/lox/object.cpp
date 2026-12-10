@@ -135,7 +135,7 @@ namespace silva::lox {
     else if (token.category == lexicon.ni_number) {
       const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());
       const auto dd =
-          SILVA_EXPECT_FWD(convert_to_number<double>(pts_child.fragment_span().as_string_view()));
+          SILVA_EXPECT_FWD(string_to_number<double>(pts_child.fragment_span().as_string_view()));
       return object_pool.make(double{dd});
     }
     SILVA_EXPECT(false,

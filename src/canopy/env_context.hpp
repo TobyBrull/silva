@@ -43,7 +43,7 @@ namespace silva {
   expected_t<T> env_context_get_as(const string_view_t name)
   {
     const string_view_t value = SILVA_EXPECT_FWD(env_context_get(name));
-    return SILVA_EXPECT_FWD(convert_to<T>(value),
+    return SILVA_EXPECT_FWD(string_to<T>(value),
                             MAJOR,
                             "while trying to convert env_context variable '{}' with value '{}'",
                             string_t{name},

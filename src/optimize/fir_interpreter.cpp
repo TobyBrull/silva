@@ -122,7 +122,7 @@ namespace silva::fir::impl {
               SILVA_EXPECT(false, MINOR, "{} number requires non-bool type", pts);
             }
             else {
-              const T x = SILVA_EXPECT_FWD(convert_to_number<T>(sv), MINOR);
+              const T x = SILVA_EXPECT_FWD(string_to_number<T>(sv), MINOR);
               return vreg_encode_value<T>(x);
             }
           }));

@@ -187,7 +187,7 @@ namespace silva::fern {
             retval.item.value = SILVA_EXPECT_FWD(string_unescaped_quoted(sv), MAJOR);
           }
           else if (rn == lexicon.ni_number) {
-            retval.item.value = SILVA_EXPECT_FWD(convert_to_number<double>(sv), MAJOR);
+            retval.item.value = SILVA_EXPECT_FWD(string_to_number<double>(sv), MAJOR);
           }
           else {
             SILVA_EXPECT(false, MINOR, "Unknown item '{}'", sv);
