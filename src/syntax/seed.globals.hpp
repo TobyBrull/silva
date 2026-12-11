@@ -92,7 +92,7 @@ date = DIGIT{4} '-' DIGIT{2} '-' DIGIT{2} !DIGIT
 #                     2026-03-07/23:56:04/123.456/UTC
 #                     2026-03-07/23:56:04/123.456/Z
 time:
-  @ = point | point.local
+  @ = point | local
 
   ofDay:
     @ = silva | rfc
@@ -106,9 +106,9 @@ time:
     silva = $no_node local '/' time.zone
     rfc = $no_node local.rfc time.zone
 
-    local:
-      @ = $no_node silva | rfc
-      silva = $no_node date '/' time.ofDay
-      rfc = $no_node date ( 'T' | ' ' ) time.ofDay.rfc
+  local:
+    @ = $no_node silva | rfc
+    silva = $no_node date '/' time.ofDay
+    rfc = $no_node date ( 'T' | ' ' ) time.ofDay.rfc
 )'";
 }

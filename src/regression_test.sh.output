@@ -128,24 +128,24 @@ ERROR (MAJOR):
 │ │   │ │       min-repeat (=4) not reached, only found 0
 │ │   │ │       [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │ │       [example.broken.fern:10:5] .Seed.date
-│ │   │ │       [example.broken.fern:10:5] .Seed.time.point.local.silva: expected sequence[ date  ... ofDay ]
-│ │   │ │     ┌─[example.broken.fern:10:5] .Seed.time.point.local.silva
+│ │   │ │       [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │ │     ┌─[example.broken.fern:10:5] .Seed.time.local.silva
 │ │   │ │     │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
 │ │   │ │     │ min-repeat (=4) not reached, only found 0
 │ │   │ │     │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │ │     │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │     │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │     ├─[example.broken.fern:10:5] .Seed.time.point.local.rfc
-│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.local: expected alternation[ silva ... | rfc ]
-│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.local
+│ │   │ │     │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │     ├─[example.broken.fern:10:5] .Seed.time.local.rfc
+│ │   │ │     [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
+│ │   │ │     [example.broken.fern:10:5] .Seed.time.local
 │ │   │ │     [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ local ... .zone ]
 │ │   │ │   ┌─[example.broken.fern:10:5] .Seed.time.point.silva
 │ │   │ │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
 │ │   │ │   │ min-repeat (=4) not reached, only found 0
 │ │   │ │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │ │   │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.local.rfc
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.local.rfc
 │ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.rfc: expected sequence[ local ... .zone ]
 │ │   │ │   ├─[example.broken.fern:10:5] .Seed.time.point.rfc
 │ │   │ │   [example.broken.fern:10:5] .Seed.time.point: expected alternation[ silva ... | rfc ]
@@ -154,16 +154,16 @@ ERROR (MAJOR):
 │ │   │ │ │   min-repeat (=4) not reached, only found 0
 │ │   │ │ │   [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │ │ │   [example.broken.fern:10:5] .Seed.date
-│ │   │ │ │   [example.broken.fern:10:5] .Seed.time.point.local.silva: expected sequence[ date  ... ofDay ]
-│ │   │ │ │ ┌─[example.broken.fern:10:5] .Seed.time.point.local.silva
+│ │   │ │ │   [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │ │ │ ┌─[example.broken.fern:10:5] .Seed.time.local.silva
 │ │   │ │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
 │ │   │ │ │ │ min-repeat (=4) not reached, only found 0
 │ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.time.point.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.time.point.local.rfc
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.point.local: expected alternation[ silva ... | rfc ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.point.local
+│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.time.local.rfc
+│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
+│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.local
 │ │   │ │ [example.broken.fern:10:5] .Seed.time: expected alternation[ point ... local ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.time
 │ │   │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
@@ -357,18 +357,18 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
             [2] .Seed.time                                                           false     example.simplest.fern:3:4
               [0] .Seed.time.point                                                   false     example.simplest.fern:3:4
                 [0] .Seed.time.point.silva                                           false     example.simplest.fern:3:4
-                  [0] .Seed.time.point.local                                         false     example.simplest.fern:3:4
-                    [0] .Seed.time.point.local.silva                                 false     example.simplest.fern:3:4
+                  [0] .Seed.time.local                                               false     example.simplest.fern:3:4
+                    [0] .Seed.time.local.silva                                       false     example.simplest.fern:3:4
                       [0] .Seed.date                                                 false     example.simplest.fern:3:4
-                    [1] .Seed.time.point.local.rfc                                   false     example.simplest.fern:3:4
+                    [1] .Seed.time.local.rfc                                         false     example.simplest.fern:3:4
                       [0] .Seed.date                                                 false     example.simplest.fern:3:4
                 [1] .Seed.time.point.rfc                                             false     example.simplest.fern:3:4
-                  [0] .Seed.time.point.local.rfc                                     false     example.simplest.fern:3:4
+                  [0] .Seed.time.local.rfc                                           false     example.simplest.fern:3:4
                     [0] .Seed.date                                                   false     example.simplest.fern:3:4
-              [1] .Seed.time.point.local                                             false     example.simplest.fern:3:4
-                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:3:4
+              [1] .Seed.time.local                                                   false     example.simplest.fern:3:4
+                [0] .Seed.time.local.silva                                           false     example.simplest.fern:3:4
                   [0] .Seed.date                                                     false     example.simplest.fern:3:4
-                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:3:4
+                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:3:4
                   [0] .Seed.date                                                     false     example.simplest.fern:3:4
             [3] .Seed.date                                                           false     example.simplest.fern:3:4
             [4] .Seed.time.ofDay                                                     false     example.simplest.fern:3:4
@@ -448,18 +448,18 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
             [2] .Seed.time                                                           false     example.simplest.fern:6:3
               [0] .Seed.time.point                                                   false     example.simplest.fern:6:3
                 [0] .Seed.time.point.silva                                           false     example.simplest.fern:6:3
-                  [0] .Seed.time.point.local                                         false     example.simplest.fern:6:3
-                    [0] .Seed.time.point.local.silva                                 false     example.simplest.fern:6:3
+                  [0] .Seed.time.local                                               false     example.simplest.fern:6:3
+                    [0] .Seed.time.local.silva                                       false     example.simplest.fern:6:3
                       [0] .Seed.date                                                 false     example.simplest.fern:6:3
-                    [1] .Seed.time.point.local.rfc                                   false     example.simplest.fern:6:3
+                    [1] .Seed.time.local.rfc                                         false     example.simplest.fern:6:3
                       [0] .Seed.date                                                 false     example.simplest.fern:6:3
                 [1] .Seed.time.point.rfc                                             false     example.simplest.fern:6:3
-                  [0] .Seed.time.point.local.rfc                                     false     example.simplest.fern:6:3
+                  [0] .Seed.time.local.rfc                                           false     example.simplest.fern:6:3
                     [0] .Seed.date                                                   false     example.simplest.fern:6:3
-              [1] .Seed.time.point.local                                             false     example.simplest.fern:6:3
-                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:6:3
+              [1] .Seed.time.local                                                   false     example.simplest.fern:6:3
+                [0] .Seed.time.local.silva                                           false     example.simplest.fern:6:3
                   [0] .Seed.date                                                     false     example.simplest.fern:6:3
-                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:6:3
+                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:6:3
                   [0] .Seed.date                                                     false     example.simplest.fern:6:3
             [3] .Seed.date                                                           false     example.simplest.fern:6:3
             [4] .Seed.time.ofDay                                                     false     example.simplest.fern:6:3
@@ -510,18 +510,18 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
         [2] .Seed.time                                                               false     example.simplest.fern:7:1
           [0] .Seed.time.point                                                       false     example.simplest.fern:7:1
             [0] .Seed.time.point.silva                                               false     example.simplest.fern:7:1
-              [0] .Seed.time.point.local                                             false     example.simplest.fern:7:1
-                [0] .Seed.time.point.local.silva                                     false     example.simplest.fern:7:1
+              [0] .Seed.time.local                                                   false     example.simplest.fern:7:1
+                [0] .Seed.time.local.silva                                           false     example.simplest.fern:7:1
                   [0] .Seed.date                                                     false     example.simplest.fern:7:1
-                [1] .Seed.time.point.local.rfc                                       false     example.simplest.fern:7:1
+                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:7:1
                   [0] .Seed.date                                                     false     example.simplest.fern:7:1
             [1] .Seed.time.point.rfc                                                 false     example.simplest.fern:7:1
-              [0] .Seed.time.point.local.rfc                                         false     example.simplest.fern:7:1
+              [0] .Seed.time.local.rfc                                               false     example.simplest.fern:7:1
                 [0] .Seed.date                                                       false     example.simplest.fern:7:1
-          [1] .Seed.time.point.local                                                 false     example.simplest.fern:7:1
-            [0] .Seed.time.point.local.silva                                         false     example.simplest.fern:7:1
+          [1] .Seed.time.local                                                       false     example.simplest.fern:7:1
+            [0] .Seed.time.local.silva                                               false     example.simplest.fern:7:1
               [0] .Seed.date                                                         false     example.simplest.fern:7:1
-            [1] .Seed.time.point.local.rfc                                           false     example.simplest.fern:7:1
+            [1] .Seed.time.local.rfc                                                 false     example.simplest.fern:7:1
               [0] .Seed.date                                                         false     example.simplest.fern:7:1
         [3] .Seed.date                                                               false     example.simplest.fern:7:1
         [4] .Seed.time.ofDay                                                         false     example.simplest.fern:7:1
