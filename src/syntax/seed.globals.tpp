@@ -1,9 +1,10 @@
+#include "canopy/time_zone.hpp"
 #include "syntax.hpp"
 
 #include <catch2/catch_all.hpp>
 
 namespace silva::seed::test {
-  TEST_CASE("seed-globals-time", "[seed]")
+  TEST_CASE("scalar-literal", "[seed]")
   {
     syntax_farm_t sf;
     const auto se = standard_seed_interpreter(sf.ptr());
@@ -70,6 +71,11 @@ language TestSigned:
         {"2026-03-07/23:56/Z", ni_point},
         {"2026-03-07/23:56/+01:00", ni_point},
         {"2026-03-07/23:56/+01:30", ni_point},
+        {"2025-05-04/13:03:44/123.456.789", ni_point},
+        {"2025-05-04/13:03:44/123/UTC", ni_point},
+        {"2025-05-04/12:03/-01:00", ni_point},
+        {"2025-05-04T13:03:44.123456789Z", ni_point},
+        {"2025-05-04 12:03:44.123456789-01:00", ni_point},
         {"2026-03-07/23:56:04.123", ni_none},
         {"2026-03-07/23:56Z", ni_none},
         {"2026-03-07T23:56", ni_none},
@@ -162,7 +168,6 @@ language TestSigned:
         {"1E5", ni_none},
         {"1.5.2", ni_none},
         {"0B1", ni_none},
-        {"INF", ni_zone},
         {"infinity", ni_none},
         {"nan(1)", ni_none},
         {"1x", ni_none},
@@ -184,6 +189,31 @@ language TestSigned:
       INFO(str);
       INFO(sf.name_id_str(actual, token_id_default_name_sep));
       CHECK(actual == expected);
+
+      const bool is_date  = date_t::from_string(str).has_value();
+      const bool is_td    = time_of_day_t::from_string(str).has_value();
+      const bool is_point = time_point_t::from_string(str).has_value();
+      const bool is_ztp   = zoned_time_point_t::from_string(str).has_value();
+      const bool is_zd    = zoned_date_t::from_string(str).has_value();
+      const bool is_ztd   = zoned_time_of_day_t::from_string(str).has_value();
+      const bool is_delta = time_delta_t::from_string(str).has_value();
+      const bool is_zone  = time_zone_t::from_string(str).has_value();
+      const bool is_sign  = str.starts_with('+') || str.starts_with('-');
+      if (is_date || is_td || is_point || is_ztp || is_zd || is_ztd || is_delta || is_zone) {
+        const name_id_t from_string_expected = is_point ? ni_point
+            : is_ztp                                    ? ni_zoned_time_point
+            : is_ztd                                    ? ni_zoned_time_of_day
+            : is_zd                                     ? ni_zoned_date
+            : is_td                                     ? ni_time_of_day
+            : is_date                                   ? ni_date
+            : is_zone                                   ? ni_zone
+            : is_sign                                   ? ni_signed
+                                                        : ni_delta;
+        CHECK(actual == from_string_expected);
+      }
+      else {
+        CHECK((actual == ni_none || actual == ni_number || actual == ni_signed));
+      }
     }
   }
 }

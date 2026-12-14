@@ -1,0 +1,295 @@
+#include "time_zone.hpp"
+
+#include <catch2/catch_all.hpp>
+
+namespace silva::test {
+  namespace {
+    string_t to_str(const auto& x)
+    {
+      string_t retval;
+      x.to_string(retval);
+      return retval;
+    }
+  }
+
+  TEST_CASE("time-zone")
+  {
+    CHECK(pretty_string(time_zone_utc) == "UTC");
+    CHECK(pretty_string(time_zone_nyc) == "NYC");
+    CHECK(pretty_string(time_zone_lon) == "LON");
+    CHECK(pretty_string(time_zone_bjs) == "BJS");
+    CHECK(pretty_string(time_zone_ber) == "BER");
+    CHECK(fmt::format("{}", time_zone_ber) == "BER");
+
+    for (const auto& [input, output]: {
+             std::pair{"UTC", "UTC"},
+             std::pair{"Z", "UTC"},
+             std::pair{"+00:00", "UTC"},
+             std::pair{"+01:00", "+01:00"},
+             std::pair{"-05:00", "-05:00"},
+             std::pair{"+05:30", "+05:30"},
+             std::pair{"-00:30", "-00:30"},
+             std::pair{"+23:59", "+23:59"},
+             std::pair{"Etc/UTC", "UTC"},
+             std::pair{"Etc/GMT-1", "+01:00"},
+             std::pair{"NYC", "NYC"},
+             std::pair{"America/New_York", "NYC"},
+             std::pair{"Asia/Tokyo", "Asia/Tokyo"},
+         }) {
+      INFO(input);
+      const auto x = SILVA_REQUIRE(time_zone_t::from_string(input));
+      CHECK(to_str(x) == output);
+      CHECK(SILVA_REQUIRE(time_zone_t::from_string(output)) == x);
+    }
+    for (const auto& [input, output]: {
+             std::pair{"UTC", "Etc/UTC"},
+             std::pair{"+01:00", "Etc/GMT-1"},
+             std::pair{"-12:00", "Etc/GMT+12"},
+             std::pair{"+15:00", "+15:00"},
+             std::pair{"+05:30", "+05:30"},
+             std::pair{"NYC", "America/New_York"},
+             std::pair{"Asia/Tokyo", "Asia/Tokyo"},
+         }) {
+      INFO(input);
+      const auto x = SILVA_REQUIRE(time_zone_t::from_string(input));
+      string_t iana;
+      x.to_string(iana, true);
+      CHECK(iana == output);
+      CHECK(SILVA_REQUIRE(time_zone_t::from_string(iana)) == x);
+    }
+    for (const string_view_t str: {"", "nyc", "Nowhere/Land", "+1:00", "+05:60", "+24:00"}) {
+      INFO(str);
+      CHECK(!time_zone_t::from_string(str).has_value());
+    }
+  }
+
+  TEST_CASE("time-zone-compare")
+  {
+    const auto zone = [](const string_view_t str) {
+      return SILVA_REQUIRE(time_zone_t::from_string(str));
+    };
+    const time_zone_t not_set{.zone = nullptr};
+    CHECK(time_zone_t{} == time_zone_utc);
+    CHECK(not_set == not_set);
+
+    const time_zone_t ordered[] = {
+        zone("-05:00"),
+        time_zone_utc,
+        zone("+05:30"),
+        not_set,
+        time_zone_nyc,
+        time_zone_bjs,
+        time_zone_ber,
+        time_zone_lon,
+    };
+    for (index_t i = 0; i < std::ssize(ordered); ++i) {
+      for (index_t j = 0; j < std::ssize(ordered); ++j) {
+        INFO(i << " " << j);
+        CHECK((ordered[i] <=> ordered[j]) == (i <=> j));
+        CHECK((ordered[i] == ordered[j]) == (i == j));
+      }
+    }
+  }
+
+  TEST_CASE("zoned-time-point")
+  {
+    using enum zoned_time_point_t::conversion_mode_t;
+    const auto utc = [](const string_view_t str) {
+      return SILVA_REQUIRE(time_point_t::from_string(str));
+    };
+    const auto zoned = [](const string_view_t str) {
+      return SILVA_REQUIRE(zoned_time_point_t::from_string(str));
+    };
+
+    const auto tp  = utc("2025-07-03/13:30:00/123.456.789");
+    const auto nyc = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, time_zone_nyc));
+    CHECK(to_str(nyc) == "2025-07-03/09:30:00/123.456.789/NYC");
+    CHECK(fmt::format("{}", nyc) == to_str(nyc));
+    CHECK(pretty_string(nyc) == to_str(nyc));
+    CHECK(SILVA_REQUIRE(nyc.to_utc()) == tp);
+    const auto [dt, td] = time_point_naive_decompose(nyc.repr);
+    CHECK(fmt::format("{} {}", dt, td) == "2025-07-03 09:30:00/123.456.789");
+    CHECK(SILVA_REQUIRE(time_point_naive_compose(dt, td)) == nyc.repr);
+    const auto in_utc = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, time_zone_utc));
+    CHECK(to_str(in_utc) == "2025-07-03/13:30:00/123.456.789/UTC");
+    const auto half_hour = SILVA_REQUIRE(time_zone_t::from_string("-09:30"));
+    CHECK(to_str(SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, half_hour))) ==
+          "2025-07-03/04:00:00/123.456.789/-09:30");
+    const time_zone_t sub_second{.zone = time_delta_t::from_nanos(1)};
+    const auto in_sub_second = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, sub_second));
+    CHECK(in_sub_second.repr == tp.nanos_since_epoch + 1);
+    CHECK(SILVA_REQUIRE(in_sub_second.to_utc()) == tp);
+
+    for (const string_view_t str: {
+             "2025-07-03/09:30:00/123.456.789/NYC",
+             "2025-07-03/09:30:00/123.456.789/America/New_York",
+             "2025-07-03/15:30:00/123.456.789/BER",
+             "2025-07-03/21:30:00/123.456.789/BJS",
+             "2025-07-03/14:30:00/123.456.789/LON",
+             "2025-07-03/13:30:00/123.456.789/Z",
+             "2025-07-03/14:30:00/123.456.789/+01:00",
+             "2025-07-03/19:00:00/123.456.789/+05:30",
+             "2025-07-03/04:00:00/123.456.789/-09:30",
+             "2025-07-03/19:00:00/123.456.789/Asia/Kolkata",
+         }) {
+      INFO(str);
+      const auto x = zoned(str);
+      CHECK(SILVA_REQUIRE(x.to_utc()) == tp);
+      const auto y = zoned(to_str(x));
+      CHECK(y.repr == x.repr);
+      CHECK(y.zone == x.zone);
+    }
+
+    CHECK(to_str(zoned("2025-01-01/12:00/Asia/Tokyo")) ==
+          "2025-01-01/12:00:00/000.000.000/Asia/Tokyo");
+
+    const auto ambiguous = zoned("2025-11-02/01:30/NYC");
+    CHECK(SILVA_REQUIRE(ambiguous.to_utc(EARLIEST)) == utc("2025-11-02/05:30"));
+    CHECK(SILVA_REQUIRE(ambiguous.to_utc(LATEST)) == utc("2025-11-02/06:30"));
+    CHECK(!ambiguous.to_utc(ERROR).has_value());
+    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-04:00").to_utc(ERROR)) == utc("2025-11-02/05:30"));
+    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-05:00").to_utc(ERROR)) == utc("2025-11-02/06:30"));
+
+    const auto nonexistent = zoned("2025-03-09/02:30/NYC");
+    CHECK(SILVA_REQUIRE(nonexistent.to_utc(EARLIEST)) == utc("2025-03-09/07:00"));
+    CHECK(SILVA_REQUIRE(nonexistent.to_utc(LATEST)) == utc("2025-03-09/07:00"));
+    CHECK(!nonexistent.to_utc(ERROR).has_value());
+
+    for (const string_view_t str: {
+             "",
+             "/",
+             "2025-07-03",
+             "2025-07-03/",
+             "2025-07-03/LON",
+             "2025-07-03/09:30",
+             "2025-07-03/09:30/",
+             "2025-07-03/09:30:01/250",
+             "09:30/NYC",
+             "2025-07-03T09:30/NYC",
+             "2025-07-03/09:30:01.250/NYC",
+             "2025-07-03/09:30/Nowhere/Land",
+             "2025-07-03/09:30/+24:00",
+             "2025-02-30/09:30/LON",
+             "2025-07-03/24:00/LON",
+         }) {
+      INFO(str);
+      CHECK(!zoned_time_point_t::from_string(str).has_value());
+    }
+
+    using limits_t    = std::numeric_limits<time_repr_t>;
+    const auto tp_min = time_point_t::from_nanos_since_epoch(limits_t::min());
+    const auto tp_max = time_point_t::from_nanos_since_epoch(limits_t::max());
+    CHECK(!zoned_time_point_t::from_utc(tp_min, time_zone_nyc).has_value());
+    CHECK(!zoned_time_point_t::from_utc(tp_max, time_zone_bjs).has_value());
+    CHECK(!SILVA_REQUIRE(zoned_time_point_t::from_repr_and_zone(limits_t::max(), time_zone_nyc))
+               .to_utc()
+               .has_value());
+    CHECK(!zoned_time_point_t::from_repr_and_zone(0, time_zone_t{.zone = nullptr}).has_value());
+  }
+
+  TEST_CASE("zoned-date")
+  {
+    for (const auto& [input, output]: {
+             std::pair{"2025-07-03/LON", "2025-07-03/LON"},
+             std::pair{"2025-07-03/Europe/London", "2025-07-03/LON"},
+             std::pair{"2025-07-03/Asia/Tokyo", "2025-07-03/Asia/Tokyo"},
+             std::pair{"2025-07-03/UTC", "2025-07-03/UTC"},
+             std::pair{"2025-07-03/-05:00", "2025-07-03/-05:00"},
+             std::pair{"2025-07-03/+05:30", "2025-07-03/+05:30"},
+         }) {
+      INFO(input);
+      const auto x = SILVA_REQUIRE(zoned_date_t::from_string(input));
+      CHECK(fmt::format("{}", x.date) == "2025-07-03");
+      CHECK(to_str(x) == output);
+      CHECK(fmt::format("{}", x) == output);
+      CHECK(pretty_string(x) == output);
+      CHECK(to_str(SILVA_REQUIRE(zoned_date_t::from_string(output))) == output);
+    }
+    for (const string_view_t str: {
+             "",
+             "LON",
+             "/LON",
+             "2025-07-03",
+             "2025-07-03/",
+             "2025-07-03/Nowhere",
+             "2025-02-30/LON",
+             "2025-07-03/09:30/LON",
+         }) {
+      INFO(str);
+      CHECK(!zoned_date_t::from_string(str).has_value());
+    }
+  }
+
+  TEST_CASE("zoned-time-of-day")
+  {
+    for (const auto& [input, output]: {
+             std::pair{"23:55:08/123.456.789/LON", "23:55:08/123.456.789/LON"},
+             std::pair{"23:55/LON", "23:55:00/000.000.000/LON"},
+             std::pair{"23:55/Europe/London", "23:55:00/000.000.000/LON"},
+             std::pair{"23:55:08/250/+01:00", "23:55:08/250.000.000/+01:00"},
+             std::pair{"23:55:08/250/+05:30", "23:55:08/250.000.000/+05:30"},
+         }) {
+      INFO(input);
+      const auto x = SILVA_REQUIRE(zoned_time_of_day_t::from_string(input));
+      CHECK(to_str(x) == output);
+      CHECK(fmt::format("{}", x) == output);
+      CHECK(pretty_string(x) == output);
+      CHECK(to_str(SILVA_REQUIRE(zoned_time_of_day_t::from_string(output))) == output);
+    }
+    for (const string_view_t str: {
+             "",
+             "LON",
+             "/LON",
+             "23:55",
+             "23:55/",
+             "23:55:08/250",
+             "23:55:08.250/LON",
+             "24:00/LON",
+             "2025-07-03/LON",
+             "2025-07-03/23:55/LON",
+         }) {
+      INFO(str);
+      CHECK(!zoned_time_of_day_t::from_string(str).has_value());
+    }
+  }
+
+  TEST_CASE("time-parse-result")
+  {
+    const date_civil_t dt{.year = 2025, .month = 7, .day = 3};
+    const date_civil_t bad_dt{.year = 2025, .month = 2, .day = 30};
+    const time_of_day_civil_t td{.hour = 9, .minute = 30};
+    const time_of_day_civil_t bad_td{.hour = 24};
+    const auto none = std::nullopt;
+    using result_t  = time_parse_result_t;
+
+    CHECK(SILVA_REQUIRE(result_t(dt, none, none).as_date()).to_civil() == dt);
+    CHECK(!result_t(bad_dt, none, none).as_date().has_value());
+    CHECK(!result_t(dt, td, none).as_date().has_value());
+
+    CHECK(SILVA_REQUIRE(result_t(none, td, none).as_time_of_day()).to_civil() == td);
+    CHECK(!result_t(none, bad_td, none).as_time_of_day().has_value());
+    CHECK(!result_t(none, td, time_zone_nyc).as_time_of_day().has_value());
+
+    CHECK(SILVA_REQUIRE(result_t(none, none, time_zone_ber).as_time_zone()) == time_zone_ber);
+    CHECK(!result_t(dt, none, time_zone_ber).as_time_zone().has_value());
+
+    const auto zoned_date = SILVA_REQUIRE(result_t(dt, none, time_zone_lon).as_zoned_date());
+    CHECK(zoned_date.date.to_civil() == dt);
+    CHECK(zoned_date.zone == time_zone_lon);
+    CHECK(!result_t(bad_dt, none, time_zone_lon).as_zoned_date().has_value());
+
+    const auto zoned_td = SILVA_REQUIRE(result_t(none, td, time_zone_nyc).as_zoned_time_of_day());
+    CHECK(zoned_td.time_of_day.to_civil() == td);
+    CHECK(zoned_td.zone == time_zone_nyc);
+    CHECK(!result_t(none, bad_td, time_zone_nyc).as_zoned_time_of_day().has_value());
+
+    const result_t full{dt, td, time_zone_nyc};
+    CHECK(to_str(SILVA_REQUIRE(full.as_zoned_time_point())) ==
+          "2025-07-03/09:30:00/000.000.000/NYC");
+    CHECK(SILVA_REQUIRE(full.as_time_point()) ==
+          SILVA_REQUIRE(time_point_t::from_string("2025-07-03/13:30")));
+    CHECK(!result_t(dt, td, none).as_time_point().has_value());
+    CHECK(!result_t(bad_dt, td, time_zone_nyc).as_zoned_time_point().has_value());
+    CHECK(!result_t(dt, bad_td, time_zone_nyc).as_zoned_time_point().has_value());
+  }
+}

@@ -1,0 +1,161 @@
+#pragma once
+
+#include "time_date.hpp"
+
+#include <fmt/format.h>
+
+namespace silva {
+
+  using time_repr_t = int64_t;
+
+  // A time-of-day split into its parts, as shown by a clock.
+  struct time_of_day_civil_t {
+    int8_t hour   = 0;
+    int8_t minute = 0;
+    int8_t second = 0;
+    int32_t nanos = 0; // since the start of the second
+
+    // silva: "23:55:08/123.456.789"
+    // iso:   "23:55:08.123456789"
+    // both:  "23:55"
+    void to_string(string_t&, bool allow_shorten) const;
+    void to_string_iso(string_t&, bool allow_shorten) const;
+    static expected_t<time_of_day_civil_t> from_string(string_view_t);
+
+    friend auto operator<=>(const time_of_day_civil_t&, const time_of_day_civil_t&) = default;
+  };
+
+  struct time_of_day_t {
+    // nanos: nanoseconds since midnight, in [0, 1day).
+    // Time-zone agnostic, i.e., this can represent a time-of-day in a UTC day or in a day in
+    // any other timezone.
+    time_repr_t nanos_since_midnight = 0;
+
+    time_of_day_t() = default;
+
+    static time_of_day_t from_nanos_since_midnight(time_repr_t);
+
+    static expected_t<time_of_day_t> from_civil(time_of_day_civil_t);
+    time_of_day_civil_t to_civil() const;
+
+    // via {to,from}_civil()
+    void to_string(string_t&, bool allow_shorten) const;
+    void to_string_iso(string_t&, bool allow_shorten) const;
+    static expected_t<time_of_day_t> from_string(string_view_t);
+
+    friend auto operator<=>(const time_of_day_t&, const time_of_day_t&) = default;
+  };
+
+  struct time_delta_t {
+    time_repr_t nanos = 0;
+
+    time_delta_t() = default;
+
+    static time_delta_t from_nanos(time_repr_t);
+
+    // "1.1agy_2agm_3d_4h_5m_6s_7ms_8us_9ns"
+    // "-1.1agyears_2agmonths_3days_4hours_5minutes_6seconds_7millis_8micros_9nanos"
+    // Here, the "ag" in "agyear" and "agmonth" stands for "average Gregorian".
+    //  * agyear = 365.2425days
+    //  * agmonth = 30.436875days
+    void to_string(string_t&, bool short_form = true) const;
+    static expected_t<time_delta_t> from_string(string_view_t);
+
+    friend auto operator<=>(const time_delta_t&, const time_delta_t&) = default;
+  };
+
+  expected_t<time_repr_t> time_point_naive_compose(date_t, time_of_day_t);
+  tuple_t<date_t, time_of_day_t> time_point_naive_decompose(time_repr_t);
+
+  // silva: "2025-05-04/13:03:44/123.456.789"
+  // iso:   "2025-05-04T13:03:44.123456789"
+  void time_point_naive_to_string(string_t&, time_repr_t);
+  void time_point_naive_to_string_iso(string_t&, time_repr_t, char sep = 'T');
+  expected_t<time_repr_t> time_point_naive_from_string(string_view_t);
+
+  // UTC timestamp.
+  struct time_point_t {
+    // nanos: nanoseconds since 1970-01-01 00:00:00 UTC, without leap seconds.
+    // Also known as Unix Time, system-time, or std::chrono::system_clock::time_point.
+    time_repr_t nanos_since_epoch;
+
+    time_point_t() = delete;
+
+    static time_point_t syscall_now();
+    static time_point_t from_nanos_since_epoch(time_repr_t);
+
+    friend auto operator<=>(const time_point_t&, const time_point_t&) = default;
+
+    // silva: "2025-05-04/13:03:44/123.456.789"
+    //        "2025-05-04/12:03:44/123.456.789/-01:00"
+    // iso:   "2025-05-04T13:03:44.123456789Z"
+    //        "2025-05-04 12:03:44.123456789-01:00"
+    void to_string(string_t&, time_delta_t offset = {}) const;
+    void to_string_iso(string_t&, char sep = 'T', time_delta_t offset = {}) const;
+    static expected_t<time_point_t> from_string(string_view_t);
+
+   private:
+    explicit time_point_t(time_repr_t);
+  };
+
+  time_delta_t operator+(time_delta_t, time_delta_t);
+  time_delta_t operator-(time_delta_t, time_delta_t);
+  time_delta_t operator-(time_point_t, time_point_t);
+  time_point_t operator+(time_point_t, time_delta_t);
+  time_point_t operator-(time_point_t, time_delta_t);
+
+  void pretty_write_impl(const time_of_day_civil_t&, byte_sink_t*);
+  void pretty_write_impl(const time_of_day_t&, byte_sink_t*);
+  void pretty_write_impl(const time_point_t&, byte_sink_t*);
+  void pretty_write_impl(const time_delta_t&, byte_sink_t*);
+}
+
+// IMPLEMENTATION
+
+template<>
+struct fmt::formatter<silva::time_point_t> {
+  constexpr auto parse(format_parse_context& ctx) { return ctx.begin(); }
+  template<typename FormatContext>
+  auto format(const silva::time_point_t& x, FormatContext& ctx) const
+  {
+    silva::string_t buf;
+    x.to_string(buf);
+    return fmt::format_to(ctx.out(), "{}", buf);
+  }
+};
+
+template<>
+struct fmt::formatter<silva::time_delta_t> {
+  constexpr auto parse(format_parse_context& ctx) { return ctx.begin(); }
+  template<typename FormatContext>
+  auto format(const silva::time_delta_t& x, FormatContext& ctx) const
+  {
+    silva::string_t buf;
+    x.to_string(buf);
+    return fmt::format_to(ctx.out(), "{}", buf);
+  }
+};
+
+template<>
+struct fmt::formatter<silva::time_of_day_civil_t> {
+  constexpr auto parse(format_parse_context& ctx) { return ctx.begin(); }
+  template<typename FormatContext>
+  auto format(const silva::time_of_day_civil_t& x, FormatContext& ctx) const
+  {
+    silva::string_t buf;
+    x.to_string(buf, false);
+    return fmt::format_to(ctx.out(), "{}", buf);
+  }
+};
+
+template<>
+struct fmt::formatter<silva::time_of_day_t> {
+  constexpr auto parse(format_parse_context& ctx) { return ctx.begin(); }
+  template<typename FormatContext>
+  auto format(const silva::time_of_day_t& x, FormatContext& ctx) const
+  {
+    silva::string_t buf;
+    x.to_string(buf, false);
+    return fmt::format_to(ctx.out(), "{}", buf);
+  }
+};
