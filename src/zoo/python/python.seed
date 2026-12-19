@@ -182,5 +182,5 @@ language Python:
       formatChunk = ( ![ '{' '}' ] ANY ) +
 
   number:
-    @ = .Seed.number imaginaryPart ?
+    @ = .Seed.number.unsigned imaginaryPart ?
     imaginaryPart = [ 'j' 'J' ]

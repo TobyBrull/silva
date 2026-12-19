@@ -73,16 +73,16 @@ namespace silva::seed {
     const token_id_t ti_r_seed     = sfp->token_id("Seed");
     const token_id_t ti_r_fern     = sfp->token_id("Fern");
 
-    const name_id_t ni_id        = sfp->name_id_of(name_id_seed, "identifier");
-    const name_id_t ni_id_camel  = sfp->name_id_of(name_id_seed, "identifier_camel_case");
-    const name_id_t ni_id_pascal = sfp->name_id_of(name_id_seed, "identifier_pascal_case");
-    const name_id_t ni_id_macro  = sfp->name_id_of(name_id_seed, "identifier_macro_case");
-    const name_id_t ni_string    = sfp->name_id_of(name_id_seed, "string");
-    const name_id_t ni_none      = sfp->name_id_of(name_id_seed, "none");
-    const name_id_t ni_number    = sfp->name_id_of(name_id_seed, "number");
-    const name_id_t ni_newline   = sfp->name_id_of(name_id_seed, "newline");
-    const name_id_t ni_indent    = sfp->name_id_of(name_id_seed, "indent");
-    const name_id_t ni_dedent    = sfp->name_id_of(name_id_seed, "dedent");
+    const name_id_t ni_id              = sfp->name_id_of(name_id_seed, "identifier");
+    const name_id_t ni_id_camel        = sfp->name_id_of(name_id_seed, "identifier_camel_case");
+    const name_id_t ni_id_pascal       = sfp->name_id_of(name_id_seed, "identifier_pascal_case");
+    const name_id_t ni_id_macro        = sfp->name_id_of(name_id_seed, "identifier_macro_case");
+    const name_id_t ni_string          = sfp->name_id_of(name_id_seed, "string");
+    const name_id_t ni_none            = sfp->name_id_of(name_id_seed, "none");
+    const name_id_t ni_number_unsigned = sfp->name_id_of(name_id_seed, "number", "unsigned");
+    const name_id_t ni_newline         = sfp->name_id_of(name_id_seed, "newline");
+    const name_id_t ni_indent          = sfp->name_id_of(name_id_seed, "indent");
+    const name_id_t ni_dedent          = sfp->name_id_of(name_id_seed, "dedent");
 
     const name_id_t ni_seed = sfp->name_id_of(name_id_seed, "Seed");
 

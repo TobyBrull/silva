@@ -43,7 +43,7 @@ language Lox:
       LogicAnd    = ltr infix "and"
       LogicOr     = ltr infix "or"
       Assign      = ltr infix '='
-    Atom = literal | number | string \
+    Atom = literal | number.unsigned | string \
          | "super" '.' identifier | identifier \
          | '(' Expr ')'
     literal = $token "true" | "false" | "nil" | "this"

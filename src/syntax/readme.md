@@ -194,7 +194,7 @@ literal, the parser commits if all leading literals are matched; this is as-if t
 is put after a consecutive streak of leading literals.
 
 For example, if the Seed rule
-   ⎢ ConstFunc = "static" "func" ~ identifier | "static" identifier number
+   ⎢ ConstFunc = "static" "func" ~ identifier | "static" identifier number.unsigned
 is used to parse the language
    ⎢ static func 42
 this will result in a parse error even though the second alternative would be a match. This is
@@ -208,7 +208,7 @@ this works just fine, as the parser never got to the commit point.
 
 To disable the prefix directive for a concatenated expression, use the epsilon production. So,
 the rule
-   ⎢ ConstFunc = ε "static" "func" identifier | "static" identifier number
+   ⎢ ConstFunc = ε "static" "func" identifier | "static" identifier number.unsigned
 parses « static func 42 » just fine.
 
 ### Axe
@@ -223,7 +223,7 @@ right-to-left, nested, ...), and what an atom looks like. From this description 
 is then generated. For example,
 
 «
-Expr = axe number
+Expr = axe number.unsigned
   Prefix   = rtl   prefix '-'
   Product  = ltr   infix '*' '/'
   Addition = ltr   infix '+' '-'
@@ -241,11 +241,11 @@ Some Seed global definitions are defined in the following file.
 
 [seed.globals.hpp](seed.globals.hpp)
 
-This file contains some standard definitions like `indent`, `dedent`, `newline`, `none`, and
-`number`. It also contains the two skip-rules `offSide` and `freeForm`. Unfortunately, the `offSide`
-skip rule is intertwined with the comment style, so using the `offSide` skip rule with a different
-comment style would currently require a lot of duplication; this is meant to be addressed via
-parameterizable functions (higher-order functions) at some point.
+This file contains some standard definitions like `indent`, `dedent`, `newline`, `none`,
+`number.unsigned`, and `number.signed`. It also contains the two skip-rules `offSide` and
+`freeForm`. Unfortunately, the `offSide` skip rule is intertwined with the comment style, so using
+the `offSide` skip rule with a different comment style would currently require a lot of duplication;
+this is meant to be addressed via parameterizable functions (higher-order functions) at some point.
 
 The fragmentization treats some Unicode code-points special: '⎢', '«', '»', '¶' and a '\\' at the
 end of a line. Because comments and single-line strings are handled directly inside Seed and not as

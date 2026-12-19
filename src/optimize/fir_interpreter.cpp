@@ -117,7 +117,7 @@ namespace silva::fir::impl {
               SILVA_EXPECT((std::is_same_v<T, bool>), MINOR, "{} boolean requires bool_t", pts);
               return vreg_encode_value<bool>(sv == "true");
             }
-            SILVA_EXPECT(ni == lexicon.ni_number, MINOR, "{} unexpected value", pts);
+            SILVA_EXPECT(ni == lexicon.ni_number_signed, MINOR, "{} unexpected value", pts);
             if constexpr (std::same_as<T, bool>) {
               SILVA_EXPECT(false, MINOR, "{} number requires non-bool type", pts);
             }

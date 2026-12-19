@@ -49,6 +49,6 @@ language Fir:
     Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
     Return = "return"
 
-  value = number | boolean
+  value = number.signed | boolean
 )'";
 }

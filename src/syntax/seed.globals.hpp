@@ -37,42 +37,30 @@ freeForm = $no_node [ comment \
 
 Epsilon = ε
 
-scalarLiteral = none | boolean | time | date | time.ofDay | number | string
+scalarLiteral = none | boolean | time | date | time.ofDay | number.signed | string
 
 none = $token "none"
 
 boolean = $token [ "true" "false" ]
 
 number:
-  unsigned:
-    integer:
-      grouping = $no_node '_'
-      binary = $no_node '0b' ( DIGIT | grouping ) *
-      octal = $no_node '0o' ( DIGIT | grouping ) *
-      hexadecimal = $no_node '0x' ( DIGIT | ID_LOWER | ID_UPPER | grouping ) *
-      decimal = $no_node DIGIT ( DIGIT | grouping ) *
-
-    float:
-      special = $no_node [ "inf" "nan" ]
-      @ = $no_node special | integerPart ( exponent | fraction exponent ? )
-      integerPart = $no_node integer.decimal
-      fraction = $no_node '.' integer.decimal
-      exponent = $no_node 'e' plusMinus ? integer.decimal
-
-  plusMinus = $no_node [ '+' '-' ]
-
   integer:
-    binary = $no_node plusMinus ? unsigned.integer.binary
-    octal = $no_node plusMinus ? unsigned.integer.octal
-    hexadecimal = $no_node plusMinus ? unsigned.integer.hexadecimal
-    decimal = $no_node plusMinus ? unsigned.integer.decimal
     @ = $no_node [ binary octal hexadecimal decimal ]
+    grouping = $no_node '_'
+    binary = $no_node '0b' ( DIGIT | grouping ) *
+    octal = $no_node '0o' ( DIGIT | grouping ) *
+    hexadecimal = $no_node '0x' ( DIGIT | ID_LOWER | ID_UPPER | grouping ) *
+    decimal = $no_node DIGIT ( DIGIT | grouping ) *
 
   float:
-    special = $no_node plusMinus ? unsigned.float.special
-    @ = $no_node plusMinus ? unsigned.float
+    special = $no_node [ "inf" "nan" ]
+    @ = $no_node special | integerPart ( exponent | fraction exponent ? )
+    integerPart = $no_node integer.decimal
+    fraction = $no_node '.' integer.decimal
+    exponent = $no_node 'e' [ '+' '-' ] ? integer.decimal
 
-  @ = [ float float.special integer ]
+  unsigned = [ float float.special integer ]
+  signed = [ '+' '-' ] ? [ float float.special integer ]
 
 string:
   @ = multiline | single | double

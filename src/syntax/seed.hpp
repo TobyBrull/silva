@@ -34,7 +34,7 @@ language Seed:
       Choice        = ltr   infix_flat '|'
     Atom = $no_node Terminal | Nonterminal | '(' Expr ')' | Alternation
     Alternation = '[' ( Terminal | Nonterminal ) + ']'
-    Quantifier = $literal_nodes number ? ',' number ? | number
+    Quantifier = $literal_nodes number.unsigned ? ',' number.unsigned ? | number.unsigned
     NoNode = Expr
   Terminal = "literals_of" Nonterminal | [ keyword string fragName ]
   keyword = $token [ "ε" "language" '~' ]

@@ -186,7 +186,7 @@ namespace silva::fern {
           else if (rn == lexicon.ni_string) {
             retval.item.value = SILVA_EXPECT_FWD(string_unescaped_quoted(sv), MAJOR);
           }
-          else if (rn == lexicon.ni_number) {
+          else if (rn == lexicon.ni_number_signed) {
             retval.item.value = SILVA_EXPECT_FWD(string_to_number<double>(sv), MAJOR);
           }
           else {

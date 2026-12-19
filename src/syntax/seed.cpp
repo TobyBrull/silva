@@ -156,13 +156,8 @@ namespace silva::seed::impl {
     expected_t<parse_tree_node_t> number()
     {
       auto ss = stake();
-      ss.create_node(lexicon.ni_number);
-      if (num_fragments_left() >= 1 &&
-          (fragment_unique_codepoint_or_zero_by() == U'+' ||
-           fragment_unique_codepoint_or_zero_by() == U'-')) {
-        fragment_index += 1;
-      }
-      SILVA_EXPECT_PARSE(lexicon.ni_number,
+      ss.create_node(lexicon.ni_number_unsigned);
+      SILVA_EXPECT_PARSE(lexicon.ni_number_unsigned,
                          num_fragments_left() >= 1 && fragment_category_by() == DIGIT,
                          "expected fragment with category DIGIT; got {}",
                          fragment_category_by());
