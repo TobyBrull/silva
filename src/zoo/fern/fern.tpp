@@ -43,22 +43,22 @@ namespace silva::fern::test {
       [0] string                                  'Hello'¦
   [3] Fern.LabeledItem                            42<NEWLINE>¦
     [0] scalarLiteral                             42¦
-      [0] number.signed                           42¦
+      [0] number                                  42¦
   [4] Fern.LabeledItem                            []<NEWLINE>¦
     [0] Fern                                      []<NEWLINE>¦
   [5] Fern.LabeledItem                            [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
     [0] Fern                                      [<NEWLINE><INDENT>1<NEWLINE> ... <NEWLINE><DEDENT>]<NEWLINE><DEDENT>¦
       [0] Fern.LabeledItem                        1<NEWLINE>¦
         [0] scalarLiteral                         1¦
-          [0] number.signed                       1¦
+          [0] number                              1¦
       [1] Fern.LabeledItem                        'two' : 2<NEWLINE>¦
         [0] Fern.label                            'two'¦
           [0] string                              'two'¦
         [1] scalarLiteral                         2¦
-          [0] number.signed                       2¦
+          [0] number                              2¦
       [2] Fern.LabeledItem                        3<NEWLINE><DEDENT>¦
         [0] scalarLiteral                         3¦
-          [0] number.signed                       3¦
+          [0] number                              3¦
 )";
 
     const string_t result_str = SILVA_REQUIRE(pt->span().to_string());
@@ -94,7 +94,7 @@ digraph parse_tree {
   "/3/" -> "/3/0/"
   "/3/0/" [label="[0]scalarLiteral\n42"]
   "/3/0/" -> "/3/0/0/"
-  "/3/0/0/" [label="[0]number.signed\n42"]
+  "/3/0/0/" [label="[0]number\n42"]
   "/" -> "/4/"
   "/4/" [label="[4]Fern.LabeledItem\n[]<NEWLINE>"]
   "/4/" -> "/4/0/"
@@ -108,7 +108,7 @@ digraph parse_tree {
   "/5/0/0/" -> "/5/0/0/0/"
   "/5/0/0/0/" [label="[0]scalarLiteral\n1"]
   "/5/0/0/0/" -> "/5/0/0/0/0/"
-  "/5/0/0/0/0/" [label="[0]number.signed\n1"]
+  "/5/0/0/0/0/" [label="[0]number\n1"]
   "/5/0/" -> "/5/0/1/"
   "/5/0/1/" [label="[1]Fern.LabeledItem\n'two' : 2<NEWLINE>"]
   "/5/0/1/" -> "/5/0/1/0/"
@@ -118,16 +118,29 @@ digraph parse_tree {
   "/5/0/1/" -> "/5/0/1/1/"
   "/5/0/1/1/" [label="[1]scalarLiteral\n2"]
   "/5/0/1/1/" -> "/5/0/1/1/0/"
-  "/5/0/1/1/0/" [label="[0]number.signed\n2"]
+  "/5/0/1/1/0/" [label="[0]number\n2"]
   "/5/0/" -> "/5/0/2/"
   "/5/0/2/" [label="[2]Fern.LabeledItem\n3<NEWLINE><DEDENT>"]
   "/5/0/2/" -> "/5/0/2/0/"
   "/5/0/2/0/" [label="[0]scalarLiteral\n3"]
   "/5/0/2/0/" -> "/5/0/2/0/0/"
-  "/5/0/2/0/0/" [label="[0]number.signed\n3"]
+  "/5/0/2/0/0/" [label="[0]number\n3"]
 })";
 
     const string_t result_graphviz = SILVA_REQUIRE(pt->span().to_graphviz());
     CHECK(result_graphviz == expected_parse_tree_str_graphviz.substr(1));
+  }
+
+  TEST_CASE("fern-signed-number", "[fern]")
+  {
+    syntax_farm_t sf;
+    const auto se     = standard_seed_interpreter(sf.ptr());
+    const auto fp     = SILVA_REQUIRE(fragmentize(sf.ptr(), "", "[ -42 'x' : +1.5 -2.5e-1 ]\n"));
+    const auto pt     = SILVA_REQUIRE(se->apply(fp, sf.name_id_of(name_id_seed, "Fern")));
+    const fern_t fern = SILVA_REQUIRE(create(pt.get()));
+    REQUIRE(fern.items.size() == 3);
+    CHECK(std::get<double>(fern.items[0].value) == -42.0);
+    CHECK(std::get<double>(fern.items[1].value) == 1.5);
+    CHECK(std::get<double>(fern.items[2].value) == -0.25);
   }
 }

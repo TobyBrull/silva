@@ -115,142 +115,144 @@ ERROR (MAJOR):
 │ │     [example.broken.fern:10:5] while matching token[ [ ]
 │ │     [example.broken.fern:10:5] .Seed.Fern: expected sequence[ '[' L ... * ']' ]
 │ │   ┌─[example.broken.fern:10:5] .Seed.Fern
-│ │   │   [example.broken.fern:10:5] expected token[ none ]
-│ │   │   [example.broken.fern:10:5] while matching token[ none ]
-│ │   │ ┌─[example.broken.fern:10:5] .Seed.none
-│ │   │ │   [example.broken.fern:10:5] expected token[ true ]
-│ │   │ │ ┌─[example.broken.fern:10:5] while matching token[ true ]
-│ │   │ │ │ [example.broken.fern:10:5] expected token[ false ]
-│ │   │ │ ├─[example.broken.fern:10:5] while matching token[ false ]
-│ │   │ │ [example.broken.fern:10:5] .Seed.boolean: expected alternation[ [ \"tr ... se\" ] ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.boolean
-│ │   │ │       expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │       min-repeat (=4) not reached, only found 0
-│ │   │ │       [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ │       [example.broken.fern:10:5] .Seed.date
-│ │   │ │       [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
-│ │   │ │     ┌─[example.broken.fern:10:5] .Seed.time.local.silva
-│ │   │ │     │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │     │ min-repeat (=4) not reached, only found 0
-│ │   │ │     │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ │     │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │     │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │     ├─[example.broken.fern:10:5] .Seed.time.local.rfc
-│ │   │ │     [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
-│ │   │ │     [example.broken.fern:10:5] .Seed.time.local
-│ │   │ │     [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ local ... .zone ]
-│ │   │ │   ┌─[example.broken.fern:10:5] .Seed.time.point.silva
-│ │   │ │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │   │ min-repeat (=4) not reached, only found 0
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.local.rfc
-│ │   │ │   │ [example.broken.fern:10:5] .Seed.time.point.rfc: expected sequence[ local ... .zone ]
-│ │   │ │   ├─[example.broken.fern:10:5] .Seed.time.point.rfc
-│ │   │ │   [example.broken.fern:10:5] .Seed.time.point: expected alternation[ silva ... | rfc ]
-│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.time.point
-│ │   │ │ │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ │   min-repeat (=4) not reached, only found 0
-│ │   │ │ │   [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ │ │   [example.broken.fern:10:5] .Seed.date
-│ │   │ │ │   [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
-│ │   │ │ │ ┌─[example.broken.fern:10:5] .Seed.time.local.silva
-│ │   │ │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ │ │ min-repeat (=4) not reached, only found 0
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.date
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
-│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.time.local.rfc
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.local
-│ │   │ │ [example.broken.fern:10:5] .Seed.time: expected alternation[ point ... local ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.time
-│ │   │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ min-repeat (=4) not reached, only found 0
-│ │   │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.date
-│ │   │ │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │   min-repeat (=2) not reached, only found 0
-│ │   │ │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ DIGIT ... T{2}  ]
-│ │   │ │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ ( DIG ... '.' ] ]
-│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.time.ofDay.silva
-│ │   │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ │ min-repeat (=2) not reached, only found 0
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ DIGIT ... T{2}  ]
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ ( DIG ... DIGIT ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.time.ofDay.rfc
-│ │   │ │ [example.broken.fern:10:5] .Seed.time.ofDay: expected alternation[ silva ... | rfc ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.time.ofDay
-│ │   │ │     [example.broken.fern:10:5] expected token[ + ]
-│ │   │ │   ┌─[example.broken.fern:10:5] while matching token[ + ]
-│ │   │ │   │ [example.broken.fern:10:5] expected token[ - ]
-│ │   │ │   ├─[example.broken.fern:10:5] while matching token[ - ]
-│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.number.signed: expected alternation[ [ '+' ... -' ]  ]
-│ │   │ │ │       [example.broken.fern:10:5] expected token[ inf ]
-│ │   │ │ │     ┌─[example.broken.fern:10:5] while matching token[ inf ]
-│ │   │ │ │     │ [example.broken.fern:10:5] expected token[ nan ]
-│ │   │ │ │     ├─[example.broken.fern:10:5] while matching token[ nan ]
-│ │   │ │ │     [example.broken.fern:10:5] .Seed.number.float.special: expected alternation[ [ \"in ... an\" ] ]
-│ │   │ │ │   ┌─[example.broken.fern:10:5] .Seed.number.float.special
-│ │   │ │ │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ │   │ [example.broken.fern:10:5] .Seed.number.integer.decimal: expected sequence[ DIGIT ... g ) * ]
-│ │   │ │ │   │ [example.broken.fern:10:5] .Seed.number.integer.decimal
-│ │   │ │ │   │ [example.broken.fern:10:5] .Seed.number.float.integerPart
-│ │   │ │ │   ├─[example.broken.fern:10:5] .Seed.number.float: expected sequence[ integ ... t ? ) ]
-│ │   │ │ │   [example.broken.fern:10:5] .Seed.number.float: expected alternation[ speci ... t ? ) ]
-│ │   │ │ │ ┌─[example.broken.fern:10:5] .Seed.number.float
-│ │   │ │ │ │   [example.broken.fern:10:5] expected token[ inf ]
-│ │   │ │ │ │ ┌─[example.broken.fern:10:5] while matching token[ inf ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] expected token[ nan ]
-│ │   │ │ │ │ ├─[example.broken.fern:10:5] while matching token[ nan ]
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.number.float.special: expected alternation[ [ \"in ... an\" ] ]
-│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.number.float.special
-│ │   │ │ │ │   [example.broken.fern:10:5] expected token[ 0b ]
-│ │   │ │ │ │   [example.broken.fern:10:5] while matching token[ 0b ]
-│ │   │ │ │ │   [example.broken.fern:10:5] .Seed.number.integer.binary: expected sequence[ '0b'  ... g ) * ]
-│ │   │ │ │ │ ┌─[example.broken.fern:10:5] .Seed.number.integer.binary
-│ │   │ │ │ │ │ [example.broken.fern:10:5] expected token[ 0o ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] while matching token[ 0o ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] .Seed.number.integer.octal: expected sequence[ '0o'  ... g ) * ]
-│ │   │ │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.octal
-│ │   │ │ │ │ │ [example.broken.fern:10:5] expected token[ 0x ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] while matching token[ 0x ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] .Seed.number.integer.hexadecimal: expected sequence[ '0x'  ... g ) * ]
-│ │   │ │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.hexadecimal
-│ │   │ │ │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
-│ │   │ │ │ │ │ [example.broken.fern:10:5] .Seed.number.integer.decimal: expected sequence[ DIGIT ... g ) * ]
-│ │   │ │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.decimal
-│ │   │ │ │ │ [example.broken.fern:10:5] .Seed.number.integer: expected alternation[ [ bin ... mal ] ]
-│ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.number.any: expected alternation[ [ flo ... ger ] ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.number.any
-│ │   │ │ [example.broken.fern:10:5] .Seed.number.signed: expected sequence[ [ '+' ... ? any ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.number.signed
-│ │   │ │   expected token of category token[ MULTILINE_STRING ]; got token[ ID_LOWER ]
-│ │   │ │ ┌─[example.broken.fern:10:5] .Seed.string.multiline
-│ │   │ │ │ [example.broken.fern:10:5] expected token[ ' ]
-│ │   │ │ │ [example.broken.fern:10:5] while matching token[ ' ]
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.string.single: expected sequence[ '\\''  ...  '\\'' ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.string.single
-│ │   │ │ │ [example.broken.fern:10:5] expected token[ " ]
-│ │   │ │ │ [example.broken.fern:10:5] while matching token[ " ]
-│ │   │ │ │ [example.broken.fern:10:5] .Seed.string.double: expected sequence[ '\"' ~ ... * '\"' ]
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.string.double
-│ │   │ │ [example.broken.fern:10:5] .Seed.string: expected alternation[ multi ... ouble ]
-│ │   │ ├─[example.broken.fern:10:5] .Seed.string
-│ │   │ [example.broken.fern:10:5] .Seed.scalarLiteral: expected alternation[ none  ... tring ]
-│ │   ├─[example.broken.fern:10:5] .Seed.scalarLiteral
-│ │ ┌─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... eral  ]
+│ │   │     [example.broken.fern:10:5] expected token[ none ]
+│ │   │     [example.broken.fern:10:5] while matching token[ none ]
+│ │   │   ┌─[example.broken.fern:10:5] .Seed.none
+│ │   │   │   [example.broken.fern:10:5] expected token[ true ]
+│ │   │   │ ┌─[example.broken.fern:10:5] while matching token[ true ]
+│ │   │   │ │ [example.broken.fern:10:5] expected token[ false ]
+│ │   │   │ ├─[example.broken.fern:10:5] while matching token[ false ]
+│ │   │   │ [example.broken.fern:10:5] .Seed.boolean: expected alternation[ [ \"tr ... se\" ] ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.boolean
+│ │   │   │       expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │       min-repeat (=4) not reached, only found 0
+│ │   │   │       [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   │       [example.broken.fern:10:5] .Seed.date
+│ │   │   │       [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │   │     ┌─[example.broken.fern:10:5] .Seed.time.local.silva
+│ │   │   │     │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │     │ min-repeat (=4) not reached, only found 0
+│ │   │   │     │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   │     │ [example.broken.fern:10:5] .Seed.date
+│ │   │   │     │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │   │     ├─[example.broken.fern:10:5] .Seed.time.local.rfc
+│ │   │   │     [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
+│ │   │   │     [example.broken.fern:10:5] .Seed.time.local
+│ │   │   │     [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ local ... .zone ]
+│ │   │   │   ┌─[example.broken.fern:10:5] .Seed.time.point.silva
+│ │   │   │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │   │ min-repeat (=4) not reached, only found 0
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.date
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.local.rfc
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.point.rfc: expected sequence[ local ... .zone ]
+│ │   │   │   ├─[example.broken.fern:10:5] .Seed.time.point.rfc
+│ │   │   │   [example.broken.fern:10:5] .Seed.time.point: expected alternation[ silva ... | rfc ]
+│ │   │   │ ┌─[example.broken.fern:10:5] .Seed.time.point
+│ │   │   │ │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │ │   min-repeat (=4) not reached, only found 0
+│ │   │   │ │   [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   │ │   [example.broken.fern:10:5] .Seed.date
+│ │   │   │ │   [example.broken.fern:10:5] .Seed.time.local.silva: expected sequence[ date  ... ofDay ]
+│ │   │   │ │ ┌─[example.broken.fern:10:5] .Seed.time.local.silva
+│ │   │   │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │ │ │ min-repeat (=4) not reached, only found 0
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.date
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.time.local.rfc: expected sequence[ date  ... y.rfc ]
+│ │   │   │ │ ├─[example.broken.fern:10:5] .Seed.time.local.rfc
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.time.local: expected alternation[ silva ... | rfc ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.time.local
+│ │   │   │ [example.broken.fern:10:5] .Seed.time: expected alternation[ point ... local ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.time
+│ │   │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │ min-repeat (=4) not reached, only found 0
+│ │   │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.date
+│ │   │   │   expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │   min-repeat (=2) not reached, only found 0
+│ │   │   │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ DIGIT ... T{2}  ]
+│ │   │   │   [example.broken.fern:10:5] .Seed.time.ofDay.silva: expected sequence[ ( DIG ... '.' ] ]
+│ │   │   │ ┌─[example.broken.fern:10:5] .Seed.time.ofDay.silva
+│ │   │   │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │ │ min-repeat (=2) not reached, only found 0
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ DIGIT ... T{2}  ]
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.time.ofDay.rfc: expected sequence[ ( DIG ... DIGIT ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.time.ofDay.rfc
+│ │   │   │ [example.broken.fern:10:5] .Seed.time.ofDay: expected alternation[ silva ... | rfc ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.time.ofDay
+│ │   │   │       [example.broken.fern:10:5] expected token[ inf ]
+│ │   │   │     ┌─[example.broken.fern:10:5] while matching token[ inf ]
+│ │   │   │     │ [example.broken.fern:10:5] expected token[ nan ]
+│ │   │   │     ├─[example.broken.fern:10:5] while matching token[ nan ]
+│ │   │   │     [example.broken.fern:10:5] .Seed.number.float.special: expected alternation[ [ \"in ... an\" ] ]
+│ │   │   │   ┌─[example.broken.fern:10:5] .Seed.number.float.special
+│ │   │   │   │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.number.integer.decimal: expected sequence[ DIGIT ... g ) * ]
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.number.integer.decimal
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.number.float.integerPart
+│ │   │   │   ├─[example.broken.fern:10:5] .Seed.number.float: expected sequence[ integ ... t ? ) ]
+│ │   │   │   [example.broken.fern:10:5] .Seed.number.float: expected alternation[ speci ... t ? ) ]
+│ │   │   │ ┌─[example.broken.fern:10:5] .Seed.number.float
+│ │   │   │ │   [example.broken.fern:10:5] expected token[ inf ]
+│ │   │   │ │ ┌─[example.broken.fern:10:5] while matching token[ inf ]
+│ │   │   │ │ │ [example.broken.fern:10:5] expected token[ nan ]
+│ │   │   │ │ ├─[example.broken.fern:10:5] while matching token[ nan ]
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.number.float.special: expected alternation[ [ \"in ... an\" ] ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.number.float.special
+│ │   │   │ │   [example.broken.fern:10:5] expected token[ 0b ]
+│ │   │   │ │   [example.broken.fern:10:5] while matching token[ 0b ]
+│ │   │   │ │   [example.broken.fern:10:5] .Seed.number.integer.binary: expected sequence[ '0b'  ... g ) * ]
+│ │   │   │ │ ┌─[example.broken.fern:10:5] .Seed.number.integer.binary
+│ │   │   │ │ │ [example.broken.fern:10:5] expected token[ 0o ]
+│ │   │   │ │ │ [example.broken.fern:10:5] while matching token[ 0o ]
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.number.integer.octal: expected sequence[ '0o'  ... g ) * ]
+│ │   │   │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.octal
+│ │   │   │ │ │ [example.broken.fern:10:5] expected token[ 0x ]
+│ │   │   │ │ │ [example.broken.fern:10:5] while matching token[ 0x ]
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.number.integer.hexadecimal: expected sequence[ '0x'  ... g ) * ]
+│ │   │   │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.hexadecimal
+│ │   │   │ │ │ expected token of category token[ DIGIT ]; got token[ ID_LOWER ]
+│ │   │   │ │ │ [example.broken.fern:10:5] .Seed.number.integer.decimal: expected sequence[ DIGIT ... g ) * ]
+│ │   │   │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.decimal
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.number.integer: expected alternation[ [ bin ... mal ] ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.number.integer
+│ │   │   │ [example.broken.fern:10:5] .Seed.number: expected alternation[ [ flo ... ger ] ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.number
+│ │   │   │   expected token of category token[ MULTILINE_STRING ]; got token[ ID_LOWER ]
+│ │   │   │ ┌─[example.broken.fern:10:5] .Seed.string.multiline
+│ │   │   │ │ [example.broken.fern:10:5] expected token[ ' ]
+│ │   │   │ │ [example.broken.fern:10:5] while matching token[ ' ]
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.string.single: expected sequence[ '\\''  ...  '\\'' ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.string.single
+│ │   │   │ │ [example.broken.fern:10:5] expected token[ " ]
+│ │   │   │ │ [example.broken.fern:10:5] while matching token[ " ]
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.string.double: expected sequence[ '\"' ~ ... * '\"' ]
+│ │   │   │ ├─[example.broken.fern:10:5] .Seed.string.double
+│ │   │   │ [example.broken.fern:10:5] .Seed.string: expected alternation[ multi ... ouble ]
+│ │   │   ├─[example.broken.fern:10:5] .Seed.string
+│ │   │   [example.broken.fern:10:5] .Seed.scalarLiteral: expected alternation[ none  ... tring ]
+│ │   │ ┌─[example.broken.fern:10:5] .Seed.scalarLiteral
+│ │   │ │   [example.broken.fern:10:5] expected token[ - ]
+│ │   │ │ ┌─[example.broken.fern:10:5] while matching token[ - ]
+│ │   │ │ │ [example.broken.fern:10:5] expected token[ + ]
+│ │   │ │ ├─[example.broken.fern:10:5] while matching token[ + ]
+│ │   │ │ [example.broken.fern:10:5] .Seed.scalarLiteralSigned.signed: expected alternation[ [ '-' ... +' ]  ]
+│ │   │ │ [example.broken.fern:10:5] .Seed.scalarLiteralSigned.signed: expected sequence[ [ '-' ... umber ]
+│ │   │ ├─[example.broken.fern:10:5] .Seed.scalarLiteralSigned.signed
+│ │   │ [example.broken.fern:10:5] .Seed.scalarLiteralSigned: expected alternation[ scala ... igned ]
+│ │   ├─[example.broken.fern:10:5] .Seed.scalarLiteralSigned
+│ │ ┌─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... gned  ]
 │ │ │ [example.broken.fern:11:5] expected token[ : ]
 │ │ │ [example.broken.fern:11:5] while matching token[ : ]
 │ │ ├─[example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ label ':'  ]
-│ │ [example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ral ) ]
+│ │ [example.broken.fern:10:5] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ned ) ]
 │ ├─[example.broken.fern:10:5] .Seed.Fern.LabeledItem
 │ [example.broken.fern:9:3] .Seed.Fern: expected sequence[ '[' L ... * ']' ]
 │ [example.broken.fern:9:3] .Seed.Fern
-├─[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... eral  ]
-[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ral ) ]
+├─[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected alternation[ Fern  ... gned  ]
+[example.broken.fern:9:3] .Seed.Fern.LabeledItem: expected sequence[ ( lab ... ned ) ]
 [example.broken.fern:9:3] .Seed.Fern.LabeledItem
 [example.broken.fern:1:1] .Seed.Fern: expected sequence[ '[' L ... * ']' ]
 [example.broken.fern:1:1] .Seed.Fern
@@ -287,8 +289,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
           [0] .Seed.comment                                                          false     example.simplest.fern:2:7
           [1] .Seed.comment                                                          false     example.simplest.fern:3:3
       [1] .Seed.Fern                                                                 false     example.simplest.fern:2:3
-      [2] .Seed.scalarLiteral                                                        true      example.simplest.fern:2:3
-        [0] .Seed.none                                                               true      example.simplest.fern:2:3
+      [2] .Seed.scalarLiteralSigned                                                  true      example.simplest.fern:2:3
+        [0] .Seed.scalarLiteral                                                      true      example.simplest.fern:2:3
+          [0] .Seed.none                                                             true      example.simplest.fern:2:3
         [1] .Seed.freeForm                                                           true      example.simplest.fern:2:7
           [0] .Seed.comment                                                          false     example.simplest.fern:2:7
           [1] .Seed.comment                                                          false     example.simplest.fern:3:3
@@ -310,31 +313,31 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [2] .Seed.string.double                                                false     example.simplest.fern:3:4
             [1] .Seed.identifier                                                     false     example.simplest.fern:3:4
           [1] .Seed.Fern                                                             false     example.simplest.fern:3:4
-          [2] .Seed.scalarLiteral                                                    false     example.simplest.fern:3:4
-            [0] .Seed.none                                                           false     example.simplest.fern:3:4
-            [1] .Seed.boolean                                                        false     example.simplest.fern:3:4
-            [2] .Seed.time                                                           false     example.simplest.fern:3:4
-              [0] .Seed.time.point                                                   false     example.simplest.fern:3:4
-                [0] .Seed.time.point.silva                                           false     example.simplest.fern:3:4
-                  [0] .Seed.time.local                                               false     example.simplest.fern:3:4
-                    [0] .Seed.time.local.silva                                       false     example.simplest.fern:3:4
+          [2] .Seed.scalarLiteralSigned                                              false     example.simplest.fern:3:4
+            [0] .Seed.scalarLiteral                                                  false     example.simplest.fern:3:4
+              [0] .Seed.none                                                         false     example.simplest.fern:3:4
+              [1] .Seed.boolean                                                      false     example.simplest.fern:3:4
+              [2] .Seed.time                                                         false     example.simplest.fern:3:4
+                [0] .Seed.time.point                                                 false     example.simplest.fern:3:4
+                  [0] .Seed.time.point.silva                                         false     example.simplest.fern:3:4
+                    [0] .Seed.time.local                                             false     example.simplest.fern:3:4
+                      [0] .Seed.time.local.silva                                     false     example.simplest.fern:3:4
+                        [0] .Seed.date                                               false     example.simplest.fern:3:4
+                      [1] .Seed.time.local.rfc                                       false     example.simplest.fern:3:4
+                        [0] .Seed.date                                               false     example.simplest.fern:3:4
+                  [1] .Seed.time.point.rfc                                           false     example.simplest.fern:3:4
+                    [0] .Seed.time.local.rfc                                         false     example.simplest.fern:3:4
                       [0] .Seed.date                                                 false     example.simplest.fern:3:4
-                    [1] .Seed.time.local.rfc                                         false     example.simplest.fern:3:4
-                      [0] .Seed.date                                                 false     example.simplest.fern:3:4
-                [1] .Seed.time.point.rfc                                             false     example.simplest.fern:3:4
-                  [0] .Seed.time.local.rfc                                           false     example.simplest.fern:3:4
+                [1] .Seed.time.local                                                 false     example.simplest.fern:3:4
+                  [0] .Seed.time.local.silva                                         false     example.simplest.fern:3:4
                     [0] .Seed.date                                                   false     example.simplest.fern:3:4
-              [1] .Seed.time.local                                                   false     example.simplest.fern:3:4
-                [0] .Seed.time.local.silva                                           false     example.simplest.fern:3:4
-                  [0] .Seed.date                                                     false     example.simplest.fern:3:4
-                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:3:4
-                  [0] .Seed.date                                                     false     example.simplest.fern:3:4
-            [3] .Seed.date                                                           false     example.simplest.fern:3:4
-            [4] .Seed.time.ofDay                                                     false     example.simplest.fern:3:4
-              [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:3:4
-              [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:3:4
-            [5] .Seed.number.signed                                                  false     example.simplest.fern:3:4
-              [0] .Seed.number.any                                                   false     example.simplest.fern:3:4
+                  [1] .Seed.time.local.rfc                                           false     example.simplest.fern:3:4
+                    [0] .Seed.date                                                   false     example.simplest.fern:3:4
+              [3] .Seed.date                                                         false     example.simplest.fern:3:4
+              [4] .Seed.time.ofDay                                                   false     example.simplest.fern:3:4
+                [0] .Seed.time.ofDay.silva                                           false     example.simplest.fern:3:4
+                [1] .Seed.time.ofDay.rfc                                             false     example.simplest.fern:3:4
+              [5] .Seed.number                                                       false     example.simplest.fern:3:4
                 [0] .Seed.number.float                                               false     example.simplest.fern:3:4
                   [0] .Seed.number.float.special                                     false     example.simplest.fern:3:4
                   [1] .Seed.number.float.integerPart                                 false     example.simplest.fern:3:4
@@ -345,10 +348,11 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                   [1] .Seed.number.integer.octal                                     false     example.simplest.fern:3:4
                   [2] .Seed.number.integer.hexadecimal                               false     example.simplest.fern:3:4
                   [3] .Seed.number.integer.decimal                                   false     example.simplest.fern:3:4
-            [6] .Seed.string                                                         false     example.simplest.fern:3:4
-              [0] .Seed.string.multiline                                             false     example.simplest.fern:3:4
-              [1] .Seed.string.single                                                false     example.simplest.fern:3:4
-              [2] .Seed.string.double                                                false     example.simplest.fern:3:4
+              [6] .Seed.string                                                       false     example.simplest.fern:3:4
+                [0] .Seed.string.multiline                                           false     example.simplest.fern:3:4
+                [1] .Seed.string.single                                              false     example.simplest.fern:3:4
+                [2] .Seed.string.double                                              false     example.simplest.fern:3:4
+            [1] .Seed.scalarLiteralSigned.signed                                     false     example.simplest.fern:3:4
         [2] .Seed.freeForm                                                           true      example.simplest.fern:3:5
           [0] .Seed.comment                                                          false     example.simplest.fern:3:5
           [1] .Seed.comment                                                          false     example.simplest.fern:4:3
@@ -376,8 +380,9 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [1] .Seed.comment                                                      false     example.simplest.fern:6:1
               [2] .Seed.comment                                                      false     example.simplest.fern:6:3
           [1] .Seed.Fern                                                             false     example.simplest.fern:5:5
-          [2] .Seed.scalarLiteral                                                    true      example.simplest.fern:5:5
-            [0] .Seed.none                                                           true      example.simplest.fern:5:5
+          [2] .Seed.scalarLiteralSigned                                              true      example.simplest.fern:5:5
+            [0] .Seed.scalarLiteral                                                  true      example.simplest.fern:5:5
+              [0] .Seed.none                                                         true      example.simplest.fern:5:5
             [1] .Seed.freeForm                                                       true      example.simplest.fern:5:9
               [0] .Seed.comment                                                      false     example.simplest.fern:5:9
               [1] .Seed.comment                                                      false     example.simplest.fern:6:1
@@ -390,31 +395,31 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [2] .Seed.string.double                                                false     example.simplest.fern:6:3
             [1] .Seed.identifier                                                     false     example.simplest.fern:6:3
           [1] .Seed.Fern                                                             false     example.simplest.fern:6:3
-          [2] .Seed.scalarLiteral                                                    false     example.simplest.fern:6:3
-            [0] .Seed.none                                                           false     example.simplest.fern:6:3
-            [1] .Seed.boolean                                                        false     example.simplest.fern:6:3
-            [2] .Seed.time                                                           false     example.simplest.fern:6:3
-              [0] .Seed.time.point                                                   false     example.simplest.fern:6:3
-                [0] .Seed.time.point.silva                                           false     example.simplest.fern:6:3
-                  [0] .Seed.time.local                                               false     example.simplest.fern:6:3
-                    [0] .Seed.time.local.silva                                       false     example.simplest.fern:6:3
+          [2] .Seed.scalarLiteralSigned                                              false     example.simplest.fern:6:3
+            [0] .Seed.scalarLiteral                                                  false     example.simplest.fern:6:3
+              [0] .Seed.none                                                         false     example.simplest.fern:6:3
+              [1] .Seed.boolean                                                      false     example.simplest.fern:6:3
+              [2] .Seed.time                                                         false     example.simplest.fern:6:3
+                [0] .Seed.time.point                                                 false     example.simplest.fern:6:3
+                  [0] .Seed.time.point.silva                                         false     example.simplest.fern:6:3
+                    [0] .Seed.time.local                                             false     example.simplest.fern:6:3
+                      [0] .Seed.time.local.silva                                     false     example.simplest.fern:6:3
+                        [0] .Seed.date                                               false     example.simplest.fern:6:3
+                      [1] .Seed.time.local.rfc                                       false     example.simplest.fern:6:3
+                        [0] .Seed.date                                               false     example.simplest.fern:6:3
+                  [1] .Seed.time.point.rfc                                           false     example.simplest.fern:6:3
+                    [0] .Seed.time.local.rfc                                         false     example.simplest.fern:6:3
                       [0] .Seed.date                                                 false     example.simplest.fern:6:3
-                    [1] .Seed.time.local.rfc                                         false     example.simplest.fern:6:3
-                      [0] .Seed.date                                                 false     example.simplest.fern:6:3
-                [1] .Seed.time.point.rfc                                             false     example.simplest.fern:6:3
-                  [0] .Seed.time.local.rfc                                           false     example.simplest.fern:6:3
+                [1] .Seed.time.local                                                 false     example.simplest.fern:6:3
+                  [0] .Seed.time.local.silva                                         false     example.simplest.fern:6:3
                     [0] .Seed.date                                                   false     example.simplest.fern:6:3
-              [1] .Seed.time.local                                                   false     example.simplest.fern:6:3
-                [0] .Seed.time.local.silva                                           false     example.simplest.fern:6:3
-                  [0] .Seed.date                                                     false     example.simplest.fern:6:3
-                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:6:3
-                  [0] .Seed.date                                                     false     example.simplest.fern:6:3
-            [3] .Seed.date                                                           false     example.simplest.fern:6:3
-            [4] .Seed.time.ofDay                                                     false     example.simplest.fern:6:3
-              [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:6:3
-              [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:6:3
-            [5] .Seed.number.signed                                                  false     example.simplest.fern:6:3
-              [0] .Seed.number.any                                                   false     example.simplest.fern:6:3
+                  [1] .Seed.time.local.rfc                                           false     example.simplest.fern:6:3
+                    [0] .Seed.date                                                   false     example.simplest.fern:6:3
+              [3] .Seed.date                                                         false     example.simplest.fern:6:3
+              [4] .Seed.time.ofDay                                                   false     example.simplest.fern:6:3
+                [0] .Seed.time.ofDay.silva                                           false     example.simplest.fern:6:3
+                [1] .Seed.time.ofDay.rfc                                             false     example.simplest.fern:6:3
+              [5] .Seed.number                                                       false     example.simplest.fern:6:3
                 [0] .Seed.number.float                                               false     example.simplest.fern:6:3
                   [0] .Seed.number.float.special                                     false     example.simplest.fern:6:3
                   [1] .Seed.number.float.integerPart                                 false     example.simplest.fern:6:3
@@ -425,10 +430,11 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
                   [1] .Seed.number.integer.octal                                     false     example.simplest.fern:6:3
                   [2] .Seed.number.integer.hexadecimal                               false     example.simplest.fern:6:3
                   [3] .Seed.number.integer.decimal                                   false     example.simplest.fern:6:3
-            [6] .Seed.string                                                         false     example.simplest.fern:6:3
-              [0] .Seed.string.multiline                                             false     example.simplest.fern:6:3
-              [1] .Seed.string.single                                                false     example.simplest.fern:6:3
-              [2] .Seed.string.double                                                false     example.simplest.fern:6:3
+              [6] .Seed.string                                                       false     example.simplest.fern:6:3
+                [0] .Seed.string.multiline                                           false     example.simplest.fern:6:3
+                [1] .Seed.string.single                                              false     example.simplest.fern:6:3
+                [2] .Seed.string.double                                              false     example.simplest.fern:6:3
+            [1] .Seed.scalarLiteralSigned.signed                                     false     example.simplest.fern:6:3
         [3] .Seed.freeForm                                                           true      example.simplest.fern:6:4
           [0] .Seed.comment                                                          false     example.simplest.fern:6:4
           [1] .Seed.comment                                                          false     example.simplest.fern:7:1
@@ -441,31 +447,31 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
           [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
         [1] .Seed.identifier                                                         false     example.simplest.fern:7:1
       [1] .Seed.Fern                                                                 false     example.simplest.fern:7:1
-      [2] .Seed.scalarLiteral                                                        false     example.simplest.fern:7:1
-        [0] .Seed.none                                                               false     example.simplest.fern:7:1
-        [1] .Seed.boolean                                                            false     example.simplest.fern:7:1
-        [2] .Seed.time                                                               false     example.simplest.fern:7:1
-          [0] .Seed.time.point                                                       false     example.simplest.fern:7:1
-            [0] .Seed.time.point.silva                                               false     example.simplest.fern:7:1
-              [0] .Seed.time.local                                                   false     example.simplest.fern:7:1
-                [0] .Seed.time.local.silva                                           false     example.simplest.fern:7:1
+      [2] .Seed.scalarLiteralSigned                                                  false     example.simplest.fern:7:1
+        [0] .Seed.scalarLiteral                                                      false     example.simplest.fern:7:1
+          [0] .Seed.none                                                             false     example.simplest.fern:7:1
+          [1] .Seed.boolean                                                          false     example.simplest.fern:7:1
+          [2] .Seed.time                                                             false     example.simplest.fern:7:1
+            [0] .Seed.time.point                                                     false     example.simplest.fern:7:1
+              [0] .Seed.time.point.silva                                             false     example.simplest.fern:7:1
+                [0] .Seed.time.local                                                 false     example.simplest.fern:7:1
+                  [0] .Seed.time.local.silva                                         false     example.simplest.fern:7:1
+                    [0] .Seed.date                                                   false     example.simplest.fern:7:1
+                  [1] .Seed.time.local.rfc                                           false     example.simplest.fern:7:1
+                    [0] .Seed.date                                                   false     example.simplest.fern:7:1
+              [1] .Seed.time.point.rfc                                               false     example.simplest.fern:7:1
+                [0] .Seed.time.local.rfc                                             false     example.simplest.fern:7:1
                   [0] .Seed.date                                                     false     example.simplest.fern:7:1
-                [1] .Seed.time.local.rfc                                             false     example.simplest.fern:7:1
-                  [0] .Seed.date                                                     false     example.simplest.fern:7:1
-            [1] .Seed.time.point.rfc                                                 false     example.simplest.fern:7:1
-              [0] .Seed.time.local.rfc                                               false     example.simplest.fern:7:1
+            [1] .Seed.time.local                                                     false     example.simplest.fern:7:1
+              [0] .Seed.time.local.silva                                             false     example.simplest.fern:7:1
                 [0] .Seed.date                                                       false     example.simplest.fern:7:1
-          [1] .Seed.time.local                                                       false     example.simplest.fern:7:1
-            [0] .Seed.time.local.silva                                               false     example.simplest.fern:7:1
-              [0] .Seed.date                                                         false     example.simplest.fern:7:1
-            [1] .Seed.time.local.rfc                                                 false     example.simplest.fern:7:1
-              [0] .Seed.date                                                         false     example.simplest.fern:7:1
-        [3] .Seed.date                                                               false     example.simplest.fern:7:1
-        [4] .Seed.time.ofDay                                                         false     example.simplest.fern:7:1
-          [0] .Seed.time.ofDay.silva                                                 false     example.simplest.fern:7:1
-          [1] .Seed.time.ofDay.rfc                                                   false     example.simplest.fern:7:1
-        [5] .Seed.number.signed                                                      false     example.simplest.fern:7:1
-          [0] .Seed.number.any                                                       false     example.simplest.fern:7:1
+              [1] .Seed.time.local.rfc                                               false     example.simplest.fern:7:1
+                [0] .Seed.date                                                       false     example.simplest.fern:7:1
+          [3] .Seed.date                                                             false     example.simplest.fern:7:1
+          [4] .Seed.time.ofDay                                                       false     example.simplest.fern:7:1
+            [0] .Seed.time.ofDay.silva                                               false     example.simplest.fern:7:1
+            [1] .Seed.time.ofDay.rfc                                                 false     example.simplest.fern:7:1
+          [5] .Seed.number                                                           false     example.simplest.fern:7:1
             [0] .Seed.number.float                                                   false     example.simplest.fern:7:1
               [0] .Seed.number.float.special                                         false     example.simplest.fern:7:1
               [1] .Seed.number.float.integerPart                                     false     example.simplest.fern:7:1
@@ -476,10 +482,11 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [1] .Seed.number.integer.octal                                         false     example.simplest.fern:7:1
               [2] .Seed.number.integer.hexadecimal                                   false     example.simplest.fern:7:1
               [3] .Seed.number.integer.decimal                                       false     example.simplest.fern:7:1
-        [6] .Seed.string                                                             false     example.simplest.fern:7:1
-          [0] .Seed.string.multiline                                                 false     example.simplest.fern:7:1
-          [1] .Seed.string.single                                                    false     example.simplest.fern:7:1
-          [2] .Seed.string.double                                                    false     example.simplest.fern:7:1
+          [6] .Seed.string                                                           false     example.simplest.fern:7:1
+            [0] .Seed.string.multiline                                               false     example.simplest.fern:7:1
+            [1] .Seed.string.single                                                  false     example.simplest.fern:7:1
+            [2] .Seed.string.double                                                  false     example.simplest.fern:7:1
+        [1] .Seed.scalarLiteralSigned.signed                                         false     example.simplest.fern:7:1
     [5] .Seed.freeForm                                                               true      example.simplest.fern:7:2
       [0] .Seed.comment                                                              false     example.simplest.fern:7:2
       [1] .Seed.comment                                                              false     example.simplest.fern:8:1
@@ -8322,56 +8329,56 @@ Mr Jane
     [0] Toml.Key                                                                positive ¦
       [0] Toml.SimpleKey                                                        positive ¦
     [1] Toml.Val                                                                +99<NEWLINE>¦
-      [0] scalarLiteral                                                         +99¦
-        [0] number.signed                                                       +99¦
+      [0] scalarLiteralSigned.signed                                            +99¦
+        [0] number                                                              99¦
   [13] Toml.Keyval                                                              negat ...  -17<NEWLINE>¦
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -17<NEWLINE>¦
-      [0] scalarLiteral                                                         -17¦
-        [0] number.signed                                                       -17¦
+      [0] scalarLiteralSigned.signed                                            -17¦
+        [0] number                                                              17¦
   [14] Toml.Keyval                                                              zero = 0<NEWLINE>¦
     [0] Toml.Key                                                                zero ¦
       [0] Toml.SimpleKey                                                        zero ¦
     [1] Toml.Val                                                                0<NEWLINE>¦
       [0] scalarLiteral                                                         0¦
-        [0] number.signed                                                       0¦
+        [0] number                                                              0¦
   [15] Toml.Keyval                                                              zero_ ... = +0<NEWLINE>¦
     [0] Toml.Key                                                                zero_plus ¦
       [0] Toml.SimpleKey                                                        zero_plus ¦
     [1] Toml.Val                                                                +0<NEWLINE>¦
-      [0] scalarLiteral                                                         +0¦
-        [0] number.signed                                                       +0¦
+      [0] scalarLiteralSigned.signed                                            +0¦
+        [0] number                                                              0¦
   [16] Toml.Keyval                                                              zero_ ... ions<NEWLINE>¦
     [0] Toml.Key                                                                zero_ ... inus ¦
       [0] Toml.SimpleKey                                                        zero_ ... inus ¦
     [1] Toml.Val                                                                -0<NEWLINE><NEWLINE># ... ions<NEWLINE>¦
-      [0] scalarLiteral                                                         -0¦
-        [0] number.signed                                                       -0¦
+      [0] scalarLiteralSigned.signed                                            -0¦
+        [0] number                                                              0¦
   [17] Toml.Keyval                                                              hexad ... BEEF<NEWLINE>¦
     [0] Toml.Key                                                                hexad ... imal ¦
       [0] Toml.SimpleKey                                                        hexad ... imal ¦
     [1] Toml.Val                                                                0xDEA ... BEEF<NEWLINE>¦
       [0] scalarLiteral                                                         0xDEADBEEF¦
-        [0] number.signed                                                       0xDEADBEEF¦
+        [0] number                                                              0xDEADBEEF¦
   [18] Toml.Keyval                                                              hex_l ... beef<NEWLINE>¦
     [0] Toml.Key                                                                hex_l ... case ¦
       [0] Toml.SimpleKey                                                        hex_l ... case ¦
     [1] Toml.Val                                                                0xdea ... beef<NEWLINE>¦
       [0] scalarLiteral                                                         0xdeadbeef¦
-        [0] number.signed                                                       0xdeadbeef¦
+        [0] number                                                              0xdeadbeef¦
   [19] Toml.Keyval                                                              octal ... o755<NEWLINE>¦
     [0] Toml.Key                                                                octal ¦
       [0] Toml.SimpleKey                                                        octal ¦
     [1] Toml.Val                                                                0o755<NEWLINE>¦
       [0] scalarLiteral                                                         0o755¦
-        [0] number.signed                                                       0o755¦
+        [0] number                                                              0o755¦
   [20] Toml.Keyval                                                              binar ... ====<NEWLINE>¦
     [0] Toml.Key                                                                binary ¦
       [0] Toml.SimpleKey                                                        binary ¦
     [1] Toml.Val                                                                0b110 ... ====<NEWLINE>¦
       [0] scalarLiteral                                                         0b11010010¦
-        [0] number.signed                                                       0b11010010¦
+        [0] number                                                              0b11010010¦
   [21] Toml.Table                                                               [floats]<NEWLINE>¦
     [0] Toml.StdTable                                                           [floats]<NEWLINE>¦
       [0] Toml.Key                                                              floats¦
@@ -8380,62 +8387,62 @@ Mr Jane
     [0] Toml.Key                                                                normal ¦
       [0] Toml.SimpleKey                                                        normal ¦
     [1] Toml.Val                                                                +3.14159<NEWLINE>¦
-      [0] scalarLiteral                                                         +3.14159¦
-        [0] number.signed                                                       +3.14159¦
+      [0] scalarLiteralSigned.signed                                            +3.14159¦
+        [0] number                                                              3.14159¦
   [23] Toml.Keyval                                                              negat ... 0.01<NEWLINE>¦
     [0] Toml.Key                                                                negative ¦
       [0] Toml.SimpleKey                                                        negative ¦
     [1] Toml.Val                                                                -0.01<NEWLINE>¦
-      [0] scalarLiteral                                                         -0.01¦
-        [0] number.signed                                                       -0.01¦
+      [0] scalarLiteralSigned.signed                                            -0.01¦
+        [0] number                                                              0.01¦
   [24] Toml.Keyval                                                              fract ... ents<NEWLINE>¦
     [0] Toml.Key                                                                fract ... zero ¦
       [0] Toml.SimpleKey                                                        fract ... zero ¦
     [1] Toml.Val                                                                5.0<NEWLINE><NEWLINE> ... ents<NEWLINE>¦
       [0] scalarLiteral                                                         5.0¦
-        [0] number.signed                                                       5.0¦
+        [0] number                                                              5.0¦
   [25] Toml.Keyval                                                              expon ... e+22<NEWLINE>¦
     [0] Toml.Key                                                                expon ... arge ¦
       [0] Toml.SimpleKey                                                        expon ... arge ¦
     [1] Toml.Val                                                                5e+22<NEWLINE>¦
       [0] scalarLiteral                                                         5e+22¦
-        [0] number.signed                                                       5e+22¦
+        [0] number                                                              5e+22¦
   [26] Toml.Keyval                                                              expon ... e-14<NEWLINE>¦
     [0] Toml.Key                                                                expon ... mall ¦
       [0] Toml.SimpleKey                                                        expon ... mall ¦
     [1] Toml.Val                                                                1e-14<NEWLINE>¦
       [0] scalarLiteral                                                         1e-14¦
-        [0] number.signed                                                       1e-14¦
+        [0] number                                                              1e-14¦
   [27] Toml.Keyval                                                              expon ... ase)<NEWLINE>¦
     [0] Toml.Key                                                                expon ... ixed ¦
       [0] Toml.SimpleKey                                                        expon ... ixed ¦
     [1] Toml.Val                                                                -6.23 ... ase)<NEWLINE>¦
-      [0] scalarLiteral                                                         -6.23e-4¦
-        [0] number.signed                                                       -6.23e-4¦
+      [0] scalarLiteralSigned.signed                                            -6.23e-4¦
+        [0] number                                                              6.23e-4¦
   [28] Toml.Keyval                                                              infin ...  inf<NEWLINE>¦
     [0] Toml.Key                                                                infinity ¦
       [0] Toml.SimpleKey                                                        infinity ¦
     [1] Toml.Val                                                                inf<NEWLINE>¦
       [0] scalarLiteral                                                         inf¦
-        [0] number.signed                                                       inf¦
+        [0] number                                                              inf¦
   [29] Toml.Keyval                                                              posit ... +inf<NEWLINE>¦
     [0] Toml.Key                                                                posit ... nity ¦
       [0] Toml.SimpleKey                                                        posit ... nity ¦
     [1] Toml.Val                                                                +inf<NEWLINE>¦
-      [0] scalarLiteral                                                         +inf¦
-        [0] number.signed                                                       +inf¦
+      [0] scalarLiteralSigned.signed                                            +inf¦
+        [0] number                                                              inf¦
   [30] Toml.Keyval                                                              negat ... -inf<NEWLINE>¦
     [0] Toml.Key                                                                negat ... nity ¦
       [0] Toml.SimpleKey                                                        negat ... nity ¦
     [1] Toml.Val                                                                -inf<NEWLINE>¦
-      [0] scalarLiteral                                                         -inf¦
-        [0] number.signed                                                       -inf¦
+      [0] scalarLiteralSigned.signed                                            -inf¦
+        [0] number                                                              inf¦
   [31] Toml.Keyval                                                              not_a ... ====<NEWLINE>¦
     [0] Toml.Key                                                                not_a ... mber ¦
       [0] Toml.SimpleKey                                                        not_a ... mber ¦
     [1] Toml.Val                                                                nan<NEWLINE><NEWLINE> ... ====<NEWLINE>¦
       [0] scalarLiteral                                                         nan¦
-        [0] number.signed                                                       nan¦
+        [0] number                                                              nan¦
   [32] Toml.Table                                                               [bool ... ans]<NEWLINE>¦
     [0] Toml.StdTable                                                           [bool ... ans]<NEWLINE>¦
       [0] Toml.Key                                                              booleans¦
@@ -8527,13 +8534,13 @@ Mr Jane
       [0] Toml.Array                                                            [1, 2, 3]<NEWLINE>¦
         [0] Toml.Val                                                            1¦
           [0] scalarLiteral                                                     1¦
-            [0] number.signed                                                   1¦
+            [0] number                                                          1¦
         [1] Toml.Val                                                            2¦
           [0] scalarLiteral                                                     2¦
-            [0] number.signed                                                   2¦
+            [0] number                                                          2¦
         [2] Toml.Val                                                            3¦
           [0] scalarLiteral                                                     3¦
-            [0] number.signed                                                   3¦
+            [0] number                                                          3¦
   [47] Toml.Keyval                                                              strin ... en\"]<NEWLINE>¦
     [0] Toml.Key                                                                strings ¦
       [0] Toml.SimpleKey                                                        strings ¦
@@ -8557,21 +8564,21 @@ Mr Jane
           [0] Toml.Array                                                        [1, 2]¦
             [0] Toml.Val                                                        1¦
               [0] scalarLiteral                                                 1¦
-                [0] number.signed                                               1¦
+                [0] number                                                      1¦
             [1] Toml.Val                                                        2¦
               [0] scalarLiteral                                                 2¦
-                [0] number.signed                                               2¦
+                [0] number                                                      2¦
         [1] Toml.Val                                                            [3, 4, 5]¦
           [0] Toml.Array                                                        [3, 4, 5]¦
             [0] Toml.Val                                                        3¦
               [0] scalarLiteral                                                 3¦
-                [0] number.signed                                               3¦
+                [0] number                                                      3¦
             [1] Toml.Val                                                        4¦
               [0] scalarLiteral                                                 4¦
-                [0] number.signed                                               4¦
+                [0] number                                                      4¦
             [2] Toml.Val                                                        5¦
               [0] scalarLiteral                                                 5¦
-                [0] number.signed                                               5¦
+                [0] number                                                      5¦
   [49] Toml.Keyval                                                              multi ... 0.0)<NEWLINE>¦
     [0] Toml.Key                                                                multi ... pace ¦
       [0] Toml.SimpleKey                                                        multi ... pace ¦
@@ -8596,10 +8603,10 @@ Mr Jane
       [0] Toml.Array                                                            [1, 2 ... ====<NEWLINE>¦
         [0] Toml.Val                                                            1¦
           [0] scalarLiteral                                                     1¦
-            [0] number.signed                                                   1¦
+            [0] number                                                          1¦
         [1] Toml.Val                                                            2¦
           [0] scalarLiteral                                                     2¦
-            [0] number.signed                                                   2¦
+            [0] number                                                          2¦
         [2] Toml.Val                                                            \"three\"¦
           [0] scalarLiteral                                                     \"three\"¦
             [0] string                                                          \"three\"¦
@@ -8610,10 +8617,10 @@ Mr Jane
                 [0] string                                                      \"four\"¦
             [1] Toml.Val                                                        5¦
               [0] scalarLiteral                                                 5¦
-                [0] number.signed                                               5¦
+                [0] number                                                      5¦
         [4] Toml.Val                                                            6.0¦
           [0] scalarLiteral                                                     6.0¦
-            [0] number.signed                                                   6.0¦
+            [0] number                                                          6.0¦
         [5] Toml.Val                                                            1979-05-27¦
           [0] scalarLiteral                                                     1979-05-27¦
             [0] date                                                            1979-05-27¦
@@ -8648,19 +8655,19 @@ Mr Jane
             [0] Toml.SimpleKey                                                  x ¦
           [1] Toml.Val                                                          1¦
             [0] scalarLiteral                                                   1¦
-              [0] number.signed                                                 1¦
+              [0] number                                                        1¦
         [1] Toml.Keyval                                                         y = 2¦
           [0] Toml.Key                                                          y ¦
             [0] Toml.SimpleKey                                                  y ¦
           [1] Toml.Val                                                          2¦
             [0] scalarLiteral                                                   2¦
-              [0] number.signed                                                 2¦
+              [0] number                                                        2¦
         [2] Toml.Keyval                                                         z = 3 ¦
           [0] Toml.Key                                                          z ¦
             [0] Toml.SimpleKey                                                  z ¦
           [1] Toml.Val                                                          3 ¦
             [0] scalarLiteral                                                   3¦
-              [0] number.signed                                                 3¦
+              [0] number                                                        3¦
   [54] Toml.Keyval                                                              neste ... able<NEWLINE>¦
     [0] Toml.Key                                                                nested ¦
       [0] Toml.SimpleKey                                                        nested ¦
@@ -8676,7 +8683,7 @@ Mr Jane
                   [0] Toml.SimpleKey                                            id ¦
                 [1] Toml.Val                                                    42¦
                   [0] scalarLiteral                                             42¦
-                    [0] number.signed                                           42¦
+                    [0] number                                                  42¦
               [1] Toml.Keyval                                                   role  ... min\" ¦
                 [0] Toml.Key                                                    role ¦
                   [0] Toml.SimpleKey                                            role ¦
@@ -8746,7 +8753,7 @@ Mr Jane
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                73859 ... wed)<NEWLINE>¦
       [0] scalarLiteral                                                         738594937¦
-        [0] number.signed                                                       738594937¦
+        [0] number                                                              738594937¦
   [66] Toml.Table                                                               [[pro ... out)<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... out)<NEWLINE>¦
       [0] Toml.Key                                                              products¦
@@ -8766,7 +8773,7 @@ Mr Jane
       [0] Toml.SimpleKey                                                        sku ¦
     [1] Toml.Val                                                                28475 ... 393<NEWLINE><NEWLINE>¦
       [0] scalarLiteral                                                         284758393¦
-        [0] number.signed                                                       284758393¦
+        [0] number                                                              284758393¦
   [70] Toml.Table                                                               [[pro ... es]]<NEWLINE>¦
     [0] Toml.ArrayTable                                                         [[pro ... es]]<NEWLINE>¦
       [0] Toml.Key                                                              produ ... ories¦
@@ -9638,7 +9645,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... f64_t¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 sum:  ... f64_t¦
               [0] Fir.vreg                                                      ｢sum｣
@@ -9648,7 +9655,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... table¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 i: mutable¦
               [0] Fir.vreg                                                      ｢i｣
@@ -9657,7 +9664,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_0¦
               [0] Fir.vreg                                                      ｢c_0｣
@@ -9683,7 +9690,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     4¦
-                [0] number.signed                                               4¦
+                [0] number                                                      4¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_4¦
               [0] Fir.vreg                                                      ｢c_4｣
@@ -9738,7 +9745,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     1¦
-                [0] number.signed                                               1¦
+                [0] number                                                      1¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_1¦
               [0] Fir.vreg                                                      ｢c_1｣
@@ -9824,7 +9831,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 c_0¦
               [0] Fir.vreg                                                      ｢c_0｣
@@ -9836,7 +9843,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ... t    ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_1¦
               [0] Fir.vreg                                                      ｢c_1｣
@@ -9899,7 +9906,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     4¦
-                [0] number.signed                                               4¦
+                [0] number                                                      4¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_4¦
               [0] Fir.vreg                                                      ｢c_4｣
@@ -9976,7 +9983,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_5¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     1¦
-                [0] number.signed                                               1¦
+                [0] number                                                      1¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_5¦
               [0] Fir.vreg                                                      ｢c_5｣
@@ -10051,7 +10058,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 c_0¦
               [0] Fir.vreg                                                      ｢c_0｣
@@ -10059,7 +10066,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_1¦
               [0] Fir.vreg                                                      ｢c_1｣
@@ -10067,7 +10074,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_2¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     1¦
-                [0] number.signed                                               1¦
+                [0] number                                                      1¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_2¦
               [0] Fir.vreg                                                      ｢c_2｣
@@ -10075,7 +10082,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     4¦
-                [0] number.signed                                               4¦
+                [0] number                                                      4¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_3¦
               [0] Fir.vreg                                                      ｢c_3｣
@@ -10224,7 +10231,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 c_0¦
               [0] Fir.vreg                                                      ｢c_0｣
@@ -10232,7 +10239,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
             [0] Fir.Inst.Const                                                  0 as  ...      ¦
               [0] Fir.value                                                     0¦
-                [0] number.signed                                               0¦
+                [0] number                                                      0¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_1¦
               [0] Fir.vreg                                                      ｢c_1｣
@@ -10263,7 +10270,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   nan a ... > c_2¦
             [0] Fir.Inst.Const                                                  nan a ... t    ¦
               [0] Fir.value                                                     nan¦
-                [0] number.signed                                               nan¦
+                [0] number                                                      nan¦
               [1] Fir.type                                                      ｢f64_t｣
             [1] Fir.Inst.Target                                                 c_2¦
               [0] Fir.vreg                                                      ｢c_2｣
@@ -10283,7 +10290,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
             [0] Fir.Inst.Const                                                  4 as  ...      ¦
               [0] Fir.value                                                     4¦
-                [0] number.signed                                               4¦
+                [0] number                                                      4¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_3¦
               [0] Fir.vreg                                                      ｢c_3｣
@@ -10291,7 +10298,7 @@ Mr Jane
           [0] Fir.Inst.Assign                                                   1 as  ... > c_4¦
             [0] Fir.Inst.Const                                                  1 as  ...      ¦
               [0] Fir.value                                                     1¦
-                [0] number.signed                                               1¦
+                [0] number                                                      1¦
               [1] Fir.type                                                      ｢u64_t｣
             [1] Fir.Inst.Target                                                 c_4¦
               [0] Fir.vreg                                                      ｢c_4｣

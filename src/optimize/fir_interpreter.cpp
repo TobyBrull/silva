@@ -110,14 +110,14 @@ namespace silva::fir::impl {
       const vreg_type_t type = SILVA_EXPECT_FWD(get_type(pts_type));
       const auto [pts_child] = SILVA_EXPECT_FWD(pts_value.get_children<1>());
       const name_id_t ni     = pts_child.rule_name();
-      const string_view_t sv = pts_child.fragment_span().as_string_view();
+      const string_view_t sv = pts_value.fragment_span().as_string_view();
       const auto value       = SILVA_EXPECT_FWD(
           visit_type(type, [&]<typename T>(std::type_identity<T>) -> expected_t<vreg_value_t> {
             if (ni == lexicon.ni_boolean) {
               SILVA_EXPECT((std::is_same_v<T, bool>), MINOR, "{} boolean requires bool_t", pts);
               return vreg_encode_value<bool>(sv == "true");
             }
-            SILVA_EXPECT(ni == lexicon.ni_number_signed, MINOR, "{} unexpected value", pts);
+            SILVA_EXPECT(ni == lexicon.ni_number, MINOR, "{} unexpected value", pts);
             if constexpr (std::same_as<T, bool>) {
               SILVA_EXPECT(false, MINOR, "{} number requires non-bool type", pts);
             }

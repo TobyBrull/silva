@@ -22,7 +22,8 @@ namespace silva {
   string_or_view_t string_or_view_escaped(string_view_t unescaped_string);
   expected_t<string_or_view_t> string_or_view_unescaped(string_view_t escaped_string);
 
-  // Converts a string matching the Seed "number.signed" rule into a value of type T.
+  // Converts a string matching the Seed "number" rule (with an optional sign) into a value of type
+  // T.
   template<typename T>
     requires(std::is_arithmetic_v<T> && !std::same_as<T, bool>)
   expected_t<T> string_to_number(string_view_t);

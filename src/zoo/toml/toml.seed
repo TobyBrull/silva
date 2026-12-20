@@ -5,7 +5,7 @@ language Toml:
   Keyval = Key '=' Val
   Key = SimpleKey ( '.' SimpleKey ) *
   SimpleKey = string | identifier.withDashes
-  Val = scalarLiteral | Array | InlineTable
+  Val = scalarLiteralSigned | Array | InlineTable
   Array = '[' ( Val ( ε ',' Val ) * ',' ? ) ? ']'
   Table = ArrayTable | StdTable
   StdTable = '[' Key ']'

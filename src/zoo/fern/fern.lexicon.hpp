@@ -16,9 +16,10 @@ namespace silva::fern {
 
     const name_id_t ni_none           = sfp->name_id_of(name_id_seed, "none");
     const name_id_t ni_boolean        = sfp->name_id_of(name_id_seed, "boolean");
-    const name_id_t ni_number_signed  = sfp->name_id_of(name_id_seed, "number", "signed");
+    const name_id_t ni_number         = sfp->name_id_of(name_id_seed, "number");
     const name_id_t ni_string         = sfp->name_id_of(name_id_seed, "string");
     const name_id_t ni_scalar_literal = sfp->name_id_of(name_id_seed, "scalarLiteral");
+    const name_id_t ni_signed = sfp->name_id_of(name_id_seed, "scalarLiteralSigned", "signed");
 
     const name_id_t ni_fern     = sfp->name_id_of(name_id_seed, "Fern");
     const name_id_t ni_lbl_item = sfp->name_id_of(ni_fern, "LabeledItem");

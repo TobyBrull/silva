@@ -186,12 +186,16 @@ namespace silva::fern {
           else if (rn == lexicon.ni_string) {
             retval.item.value = SILVA_EXPECT_FWD(string_unescaped_quoted(sv), MAJOR);
           }
-          else if (rn == lexicon.ni_number_signed) {
+          else if (rn == lexicon.ni_number) {
             retval.item.value = SILVA_EXPECT_FWD(string_to_number<double>(sv), MAJOR);
           }
           else {
             SILVA_EXPECT(false, MINOR, "Unknown item '{}'", sv);
           }
+        }
+        else if (pts_item.rule_name() == lexicon.ni_signed) {
+          const string_view_t sv = pts_item.fragment_span().as_string_view();
+          retval.item.value      = SILVA_EXPECT_FWD(string_to_number<double>(sv), MAJOR);
         }
         else {
           SILVA_EXPECT(false, MINOR, "Unknown item '{}'", pts_item);

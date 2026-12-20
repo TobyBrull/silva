@@ -241,8 +241,8 @@ Some Seed global definitions are defined in the following file.
 
 [seed.globals.hpp](seed.globals.hpp)
 
-This file contains some standard definitions like `indent`, `dedent`, `newline`, `none`, `number`,
-and `number.signed`. It also contains the two skip-rules `offSide` and `freeForm`. Unfortunately,
+This file contains some standard definitions like `indent`, `dedent`, `newline`, `none`, and
+`number`. It also contains the two skip-rules `offSide` and `freeForm`. Unfortunately,
 the `offSide` skip rule is intertwined with the comment style, so using the `offSide` skip rule with
 a different comment style would currently require a lot of duplication; this is meant to be
 addressed via parameterizable functions (higher-order functions) at some point.

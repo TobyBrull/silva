@@ -8,7 +8,7 @@ language Fern:
   skip.@ = freeForm
 
   @ = '[' LabeledItem * ']'
-  LabeledItem = ( label ':' ) ? ( Fern | scalarLiteral )
+  LabeledItem = ( label ':' ) ? ( Fern | scalarLiteralSigned )
   label = string | identifier
 )'";
 

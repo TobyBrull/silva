@@ -37,16 +37,17 @@ freeForm = $no_node [ comment \
 
 Epsilon = ε
 
-scalarLiteral = none | boolean | time | date | time.ofDay | number.signed | string
+scalarLiteral = none | boolean | time | date | time.ofDay | number | string
+scalarLiteralSigned:
+  @ = $no_node scalarLiteral | signed
+  signed = [ '-' '+' ] number
 
 none = $token "none"
 
 boolean = $token [ "true" "false" ]
 
 number:
-  @ = any
-  signed = [ '+' '-' ] ? any
-  any = $no_node [ float float.special integer ]
+  @ = [ float float.special integer ]
 
   integer:
     @ = $no_node [ binary octal hexadecimal decimal ]
