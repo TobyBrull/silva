@@ -207,7 +207,7 @@ ERROR (MAJOR):
 │ │   │   │ │ [example.broken.fern:10:5] .Seed.time.delta.part: expected alternation[ [ num ... er ]  ]
 │ │   │   │ │ [example.broken.fern:10:5] .Seed.time.delta.part: expected sequence[ [ num ...  unit ]
 │ │   │   │ │ [example.broken.fern:10:5] .Seed.time.delta.part
-│ │   │   │ │ [example.broken.fern:10:5] .Seed.time.delta: expected sequence[ part  ... '_' ] ]
+│ │   │   │ │ [example.broken.fern:10:5] .Seed.time.delta: expected sequence[ part  ... TINUE ]
 │ │   │   │ ├─[example.broken.fern:10:5] .Seed.time.delta
 │ │   │   │ [example.broken.fern:10:5] .Seed.time.any: expected alternation[ point ... delta ]
 │ │   │   ├─[example.broken.fern:10:5] .Seed.time.any
