@@ -52,7 +52,7 @@ language Test:
     Add   = ltr   infix '+' '-'
     Ter   = rtl   ternary '?' ':'
     Eqa   = rtl   infix '='
-  Atom = identifier | number.unsigned | '(' Test ')'
+  Atom = identifier | number | '(' Test ')'
   skip.@ = freeForm
 )'";
     SILVA_REQUIRE(se->add_seed_text("test.seed", string_t{test_axe_str}));
@@ -146,57 +146,57 @@ language Test:
     test::test_axe(*se, sa, "1\n", R"(
 [0] Test                                          1<NEWLINE>¦
   [0] Test.Atom                                   1<NEWLINE>¦
-    [0] number.unsigned                           1¦
+    [0] number                                    1¦
 )");
     test::test_axe(*se, sa, "1 + 2\n", R"(
 [0] Test                                          1 + 2<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number.unsigned                         1¦
+      [0] number                                  1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number.unsigned                         2¦
+      [0] number                                  2¦
 )");
     test::test_axe(*se, sa, "1 + 2 + 3\n", R"(
 [0] Test                                          1 + 2 + 3<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2 + 3<NEWLINE>¦
     [0] Test.Add.+                                1 + 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
     [1] Test.Atom                                 3<NEWLINE>¦
-      [0] number.unsigned                         3¦
+      [0] number                                  3¦
 )");
     test::test_axe(*se, sa, "1 - 2\n", R"(
 [0] Test                                          1 - 2<NEWLINE>¦
   [0] Test.Add.-                                  1 - 2<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number.unsigned                         1¦
+      [0] number                                  1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number.unsigned                         2¦
+      [0] number                                  2¦
 )");
     test::test_axe(*se, sa, "1 + 2 * 3 + 4\n", R"(
 [0] Test                                          1 + 2 ...  + 4<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2 ...  + 4<NEWLINE>¦
     [0] Test.Add.+                                1 + 2 * 3 ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Mul.*                              2 * 3 ¦
         [0] Test.Atom                             2 ¦
-          [0] number.unsigned                     2¦
+          [0] number                              2¦
         [1] Test.Atom                             3 ¦
-          [0] number.unsigned                     3¦
+          [0] number                              3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number.unsigned                         4¦
+      [0] number                                  4¦
 )");
     test::test_axe(*se, sa, "1 - 2 + f . g . h * 3 / 4\n", R"(
 [0] Test                                          1 - 2 ...  / 4<NEWLINE>¦
   [0] Test.Add.+                                  1 - 2 ...  / 4<NEWLINE>¦
     [0] Test.Add.-                                1 - 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
     [1] Test.Mul./                                f . g ...  / 4<NEWLINE>¦
       [0] Test.Mul.*                              f . g ...  * 3 ¦
         [0] Test.Dot..                            f . g . h ¦
@@ -208,25 +208,25 @@ language Test:
             [1] Test.Atom                         h ¦
               [0] identifier                      ｢h｣
         [1] Test.Atom                             3 ¦
-          [0] number.unsigned                     3¦
+          [0] number                              3¦
       [1] Test.Atom                               4<NEWLINE>¦
-        [0] number.unsigned                       4¦
+        [0] number                                4¦
 )");
     test::test_axe(*se, sa, "2 ! + 3\n", R"(
 [0] Test                                          2 ! + 3<NEWLINE>¦
   [0] Test.Add.+                                  2 ! + 3<NEWLINE>¦
     [0] Test.Exc.!                                2 ! ¦
       [0] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
     [1] Test.Atom                                 3<NEWLINE>¦
-      [0] number.unsigned                         3¦
+      [0] number                                  3¦
 )");
     test::test_axe(*se, sa, " - + 1\n", R"(
 [0] Test                                          - + 1<NEWLINE><DEDENT>¦
   [0] Test.Prf.-                                  - + 1<NEWLINE><DEDENT>¦
     [0] Test.Prf.+                                + 1<NEWLINE><DEDENT>¦
       [0] Test.Atom                               1<NEWLINE><DEDENT>¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
 )");
     test::test_axe(*se, sa, "a + - + 1\n", R"(
 [0] Test                                          a + - + 1<NEWLINE>¦
@@ -236,7 +236,7 @@ language Test:
     [1] Test.Prf.-                                - + 1<NEWLINE>¦
       [0] Test.Prf.+                              + 1<NEWLINE>¦
         [0] Test.Atom                             1<NEWLINE>¦
-          [0] number.unsigned                     1¦
+          [0] number                              1¦
 )");
     test::test_axe(*se, sa, "- - 1 * 2\n", R"(
 [0] Test                                          - - 1 * 2<NEWLINE>¦
@@ -244,9 +244,9 @@ language Test:
     [0] Test.Prf.-                                - - 1 ¦
       [0] Test.Prf.-                              - 1 ¦
         [0] Test.Atom                             1 ¦
-          [0] number.unsigned                     1¦
+          [0] number                              1¦
     [1] Test.Atom                                 2<NEWLINE>¦
-      [0] number.unsigned                         2¦
+      [0] number                                  2¦
 )");
     test::test_axe(*se, sa, "- - 1 . 2\n", R"(
 [0] Test                                          - - 1 . 2<NEWLINE>¦
@@ -254,27 +254,27 @@ language Test:
     [0] Test.Prf.-                                - 1 . 2<NEWLINE>¦
       [0] Test.Dot..                              1 . 2<NEWLINE>¦
         [0] Test.Atom                             1 ¦
-          [0] number.unsigned                     1¦
+          [0] number                              1¦
         [1] Test.Atom                             2<NEWLINE>¦
-          [0] number.unsigned                     2¦
+          [0] number                              2¦
 )");
     test::test_axe(*se, sa, "1 . 2 !\n", R"(
 [0] Test                                          1 . 2 !<NEWLINE>¦
   [0] Test.Exc.!                                  1 . 2 !<NEWLINE>¦
     [0] Test.Dot..                                1 . 2 ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
 )");
     test::test_axe(*se, sa, "1 + 2 !\n", R"(
 [0] Test                                          1 + 2 !<NEWLINE>¦
   [0] Test.Add.+                                  1 + 2 !<NEWLINE>¦
     [0] Test.Atom                                 1 ¦
-      [0] number.unsigned                         1¦
+      [0] number                                  1¦
     [1] Test.Exc.!                                2 !<NEWLINE>¦
       [0] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
 )");
     test::test_axe(*se, sa, "2 ! . 3\n", {none});
     test::test_axe(*se, sa, "2 . - 3\n", {none});
@@ -283,7 +283,7 @@ language Test:
   [0] Test.Exc.!                                  2 $ !<NEWLINE>¦
     [0] Test.Dol.$                                2 $ ¦
       [0] Test.Atom                               2 ¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
 )");
     test::test_axe(*se, sa, "2 ! $\n", {none});
     test::test_axe(*se, sa, "+ ~ 2\n", R"(
@@ -291,7 +291,7 @@ language Test:
   [0] Test.Prf.+                                  + ~ 2<NEWLINE>¦
     [0] Test.Til.~                                ~ 2<NEWLINE>¦
       [0] Test.Atom                               2<NEWLINE>¦
-        [0] number.unsigned                       2¦
+        [0] number                                2¦
 )");
     test::test_axe(*se, sa, "~ + 2\n", {none});
     test::test_axe(*se, sa, "( ( 0 ) )\n", R"(
@@ -301,39 +301,39 @@ language Test:
       [0] Test.Atom                               ( 0 ) ¦
         [0] Test                                  0 ¦
           [0] Test.Atom                           0 ¦
-            [0] number.unsigned                   0¦
+            [0] number                            0¦
 )");
     test::test_axe(*se, sa, "1 * ( 2 + 3 ) * 4\n", R"(
 [0] Test                                          1 * ( ...  * 4<NEWLINE>¦
   [0] Test.Mul.*                                  1 * ( ...  * 4<NEWLINE>¦
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Atom                               ( 2 + 3 ) ¦
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
-              [0] number.unsigned                 2¦
+              [0] number                          2¦
             [1] Test.Atom                         3 ¦
-              [0] number.unsigned                 3¦
+              [0] number                          3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number.unsigned                         4¦
+      [0] number                                  4¦
 )");
     test::test_axe(*se, sa, "1 * ( 2 + 3 ) * 4\n", R"(
 [0] Test                                          1 * ( ...  * 4<NEWLINE>¦
   [0] Test.Mul.*                                  1 * ( ...  * 4<NEWLINE>¦
     [0] Test.Mul.*                                1 * ( ...  3 ) ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
       [1] Test.Atom                               ( 2 + 3 ) ¦
         [0] Test                                  2 + 3 ¦
           [0] Test.Add.+                          2 + 3 ¦
             [0] Test.Atom                         2 ¦
-              [0] number.unsigned                 2¦
+              [0] number                          2¦
             [1] Test.Atom                         3 ¦
-              [0] number.unsigned                 3¦
+              [0] number                          3¦
     [1] Test.Atom                                 4<NEWLINE>¦
-      [0] number.unsigned                         4¦
+      [0] number                                  4¦
 )");
     test::test_axe(*se, sa, "a [ 0 ]\n", R"(
 [0] Test                                          a [ 0 ]<NEWLINE>¦
@@ -342,7 +342,7 @@ language Test:
       [0] identifier                              ｢a｣
     [1] Test                                      0 ¦
       [0] Test.Atom                               0 ¦
-        [0] number.unsigned                       0¦
+        [0] number                                0¦
 )");
     test::test_axe(*se, sa, "a [ 0 ] [ 1 ]\n", R"(
 [0] Test                                          a [ 0 ...  1 ]<NEWLINE>¦
@@ -352,10 +352,10 @@ language Test:
         [0] identifier                            ｢a｣
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
-          [0] number.unsigned                     0¦
+          [0] number                              0¦
     [1] Test                                      1 ¦
       [0] Test.Atom                               1 ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
 )");
     test::test_axe(*se, sa, "a [ 0 ] . b [ 1 ]\n", {none});
     test::test_axe(*se, sa, "a [ 0 ] + b [ 1 ]\n", R"(
@@ -366,13 +366,13 @@ language Test:
         [0] identifier                            ｢a｣
       [1] Test                                    0 ¦
         [0] Test.Atom                             0 ¦
-          [0] number.unsigned                     0¦
+          [0] number                              0¦
     [1] Test.Sub.[                                b [ 1 ]<NEWLINE>¦
       [0] Test.Atom                               b ¦
         [0] identifier                            ｢b｣
       [1] Test                                    1 ¦
         [0] Test.Atom                             1 ¦
-          [0] number.unsigned                     1¦
+          [0] number                              1¦
 )");
     test::test_axe(*se, sa, "a ? b : c\n", R"(
 [0] Test                                          a ? b : c<NEWLINE>¦
@@ -476,7 +476,7 @@ language Test:
     Add     = ltr   infix_flat '+' infix '-'
     Range   = rtl   infix_open '..' '..='
     Assign  = rtl   infix_flat '=' infix '%'
-  Atom = identifier | number.unsigned operator.single | '(' Test ')' | '<<' Test.PrfLo '>>' | '[[' Test.PrfHi ']]'
+  Atom = identifier | number operator.single | '(' Test ')' | '<<' Test.PrfLo '>>' | '[[' Test.PrfHi ']]'
   Args = string ( ',' string ) * | ε
   skip.@ = freeForm
 )'";
@@ -587,7 +587,7 @@ language Test:
       [0] Test.Atom                               a ¦
         [0] identifier                            ｢a｣
       [1] Test.Atom                               1 + ¦
-        [0] number.unsigned                       1¦
+        [0] number                                1¦
     [1] Test.Atom                                 z<NEWLINE>¦
       [0] identifier                              ｢z｣
 )");

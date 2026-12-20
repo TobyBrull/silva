@@ -44,6 +44,10 @@ none = $token "none"
 boolean = $token [ "true" "false" ]
 
 number:
+  @ = any
+  signed = [ '+' '-' ] ? any
+  any = $no_node [ float float.special integer ]
+
   integer:
     @ = $no_node [ binary octal hexadecimal decimal ]
     grouping = $no_node '_'
@@ -58,9 +62,6 @@ number:
     integerPart = $no_node integer.decimal
     fraction = $no_node '.' integer.decimal
     exponent = $no_node 'e' [ '+' '-' ] ? integer.decimal
-
-  unsigned = [ float float.special integer ]
-  signed = [ '+' '-' ] ? [ float float.special integer ]
 
 string:
   @ = multiline | single | double

@@ -29,7 +29,7 @@ namespace silva::lox {
           .member_token_id = SILVA_EXPECT_FWD(pts_child.token()),
       };
     }
-    else if (pts_child.rule_name() == lexicon.ni_number_unsigned ||
+    else if (pts_child.rule_name() == lexicon.ni_number ||
              pts_child.rule_name() == lexicon.ni_string) {
       return atom_token_t{
           .category = pts_child.rule_name(),

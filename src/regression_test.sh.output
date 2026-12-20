@@ -223,8 +223,9 @@ ERROR (MAJOR):
 │ │   │ │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer.decimal
 │ │   │ │ │ │ [example.broken.fern:10:5] .Seed.number.integer: expected alternation[ [ bin ... mal ] ]
 │ │   │ │ │ ├─[example.broken.fern:10:5] .Seed.number.integer
-│ │   │ │ ├─[example.broken.fern:10:5] .Seed.number.signed: expected alternation[ [ flo ... ger ] ]
-│ │   │ │ [example.broken.fern:10:5] .Seed.number.signed: expected sequence[ [ '+' ... ger ] ]
+│ │   │ │ │ [example.broken.fern:10:5] .Seed.number.any: expected alternation[ [ flo ... ger ] ]
+│ │   │ │ ├─[example.broken.fern:10:5] .Seed.number.any
+│ │   │ │ [example.broken.fern:10:5] .Seed.number.signed: expected sequence[ [ '+' ... ? any ]
 │ │   │ ├─[example.broken.fern:10:5] .Seed.number.signed
 │ │   │ │   expected token of category token[ MULTILINE_STRING ]; got token[ ID_LOWER ]
 │ │   │ │ ┌─[example.broken.fern:10:5] .Seed.string.multiline
@@ -333,16 +334,17 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:3:4
               [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:3:4
             [5] .Seed.number.signed                                                  false     example.simplest.fern:3:4
-              [0] .Seed.number.float                                                 false     example.simplest.fern:3:4
-                [0] .Seed.number.float.special                                       false     example.simplest.fern:3:4
-                [1] .Seed.number.float.integerPart                                   false     example.simplest.fern:3:4
-                  [0] .Seed.number.integer.decimal                                   false     example.simplest.fern:3:4
-              [1] .Seed.number.float.special                                         false     example.simplest.fern:3:4
-              [2] .Seed.number.integer                                               false     example.simplest.fern:3:4
-                [0] .Seed.number.integer.binary                                      false     example.simplest.fern:3:4
-                [1] .Seed.number.integer.octal                                       false     example.simplest.fern:3:4
-                [2] .Seed.number.integer.hexadecimal                                 false     example.simplest.fern:3:4
-                [3] .Seed.number.integer.decimal                                     false     example.simplest.fern:3:4
+              [0] .Seed.number.any                                                   false     example.simplest.fern:3:4
+                [0] .Seed.number.float                                               false     example.simplest.fern:3:4
+                  [0] .Seed.number.float.special                                     false     example.simplest.fern:3:4
+                  [1] .Seed.number.float.integerPart                                 false     example.simplest.fern:3:4
+                    [0] .Seed.number.integer.decimal                                 false     example.simplest.fern:3:4
+                [1] .Seed.number.float.special                                       false     example.simplest.fern:3:4
+                [2] .Seed.number.integer                                             false     example.simplest.fern:3:4
+                  [0] .Seed.number.integer.binary                                    false     example.simplest.fern:3:4
+                  [1] .Seed.number.integer.octal                                     false     example.simplest.fern:3:4
+                  [2] .Seed.number.integer.hexadecimal                               false     example.simplest.fern:3:4
+                  [3] .Seed.number.integer.decimal                                   false     example.simplest.fern:3:4
             [6] .Seed.string                                                         false     example.simplest.fern:3:4
               [0] .Seed.string.multiline                                             false     example.simplest.fern:3:4
               [1] .Seed.string.single                                                false     example.simplest.fern:3:4
@@ -412,16 +414,17 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
               [0] .Seed.time.ofDay.silva                                             false     example.simplest.fern:6:3
               [1] .Seed.time.ofDay.rfc                                               false     example.simplest.fern:6:3
             [5] .Seed.number.signed                                                  false     example.simplest.fern:6:3
-              [0] .Seed.number.float                                                 false     example.simplest.fern:6:3
-                [0] .Seed.number.float.special                                       false     example.simplest.fern:6:3
-                [1] .Seed.number.float.integerPart                                   false     example.simplest.fern:6:3
-                  [0] .Seed.number.integer.decimal                                   false     example.simplest.fern:6:3
-              [1] .Seed.number.float.special                                         false     example.simplest.fern:6:3
-              [2] .Seed.number.integer                                               false     example.simplest.fern:6:3
-                [0] .Seed.number.integer.binary                                      false     example.simplest.fern:6:3
-                [1] .Seed.number.integer.octal                                       false     example.simplest.fern:6:3
-                [2] .Seed.number.integer.hexadecimal                                 false     example.simplest.fern:6:3
-                [3] .Seed.number.integer.decimal                                     false     example.simplest.fern:6:3
+              [0] .Seed.number.any                                                   false     example.simplest.fern:6:3
+                [0] .Seed.number.float                                               false     example.simplest.fern:6:3
+                  [0] .Seed.number.float.special                                     false     example.simplest.fern:6:3
+                  [1] .Seed.number.float.integerPart                                 false     example.simplest.fern:6:3
+                    [0] .Seed.number.integer.decimal                                 false     example.simplest.fern:6:3
+                [1] .Seed.number.float.special                                       false     example.simplest.fern:6:3
+                [2] .Seed.number.integer                                             false     example.simplest.fern:6:3
+                  [0] .Seed.number.integer.binary                                    false     example.simplest.fern:6:3
+                  [1] .Seed.number.integer.octal                                     false     example.simplest.fern:6:3
+                  [2] .Seed.number.integer.hexadecimal                               false     example.simplest.fern:6:3
+                  [3] .Seed.number.integer.decimal                                   false     example.simplest.fern:6:3
             [6] .Seed.string                                                         false     example.simplest.fern:6:3
               [0] .Seed.string.multiline                                             false     example.simplest.fern:6:3
               [1] .Seed.string.single                                                false     example.simplest.fern:6:3
@@ -462,16 +465,17 @@ seed::interpreter_t::apply(.Seed.Fern) failed to parse
           [0] .Seed.time.ofDay.silva                                                 false     example.simplest.fern:7:1
           [1] .Seed.time.ofDay.rfc                                                   false     example.simplest.fern:7:1
         [5] .Seed.number.signed                                                      false     example.simplest.fern:7:1
-          [0] .Seed.number.float                                                     false     example.simplest.fern:7:1
-            [0] .Seed.number.float.special                                           false     example.simplest.fern:7:1
-            [1] .Seed.number.float.integerPart                                       false     example.simplest.fern:7:1
-              [0] .Seed.number.integer.decimal                                       false     example.simplest.fern:7:1
-          [1] .Seed.number.float.special                                             false     example.simplest.fern:7:1
-          [2] .Seed.number.integer                                                   false     example.simplest.fern:7:1
-            [0] .Seed.number.integer.binary                                          false     example.simplest.fern:7:1
-            [1] .Seed.number.integer.octal                                           false     example.simplest.fern:7:1
-            [2] .Seed.number.integer.hexadecimal                                     false     example.simplest.fern:7:1
-            [3] .Seed.number.integer.decimal                                         false     example.simplest.fern:7:1
+          [0] .Seed.number.any                                                       false     example.simplest.fern:7:1
+            [0] .Seed.number.float                                                   false     example.simplest.fern:7:1
+              [0] .Seed.number.float.special                                         false     example.simplest.fern:7:1
+              [1] .Seed.number.float.integerPart                                     false     example.simplest.fern:7:1
+                [0] .Seed.number.integer.decimal                                     false     example.simplest.fern:7:1
+            [1] .Seed.number.float.special                                           false     example.simplest.fern:7:1
+            [2] .Seed.number.integer                                                 false     example.simplest.fern:7:1
+              [0] .Seed.number.integer.binary                                        false     example.simplest.fern:7:1
+              [1] .Seed.number.integer.octal                                         false     example.simplest.fern:7:1
+              [2] .Seed.number.integer.hexadecimal                                   false     example.simplest.fern:7:1
+              [3] .Seed.number.integer.decimal                                       false     example.simplest.fern:7:1
         [6] .Seed.string                                                             false     example.simplest.fern:7:1
           [0] .Seed.string.multiline                                                 false     example.simplest.fern:7:1
           [1] .Seed.string.single                                                    false     example.simplest.fern:7:1
@@ -892,7 +896,7 @@ Mr Jane
                 [0] Python.StarExpr                                             10¦
                   [0] Python.Expr.Atom                                          10¦
                     [0] Python.number                                           10¦
-                      [0] number.unsigned                                       10¦
+                      [0] number                                                10¦
   [8] Python.Stmt                                                               _TABL ...  3}}<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     _TABL ...  3}}<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    _TABL ... : 3}}¦
@@ -914,14 +918,14 @@ Mr Jane
                               [0] string                                        \"a\"¦
                           [1] Python.Expr.Atom                                  1¦
                             [0] Python.number                                   1¦
-                              [0] number.unsigned                               1¦
+                              [0] number                                        1¦
                         [1] Python.Expr.KvPair                                  \"b\": 2¦
                           [0] Python.Expr.Atom                                  \"b\"¦
                             [0] Python.Strings                                  \"b\"¦
                               [0] string                                        \"b\"¦
                           [1] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number.unsigned                               2¦
+                              [0] number                                        2¦
                         [2] Python.Expr.KvPair                                  **{\"c\": 3}¦
                           [0] Python.Expr.Atom                                  {\"c\": 3}¦
                             [0] Python.Expr.Dict                                {\"c\": 3}¦
@@ -932,7 +936,7 @@ Mr Jane
                                       [0] string                                \"c\"¦
                                   [1] Python.Expr.Atom                          3¦
                                     [0] Python.number                           3¦
-                                      [0] number.unsigned                       3¦
+                                      [0] number                                3¦
   [9] Python.Stmt                                                               NUMBE ... 789]<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     NUMBE ... 789]<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    NUMBE ... _789]¦
@@ -952,53 +956,53 @@ Mr Jane
                           [0] Python.Expr.Named                                 0¦
                             [0] Python.Expr.Atom                                0¦
                               [0] Python.number                                 0¦
-                                [0] number.unsigned                             0¦
+                                [0] number                                      0¦
                         [1] Python.StarNamedExpr                                1_000¦
                           [0] Python.Expr.Named                                 1_000¦
                             [0] Python.Expr.Atom                                1_000¦
                               [0] Python.number                                 1_000¦
-                                [0] number.unsigned                             1_000¦
+                                [0] number                                      1_000¦
                         [2] Python.StarNamedExpr                                0b1010¦
                           [0] Python.Expr.Named                                 0b1010¦
                             [0] Python.Expr.Atom                                0b1010¦
                               [0] Python.number                                 0b1010¦
-                                [0] number.unsigned                             0b1010¦
+                                [0] number                                      0b1010¦
                         [3] Python.StarNamedExpr                                0o755¦
                           [0] Python.Expr.Named                                 0o755¦
                             [0] Python.Expr.Atom                                0o755¦
                               [0] Python.number                                 0o755¦
-                                [0] number.unsigned                             0o755¦
+                                [0] number                                      0o755¦
                         [4] Python.StarNamedExpr                                0xdeadBEEF¦
                           [0] Python.Expr.Named                                 0xdeadBEEF¦
                             [0] Python.Expr.Atom                                0xdeadBEEF¦
                               [0] Python.number                                 0xdeadBEEF¦
-                                [0] number.unsigned                             0xdeadBEEF¦
+                                [0] number                                      0xdeadBEEF¦
                         [5] Python.StarNamedExpr                                1.5¦
                           [0] Python.Expr.Named                                 1.5¦
                             [0] Python.Expr.Atom                                1.5¦
                               [0] Python.number                                 1.5¦
-                                [0] number.unsigned                             1.5¦
+                                [0] number                                      1.5¦
                         [6] Python.StarNamedExpr                                2.0¦
                           [0] Python.Expr.Named                                 2.0¦
                             [0] Python.Expr.Atom                                2.0¦
                               [0] Python.number                                 2.0¦
-                                [0] number.unsigned                             2.0¦
+                                [0] number                                      2.0¦
                         [7] Python.StarNamedExpr                                1e-9¦
                           [0] Python.Expr.Named                                 1e-9¦
                             [0] Python.Expr.Atom                                1e-9¦
                               [0] Python.number                                 1e-9¦
-                                [0] number.unsigned                             1e-9¦
+                                [0] number                                      1e-9¦
                         [8] Python.StarNamedExpr                                3j¦
                           [0] Python.Expr.Named                                 3j¦
                             [0] Python.Expr.Atom                                3j¦
                               [0] Python.number                                 3j¦
-                                [0] number.unsigned                             3¦
+                                [0] number                                      3¦
                                 [1] Python.number.imaginaryPart                 j¦
                         [9] Python.StarNamedExpr                                123e4 ... 6_789¦
                           [0] Python.Expr.Named                                 123e4 ... 6_789¦
                             [0] Python.Expr.Atom                                123e4 ... 6_789¦
                               [0] Python.number                                 123e4 ... 6_789¦
-                                [0] number.unsigned                             123e4 ... 6_789¦
+                                [0] number                                      123e4 ... 6_789¦
   [10] Python.Stmt                                                              EMPTY ... = ()<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     EMPTY ... = ()<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    EMPTY = ()¦
@@ -1032,7 +1036,7 @@ Mr Jane
                           [0] Python.Expr.Named                                 1¦
                             [0] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number.unsigned                             1¦
+                                [0] number                                      1¦
   [12] Python.Stmt                                                              PAIR  ... 1, 2<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     PAIR  ... 1, 2<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    PAIR  ...  1, 2¦
@@ -1047,11 +1051,11 @@ Mr Jane
                 [0] Python.StarExpr                                             1¦
                   [0] Python.Expr.Atom                                          1¦
                     [0] Python.number                                           1¦
-                      [0] number.unsigned                                       1¦
+                      [0] number                                                1¦
                 [1] Python.StarExpr                                             2¦
                   [0] Python.Expr.Atom                                          2¦
                     [0] Python.number                                           2¦
-                      [0] number.unsigned                                       2¦
+                      [0] number                                                2¦
   [13] Python.Stmt                                                              SET = ... , 3}<NEWLINE>¦
     [0] Python.Stmt.Simples                                                     SET = ... , 3}<NEWLINE>¦
       [0] Python.Stmt.Simple                                                    SET = ... 2, 3}¦
@@ -1071,17 +1075,17 @@ Mr Jane
                           [0] Python.Expr.Named                                 1¦
                             [0] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number.unsigned                             1¦
+                                [0] number                                      1¦
                         [1] Python.StarNamedExpr                                2¦
                           [0] Python.Expr.Named                                 2¦
                             [0] Python.Expr.Atom                                2¦
                               [0] Python.number                                 2¦
-                                [0] number.unsigned                             2¦
+                                [0] number                                      2¦
                         [2] Python.StarNamedExpr                                3¦
                           [0] Python.Expr.Named                                 3¦
                             [0] Python.Expr.Atom                                3¦
                               [0] Python.number                                 3¦
-                                [0] number.unsigned                             3¦
+                                [0] number                                      3¦
   [14] Python.Stmt                                                              DOTS  ... ..<NEWLINE><NEWLINE><NEWLINE>¦
     [0] Python.Stmt.Simples                                                     DOTS  ... ..<NEWLINE><NEWLINE><NEWLINE>¦
       [0] Python.Stmt.Simple                                                    DOTS = ...¦
@@ -1278,21 +1282,21 @@ Mr Jane
               [0] identifier                                                    ｢b｣
               [1] Python.Expr.Atom                                              2¦
                 [0] Python.number                                               2¦
-                  [0] number.unsigned                                           2¦
+                  [0] number                                                    2¦
           [2] Python.Stmt.Function.Param                                        /¦
           [3] Python.Stmt.Function.Param                                        c=3¦
             [0] Python.Stmt.Function.ParamDef                                   c=3¦
               [0] identifier                                                    ｢c｣
               [1] Python.Expr.Atom                                              3¦
                 [0] Python.number                                               3¦
-                  [0] number.unsigned                                           3¦
+                  [0] number                                                    3¦
           [4] Python.Stmt.Function.Param                                        *¦
           [5] Python.Stmt.Function.Param                                        d=4¦
             [0] Python.Stmt.Function.ParamDef                                   d=4¦
               [0] identifier                                                    ｢d｣
               [1] Python.Expr.Atom                                              4¦
                 [0] Python.number                                               4¦
-                  [0] number.unsigned                                           4¦
+                  [0] number                                                    4¦
         [3] Python.Stmt.Block                                                   <NEWLINE><INDENT>tot ... a<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
           [0] Python.Stmt                                                       total ...  - d<NEWLINE>¦
             [0] Python.Stmt.Simples                                             total ...  - d<NEWLINE>¦
@@ -1374,7 +1378,7 @@ Mr Jane
                         [0] Python.StarExpr                                     2¦
                           [0] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number.unsigned                               2¦
+                              [0] number                                        2¦
           [5] Python.Stmt                                                       total ... @= b<NEWLINE>¦
             [0] Python.Stmt.Simples                                             total ... @= b<NEWLINE>¦
               [0] Python.Stmt.Simple                                            total @= b¦
@@ -1409,7 +1413,7 @@ Mr Jane
                                       [0] identifier                            ｢a｣
                                     [1] Python.Expr.Atom                        2¦
                                       [0] Python.number                         2¦
-                                        [0] number.unsigned                     2¦
+                                        [0] number                              2¦
                             [1] Python.Expr.BitXor.^                            (b >> ... c ^ d¦
                               [0] Python.Expr.BitAnd.&                          (b >> ... & ~c ¦
                                 [0] Python.Expr.Atom                            (b >> 1) ¦
@@ -1420,7 +1424,7 @@ Mr Jane
                                           [0] identifier                        ｢b｣
                                         [1] Python.Expr.Atom                    1¦
                                           [0] Python.number                     1¦
-                                            [0] number.unsigned                 1¦
+                                            [0] number                          1¦
                                 [1] Python.Expr.Unary.~                         ~c ¦
                                   [0] Python.Expr.Atom                          c ¦
                                     [0] identifier                              ｢c｣
@@ -1477,7 +1481,7 @@ Mr Jane
                             [0] identifier                                      ｢b｣
                         [1] Python.Expr.Atom                                    10 ¦
                           [0] Python.number                                     10¦
-                            [0] number.unsigned                                 10¦
+                            [0] number                                          10¦
                       [1] Python.Expr.Comparison.!=                             b != a ¦
                         [0] Python.Expr.Atom                                    b ¦
                           [0] identifier                                        ｢b｣
@@ -1563,7 +1567,7 @@ Mr Jane
                             [0] identifier                                      ｢b｣
                         [1] Python.Expr.Atom                                    0¦
                           [0] Python.number                                     0¦
-                            [0] number.unsigned                                 0¦
+                            [0] number                                          0¦
   [19] Python.Stmt                                                              def b ... n<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
     [0] Python.Stmt.Compound                                                    def b ... n<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
       [0] Python.Stmt.Function                                                  def b ... n<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
@@ -1583,7 +1587,7 @@ Mr Jane
                       [0] identifier                                            ｢n｣
                     [1] Python.Expr.Atom                                        0¦
                       [0] Python.number                                         0¦
-                        [0] number.unsigned                                     0¦
+                        [0] number                                              0¦
                 [1] Python.Stmt.Block                                           <NEWLINE><INDENT>sig ...  -1<NEWLINE><DEDENT>¦
                   [0] Python.Stmt                                               sign = -1<NEWLINE>¦
                     [0] Python.Stmt.Simples                                     sign = -1<NEWLINE>¦
@@ -1600,7 +1604,7 @@ Mr Jane
                                   [0] Python.Expr.Unary.-                       -1¦
                                     [0] Python.Expr.Atom                        1¦
                                       [0] Python.number                         1¦
-                                        [0] number.unsigned                     1¦
+                                        [0] number                              1¦
                 [2] Python.Stmt.Elif                                            elif  ... = 0<NEWLINE><DEDENT>¦
                   [0] Python.Expr.Named                                         n == 0¦
                     [0] Python.Expr.Comparison.==                               n == 0¦
@@ -1608,7 +1612,7 @@ Mr Jane
                         [0] identifier                                          ｢n｣
                       [1] Python.Expr.Atom                                      0¦
                         [0] Python.number                                       0¦
-                          [0] number.unsigned                                   0¦
+                          [0] number                                            0¦
                   [1] Python.Stmt.Block                                         <NEWLINE><INDENT>sig ... = 0<NEWLINE><DEDENT>¦
                     [0] Python.Stmt                                             sign = 0<NEWLINE>¦
                       [0] Python.Stmt.Simples                                   sign = 0<NEWLINE>¦
@@ -1624,7 +1628,7 @@ Mr Jane
                                   [0] Python.StarExpr                           0¦
                                     [0] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number.unsigned                     0¦
+                                        [0] number                              0¦
                 [3] Python.Stmt.Else                                            else: ... = 1<NEWLINE><DEDENT>¦
                   [0] Python.Stmt.Block                                         <NEWLINE><INDENT>sig ... = 1<NEWLINE><DEDENT>¦
                     [0] Python.Stmt                                             sign = 1<NEWLINE>¦
@@ -1641,7 +1645,7 @@ Mr Jane
                                   [0] Python.StarExpr                           1¦
                                     [0] Python.Expr.Atom                        1¦
                                       [0] Python.number                         1¦
-                                        [0] number.unsigned                     1¦
+                                        [0] number                              1¦
           [1] Python.Stmt                                                       while ... ass<NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            while ... ass<NEWLINE><DEDENT>¦
               [0] Python.Stmt.While                                             while ... ass<NEWLINE><DEDENT>¦
@@ -1651,7 +1655,7 @@ Mr Jane
                       [0] identifier                                            ｢n｣
                     [1] Python.Expr.Atom                                        0¦
                       [0] Python.number                                         0¦
-                        [0] number.unsigned                                     0¦
+                        [0] number                                              0¦
                 [1] Python.Stmt.Block                                           <NEWLINE><INDENT>n - ... ak<NEWLINE><DEDENT><DEDENT>¦
                   [0] Python.Stmt                                               n -= 1<NEWLINE>¦
                     [0] Python.Stmt.Simples                                     n -= 1<NEWLINE>¦
@@ -1666,7 +1670,7 @@ Mr Jane
                                 [0] Python.StarExpr                             1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number.unsigned                       1¦
+                                      [0] number                                1¦
                   [1] Python.Stmt                                               if n  ... nue<NEWLINE><DEDENT>¦
                     [0] Python.Stmt.Compound                                    if n  ... nue<NEWLINE><DEDENT>¦
                       [0] Python.Stmt.If                                        if n  ... nue<NEWLINE><DEDENT>¦
@@ -1676,7 +1680,7 @@ Mr Jane
                               [0] identifier                                    ｢n｣
                             [1] Python.Expr.Atom                                3¦
                               [0] Python.number                                 3¦
-                                [0] number.unsigned                             3¦
+                                [0] number                                      3¦
                         [1] Python.Stmt.Block                                   <NEWLINE><INDENT>con ... nue<NEWLINE><DEDENT>¦
                           [0] Python.Stmt                                       continue<NEWLINE>¦
                             [0] Python.Stmt.Simples                             continue<NEWLINE>¦
@@ -1691,7 +1695,7 @@ Mr Jane
                               [0] identifier                                    ｢n｣
                             [1] Python.Expr.Atom                                1¦
                               [0] Python.number                                 1¦
-                                [0] number.unsigned                             1¦
+                                [0] number                                      1¦
                         [1] Python.Stmt.Block                                   <NEWLINE><INDENT>break<NEWLINE><DEDENT>¦
                           [0] Python.Stmt                                       break<NEWLINE>¦
                             [0] Python.Stmt.Simples                             break<NEWLINE>¦
@@ -1814,7 +1818,7 @@ Mr Jane
                                   [0] Python.Expr.Named                         0¦
                                     [0] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number.unsigned                     0¦
+                                        [0] number                              0¦
           [2] Python.Stmt                                                       squar ... = 0]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             squar ... = 0]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            squar ... == 0]¦
@@ -1849,17 +1853,17 @@ Mr Jane
                                         [0] Python.Expr.Named                   10¦
                                           [0] Python.Expr.Atom                  10¦
                                             [0] Python.number                   10¦
-                                              [0] number.unsigned               10¦
+                                              [0] number                        10¦
                                   [2] Python.Expr.Comparison.==                 x % 2 == 0¦
                                     [0] Python.Expr.Term.%                      x % 2 ¦
                                       [0] Python.Expr.Atom                      x ¦
                                         [0] identifier                          ｢x｣
                                       [1] Python.Expr.Atom                      2 ¦
                                         [0] Python.number                       2¦
-                                          [0] number.unsigned                   2¦
+                                          [0] number                            2¦
                                     [1] Python.Expr.Atom                        0¦
                                       [0] Python.number                         0¦
-                                        [0] number.unsigned                     0¦
+                                        [0] number                              0¦
           [3] Python.Stmt                                                       pairs ... s()}<NEWLINE>¦
             [0] Python.Stmt.Simples                                             pairs ... s()}<NEWLINE>¦
               [0] Python.Stmt.Simple                                            pairs ... ms()}¦
@@ -1985,7 +1989,7 @@ Mr Jane
                                         [0] Python.Expr.Named                   3¦
                                           [0] Python.Expr.Atom                  3¦
                                             [0] Python.number                   3¦
-                                              [0] number.unsigned               3¦
+                                              [0] number                        3¦
                                 [1] Python.ForIfClause                          for b ...  != b¦
                                   [0] Python.StarTargets                        b ¦
                                     [0] Python.StarTarget                       b ¦
@@ -1999,7 +2003,7 @@ Mr Jane
                                         [0] Python.Expr.Named                   3¦
                                           [0] Python.Expr.Atom                  3¦
                                             [0] Python.number                   3¦
-                                              [0] number.unsigned               3¦
+                                              [0] number                        3¦
                                   [2] Python.Expr.Comparison.!=                 a != b¦
                                     [0] Python.Expr.Atom                        a ¦
                                       [0] identifier                            ｢a｣
@@ -2277,7 +2281,7 @@ Mr Jane
                         [0] Python.StarExpr                                     0¦
                           [0] Python.Expr.Atom                                  0¦
                             [0] Python.number                                   0¦
-                              [0] number.unsigned                               0¦
+                              [0] number                                        0¦
           [2] Python.Stmt                                                       def b ... er<NEWLINE><NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            def b ... er<NEWLINE><NEWLINE><DEDENT>¦
               [0] Python.Stmt.Function                                          def b ... er<NEWLINE><NEWLINE><DEDENT>¦
@@ -2303,7 +2307,7 @@ Mr Jane
                                 [0] Python.StarExpr                             1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number.unsigned                       1¦
+                                      [0] number                                1¦
                   [2] Python.Stmt                                               retur ... ter<NEWLINE><NEWLINE>¦
                     [0] Python.Stmt.Simples                                     retur ... ter<NEWLINE><NEWLINE>¦
                       [0] Python.Stmt.Simple                                    retur ... unter¦
@@ -2350,7 +2354,7 @@ Mr Jane
                                 [0] Python.Expr.Named                           0¦
                                   [0] Python.Expr.Atom                          0¦
                                     [0] Python.number                           0¦
-                                      [0] number.unsigned                       0¦
+                                      [0] number                                0¦
           [1] Python.Stmt                                                       tail  ... [1:]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             tail  ... [1:]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            tail  ... q[1:]¦
@@ -2370,7 +2374,7 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number.unsigned                         1¦
+                                    [0] number                                  1¦
           [2] Python.Stmt                                                       body  ... :-1]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             body  ... :-1]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            body  ... 1:-1]¦
@@ -2390,11 +2394,11 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:-1¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number.unsigned                         1¦
+                                    [0] number                                  1¦
                                 [1] Python.Expr.Unary.-                         -1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number.unsigned                       1¦
+                                      [0] number                                1¦
           [3] Python.Stmt                                                       every ... ::2]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             every ... ::2]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            every ... [::2]¦
@@ -2414,7 +2418,7 @@ Mr Jane
                               [0] Python.Expr.Slice                             ::2¦
                                 [0] Python.Expr.Atom                            2¦
                                   [0] Python.number                             2¦
-                                    [0] number.unsigned                         2¦
+                                    [0] number                                  2¦
           [4] Python.Stmt                                                       windo ... 5:2]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             windo ... 5:2]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            windo ... :5:2]¦
@@ -2434,13 +2438,13 @@ Mr Jane
                               [0] Python.Expr.Slice                             1:5:2¦
                                 [0] Python.Expr.Atom                            1¦
                                   [0] Python.number                             1¦
-                                    [0] number.unsigned                         1¦
+                                    [0] number                                  1¦
                                 [1] Python.Expr.Atom                            5¦
                                   [0] Python.number                             5¦
-                                    [0] number.unsigned                         5¦
+                                    [0] number                                  5¦
                                 [2] Python.Expr.Atom                            2¦
                                   [0] Python.number                             2¦
-                                    [0] number.unsigned                         2¦
+                                    [0] number                                  2¦
           [5] Python.Stmt                                                       grid  ... , 1]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             grid  ... , 1]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            grid  ... 0, 1]¦
@@ -2461,12 +2465,12 @@ Mr Jane
                                 [0] Python.Expr.Named                           0¦
                                   [0] Python.Expr.Atom                          0¦
                                     [0] Python.number                           0¦
-                                      [0] number.unsigned                       0¦
+                                      [0] number                                0¦
                               [1] Python.Expr.Slice                             1¦
                                 [0] Python.Expr.Named                           1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number.unsigned                       1¦
+                                      [0] number                                1¦
           [6] Python.Stmt                                                       both  ... :-1]<NEWLINE>¦
             [0] Python.Stmt.Simples                                             both  ... :-1]<NEWLINE>¦
               [0] Python.Stmt.Simple                                            both  ... ::-1]¦
@@ -2488,7 +2492,7 @@ Mr Jane
                                 [0] Python.Expr.Unary.-                         -1¦
                                   [0] Python.Expr.Atom                          1¦
                                     [0] Python.number                           1¦
-                                      [0] number.unsigned                       1¦
+                                      [0] number                                1¦
           [7] Python.Stmt                                                       retur ... th<NEWLINE><NEWLINE><NEWLINE>¦
             [0] Python.Stmt.Simples                                             retur ... th<NEWLINE><NEWLINE><NEWLINE>¦
               [0] Python.Stmt.Simple                                            retur ...  both¦
@@ -2563,7 +2567,7 @@ Mr Jane
                             [0] Python.Expr.LambdaParams                        ¦
                             [1] Python.Expr.Atom                                0¦
                               [0] Python.number                                 0¦
-                                [0] number.unsigned                             0¦
+                                [0] number                                      0¦
           [2] Python.Stmt                                                       starr ...  kw)<NEWLINE>¦
             [0] Python.Stmt.Simples                                             starr ...  kw)<NEWLINE>¦
               [0] Python.Stmt.Simple                                            starr ... , kw)¦
@@ -2621,7 +2625,7 @@ Mr Jane
                                   [0] identifier                                ｢x｣
                                 [1] Python.Expr.Atom                            10 ¦
                                   [0] Python.number                             10¦
-                                    [0] number.unsigned                         10¦
+                                    [0] number                                  10¦
                               [2] Python.Expr.Atom                              \"small\"¦
                                 [0] Python.Strings                              \"small\"¦
                                   [0] string                                    \"small\"¦
@@ -2853,7 +2857,7 @@ Mr Jane
                                     [0] identifier                              ｢values｣
                     [1] Python.Expr.Atom                                        3¦
                       [0] Python.number                                         3¦
-                        [0] number.unsigned                                     3¦
+                        [0] number                                              3¦
                 [1] Python.Stmt.Block                                           <NEWLINE><INDENT>pri ...  \")<NEWLINE><DEDENT>¦
                   [0] Python.Stmt                                               print ... \" \")<NEWLINE>¦
                     [0] Python.Stmt.Simples                                     print ... \" \")<NEWLINE>¦
@@ -2901,7 +2905,7 @@ Mr Jane
                             [0] Python.Expr.Slice                               :2¦
                               [0] Python.Expr.Atom                              2¦
                                 [0] Python.number                               2¦
-                                  [0] number.unsigned                           2¦
+                                  [0] number                                    2¦
                 [1] Python.Stmt.Block                                           <NEWLINE><INDENT>val ... 2:]<NEWLINE><DEDENT>¦
                   [0] Python.Stmt                                               value ... [2:]<NEWLINE>¦
                     [0] Python.Stmt.Simples                                     value ... [2:]<NEWLINE>¦
@@ -2922,7 +2926,7 @@ Mr Jane
                                       [0] Python.Expr.Slice                     2:¦
                                         [0] Python.Expr.Atom                    2¦
                                           [0] Python.number                     2¦
-                                            [0] number.unsigned                 2¦
+                                            [0] number                          2¦
           [2] Python.Stmt                                                       retur ... 0]<NEWLINE><NEWLINE><NEWLINE>¦
             [0] Python.Stmt.Simples                                             retur ... 0]<NEWLINE><NEWLINE><NEWLINE>¦
               [0] Python.Stmt.Simple                                            retur ...  > 0]¦
@@ -2952,10 +2956,10 @@ Mr Jane
                                           [0] identifier                        ｢x｣
                                         [1] Python.Expr.Atom                    2¦
                                           [0] Python.number                     2¦
-                                            [0] number.unsigned                 2¦
+                                            [0] number                          2¦
                                 [1] Python.Expr.Atom                            0¦
                                   [0] Python.number                             0¦
-                                    [0] number.unsigned                         0¦
+                                    [0] number                                  0¦
   [27] Python.Stmt                                                              class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Python.Stmt.Compound                                                    class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
       [0] Python.Stmt.Class                                                     class ... <NEWLINE><NEWLINE><NEWLINE><DEDENT><DEDENT>¦
@@ -2994,7 +2998,7 @@ Mr Jane
                       [0] identifier                                            ｢y｣
                       [1] Python.Expr.Atom                                      0¦
                         [0] Python.number                                       0¦
-                          [0] number.unsigned                                   0¦
+                          [0] number                                            0¦
                 [3] Python.Stmt.Block                                           <NEWLINE><INDENT>sel ...  y<NEWLINE><NEWLINE><DEDENT>¦
                   [0] Python.Stmt                                               self. ...  = x<NEWLINE>¦
                     [0] Python.Stmt.Simples                                     self. ...  = x<NEWLINE>¦
@@ -3063,7 +3067,7 @@ Mr Jane
                                               [0] identifier                    ｢x｣
                                           [1] Python.Expr.Atom                  2 ¦
                                             [0] Python.number                   2¦
-                                              [0] number.unsigned               2¦
+                                              [0] number                        2¦
                                         [1] Python.Expr.Power.**                self. ...  ** 2¦
                                           [0] Python.Expr.Primary..             self.y ¦
                                             [0] Python.Expr.Atom                self¦
@@ -3072,10 +3076,10 @@ Mr Jane
                                               [0] identifier                    ｢y｣
                                           [1] Python.Expr.Atom                  2¦
                                             [0] Python.number                   2¦
-                                              [0] number.unsigned               2¦
+                                              [0] number                        2¦
                                 [1] Python.Expr.Atom                            0.5¦
                                   [0] Python.number                             0.5¦
-                                    [0] number.unsigned                         0.5¦
+                                    [0] number                                  0.5¦
           [3] Python.Stmt                                                       @stat ... 0)<NEWLINE><NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            @stat ... 0)<NEWLINE><NEWLINE><DEDENT>¦
               [0] Python.Stmt.Function                                          @stat ... 0)<NEWLINE><NEWLINE><DEDENT>¦
@@ -3101,12 +3105,12 @@ Mr Jane
                                     [0] Python.Expr.Named                       0¦
                                       [0] Python.Expr.Atom                      0¦
                                         [0] Python.number                       0¦
-                                          [0] number.unsigned                   0¦
+                                          [0] number                            0¦
                                   [1] Python.Argument                           0¦
                                     [0] Python.Expr.Named                       0¦
                                       [0] Python.Expr.Atom                      0¦
                                         [0] Python.number                       0¦
-                                          [0] number.unsigned                   0¦
+                                          [0] number                            0¦
           [4] Python.Stmt                                                       def _ ... \"<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
             [0] Python.Stmt.Compound                                            def _ ... \"<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
               [0] Python.Stmt.Function                                          def _ ... \"<NEWLINE><NEWLINE><NEWLINE><DEDENT>¦
@@ -3412,7 +3416,7 @@ Mr Jane
                             [0] Python.Expr.Term.*                              2 * n¦
                               [0] Python.Expr.Atom                              2 ¦
                                 [0] Python.number                               2¦
-                                  [0] number.unsigned                           2¦
+                                  [0] number                                    2¦
                               [1] Python.Expr.Atom                              n¦
                                 [0] identifier                                  ｢n｣
           [2] Python.Stmt                                                       value ... ield<NEWLINE>¦
@@ -3465,12 +3469,12 @@ Mr Jane
                                 [0] Python.Expr.Named                           3¦
                                   [0] Python.Expr.Atom                          3¦
                                     [0] Python.number                           3¦
-                                      [0] number.unsigned                       3¦
+                                      [0] number                                3¦
                               [1] Python.Argument                               4¦
                                 [0] Python.Expr.Named                           4¦
                                   [0] Python.Expr.Atom                          4¦
                                     [0] Python.number                           4¦
-                                      [0] number.unsigned                       4¦
+                                      [0] number                                4¦
           [1] Python.Stmt                                                       print ... orm)<NEWLINE>¦
             [0] Python.Stmt.Simples                                             print ... orm)<NEWLINE>¦
               [0] Python.Stmt.Simple                                            print ... norm)¦
@@ -3552,7 +3556,7 @@ Mr Jane
                         [0] Python.StarExpr                                     1¦
                           [0] Python.Expr.Atom                                  1¦
                             [0] Python.number                                   1¦
-                              [0] number.unsigned                               1¦
+                              [0] number                                        1¦
               [1] Python.Stmt.Simple                                            y = 2¦
                 [0] Python.Stmt.Assignment                                      y = 2¦
                   [0] Python.Stmt.Assignment.Plain                              y = 2¦
@@ -3565,7 +3569,7 @@ Mr Jane
                         [0] Python.StarExpr                                     2¦
                           [0] Python.Expr.Atom                                  2¦
                             [0] Python.number                                   2¦
-                              [0] number.unsigned                               2¦
+                              [0] number                                        2¦
               [2] Python.Stmt.Simple                                            print ... x, y)¦
                 [0] Python.StarExprs                                            print ... x, y)¦
                   [0] Python.StarExpr                                           print ... x, y)¦

@@ -174,7 +174,7 @@ language SimpleFern:
   {
     syntax_farm_t sf;
     const name_id_t id  = sf.name_id_of(name_id_seed, "identifier");
-    const name_id_t num = sf.name_id_of(name_id_seed, "number", "unsigned");
+    const name_id_t num = sf.name_id_of(name_id_seed, "number");
     const name_id_t str = sf.name_id_of(name_id_seed, "string");
     const name_id_t boo = sf.name_id_of(name_id_seed, "boolean");
     const auto si       = standard_seed_interpreter(sf.ptr());
@@ -204,7 +204,7 @@ language SimpleFern:
       SILVA_REQUIRE(si->add_seed_text("t.seed", R"'(
 language Test:
   @ = val *
-  val = $token ( boolean | number.unsigned | identifier )
+  val = $token ( boolean | number | identifier )
   skip.@ = freeForm
 )'"));
 

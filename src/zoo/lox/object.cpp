@@ -132,7 +132,7 @@ namespace silva::lox {
           SILVA_EXPECT_FWD(string_unescaped_quoted(pts_child.fragment_span().as_string_view()));
       return object_pool.make(std::move(str));
     }
-    else if (token.category == lexicon.ni_number_unsigned) {
+    else if (token.category == lexicon.ni_number) {
       const auto [pts_child] = SILVA_EXPECT_FWD(pts.get_children<1>());
       const auto dd =
           SILVA_EXPECT_FWD(string_to_number<double>(pts_child.fragment_span().as_string_view()));
