@@ -37,10 +37,10 @@ freeForm = $no_node [ comment \
 
 Epsilon = ε
 
-scalarLiteral = none | boolean | time | date | time.ofDay | number | string
+scalarLiteral = none | boolean | time.any | number | string
 scalarLiteralSigned:
   @ = $no_node scalarLiteral | signed
-  signed = [ '-' '+' ] number
+  signed = [ '-' '+' ] ( time.delta | number )
 
 none = $token "none"
 
@@ -70,35 +70,60 @@ string:
   double = $no_node '"' ~ ( '\\' ANY | !'"' ANY ) * '"'
   multiline = $no_node MULTILINE_STRING
 
-# date:               2026-03-07
+# date:                   2026-03-07
+# time.timeOfDay:         23:56
+#                         23:56:04/123.456
+#                         23:56:04.123456
+# time.delta:             3d_4h_5m
+#                         1.5hours
+#                         3_000d
+# time.point:             2026-03-07/23:56:04/123.456.789     # implicitly UTC
+#                         2026-03-07/23:56:04/123.456/UTC
+#                         2026-03-07/23:56:04/123/+01:00
+#                         2026-03-07T23:56:04.123Z
+#                         2026-03-07 23:56:04.123456+01:00
+# time.zone:              UTC
+#                         Z
+#                         +01:00
+#                         NYC
+#                         America/New_York
+# time.zoned.timePoint:   2026-03-07/23:56:04/123.456/NYC
+#                         2026-03-07/23:56:04/123.456/America/New_York
+# time.zoned.date:        2026-03-07/NYC
+# time.zoned.timeOfDay:   23:56/NYC
+
 date = DIGIT{4} '-' DIGIT{2} '-' DIGIT{2} !DIGIT
 
-# time.ofDay:         23:56:04/123.456
-# time.ofDay.rfc:     23:56:00.123456
-# time.zone:          America/New_York
-#                     UTC
-# time.point.local:   2026-03-07/23:56:04/123.456
-# time.point:         2026-03-07/23:56:04/123.456/America/New_York
-#                     2026-03-07/23:56:04/123.456/UTC
-#                     2026-03-07/23:56:04/123.456/Z
 time:
-  @ = point | local
+  any = $no_node point | zoned.timePoint | zoned.timeOfDay | zoned.date | timeOfDay | date | delta
 
-  ofDay:
-    @ = silva | rfc
+  timeOfDay:
+    @ = silva | iso
     silva = $no_node ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '/' DIGIT{3} ⇒ '.' DIGIT{3} ⇒ '.' DIGIT{3} ) ![ DIGIT '.' ]
-    rfc = $no_node ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) !DIGIT
+    iso = $no_node ( DIGIT{2} ':' DIGIT{2} ⇒ ':' DIGIT{2} ⇒ '.' DIGIT{3} ⇒ DIGIT{3} ⇒ DIGIT{3} ) ![ DIGIT '.' ]
 
-  zone = $no_node ( "Z" | "UTC" | ( '+' | '-' ) DIGIT{2} ':' DIGIT{2} !DIGIT )
+  delta:
+    @ = part ( '_' part ) * !ID_CONTINUE
+    part = $no_node [ number.float number.integer ] unit
+    unit = $no_node [ 'nanos' 'nano' 'ns' 'micros' 'micro' 'us' 'millis' 'milli' 'ms' \
+                      'seconds' 'second' 's' 'minutes' 'minute' 'm' 'hours' 'hour' 'h' \
+                      'days' 'day' 'd' 'agmonths' 'agmonth' 'agm' 'agyears' 'agyear' 'agy' ] !ID_LOWER
 
   point:
-    @ = $no_node silva | rfc
-    silva = $no_node local '/' time.zone
-    rfc = $no_node local.rfc time.zone
+    @ = iso | silva
+    silva = $no_node ( date '/' timeOfDay.silva ⇒ '/' zone.trivial ) !'/'
+    iso = $no_node date [ 'T' ' ' ] timeOfDay.iso zone.trivial
 
-  local:
-    @ = $no_node silva | rfc
-    silva = $no_node date '/' time.ofDay
-    rfc = $no_node date ( 'T' | ' ' ) time.ofDay.rfc
+  zone:
+    @ = $no_node trivial | iana | iata
+    trivial = $no_node "Z" | "UTC" | [ '-' '+' ] DIGIT{2} ':' DIGIT{2} ![ DIGIT ':' ]
+    iata = $no_node ID_UPPER{3} !ID_CONTINUE
+    iana = $no_node ianaPart ( '/' ianaPart ) +
+    ianaPart = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT '_' '-' '+' ] *
+
+  zoned:
+    timePoint = .Seed.date '/' timeOfDay.silva '/' zone
+    date = .Seed.date '/' zone
+    timeOfDay = timeOfDay.silva '/' zone
 )'";
 }
