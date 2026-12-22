@@ -79,7 +79,9 @@ though, and given that UTC is pretty close to pure (and basically pure after 202
 only real issue with that is that naively computed differences between time-points will be off by
 the leap seconds, which usually doesn't matter.
 
-So in the following we also call our impure UTC timestamps "time-points" (`time_point_t`).
+So in the following we also call our impure UTC timestamps "time-points" (`time_point_t`). Such
+timestamps/time-points are also known as Unix Time, system-time, or
+std::chrono::system_clock::time_point in C++.
 
 Serializing time-points in human readable form, always follows the same pattern, regardless of TAI,
 UTC, or any other time-zone. The idea basically is that the number of seconds is divided by 86400 to

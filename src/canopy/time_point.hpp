@@ -108,18 +108,14 @@ namespace silva {
   void time_point_naive_to_string_iso(string_t&, time_repr_t, char sep, time_of_day_format_t);
   expected_t<time_repr_t> time_point_naive_from_string(string_view_t);
 
-  // UTC timestamp.
+  // A nanosecond UTC timestamp. Basically, the number of nanoseconds since 1970-01-01 00:00:00 UTC,
+  // without leap seconds. For more details, see time.md.
   struct time_point_t {
-    // nanos: nanoseconds since 1970-01-01 00:00:00 UTC, without leap seconds.
-    // Also known as Unix Time, system-time, or std::chrono::system_clock::time_point.
     time_repr_t nanos_since_epoch;
 
     time_point_t() = delete;
 
-    static time_point_t syscall_now();
     static time_point_t from_nanos_since_epoch(time_repr_t);
-
-    friend auto operator<=>(const time_point_t&, const time_point_t&) = default;
 
     // silva: "2025-05-04/13:03:44/123.456.789"
     //        "2025-05-04/12:03:44/123.456.789/-01:00"
@@ -133,6 +129,10 @@ namespace silva {
                        time_delta_t offset  = {},
                        time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_point_t> from_string(string_view_t);
+
+    friend auto operator<=>(const time_point_t&, const time_point_t&) = default;
+
+    static time_point_t syscall_now();
 
    private:
     explicit time_point_t(time_repr_t);
