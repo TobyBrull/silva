@@ -64,23 +64,30 @@ string by dividing the number of seconds by 86400, rendering the number of days 
 calendar, and a corresponding time-of-day. TAI time is the only pure way to timekeeping that
 completely matches the definition of a "time-point" in the very first paragraph at the very top.
 
-This then means, though, that TAI time slow drifts out of sync with the solar cycle. For this reason
-UTC time was introduced, which is TAI time plus a leap second schedule. Historically, leap seconds
-were added to UTC time to keep UTC time within one second of solar time (solar time is also called
-UT1). Leap seconds were abolished in 2026, though, so after this, UTC is just a fixed offset from
-TAI, namely TAI + 37 seconds. All historical leap seconds were positive, meaning that a few days in
-UTC had an extra second. In any case, to map between historical TAI and UTC times, a database of the
-historical leap seconds is required (in C++, this is `std::chrono::get_tzdb().leap_seconds`).
+This then means, though, that TAI time slowly (very slowly!) drifts out of sync with the solar
+cycle. For this reason UTC time was introduced, which is TAI time plus a leap second schedule that
+keeps UTC time within one second of the solar cycle. Historically, leap seconds were added to UTC
+time to keep UTC time within one second of solar time (solar time is also called UT1). Leap seconds
+(and the one-second-to-solar-cycle rule) were abolished in 2026, though, so after this, UTC is just
+a fixed offset from TAI, namely TAI + 37 seconds. All historical leap seconds were positive, meaning
+that a few days in UTC had an extra second. In any case, to map between historical TAI and UTC
+times, a database of the historical leap seconds is required (in C++, this is
+`std::chrono::get_tzdb().leap_seconds`).
+
+In practice, the historical leap seconds don't really matter that much anymore. For example, the
+dates 1970-01-01 and 2027-01-01 are 20_819 days appart. Strictly speaking, this means that the UTC
+timestamps 1970-01-01T00:00:00Z and 2027-01-01T00:00:00Z are 20_819 days and 27 seconds appart (UTC
+offset to TAI was 10 seconds at the epoch). However, for almost all practical purposes, we can just
+rewrite history and pretend that they were exactly 20_819 days appart. One could refer to this new
+timezone as "opportunistic, proleptic UTC". So 1970-01-01T00:01:00 official-UTC would be exactly the
+same point in time as 1970-01-01T00:00:33 opportunistic-proleptic-UTC. In the following we don't
+really distinguish between offical-UTC and opportunistic-proleptic-UTC, and just talk of UTC, which
+could be either, depending on the readers preference.
 
 ## Time-point
 
-Ideally, we'd like to use pure TAI time for the default time-point. Given how ubiquitous UTC is,
-though, and given that UTC is pretty close to pure (and basically pure after 2026) we use UTC. The
-only real issue with that is that naively computed differences between time-points will be off by
-the leap seconds, which usually doesn't matter.
-
-So in the following we also call our impure UTC timestamps "time-points" (`time_point_t`). Such
-timestamps/time-points are also known as Unix Time, system-time, or
+For our basic "time-points" (`time_point_t`) we use UTC because this is the most commonly used
+standard. Such timestamps/time-points are also known as Unix Time, system-time, or
 std::chrono::system_clock::time_point in C++.
 
 Serializing time-points in human readable form, always follows the same pattern, regardless of TAI,

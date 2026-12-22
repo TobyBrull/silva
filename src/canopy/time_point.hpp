@@ -108,8 +108,7 @@ namespace silva {
   void time_point_naive_to_string_iso(string_t&, time_repr_t, char sep, time_of_day_format_t);
   expected_t<time_repr_t> time_point_naive_from_string(string_view_t);
 
-  // A nanosecond UTC timestamp. Basically, the number of nanoseconds since 1970-01-01 00:00:00 UTC,
-  // without leap seconds. For more details, see time.md.
+  // A nanosecond UTC timestamp. For more details, see time.md.
   struct time_point_t {
     time_repr_t nanos_since_epoch;
 

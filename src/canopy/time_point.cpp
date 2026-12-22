@@ -112,11 +112,13 @@ namespace silva {
 
       expected_t<time_of_day_t> time_of_day(const bool silva)
       {
-        return time_of_day_t::from_civil(SILVA_EXPECT_FWD(time_of_day_civil(silva)));
+        const time_of_day_civil_t civil = SILVA_EXPECT_FWD(time_of_day_civil(silva));
+        SILVA_EXPECT(civil.is_valid(), MINOR, "invalid time-of-day '{}'", civil);
+        return time_of_day_t::from_civil(civil);
       }
 
       // Returns offset in minutes.
-      expected_t<time_repr_t> zone()
+      expected_t<time_repr_t> zone_trivial()
       {
         if (try_str("UTC") || try_char('Z')) {
           return 0;
@@ -170,244 +172,6 @@ namespace silva {
         {ns_per_us, "us", "micros", "micro"},
         {1, "ns", "nanos", "nano"},
     };
-    constexpr index_t duration_unit_index_days = 2;
-  }
-
-  // time_point_naive
-
-  expected_t<time_repr_t> time_point_naive_compose(const date_t dt, const time_of_day_t td)
-  {
-    time_repr_t repr = 0;
-    SILVA_EXPECT(!__builtin_mul_overflow(time_repr_t{dt.days_since_epoch}, ns_per_d, &repr) &&
-                     !__builtin_add_overflow(repr, td.nanos_since_midnight, &repr),
-                 MINOR,
-                 "time-point out of range");
-    return repr;
-  }
-
-  tuple_t<date_t, time_of_day_t> time_point_naive_decompose(const time_repr_t nanos)
-  {
-    const auto [days, rest] = euclid_division(nanos, ns_per_d);
-    const date_t dt         = date_t::from_days_since_epoch(static_cast<date_repr_t>(days));
-    const time_of_day_t td  = time_of_day_t::from_nanos_since_midnight(rest);
-    return tuple_t<date_t, time_of_day_t>{dt, td};
-  }
-
-  void time_point_naive_to_string(string_t& out,
-                                  const time_repr_t nanos,
-                                  const time_of_day_format_t format)
-  {
-    const auto [dt, td] = time_point_naive_decompose(nanos);
-    dt.to_string(out);
-    out += '/';
-    td.to_string(out, format);
-  }
-
-  void time_point_naive_to_string_iso(string_t& out,
-                                      const time_repr_t nanos,
-                                      const char sep,
-                                      const time_of_day_format_t format)
-  {
-    const auto [dt, td] = time_point_naive_decompose(nanos);
-    dt.to_string(out);
-    out += sep;
-    td.to_string_iso(out, format);
-  }
-
-  expected_t<time_repr_t> time_point_naive_from_string(const string_view_t str)
-  {
-    parser_t p{.input = str};
-    const date_t dt  = SILVA_EXPECT_FWD(p.date());
-    const bool silva = p.try_char('/');
-    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
-                 MINOR,
-                 "expected '/', 'T', or ' ' after date in '{}'",
-                 str);
-    const time_of_day_t td = SILVA_EXPECT_FWD(p.time_of_day(silva));
-    SILVA_EXPECT_FWD(p.end());
-    return time_point_naive_compose(dt, td);
-  }
-
-  // time_point_t
-
-  time_point_t::time_point_t(const time_repr_t nanos) : nanos_since_epoch(nanos) {}
-
-  time_point_t time_point_t::syscall_now()
-  {
-    timespec ts;
-    SILVA_ASSERT(clock_gettime(CLOCK_REALTIME, &ts) == 0, "could not read system clock");
-    return time_point_t::from_nanos_since_epoch(time_repr_t{ts.tv_sec} * ns_per_s + ts.tv_nsec);
-  }
-
-  time_point_t time_point_t::from_nanos_since_epoch(const time_repr_t nanos)
-  {
-    return time_point_t{nanos};
-  }
-
-  void time_point_t::to_string(string_t& out,
-                               const time_delta_t offset,
-                               const time_of_day_format_t format) const
-  {
-    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min, format);
-    append_zone(out, offset_minutes, false);
-  }
-
-  void time_point_t::to_string_iso(string_t& out,
-                                   const char sep,
-                                   const time_delta_t offset,
-                                   const time_of_day_format_t format) const
-  {
-    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string_iso(out,
-                                   nanos_since_epoch + offset_minutes * ns_per_min,
-                                   sep,
-                                   format);
-    append_zone(out, offset_minutes, true);
-  }
-
-  expected_t<time_point_t> time_point_t::from_string(const string_view_t str)
-  {
-    parser_t p{.input = str};
-    const date_t dt  = SILVA_EXPECT_FWD(p.date());
-    const bool silva = p.try_char('/');
-    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
-                 MINOR,
-                 "expected '/', 'T', or ' ' after date in '{}'",
-                 str);
-    const time_of_day_t td     = SILVA_EXPECT_FWD(p.time_of_day(silva));
-    time_repr_t offset_minutes = 0;
-    if (!silva || !p.at_end()) {
-      if (silva) {
-        SILVA_EXPECT_FWD(p.expect_char('/'));
-      }
-      offset_minutes = SILVA_EXPECT_FWD(p.zone());
-    }
-    SILVA_EXPECT_FWD(p.end());
-    const time_repr_t local = SILVA_EXPECT_FWD(time_point_naive_compose(dt, td));
-    time_repr_t nanos       = 0;
-    SILVA_EXPECT(!__builtin_sub_overflow(local, offset_minutes * ns_per_min, &nanos),
-                 MINOR,
-                 "time-point out of range");
-    return time_point_t::from_nanos_since_epoch(nanos);
-  }
-
-  // time_delta_t
-
-  time_delta_t time_delta_t::from_nanos(const time_repr_t nanos)
-  {
-    time_delta_t retval;
-    retval.nanos = nanos;
-    return retval;
-  }
-
-  void time_delta_t::to_string(string_t& out, const bool short_form) const
-  {
-    if (nanos == 0) {
-      out += short_form ? "0s" : "0seconds";
-      return;
-    }
-    // Avoid overflow when negating the minimum value.
-    unsigned long long rest = nanos < 0 ? 0ULL - static_cast<unsigned long long>(nanos)
-                                        : static_cast<unsigned long long>(nanos);
-    if (nanos < 0) {
-      out += '-';
-    }
-    bool first = true;
-    for (index_t i = duration_unit_index_days; i < index_t(std::size(duration_units)); ++i) {
-      const auto& unit             = duration_units[i];
-      const unsigned long long cnt = rest / static_cast<unsigned long long>(unit.nanos);
-      rest -= cnt * static_cast<unsigned long long>(unit.nanos);
-      if (cnt != 0) {
-        if (!first) {
-          out += '_';
-        }
-        first = false;
-        out += fmt::format("{}{}", cnt, short_form ? unit.short_name : unit.long_name);
-      }
-    }
-  }
-
-  expected_t<time_delta_t> time_delta_t::from_string(const string_view_t str)
-  {
-    parser_t p{.input = str};
-    const bool negative = p.try_char('-');
-    if (!negative) {
-      p.try_char('+');
-    }
-    SILVA_EXPECT(!p.at_end(), MINOR, "empty duration '{}'", str);
-    __int128 total = 0;
-    while (true) {
-      const index_t number_len = impl::number_unsigned_prefix_length(p.input);
-      SILVA_EXPECT(number_len > 0, MINOR, "expected number in duration '{}'", str);
-      const auto number =
-          SILVA_EXPECT_FWD(string_to_number<long double>(p.input.substr(0, number_len)));
-      p.input.remove_prefix(number_len);
-      index_t len = 0;
-      while (len < index_t(p.input.size()) &&
-             std::isalpha(static_cast<unsigned char>(p.input[len]))) {
-        len += 1;
-      }
-      const string_view_t unit_str = p.input.substr(0, len);
-      p.input.remove_prefix(len);
-      const duration_unit_t* unit = nullptr;
-      for (const auto& u: duration_units) {
-        if (unit_str == u.short_name || unit_str == u.long_name || unit_str == u.singular_name) {
-          unit = &u;
-        }
-      }
-      SILVA_EXPECT(unit != nullptr, MINOR, "unknown duration unit '{}' in '{}'", unit_str, str);
-      const long double part_nanos = number * unit->nanos;
-      SILVA_EXPECT(part_nanos <= 0x1p63L, MINOR, "duration out of range '{}'", str);
-      const long double part_rounded = std::round(part_nanos);
-      const long double tolerance    = 2 * std::numeric_limits<long double>::epsilon() * part_nanos;
-      SILVA_EXPECT(std::abs(part_nanos - part_rounded) <= tolerance,
-                   MINOR,
-                   "duration '{}' is not a whole number of nanoseconds",
-                   str);
-      total += static_cast<__int128>(part_rounded);
-      SILVA_EXPECT(total <= __int128{std::numeric_limits<time_repr_t>::max()} + 1,
-                   MINOR,
-                   "duration out of range '{}'",
-                   str);
-      if (p.at_end()) {
-        break;
-      }
-      SILVA_EXPECT_FWD(p.expect_char('_'));
-    }
-    if (negative) {
-      total = -total;
-    }
-    SILVA_EXPECT(total <= std::numeric_limits<time_repr_t>::max(),
-                 MINOR,
-                 "duration out of range '{}'",
-                 str);
-    return time_delta_t::from_nanos(static_cast<time_repr_t>(total));
-  }
-
-  time_delta_t operator+(const time_delta_t lhs, const time_delta_t rhs)
-  {
-    return time_delta_t::from_nanos(lhs.nanos + rhs.nanos);
-  }
-
-  time_delta_t operator-(const time_delta_t lhs, const time_delta_t rhs)
-  {
-    return time_delta_t::from_nanos(lhs.nanos - rhs.nanos);
-  }
-
-  time_delta_t operator-(const time_point_t lhs, const time_point_t rhs)
-  {
-    return time_delta_t::from_nanos(lhs.nanos_since_epoch - rhs.nanos_since_epoch);
-  }
-
-  time_point_t operator+(const time_point_t lhs, const time_delta_t rhs)
-  {
-    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch + rhs.nanos);
-  }
-
-  time_point_t operator-(const time_point_t lhs, const time_delta_t rhs)
-  {
-    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch - rhs.nanos);
   }
 
   // time_of_day_civil_t
@@ -484,6 +248,7 @@ namespace silva {
     parser_t p{.input = str};
     const time_of_day_civil_t retval = SILVA_EXPECT_FWD(p.time_of_day_civil(silva));
     SILVA_EXPECT_FWD(p.end());
+    SILVA_EXPECT(retval.is_valid(), MINOR, "invalid time-of-day '{}'", str);
     return retval;
   }
 
@@ -531,20 +296,242 @@ namespace silva {
     return time_of_day_t::from_civil(SILVA_EXPECT_FWD(time_of_day_civil_t::from_string(str)));
   }
 
+  // time_delta_t
+
+  time_delta_t time_delta_t::from_nanos(const time_repr_t nanos)
+  {
+    time_delta_t retval;
+    retval.nanos = nanos;
+    return retval;
+  }
+
+  void time_delta_t::to_string(string_t& out, const bool short_form) const
+  {
+    if (nanos == 0) {
+      out += short_form ? "0s" : "0seconds";
+      return;
+    }
+    // Avoid overflow when negating the minimum value.
+    unsigned long long rest = nanos < 0 ? 0ULL - static_cast<unsigned long long>(nanos)
+                                        : static_cast<unsigned long long>(nanos);
+    if (nanos < 0) {
+      out += '-';
+    }
+    bool first = true;
+    for (index_t i = 0; i < index_t(std::size(duration_units)); ++i) {
+      const auto& unit             = duration_units[i];
+      const unsigned long long cnt = rest / static_cast<unsigned long long>(unit.nanos);
+      rest -= cnt * static_cast<unsigned long long>(unit.nanos);
+      if (cnt != 0) {
+        if (!first) {
+          out += '_';
+        }
+        first                         = false;
+        const string_view_t long_name = cnt == 1 ? unit.singular_name : unit.long_name;
+        out += fmt::format("{}{}", cnt, short_form ? unit.short_name : long_name);
+      }
+    }
+  }
+
+  expected_t<time_delta_t> time_delta_t::from_string(const string_view_t str)
+  {
+    parser_t p{.input = str};
+    const bool negative = p.try_char('-');
+    if (!negative) {
+      p.try_char('+');
+    }
+    SILVA_EXPECT(!p.at_end(), MINOR, "empty duration '{}'", str);
+    __int128 total = 0;
+    while (true) {
+      const index_t number_len = impl::number_unsigned_prefix_length(p.input);
+      SILVA_EXPECT(number_len > 0, MINOR, "expected number in duration '{}'", str);
+      const auto number =
+          SILVA_EXPECT_FWD(string_to_number<long double>(p.input.substr(0, number_len)));
+      p.input.remove_prefix(number_len);
+      index_t len = 0;
+      while (len < index_t(p.input.size()) &&
+             std::isalpha(static_cast<unsigned char>(p.input[len]))) {
+        len += 1;
+      }
+      const string_view_t unit_str = p.input.substr(0, len);
+      p.input.remove_prefix(len);
+      const duration_unit_t* unit = nullptr;
+      for (const auto& u: duration_units) {
+        if (unit_str == u.short_name || unit_str == u.long_name || unit_str == u.singular_name) {
+          unit = &u;
+        }
+      }
+      SILVA_EXPECT(unit != nullptr, MINOR, "unknown duration unit '{}' in '{}'", unit_str, str);
+      const long double part_nanos = number * unit->nanos;
+      SILVA_EXPECT(part_nanos <= 0x1p63L, MINOR, "duration out of range '{}'", str);
+      total += static_cast<__int128>(std::round(part_nanos));
+      SILVA_EXPECT(total <= __int128{std::numeric_limits<time_repr_t>::max()} + 1,
+                   MINOR,
+                   "duration out of range '{}'",
+                   str);
+      if (p.at_end()) {
+        break;
+      }
+      SILVA_EXPECT_FWD(p.expect_char('_'));
+    }
+    if (negative) {
+      total = -total;
+    }
+    SILVA_EXPECT(total <= std::numeric_limits<time_repr_t>::max(),
+                 MINOR,
+                 "duration out of range '{}'",
+                 str);
+    return time_delta_t::from_nanos(static_cast<time_repr_t>(total));
+  }
+
+  // time_point_naive
+
+  expected_t<time_repr_t> time_point_naive_compose(const date_t dt, const time_of_day_t td)
+  {
+    time_repr_t repr = 0;
+    SILVA_EXPECT(!__builtin_mul_overflow(time_repr_t{dt.days_since_epoch}, ns_per_d, &repr) &&
+                     !__builtin_add_overflow(repr, td.nanos_since_midnight, &repr),
+                 MINOR,
+                 "time-point out of range");
+    return repr;
+  }
+
+  tuple_t<date_t, time_of_day_t> time_point_naive_decompose(const time_repr_t nanos)
+  {
+    const auto [days, rest] = euclid_division(nanos, ns_per_d);
+    const date_t dt         = date_t::from_days_since_epoch(static_cast<date_repr_t>(days));
+    const time_of_day_t td  = time_of_day_t::from_nanos_since_midnight(rest);
+    return tuple_t<date_t, time_of_day_t>{dt, td};
+  }
+
+  void time_point_naive_to_string(string_t& out,
+                                  const time_repr_t nanos,
+                                  const time_of_day_format_t format)
+  {
+    const auto [dt, td] = time_point_naive_decompose(nanos);
+    dt.to_string(out);
+    out += '/';
+    td.to_string(out, format);
+  }
+
+  void time_point_naive_to_string_iso(string_t& out,
+                                      const time_repr_t nanos,
+                                      const char sep,
+                                      const time_of_day_format_t format)
+  {
+    const auto [dt, td] = time_point_naive_decompose(nanos);
+    dt.to_string(out);
+    out += sep;
+    td.to_string_iso(out, format);
+  }
+
+  expected_t<time_repr_t> time_point_naive_from_string(const string_view_t str)
+  {
+    parser_t p{.input = str};
+    const date_t dt  = SILVA_EXPECT_FWD(p.date());
+    const bool silva = p.try_char('/');
+    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
+                 MINOR,
+                 "expected '/', 'T', or ' ' after date in '{}'",
+                 str);
+    const time_of_day_t td = SILVA_EXPECT_FWD(p.time_of_day(silva));
+    SILVA_EXPECT_FWD(p.end());
+    return time_point_naive_compose(dt, td);
+  }
+
+  // time_point_t
+
+  time_point_t time_point_t::from_nanos_since_epoch(const time_repr_t nanos)
+  {
+    return time_point_t{nanos};
+  }
+
+  void time_point_t::to_string(string_t& out,
+                               const time_delta_t offset,
+                               const time_of_day_format_t format) const
+  {
+    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
+    time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min, format);
+    append_zone(out, offset_minutes, false);
+  }
+
+  void time_point_t::to_string_iso(string_t& out,
+                                   const char sep,
+                                   const time_delta_t offset,
+                                   const time_of_day_format_t format) const
+  {
+    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
+    time_point_naive_to_string_iso(out,
+                                   nanos_since_epoch + offset_minutes * ns_per_min,
+                                   sep,
+                                   format);
+    append_zone(out, offset_minutes, true);
+  }
+
+  expected_t<time_point_t> time_point_t::from_string(const string_view_t str)
+  {
+    parser_t p{.input = str};
+    const date_t dt  = SILVA_EXPECT_FWD(p.date());
+    const bool silva = p.try_char('/');
+    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
+                 MINOR,
+                 "expected '/', 'T', or ' ' after date in '{}'",
+                 str);
+    const time_of_day_t td     = SILVA_EXPECT_FWD(p.time_of_day(silva));
+    time_repr_t offset_minutes = 0;
+    if (!silva || !p.at_end()) {
+      if (silva) {
+        SILVA_EXPECT_FWD(p.expect_char('/'));
+      }
+      offset_minutes = SILVA_EXPECT_FWD(p.zone_trivial());
+    }
+    SILVA_EXPECT_FWD(p.end());
+    const time_repr_t local = SILVA_EXPECT_FWD(time_point_naive_compose(dt, td));
+    time_repr_t nanos       = 0;
+    SILVA_EXPECT(!__builtin_sub_overflow(local, offset_minutes * ns_per_min, &nanos),
+                 MINOR,
+                 "time-point out of range");
+    return time_point_t::from_nanos_since_epoch(nanos);
+  }
+
+  time_point_t time_point_t::syscall_now()
+  {
+    timespec ts;
+    SILVA_ASSERT(clock_gettime(CLOCK_REALTIME, &ts) == 0, "could not read system clock");
+    return time_point_t::from_nanos_since_epoch(time_repr_t{ts.tv_sec} * ns_per_s + ts.tv_nsec);
+  }
+
+  time_point_t::time_point_t(const time_repr_t nanos) : nanos_since_epoch(nanos) {}
+
+  // operators
+
+  time_delta_t operator+(const time_delta_t lhs, const time_delta_t rhs)
+  {
+    return time_delta_t::from_nanos(lhs.nanos + rhs.nanos);
+  }
+
+  time_delta_t operator-(const time_delta_t lhs, const time_delta_t rhs)
+  {
+    return time_delta_t::from_nanos(lhs.nanos - rhs.nanos);
+  }
+
+  time_delta_t operator-(const time_point_t lhs, const time_point_t rhs)
+  {
+    return time_delta_t::from_nanos(lhs.nanos_since_epoch - rhs.nanos_since_epoch);
+  }
+
+  time_point_t operator+(const time_point_t lhs, const time_delta_t rhs)
+  {
+    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch + rhs.nanos);
+  }
+
+  time_point_t operator-(const time_point_t lhs, const time_delta_t rhs)
+  {
+    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch - rhs.nanos);
+  }
+
   // pretty_write
 
-  void pretty_write_impl(const time_point_t& x, byte_sink_t* byte_sink)
-  {
-    string_t temp;
-    x.to_string(temp, {}, time_of_day_format_t::ALWAYS_FULL);
-    byte_sink->write_str(temp);
-  }
-  void pretty_write_impl(const time_delta_t& x, byte_sink_t* byte_sink)
-  {
-    string_t temp;
-    x.to_string(temp);
-    byte_sink->write_str(temp);
-  }
   void pretty_write_impl(const time_of_day_civil_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
@@ -555,6 +542,18 @@ namespace silva {
   {
     string_t temp;
     x.to_string(temp, time_of_day_format_t::ALWAYS_FULL);
+    byte_sink->write_str(temp);
+  }
+  void pretty_write_impl(const time_delta_t& x, byte_sink_t* byte_sink)
+  {
+    string_t temp;
+    x.to_string(temp);
+    byte_sink->write_str(temp);
+  }
+  void pretty_write_impl(const time_point_t& x, byte_sink_t* byte_sink)
+  {
+    string_t temp;
+    x.to_string(temp, {}, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
 }
