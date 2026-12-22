@@ -3,6 +3,7 @@
 #include "assert.hpp"
 #include "numeric.hpp"
 #include "string_convert.hpp"
+#include "time_zone.hpp"
 
 #include <cctype>
 #include <cmath>
@@ -18,127 +19,6 @@ namespace silva {
     constexpr time_repr_t ns_per_d   = 24 * ns_per_h;
     constexpr time_repr_t ns_per_agy = 31'556'952 * ns_per_s;
     constexpr time_repr_t ns_per_agm = 2'629'746 * ns_per_s;
-
-    struct parser_t {
-      string_view_t input;
-
-      bool at_end() const { return input.empty(); }
-
-      bool peek_digits(const index_t offset, const index_t n) const
-      {
-        if (index_t(input.size()) < offset + n) {
-          return false;
-        }
-        for (index_t i = 0; i < n; ++i) {
-          if (!std::isdigit(static_cast<unsigned char>(input[offset + i]))) {
-            return false;
-          }
-        }
-        return true;
-      }
-
-      bool try_char(const char c)
-      {
-        if (!input.empty() && input.front() == c) {
-          input.remove_prefix(1);
-          return true;
-        }
-        return false;
-      }
-
-      bool try_str(const string_view_t s)
-      {
-        if (input.starts_with(s)) {
-          input.remove_prefix(s.size());
-          return true;
-        }
-        return false;
-      }
-
-      expected_t<void> expect_char(const char c)
-      {
-        SILVA_EXPECT(try_char(c), MINOR, "expected '{}' at '{}'", c, input);
-        return {};
-      }
-
-      expected_t<time_repr_t> digits(const index_t n)
-      {
-        SILVA_EXPECT(peek_digits(0, n), MINOR, "expected {} digits at '{}'", n, input);
-        time_repr_t retval = 0;
-        for (index_t i = 0; i < n; ++i) {
-          retval = retval * 10 + (input[i] - '0');
-        }
-        input.remove_prefix(n);
-        return retval;
-      }
-
-      expected_t<date_t> date()
-      {
-        const string_view_t date_str = input.substr(0, 10);
-        const date_t retval          = SILVA_EXPECT_FWD(date_t::from_string(date_str));
-        input.remove_prefix(date_str.size());
-        SILVA_EXPECT(!peek_digits(0, 1), MINOR, "unexpected digit after date");
-        return retval;
-      }
-
-      // Parses both "13:03:44/123.456.789" (silva) and "13:03:44.123456789" (iso).
-      expected_t<time_of_day_civil_t> time_of_day_civil(const bool silva)
-      {
-        time_of_day_civil_t retval;
-        retval.hr = SILVA_EXPECT_FWD(digits(2));
-        SILVA_EXPECT_FWD(expect_char(':'));
-        retval.min = SILVA_EXPECT_FWD(digits(2));
-        if (input.starts_with(':') && peek_digits(1, 2)) {
-          input.remove_prefix(1);
-          retval.sec      = SILVA_EXPECT_FWD(digits(2));
-          const char sep1 = silva ? '/' : '.';
-          if (input.starts_with(sep1) && peek_digits(1, 3)) {
-            input.remove_prefix(1);
-            retval.ms          = SILVA_EXPECT_FWD(digits(3));
-            const index_t skip = silva ? 1 : 0;
-            if ((!silva || input.starts_with('.')) && peek_digits(skip, 3)) {
-              input.remove_prefix(skip);
-              retval.us = SILVA_EXPECT_FWD(digits(3));
-              if ((!silva || input.starts_with('.')) && peek_digits(skip, 3)) {
-                input.remove_prefix(skip);
-                retval.ns = SILVA_EXPECT_FWD(digits(3));
-              }
-            }
-          }
-        }
-        SILVA_EXPECT(!peek_digits(0, 1), MINOR, "unexpected digit after time-of-day");
-        return retval;
-      }
-
-      expected_t<time_of_day_t> time_of_day(const bool silva)
-      {
-        const time_of_day_civil_t civil = SILVA_EXPECT_FWD(time_of_day_civil(silva));
-        SILVA_EXPECT(civil.is_valid(), MINOR, "invalid time-of-day '{}'", civil);
-        return time_of_day_t::from_civil(civil);
-      }
-
-      // Returns offset in minutes.
-      expected_t<time_repr_t> zone_trivial()
-      {
-        if (try_str("UTC") || try_char('Z')) {
-          return 0;
-        }
-        const bool negative = input.starts_with('-');
-        SILVA_EXPECT(try_char('+') || try_char('-'), MINOR, "expected time-zone at '{}'", input);
-        const time_repr_t h = SILVA_EXPECT_FWD(digits(2));
-        SILVA_EXPECT_FWD(expect_char(':'));
-        const time_repr_t m = SILVA_EXPECT_FWD(digits(2));
-        SILVA_EXPECT(h < 24 && m < 60, MINOR, "invalid time-zone offset");
-        const time_repr_t retval = h * 60 + m;
-        return negative ? -retval : retval;
-      }
-
-      expected_t<void> end() const
-      {
-        SILVA_EXPECT(input.empty(), MINOR, "unexpected trailing characters '{}'", input);
-        return {};
-      }
-    };
 
     void append_zone(string_t& out, const time_repr_t offset_minutes, const bool iso)
     {
@@ -244,10 +124,35 @@ namespace silva {
 
   expected_t<time_of_day_civil_t> time_of_day_civil_t::from_string(const string_view_t str)
   {
-    const bool silva = !str.contains('.') || str.contains('/');
-    parser_t p{.input = str};
-    const time_of_day_civil_t retval = SILVA_EXPECT_FWD(p.time_of_day_civil(silva));
-    SILVA_EXPECT_FWD(p.end());
+    const string_view_t pattern = str.contains('/') ? "00:00:00/000.000.000" : "00:00:00.000000000";
+    time_repr_t parts[6]        = {};
+    index_t num_digits          = 0;
+    bool matches                = !str.empty() && str.size() <= pattern.size();
+    for (index_t i = 0; matches && i < index_t(str.size()); ++i) {
+      if (pattern[i] != '0') {
+        matches = str[i] == pattern[i];
+        continue;
+      }
+      matches           = '0' <= str[i] && str[i] <= '9';
+      time_repr_t& part = parts[num_digits < 6 ? num_digits / 2 : num_digits / 3 + 1];
+      part              = part * 10 + (str[i] - '0');
+      num_digits += 1;
+    }
+    // Must end after a complete component.
+    matches = matches && str.back() != ':' && str.back() != '/' && str.back() != '.' &&
+        (num_digits == 4 || (num_digits >= 6 && num_digits % 3 == 0));
+    SILVA_EXPECT(matches,
+                 MINOR,
+                 "expected time-of-day 'HH:MM:SS/mmm.uuu.nnn' or 'HH:MM:SS.mmmuuunnn', got '{}'",
+                 str);
+    const time_of_day_civil_t retval{
+        .hr  = parts[0],
+        .min = parts[1],
+        .sec = parts[2],
+        .ms  = parts[3],
+        .us  = parts[4],
+        .ns  = parts[5],
+    };
     SILVA_EXPECT(retval.is_valid(), MINOR, "invalid time-of-day '{}'", str);
     return retval;
   }
@@ -335,26 +240,25 @@ namespace silva {
 
   expected_t<time_delta_t> time_delta_t::from_string(const string_view_t str)
   {
-    parser_t p{.input = str};
-    const bool negative = p.try_char('-');
-    if (!negative) {
-      p.try_char('+');
+    string_view_t rest  = str;
+    const bool negative = rest.starts_with('-');
+    if (negative || rest.starts_with('+')) {
+      rest.remove_prefix(1);
     }
-    SILVA_EXPECT(!p.at_end(), MINOR, "empty duration '{}'", str);
+    SILVA_EXPECT(!rest.empty(), MINOR, "empty duration '{}'", str);
     __int128 total = 0;
     while (true) {
-      const index_t number_len = impl::number_unsigned_prefix_length(p.input);
+      const index_t number_len = impl::number_unsigned_prefix_length(rest);
       SILVA_EXPECT(number_len > 0, MINOR, "expected number in duration '{}'", str);
       const auto number =
-          SILVA_EXPECT_FWD(string_to_number<long double>(p.input.substr(0, number_len)));
-      p.input.remove_prefix(number_len);
+          SILVA_EXPECT_FWD(string_to_number<long double>(rest.substr(0, number_len)));
+      rest.remove_prefix(number_len);
       index_t len = 0;
-      while (len < index_t(p.input.size()) &&
-             std::isalpha(static_cast<unsigned char>(p.input[len]))) {
+      while (len < index_t(rest.size()) && std::isalpha(static_cast<unsigned char>(rest[len]))) {
         len += 1;
       }
-      const string_view_t unit_str = p.input.substr(0, len);
-      p.input.remove_prefix(len);
+      const string_view_t unit_str = rest.substr(0, len);
+      rest.remove_prefix(len);
       const duration_unit_t* unit = nullptr;
       for (const auto& u: duration_units) {
         if (unit_str == u.short_name || unit_str == u.long_name || unit_str == u.singular_name) {
@@ -369,10 +273,11 @@ namespace silva {
                    MINOR,
                    "duration out of range '{}'",
                    str);
-      if (p.at_end()) {
+      if (rest.empty()) {
         break;
       }
-      SILVA_EXPECT_FWD(p.expect_char('_'));
+      SILVA_EXPECT(rest.starts_with('_'), MINOR, "expected '_' at '{}'", rest);
+      rest.remove_prefix(1);
     }
     if (negative) {
       total = -total;
@@ -427,15 +332,13 @@ namespace silva {
 
   expected_t<time_repr_t> time_point_naive_from_string(const string_view_t str)
   {
-    parser_t p{.input = str};
-    const date_t dt  = SILVA_EXPECT_FWD(p.date());
-    const bool silva = p.try_char('/');
-    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
+    const auto result = SILVA_EXPECT_FWD(time_parse_result_t::from_string(str));
+    SILVA_EXPECT(result.date_civil && result.time_of_day_civil && !result.time_zone,
                  MINOR,
-                 "expected '/', 'T', or ' ' after date in '{}'",
+                 "expected only a date and a time-of-day, got '{}'",
                  str);
-    const time_of_day_t td = SILVA_EXPECT_FWD(p.time_of_day(silva));
-    SILVA_EXPECT_FWD(p.end());
+    const date_t dt        = SILVA_EXPECT_FWD(date_t::from_civil(*result.date_civil));
+    const time_of_day_t td = SILVA_EXPECT_FWD(time_of_day_t::from_civil(*result.time_of_day_civil));
     return time_point_naive_compose(dt, td);
   }
 
@@ -470,28 +373,15 @@ namespace silva {
 
   expected_t<time_point_t> time_point_t::from_string(const string_view_t str)
   {
-    parser_t p{.input = str};
-    const date_t dt  = SILVA_EXPECT_FWD(p.date());
-    const bool silva = p.try_char('/');
-    SILVA_EXPECT(silva || p.try_char('T') || p.try_char(' '),
-                 MINOR,
-                 "expected '/', 'T', or ' ' after date in '{}'",
-                 str);
-    const time_of_day_t td     = SILVA_EXPECT_FWD(p.time_of_day(silva));
-    time_repr_t offset_minutes = 0;
-    if (!silva || !p.at_end()) {
-      if (silva) {
-        SILVA_EXPECT_FWD(p.expect_char('/'));
-      }
-      offset_minutes = SILVA_EXPECT_FWD(p.zone_trivial());
+    auto result = SILVA_EXPECT_FWD(time_parse_result_t::from_string(str));
+    if (!result.time_zone && result.date_civil && str.substr(10).starts_with('/')) {
+      result.time_zone = time_zone_utc;
     }
-    SILVA_EXPECT_FWD(p.end());
-    const time_repr_t local = SILVA_EXPECT_FWD(time_point_naive_compose(dt, td));
-    time_repr_t nanos       = 0;
-    SILVA_EXPECT(!__builtin_sub_overflow(local, offset_minutes * ns_per_min, &nanos),
+    SILVA_EXPECT(result.time_zone && std::holds_alternative<time_delta_t>(result.time_zone->zone),
                  MINOR,
-                 "time-point out of range");
-    return time_point_t::from_nanos_since_epoch(nanos);
+                 "expected UTC or a fixed offset as time-zone in '{}'",
+                 str);
+    return result.as_time_point();
   }
 
   time_point_t time_point_t::syscall_now()

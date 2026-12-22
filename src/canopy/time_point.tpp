@@ -125,6 +125,32 @@ namespace silva::test {
     CHECK(!time_of_day_t::from_string("24:00").has_value());
     CHECK(!time_of_day_t::from_string("09:60").has_value());
     CHECK(!time_of_day_t::from_string("09:30:60").has_value());
+    for (const string_view_t str: {
+             "",
+             "0",
+             "09",
+             "09:",
+             "09:3",
+             "9:30",
+             "09:30:",
+             "09:30:4",
+             "09:30:44/",
+             "09:30:44.",
+             "09:30:44/123.",
+             "09:30:44/123.45",
+             "09:30:44/123.456.",
+             "09:30:44.1234",
+             "09:30:44.123.456",
+             "09:30:44/123456",
+             "09:30:44.1234567890",
+             "09:30/123",
+             "09:30:44:55",
+             "09:30Z",
+             "-9:30",
+         }) {
+      INFO(str);
+      CHECK(!time_of_day_t::from_string(str).has_value());
+    }
   }
 
   TEST_CASE("duration")
@@ -236,6 +262,8 @@ namespace silva::test {
     CHECK(out == "2025-05-04T13:03:00.000000000");
 
     CHECK(!time_point_naive_from_string("2025-05-04T13:03:44Z").has_value());
+    CHECK(!time_point_naive_from_string("2025-05-04").has_value());
+    CHECK(!time_point_naive_from_string("13:03").has_value());
     CHECK(!time_point_naive_from_string("2025-05-04/24:00").has_value());
     CHECK(!time_point_naive_from_string("2025-05-04/13:60").has_value());
   }
@@ -280,6 +308,11 @@ namespace silva::test {
     CHECK(pretty_string(tp_short) == "2025-05-04/13:03:00/000.000.000");
     CHECK(!time_point_t::from_string("2025-05-04/13:03:44/123.456.789/").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44.123456789").has_value());
+    CHECK(!time_point_t::from_string("2025-05-04/13:03/NYC").has_value());
+    CHECK(!time_point_t::from_string("2025-05-04").has_value());
+    CHECK(!time_point_t::from_string("2025-05-04/UTC").has_value());
+    CHECK(!time_point_t::from_string("13:03").has_value());
+    CHECK(!time_point_t::from_string("UTC").has_value());
     CHECK(!time_point_t::from_string("2025-02-30/13:03:44/UTC").has_value());
     CHECK(!time_point_t::from_string("2025-05-04/24:00/UTC").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:60:00Z").has_value());
