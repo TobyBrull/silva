@@ -255,9 +255,9 @@ namespace silva {
     return zoned_time_point_t{nanos, zone};
   }
 
-  void zoned_time_point_t::to_string(string_t& out) const
+  void zoned_time_point_t::to_string(string_t& out, const time_of_day_format_t format) const
   {
-    time_point_naive_to_string(out, repr);
+    time_point_naive_to_string(out, repr, format);
     out += '/';
     zone.to_string(out);
   }
@@ -291,9 +291,9 @@ namespace silva {
 
   // zoned_time_of_day_t
 
-  void zoned_time_of_day_t::to_string(string_t& out) const
+  void zoned_time_of_day_t::to_string(string_t& out, const time_of_day_format_t format) const
   {
-    time_of_day.to_string(out, false);
+    time_of_day.to_string(out, format);
     out += '/';
     zone.to_string(out);
   }
@@ -387,7 +387,7 @@ namespace silva {
   void pretty_write_impl(const zoned_time_point_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
-    x.to_string(temp);
+    x.to_string(temp, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
   void pretty_write_impl(const zoned_date_t& x, byte_sink_t* byte_sink)
@@ -399,7 +399,7 @@ namespace silva {
   void pretty_write_impl(const zoned_time_of_day_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
-    x.to_string(temp);
+    x.to_string(temp, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
 }

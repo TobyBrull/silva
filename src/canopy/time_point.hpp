@@ -8,6 +8,20 @@ namespace silva {
 
   using time_repr_t = int64_t;
 
+  // SHORT_x: omit trailing zero components, but always print at least up to x (lossless).
+  // FLOOR_x: print exactly up to x, dropping any smaller components.
+  enum class time_of_day_format_t {
+    ALWAYS_FULL = 1,
+    SHORT_MIN,
+    SHORT_SEC,
+    SHORT_MILLI,
+    SHORT_MICRO,
+    FLOOR_MIN,
+    FLOOR_SEC,
+    FLOOR_MILLI,
+    FLOOR_MICRO,
+  };
+
   // A time-of-day, stored as hour, minute, second, nanosecond, as shown by a clock.
   struct time_of_day_civil_t {
     int8_t hour   = 0;
@@ -21,8 +35,8 @@ namespace silva {
     // both:  "23:55:08"
     //        "23:55"
     // iso:   "23:55:08.123456789"
-    void to_string(string_t&, bool allow_shorten = true) const;
-    void to_string_iso(string_t&, bool allow_shorten = true) const;
+    void to_string(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
+    void to_string_iso(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_of_day_civil_t> from_string(string_view_t);
 
     friend bool operator==(const time_of_day_civil_t&, const time_of_day_civil_t&) = default;
@@ -40,8 +54,8 @@ namespace silva {
     time_of_day_civil_t to_civil() const;
 
     // via {to,from}_civil()
-    void to_string(string_t&, bool allow_shorten = true) const;
-    void to_string_iso(string_t&, bool allow_shorten = true) const;
+    void to_string(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
+    void to_string_iso(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_of_day_t> from_string(string_view_t);
 
     friend auto operator<=>(const time_of_day_t&, const time_of_day_t&) = default;
@@ -81,8 +95,13 @@ namespace silva {
 
   // silva: "2025-05-04/13:03:44/123.456.789"
   // iso:   "2025-05-04T13:03:44.123456789"
-  void time_point_naive_to_string(string_t&, time_repr_t);
-  void time_point_naive_to_string_iso(string_t&, time_repr_t, char sep = 'T');
+  void time_point_naive_to_string(string_t&,
+                                  time_repr_t,
+                                  time_of_day_format_t = time_of_day_format_t::SHORT_MIN);
+  void time_point_naive_to_string_iso(string_t&,
+                                      time_repr_t,
+                                      char sep             = 'T',
+                                      time_of_day_format_t = time_of_day_format_t::SHORT_MIN);
   expected_t<time_repr_t> time_point_naive_from_string(string_view_t);
 
   // UTC timestamp.
@@ -102,8 +121,13 @@ namespace silva {
     //        "2025-05-04/12:03:44/123.456.789/-01:00"
     // iso:   "2025-05-04T13:03:44.123456789Z"
     //        "2025-05-04 12:03:44.123456789-01:00"
-    void to_string(string_t&, time_delta_t offset = {}) const;
-    void to_string_iso(string_t&, char sep = 'T', time_delta_t offset = {}) const;
+    void to_string(string_t&,
+                   time_delta_t offset  = {},
+                   time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
+    void to_string_iso(string_t&,
+                       char sep             = 'T',
+                       time_delta_t offset  = {},
+                       time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_point_t> from_string(string_view_t);
 
    private:
@@ -131,7 +155,7 @@ struct fmt::formatter<silva::time_of_day_civil_t> {
   auto format(const silva::time_of_day_civil_t& x, FormatContext& ctx) const
   {
     silva::string_t buf;
-    x.to_string(buf, false);
+    x.to_string(buf, silva::time_of_day_format_t::ALWAYS_FULL);
     return fmt::format_to(ctx.out(), "{}", buf);
   }
 };
@@ -143,7 +167,7 @@ struct fmt::formatter<silva::time_of_day_t> {
   auto format(const silva::time_of_day_t& x, FormatContext& ctx) const
   {
     silva::string_t buf;
-    x.to_string(buf, false);
+    x.to_string(buf, silva::time_of_day_format_t::ALWAYS_FULL);
     return fmt::format_to(ctx.out(), "{}", buf);
   }
 };
@@ -167,7 +191,7 @@ struct fmt::formatter<silva::time_point_t> {
   auto format(const silva::time_point_t& x, FormatContext& ctx) const
   {
     silva::string_t buf;
-    x.to_string(buf);
+    x.to_string(buf, {}, silva::time_of_day_format_t::ALWAYS_FULL);
     return fmt::format_to(ctx.out(), "{}", buf);
   }
 };

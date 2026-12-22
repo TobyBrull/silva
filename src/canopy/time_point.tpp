@@ -11,10 +11,13 @@ namespace silva::test {
       x.to_string(retval, std::forward<Args>(args)...);
       return retval;
     }
-    string_t to_str_iso(const time_point_t& x, const char sep = 'T', const time_delta_t offset = {})
+    string_t to_str_iso(const time_point_t& x,
+                        const char sep                    = 'T',
+                        const time_delta_t offset         = {},
+                        const time_of_day_format_t format = time_of_day_format_t::SHORT_MIN)
     {
       string_t retval;
-      x.to_string_iso(retval, sep, offset);
+      x.to_string_iso(retval, sep, offset, format);
       return retval;
     }
   }
@@ -43,12 +46,20 @@ namespace silva::test {
       CHECK(SILVA_REQUIRE(time_point_t::from_string(str)) == tp);
     }
     CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/UTC"))) ==
-          "2025-05-04/13:03:00/000.000.000");
+          "2025-05-04/13:03");
     CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04T13:03:44.500Z"))) ==
-          "2025-05-04/13:03:44/500.000.000");
+          "2025-05-04/13:03:44/500");
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44.5Z").has_value());
-    CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03"))) ==
+    const auto tp_short = SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03"));
+    CHECK(to_str(tp_short) == "2025-05-04/13:03");
+    CHECK(to_str(tp_short, time_delta_t{}, time_of_day_format_t::ALWAYS_FULL) ==
           "2025-05-04/13:03:00/000.000.000");
+    CHECK(to_str(tp_short, offset) == "2025-05-04/12:03/-01:00");
+    CHECK(to_str_iso(tp_short) == "2025-05-04T13:03Z");
+    CHECK(to_str_iso(tp_short, 'T', {}, time_of_day_format_t::ALWAYS_FULL) ==
+          "2025-05-04T13:03:00.000000000Z");
+    CHECK(fmt::format("{}", tp_short) == "2025-05-04/13:03:00/000.000.000");
+    CHECK(pretty_string(tp_short) == "2025-05-04/13:03:00/000.000.000");
     CHECK(!time_point_t::from_string("2025-05-04/13:03:44/123.456.789/").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44.123456789").has_value());
     CHECK(!time_point_t::from_string("2025-02-30/13:03:44/UTC").has_value());
@@ -123,17 +134,17 @@ namespace silva::test {
   TEST_CASE("time-of-day")
   {
     const auto td = SILVA_REQUIRE(time_of_day_t::from_string("09:30:44/123.456.789"));
-    CHECK(to_str(td, false) == "09:30:44/123.456.789");
+    CHECK(to_str(td, time_of_day_format_t::ALWAYS_FULL) == "09:30:44/123.456.789");
     CHECK(SILVA_REQUIRE(time_of_day_t::from_string("09:30:44.123456789")) == td);
     string_t iso;
-    td.to_string_iso(iso, true);
+    td.to_string_iso(iso, time_of_day_format_t::SHORT_MIN);
     CHECK(iso == "09:30:44.123456789");
 
     const auto td2 = SILVA_REQUIRE(time_of_day_t::from_string("09:30"));
-    CHECK(to_str(td2, true) == "09:30");
-    CHECK(to_str(td2, false) == "09:30:00/000.000.000");
+    CHECK(to_str(td2, time_of_day_format_t::SHORT_MIN) == "09:30");
+    CHECK(to_str(td2, time_of_day_format_t::ALWAYS_FULL) == "09:30:00/000.000.000");
     const auto td3 = SILVA_REQUIRE(time_of_day_t::from_string("09:30:00.120"));
-    CHECK(to_str(td3, true) == "09:30:00/120");
+    CHECK(to_str(td3, time_of_day_format_t::SHORT_MIN) == "09:30:00/120");
     CHECK(!time_of_day_t::from_string("24:00").has_value());
     CHECK(!time_of_day_t::from_string("09:30:44/123.4").has_value());
     CHECK(!time_of_day_t::from_string("09:60").has_value());
@@ -142,7 +153,7 @@ namespace silva::test {
     const time_of_day_civil_t civil{.hour = 9, .minute = 30, .second = 44, .nanos = 123'456'789};
     CHECK(td.to_civil() == civil);
     CHECK(SILVA_REQUIRE(time_of_day_t::from_civil(civil)) == td);
-    CHECK(to_str(civil, true) == "09:30:44/123.456.789");
+    CHECK(to_str(civil, time_of_day_format_t::SHORT_MIN) == "09:30:44/123.456.789");
     CHECK(fmt::format("{}", civil) == "09:30:44/123.456.789");
     CHECK(pretty_string(civil) == "09:30:44/123.456.789");
     CHECK(SILVA_REQUIRE(time_of_day_civil_t::from_string("09:30:44.123456789")) == civil);
@@ -166,6 +177,53 @@ namespace silva::test {
     CHECK(td4 == td);
   }
 
+  TEST_CASE("time-of-day-format")
+  {
+    using enum time_of_day_format_t;
+    const auto td = [](const string_view_t str) {
+      return SILVA_REQUIRE(time_of_day_t::from_string(str));
+    };
+    const auto iso = [](const time_of_day_t x, const time_of_day_format_t format) {
+      string_t retval;
+      x.to_string_iso(retval, format);
+      return retval;
+    };
+
+    const auto zero = td("09:30");
+    CHECK(to_str(zero) == "09:30");
+    CHECK(to_str(zero, ALWAYS_FULL) == "09:30:00/000.000.000");
+    CHECK(to_str(zero, SHORT_MIN) == "09:30");
+    CHECK(to_str(zero, SHORT_SEC) == "09:30:00");
+    CHECK(to_str(zero, SHORT_MILLI) == "09:30:00/000");
+    CHECK(to_str(zero, SHORT_MICRO) == "09:30:00/000.000");
+    CHECK(iso(zero, SHORT_MICRO) == "09:30:00.000000");
+
+    const auto full = td("09:30:44/123.456.789");
+    for (const auto format: {
+             ALWAYS_FULL,
+             SHORT_MIN,
+             SHORT_SEC,
+             SHORT_MILLI,
+             SHORT_MICRO,
+         }) {
+      CHECK(to_str(full, format) == "09:30:44/123.456.789");
+    }
+    CHECK(to_str(full, FLOOR_MIN) == "09:30");
+    CHECK(to_str(full, FLOOR_SEC) == "09:30:44");
+    CHECK(to_str(full, FLOOR_MILLI) == "09:30:44/123");
+    CHECK(to_str(full, FLOOR_MICRO) == "09:30:44/123.456");
+    CHECK(iso(full, FLOOR_MICRO) == "09:30:44.123456");
+    CHECK(to_str(full.to_civil(), FLOOR_MIN) == "09:30");
+    CHECK(to_str(zero, FLOOR_MILLI) == "09:30:00/000");
+    CHECK(to_str(td("23:59:59/999.999.999"), FLOOR_MICRO) == "23:59:59/999.999");
+
+    const auto tp = SILVA_REQUIRE(time_point_t::from_string("2025-12-31/23:59:59/999.999.999"));
+    CHECK(to_str(tp, time_delta_t{}, FLOOR_MIN) == "2025-12-31/23:59");
+    CHECK(to_str_iso(tp, 'T', {}, FLOOR_SEC) == "2025-12-31T23:59:59Z");
+    const auto before_epoch = time_point_t::from_nanos_since_epoch(-1);
+    CHECK(to_str(before_epoch, time_delta_t{}, FLOOR_MILLI) == "1969-12-31/23:59:59/999");
+  }
+
   TEST_CASE("time-point-naive")
   {
     const string_view_t silva_str = "2025-05-04/13:03:44/123.456.789";
@@ -179,6 +237,22 @@ namespace silva::test {
     out.clear();
     time_point_naive_to_string_iso(out, nanos);
     CHECK(out == iso_str);
+
+    const time_repr_t whole_minute =
+        SILVA_REQUIRE(time_point_naive_from_string("2025-05-04/13:03"));
+    out.clear();
+    time_point_naive_to_string(out, whole_minute);
+    CHECK(out == "2025-05-04/13:03");
+    out.clear();
+    time_point_naive_to_string(out, whole_minute, time_of_day_format_t::ALWAYS_FULL);
+    CHECK(out == "2025-05-04/13:03:00/000.000.000");
+    out.clear();
+    time_point_naive_to_string_iso(out, whole_minute);
+    CHECK(out == "2025-05-04T13:03");
+    out.clear();
+    time_point_naive_to_string_iso(out, whole_minute, 'T', time_of_day_format_t::ALWAYS_FULL);
+    CHECK(out == "2025-05-04T13:03:00.000000000");
+
     CHECK(!time_point_naive_from_string("2025-05-04T13:03:44Z").has_value());
   }
 }

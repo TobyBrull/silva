@@ -4,10 +4,11 @@
 
 namespace silva::test {
   namespace {
-    string_t to_str(const auto& x)
+    template<typename T, typename... Args>
+    string_t to_str(const T& x, Args&&... args)
     {
       string_t retval;
-      x.to_string(retval);
+      x.to_string(retval, std::forward<Args>(args)...);
       return retval;
     }
   }
@@ -140,8 +141,14 @@ namespace silva::test {
       CHECK(y.zone == x.zone);
     }
 
-    CHECK(to_str(zoned("2025-01-01/12:00/Asia/Tokyo")) ==
+    const auto tokyo = zoned("2025-01-01/12:00/Asia/Tokyo");
+    CHECK(to_str(tokyo) == "2025-01-01/12:00/Asia/Tokyo");
+    CHECK(to_str(tokyo, time_of_day_format_t::ALWAYS_FULL) ==
           "2025-01-01/12:00:00/000.000.000/Asia/Tokyo");
+    CHECK(fmt::format("{}", tokyo) == to_str(tokyo, time_of_day_format_t::ALWAYS_FULL));
+    CHECK(to_str(zoned("2025-01-01/23:59:30/NYC"), time_of_day_format_t::FLOOR_MIN) ==
+          "2025-01-01/23:59/NYC");
+    CHECK(pretty_string(tokyo) == to_str(tokyo, time_of_day_format_t::ALWAYS_FULL));
 
     const auto ambiguous = zoned("2025-11-02/01:30/NYC");
     CHECK(SILVA_REQUIRE(ambiguous.to_utc(EARLIEST)) == utc("2025-11-02/05:30"));
@@ -231,11 +238,14 @@ namespace silva::test {
          }) {
       INFO(input);
       const auto x = SILVA_REQUIRE(zoned_time_of_day_t::from_string(input));
-      CHECK(to_str(x) == output);
+      CHECK(to_str(x, time_of_day_format_t::ALWAYS_FULL) == output);
       CHECK(fmt::format("{}", x) == output);
       CHECK(pretty_string(x) == output);
-      CHECK(to_str(SILVA_REQUIRE(zoned_time_of_day_t::from_string(output))) == output);
+      CHECK(to_str(SILVA_REQUIRE(zoned_time_of_day_t::from_string(output))) == to_str(x));
     }
+    const auto x = SILVA_REQUIRE(zoned_time_of_day_t::from_string("23:55/LON"));
+    CHECK(to_str(x) == "23:55/LON");
+    CHECK(to_str(x, time_of_day_format_t::FLOOR_SEC) == "23:55:00/LON");
     for (const string_view_t str: {
              "",
              "LON",
@@ -284,8 +294,7 @@ namespace silva::test {
     CHECK(!result_t(none, bad_td, time_zone_nyc).as_zoned_time_of_day().has_value());
 
     const result_t full{dt, td, time_zone_nyc};
-    CHECK(to_str(SILVA_REQUIRE(full.as_zoned_time_point())) ==
-          "2025-07-03/09:30:00/000.000.000/NYC");
+    CHECK(to_str(SILVA_REQUIRE(full.as_zoned_time_point())) == "2025-07-03/09:30/NYC");
     CHECK(SILVA_REQUIRE(full.as_time_point()) ==
           SILVA_REQUIRE(time_point_t::from_string("2025-07-03/13:30")));
     CHECK(!result_t(dt, td, none).as_time_point().has_value());

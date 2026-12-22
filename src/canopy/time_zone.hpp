@@ -61,7 +61,7 @@ namespace silva {
 
     // "2025-07-03/23:55:08/123.456.789/LON"
     // "2025-07-03/23:55/LON"
-    void to_string(string_t&) const;
+    void to_string(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<zoned_time_point_t> from_string(string_view_t);
 
    private:
@@ -85,7 +85,7 @@ namespace silva {
     // "23:55:08/123.456.789/LON"
     // "23:55/LON"
     // "23:55/Europe/London"
-    void to_string(string_t&) const;
+    void to_string(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<zoned_time_of_day_t> from_string(string_view_t);
   };
 
@@ -130,7 +130,7 @@ struct fmt::formatter<silva::zoned_time_point_t> {
   auto format(const silva::zoned_time_point_t& x, FormatContext& ctx) const
   {
     silva::string_t buf;
-    x.to_string(buf);
+    x.to_string(buf, silva::time_of_day_format_t::ALWAYS_FULL);
     return fmt::format_to(ctx.out(), "{}", buf);
   }
 };
@@ -154,7 +154,7 @@ struct fmt::formatter<silva::zoned_time_of_day_t> {
   auto format(const silva::zoned_time_of_day_t& x, FormatContext& ctx) const
   {
     silva::string_t buf;
-    x.to_string(buf);
+    x.to_string(buf, silva::time_of_day_format_t::ALWAYS_FULL);
     return fmt::format_to(ctx.out(), "{}", buf);
   }
 };

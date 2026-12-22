@@ -194,20 +194,25 @@ namespace silva {
     return tuple_t<date_t, time_of_day_t>{dt, td};
   }
 
-  void time_point_naive_to_string(string_t& out, const time_repr_t nanos)
+  void time_point_naive_to_string(string_t& out,
+                                  const time_repr_t nanos,
+                                  const time_of_day_format_t format)
   {
     const auto [dt, td] = time_point_naive_decompose(nanos);
     dt.to_string(out);
     out += '/';
-    td.to_string(out, false);
+    td.to_string(out, format);
   }
 
-  void time_point_naive_to_string_iso(string_t& out, const time_repr_t nanos, const char sep)
+  void time_point_naive_to_string_iso(string_t& out,
+                                      const time_repr_t nanos,
+                                      const char sep,
+                                      const time_of_day_format_t format)
   {
     const auto [dt, td] = time_point_naive_decompose(nanos);
     dt.to_string(out);
     out += sep;
-    td.to_string_iso(out, false);
+    td.to_string_iso(out, format);
   }
 
   expected_t<time_repr_t> time_point_naive_from_string(const string_view_t str)
@@ -240,17 +245,25 @@ namespace silva {
     return time_point_t{nanos};
   }
 
-  void time_point_t::to_string(string_t& out, const time_delta_t offset) const
+  void time_point_t::to_string(string_t& out,
+                               const time_delta_t offset,
+                               const time_of_day_format_t format) const
   {
     const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min);
+    time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min, format);
     append_zone(out, offset_minutes, false);
   }
 
-  void time_point_t::to_string_iso(string_t& out, const char sep, const time_delta_t offset) const
+  void time_point_t::to_string_iso(string_t& out,
+                                   const char sep,
+                                   const time_delta_t offset,
+                                   const time_of_day_format_t format) const
   {
     const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string_iso(out, nanos_since_epoch + offset_minutes * ns_per_min, sep);
+    time_point_naive_to_string_iso(out,
+                                   nanos_since_epoch + offset_minutes * ns_per_min,
+                                   sep,
+                                   format);
     append_zone(out, offset_minutes, true);
   }
 
@@ -401,21 +414,47 @@ namespace silva {
   // time_of_day_civil_t
 
   namespace {
+    index_t time_of_day_level(const time_of_day_civil_t& x, const time_of_day_format_t format)
+    {
+      const index_t shortest = x.nanos % 1'000 != 0 ? 4
+          : x.nanos % 1'000'000 != 0                ? 3
+          : x.nanos != 0                            ? 2
+          : x.second != 0                           ? 1
+                                                    : 0;
+      switch (format) {
+        using enum time_of_day_format_t;
+        case ALWAYS_FULL:
+          return 4;
+        case SHORT_MIN:
+          return shortest;
+        case SHORT_SEC:
+          return std::max<index_t>(shortest, 1);
+        case SHORT_MILLI:
+          return std::max<index_t>(shortest, 2);
+        case SHORT_MICRO:
+          return std::max<index_t>(shortest, 3);
+        case FLOOR_MIN:
+          return 0;
+        case FLOOR_SEC:
+          return 1;
+        case FLOOR_MILLI:
+          return 2;
+        case FLOOR_MICRO:
+          return 3;
+      }
+      SILVA_ASSERT(false, "invalid time_of_day_format_t {}", static_cast<int>(format));
+    }
+
     void time_of_day_to_string(string_t& out,
                                const time_of_day_civil_t& x,
-                               const bool allow_shorten,
+                               const time_of_day_format_t format,
                                const bool iso)
     {
-      const int32_t ms = x.nanos / 1'000'000;
-      const int32_t us = (x.nanos / 1'000) % 1'000;
-      const int32_t ns = x.nanos % 1'000;
+      const index_t level = time_of_day_level(x, format);
+      const int32_t ms    = x.nanos / 1'000'000;
+      const int32_t us    = (x.nanos / 1'000) % 1'000;
+      const int32_t ns    = x.nanos % 1'000;
       out += fmt::format("{:02}:{:02}", x.hour, x.minute);
-      const index_t level = !allow_shorten ? 4
-          : ns != 0                        ? 4
-          : us != 0                        ? 3
-          : ms != 0                        ? 2
-          : x.second != 0                  ? 1
-                                           : 0;
       if (level >= 1) {
         out += fmt::format(":{:02}", x.second);
       }
@@ -431,14 +470,14 @@ namespace silva {
     }
   }
 
-  void time_of_day_civil_t::to_string(string_t& out, const bool allow_shorten) const
+  void time_of_day_civil_t::to_string(string_t& out, const time_of_day_format_t format) const
   {
-    time_of_day_to_string(out, *this, allow_shorten, false);
+    time_of_day_to_string(out, *this, format, false);
   }
 
-  void time_of_day_civil_t::to_string_iso(string_t& out, const bool allow_shorten) const
+  void time_of_day_civil_t::to_string_iso(string_t& out, const time_of_day_format_t format) const
   {
-    time_of_day_to_string(out, *this, allow_shorten, true);
+    time_of_day_to_string(out, *this, format, true);
   }
 
   expected_t<time_of_day_civil_t> time_of_day_civil_t::from_string(const string_view_t str)
@@ -482,14 +521,14 @@ namespace silva {
     };
   }
 
-  void time_of_day_t::to_string(string_t& out, const bool allow_shorten) const
+  void time_of_day_t::to_string(string_t& out, const time_of_day_format_t format) const
   {
-    to_civil().to_string(out, allow_shorten);
+    to_civil().to_string(out, format);
   }
 
-  void time_of_day_t::to_string_iso(string_t& out, const bool allow_shorten) const
+  void time_of_day_t::to_string_iso(string_t& out, const time_of_day_format_t format) const
   {
-    to_civil().to_string_iso(out, allow_shorten);
+    to_civil().to_string_iso(out, format);
   }
 
   expected_t<time_of_day_t> time_of_day_t::from_string(const string_view_t str)
@@ -502,7 +541,7 @@ namespace silva {
   void pretty_write_impl(const time_point_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
-    x.to_string(temp);
+    x.to_string(temp, {}, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
   void pretty_write_impl(const time_delta_t& x, byte_sink_t* byte_sink)
@@ -514,13 +553,13 @@ namespace silva {
   void pretty_write_impl(const time_of_day_civil_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
-    x.to_string(temp, false);
+    x.to_string(temp, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
   void pretty_write_impl(const time_of_day_t& x, byte_sink_t* byte_sink)
   {
     string_t temp;
-    x.to_string(temp, false);
+    x.to_string(temp, time_of_day_format_t::ALWAYS_FULL);
     byte_sink->write_str(temp);
   }
 }
