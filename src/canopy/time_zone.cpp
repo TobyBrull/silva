@@ -311,10 +311,18 @@ namespace silva {
 
   // time_parse_result_t
 
+  namespace {
+    expected_t<date_t> date_from_valid_civil(const date_civil_t& civil)
+    {
+      SILVA_EXPECT(civil.is_valid(), MINOR, "invalid date '{}'", civil);
+      return date_t::from_civil(civil);
+    }
+  }
+
   expected_t<date_t> time_parse_result_t::as_date() const
   {
     SILVA_EXPECT(date_civil && !time_of_day_civil && !time_zone, MINOR, "expected only a date");
-    return date_t::from_civil(*date_civil);
+    return date_from_valid_civil(*date_civil);
   }
 
   expected_t<time_of_day_t> time_parse_result_t::as_time_of_day() const
@@ -344,7 +352,7 @@ namespace silva {
     SILVA_EXPECT(date_civil && !time_of_day_civil && time_zone,
                  MINOR,
                  "expected a date and a time-zone");
-    const date_t date = SILVA_EXPECT_FWD(date_t::from_civil(*date_civil));
+    const date_t date = SILVA_EXPECT_FWD(date_from_valid_civil(*date_civil));
     return zoned_date_t{.date = date, .zone = *time_zone};
   }
 
@@ -362,7 +370,7 @@ namespace silva {
     SILVA_EXPECT(date_civil && time_of_day_civil && time_zone,
                  MINOR,
                  "expected a date, a time-of-day, and a time-zone");
-    const date_t dt         = SILVA_EXPECT_FWD(date_t::from_civil(*date_civil));
+    const date_t dt         = SILVA_EXPECT_FWD(date_from_valid_civil(*date_civil));
     const time_of_day_t td  = SILVA_EXPECT_FWD(time_of_day_t::from_civil(*time_of_day_civil));
     const time_repr_t nanos = SILVA_EXPECT_FWD(time_point_naive_compose(dt, td));
     return zoned_time_point_t::from_repr_and_zone(nanos, *time_zone);

@@ -1,8 +1,8 @@
 #include "time_date.hpp"
 
-#include "assert.hpp"
 #include "numeric.hpp"
-#include "time_point.hpp"
+
+#include <utility>
 
 namespace silva {
   namespace {
@@ -39,12 +39,20 @@ namespace silva {
           .day   = static_cast<int8_t>(doy - (153 * mp + 2) / 5 + 1),
       };
     }
-
-    constexpr int64_t min_days = days_from_civil({-32767, 1, 1});
-    constexpr int64_t max_days = days_from_civil({32767, 12, 31});
   }
 
   // date_civil_t
+
+  bool date_civil_t::is_valid() const
+  {
+    if (month < 1 || 12 < month) {
+      return false;
+    }
+    constexpr int8_t days_per_month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    const bool is_leap                  = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    const int last_day = days_per_month[month - 1] + (month == 2 && is_leap ? 1 : 0);
+    return 1 <= day && day <= last_day;
+  }
 
   void date_civil_t::to_string(string_t& out) const
   {
@@ -67,11 +75,13 @@ namespace silva {
         parts[part_id] = parts[part_id] * 10 + (c - '0');
       }
     }
-    return date_civil_t{
+    const date_civil_t retval{
         .year  = parts[0],
-        .month = static_cast<int8_t>(parts[1]),
-        .day   = static_cast<int8_t>(parts[2]),
+        .month = parts[1],
+        .day   = parts[2],
     };
+    SILVA_EXPECT(retval.is_valid(), MINOR, "invalid date '{}'", str);
+    return retval;
   }
 
   // date_t
@@ -80,18 +90,13 @@ namespace silva {
 
   date_t date_t::from_days_since_epoch(const date_repr_t repr)
   {
-    SILVA_ASSERT(min_days <= repr && repr <= max_days, "date repr {} out of range", repr);
     return date_t{repr};
   }
 
   expected_t<date_t> date_t::from_civil(const date_civil_t civil)
   {
     const int64_t days = days_from_civil(civil);
-    // Invalid dates (e.g., "2025-02-30") are changed by the round-trip.
-    SILVA_EXPECT(min_days <= days && days <= max_days && civil_from_days(days) == civil,
-                 MINOR,
-                 "invalid date '{}'",
-                 civil);
+    SILVA_EXPECT(std::in_range<date_repr_t>(days), MINOR, "date '{}' out of range", civil);
     return date_t::from_days_since_epoch(static_cast<date_repr_t>(days));
   }
 

@@ -35,23 +35,8 @@ nanosecond explicitly.
 
 ## Time-delta
 
-A "time-delta" (`time_delta_t`) is a duration or a length of time. We represent durations using the
-following units.
-
-| Short | Singular  | Plural     | Length                                   |
-|-------|-----------|------------|------------------------------------------|
-| `agy` | `agyear`  | `agyears`  | 365.2425 days (average Gregorian year)   |
-| `agm` | `agmonth` | `agmonths` | 30.436875 days (average Gregorian month) |
-| `d`   | `day`     | `days`     | 24 hours                                 |
-| `h`   | `hour`    | `hours`    | 60 minutes                               |
-| `m`   | `minute`  | `minutes`  | 60 seconds                               |
-| `s`   | `second`  | `seconds`  | 1 second                                 |
-| `ms`  | `milli`   | `millis`   | 10^-3 seconds                            |
-| `us`  | `micro`   | `micros`   | 10^-6 seconds                            |
-| `ns`  | `nano`    | `nanos`    | 10^-9 seconds                            |
-
-These units can be combined with underscore characters (`_`) and numbers. For example, the string
-`1.5agyears_1day_1s` would be understood.
+A "time-delta" (`time_delta_t`) is a duration or a length of time. The string representation is a
+bit idiosyncratic here, see the comment on the `time_delta_t::{to,from}_string()` functions.
 
 ## The physical issues with time keeping
 

@@ -9,15 +9,18 @@ namespace silva {
 
   // A date in the Gregorian calendar, stored as year, month, day.
   struct date_civil_t {
-    date_repr_t year = 0;
-    int8_t month     = 0;
-    int8_t day       = 0;
+    date_repr_t year  = 0;
+    date_repr_t month = 0;
+    date_repr_t day   = 0;
+
+    // Not something like 2025-99-99 or Feb 28 in a non-leap year.
+    bool is_valid() const;
 
     // "2025-07-03"
     void to_string(string_t&) const;
     static expected_t<date_civil_t> from_string(string_view_t);
 
-    friend auto operator<=>(const date_civil_t&, const date_civil_t&) = default;
+    friend bool operator==(const date_civil_t&, const date_civil_t&) = default;
   };
 
   // A date in the Gregorian calendar, stored number of days since 1970-01-01.
