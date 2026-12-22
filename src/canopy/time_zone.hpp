@@ -15,7 +15,6 @@ namespace silva {
     // set. The same principle applies to time_delta_t offsets like "+01:00" (prefer_iana = false)
     // that have an IANA equivalent like "Etc/GMT-1" (prefer_iana = true).
     //
-    // "UTC"
     // "Z"
     // "+01:00"
     // "+05:30"
@@ -106,7 +105,7 @@ namespace silva {
     //
     // silva: "2025-07-03"                              as_date()
     //        "23:55:08/123.456.789"                    as_time_of_day()
-    //        "2025-07-03/23:55:08/123.456.789/UTC"     as_time_point()
+    //        "2025-07-03/23:55:08/123.456.789/Z"       as_time_point()
     //        "LON"                                     as_time_zone()
     //        "2025-07-03/LON"                          as_zoned_date()
     //        "23:55/LON"                               as_zoned_time_of_day()

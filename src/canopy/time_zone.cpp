@@ -74,7 +74,7 @@ namespace silva {
     {
       const time_repr_t offset_minutes = offset.nanos / ns_per_min;
       if (offset_minutes == 0) {
-        out += prefer_iana ? "Etc/UTC" : "UTC";
+        out += prefer_iana ? "Etc/UTC" : "Z";
         return;
       }
       const time_repr_t h = offset_minutes / 60;
@@ -135,7 +135,7 @@ namespace silva {
 
   expected_t<time_zone_t> time_zone_t::from_string(const string_view_t str)
   {
-    if (str == "Z" || str == "UTC") {
+    if (str == "Z") {
       return time_zone_t{.zone = time_delta_t{}};
     }
     if (str.starts_with('+') || str.starts_with('-')) {
@@ -309,7 +309,7 @@ namespace silva {
       }
     }
 
-    size_t zone_pos = rest.find_first_of(iso ? "ZU+-" : "/");
+    size_t zone_pos = rest.find_first_of(iso ? "Z+-" : "/");
     while (!iso && zone_pos != string_view_t::npos && is_digit(rest, zone_pos + 1)) {
       zone_pos = rest.find('/', zone_pos + 1);
     }
@@ -326,10 +326,9 @@ namespace silva {
 
     if (has_zone) {
       const string_view_t zone_str = rest.substr(iso ? zone_pos : zone_pos + 1);
-      SILVA_EXPECT(!iso || zone_str == "Z" || zone_str == "UTC" || zone_str[0] == '+' ||
-                       zone_str[0] == '-',
+      SILVA_EXPECT(!iso || zone_str == "Z" || zone_str[0] == '+' || zone_str[0] == '-',
                    MINOR,
-                   "expected 'Z', 'UTC', or '+HH:MM' at end of ISO 8601 string '{}'",
+                   "expected 'Z' or '+HH:MM' at end of ISO 8601 string '{}'",
                    str);
       retval.time_zone = SILVA_EXPECT_FWD(time_zone_t::from_string(zone_str));
     }

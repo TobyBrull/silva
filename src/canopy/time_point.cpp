@@ -22,11 +22,11 @@ namespace silva {
 
     void append_zone(string_t& out, const time_repr_t offset_minutes, const bool iso)
     {
+      out += iso ? "" : "/";
       if (offset_minutes == 0) {
-        out += iso ? "Z" : "";
+        out += 'Z';
       }
       else {
-        out += iso ? "" : "/";
         const time_repr_t abs_offset = offset_minutes < 0 ? -offset_minutes : offset_minutes;
         out += fmt::format("{}{:02}:{:02}",
                            offset_minutes < 0 ? '-' : '+',
@@ -373,15 +373,18 @@ namespace silva {
 
   expected_t<time_point_t> time_point_t::from_string(const string_view_t str)
   {
-    auto result = SILVA_EXPECT_FWD(time_parse_result_t::from_string(str));
-    if (!result.time_zone && result.date_civil && str.substr(10).starts_with('/')) {
-      result.time_zone = time_zone_utc;
-    }
+    const auto result = SILVA_EXPECT_FWD(time_parse_result_t::from_string(str));
     SILVA_EXPECT(result.time_zone && std::holds_alternative<time_delta_t>(result.time_zone->zone),
                  MINOR,
-                 "expected UTC or a fixed offset as time-zone in '{}'",
+                 "expected 'Z' or a fixed offset as time-zone in '{}'",
                  str);
     return result.as_time_point();
+  }
+
+  expected_t<time_point_t> time_point_t::from_string_naive_as_utc(const string_view_t str)
+  {
+    return time_point_t::from_nanos_since_epoch(
+        SILVA_EXPECT_FWD(time_point_naive_from_string(str)));
   }
 
   time_point_t time_point_t::syscall_now()

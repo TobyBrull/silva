@@ -96,10 +96,9 @@ get the number of days and the remainder is the time-of-day (see `time_point_nai
 `time_point_naive_decompose`). It is also possible to include a fixed offset when rendering UTC
 timestamps, which just acts as a help for the reader.
 ```
-2025-05-04/13:03:44/123.456.789             # implicitly UTC
-2025-05-04/13:03:44/123/UTC
+2025-05-04/13:03:44/123.456.789/Z           # Z for Zulu, means UTC
 2025-05-04/12:03/-01:00
-2025-05-04T13:03:44.123456789Z              # ISO 8601 for Zulu, means UTC
+2025-05-04T13:03:44.123456789Z              # ISO 8601
 2025-05-04 12:03:44.123456789-01:00
 ```
 

@@ -116,7 +116,7 @@ namespace silva {
 
     static time_point_t from_nanos_since_epoch(time_repr_t);
 
-    // silva: "2025-05-04/13:03:44/123.456.789"
+    // silva: "2025-05-04/13:03:44/123.456.789/Z"
     //        "2025-05-04/12:03:44/123.456.789/-01:00"
     // iso:   "2025-05-04T13:03:44.123456789Z"
     //        "2025-05-04 12:03:44.123456789-01:00"
@@ -128,6 +128,9 @@ namespace silva {
                        time_delta_t offset  = {},
                        time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_point_t> from_string(string_view_t);
+
+    // "2025-05-04/13:03:44/123.456.789"
+    static expected_t<time_point_t> from_string_naive_as_utc(string_view_t);
 
     friend auto operator<=>(const time_point_t&, const time_point_t&) = default;
 

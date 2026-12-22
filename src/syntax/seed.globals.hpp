@@ -77,13 +77,11 @@ string:
 # time.delta:             3d_4h_5m
 #                         1.5hours
 #                         3_000d
-# time.point:             2026-03-07/23:56:04/123.456.789     # implicitly UTC
-#                         2026-03-07/23:56:04/123.456/UTC
+# time.point:             2026-03-07/23:56:04/123.456.789/Z
 #                         2026-03-07/23:56:04/123/+01:00
-#                         2026-03-07T23:56:04.123Z
+#                         2026-03-07T23:56:04.123Z              # ISO 8601
 #                         2026-03-07 23:56:04.123456+01:00
-# time.zone:              UTC
-#                         Z
+# time.zone:              Z
 #                         +01:00
 #                         NYC
 #                         America/New_York
@@ -111,12 +109,12 @@ time:
 
   point:
     @ = iso | silva
-    silva = $no_node ( date '/' timeOfDay.silva ⇒ '/' zone.trivial ) !'/'
+    silva = $no_node date '/' timeOfDay.silva '/' zone.trivial
     iso = $no_node date [ 'T' ' ' ] timeOfDay.iso zone.trivial
 
   zone:
     @ = $no_node trivial | iana | iata
-    trivial = $no_node "Z" | "UTC" | [ '-' '+' ] DIGIT{2} ':' DIGIT{2} ![ DIGIT ':' ]
+    trivial = $no_node "Z" | [ '-' '+' ] DIGIT{2} ':' DIGIT{2} ![ DIGIT ':' ]
     iata = $no_node ID_UPPER{3} !ID_CONTINUE
     iana = $no_node ianaPart ( '/' ianaPart ) +
     ianaPart = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT '_' '-' '+' ] *

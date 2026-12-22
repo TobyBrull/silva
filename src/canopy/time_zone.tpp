@@ -16,15 +16,15 @@ namespace silva::test {
   TEST_CASE("time-zone")
   {
     for (const auto& [input, output]: {
-             std::pair{"UTC", "UTC"},
-             std::pair{"Z", "UTC"},
-             std::pair{"+00:00", "UTC"},
+             std::pair{"Z", "Z"},
+             std::pair{"+00:00", "Z"},
              std::pair{"+01:00", "+01:00"},
              std::pair{"-05:00", "-05:00"},
              std::pair{"+05:30", "+05:30"},
              std::pair{"-00:30", "-00:30"},
              std::pair{"+23:59", "+23:59"},
-             std::pair{"Etc/UTC", "UTC"},
+             std::pair{"UTC", "Z"},
+             std::pair{"Etc/UTC", "Z"},
              std::pair{"Etc/GMT-1", "+01:00"},
              std::pair{"NYC", "NYC"},
              std::pair{"America/New_York", "NYC"},
@@ -36,7 +36,7 @@ namespace silva::test {
       CHECK(SILVA_REQUIRE(time_zone_t::from_string(output)) == x);
     }
     for (const auto& [input, output]: {
-             std::pair{"UTC", "Etc/UTC"},
+             std::pair{"Z", "Etc/UTC"},
              std::pair{"+01:00", "Etc/GMT-1"},
              std::pair{"-12:00", "Etc/GMT+12"},
              std::pair{"+15:00", "+15:00"},
@@ -84,7 +84,7 @@ namespace silva::test {
 
   TEST_CASE("time-zone-constants")
   {
-    CHECK(pretty_string(time_zone_utc) == "UTC");
+    CHECK(pretty_string(time_zone_utc) == "Z");
     CHECK(pretty_string(time_zone_nyc) == "NYC");
     CHECK(pretty_string(time_zone_lon) == "LON");
     CHECK(pretty_string(time_zone_bjs) == "BJS");
@@ -102,7 +102,7 @@ namespace silva::test {
       return SILVA_REQUIRE(zoned_time_point_t::from_string(str));
     };
 
-    const auto tp  = utc("2025-07-03/13:30:00/123.456.789");
+    const auto tp  = utc("2025-07-03/13:30:00/123.456.789/Z");
     const auto nyc = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, time_zone_nyc));
     CHECK(to_str(nyc) == "2025-07-03/09:30:00/123.456.789/NYC");
     CHECK(fmt::format("{}", nyc) == to_str(nyc));
@@ -112,7 +112,7 @@ namespace silva::test {
     CHECK(fmt::format("{} {}", dt, td) == "2025-07-03 09:30:00/123.456.789");
     CHECK(SILVA_REQUIRE(time_point_naive_compose(dt, td)) == nyc.repr);
     const auto in_utc = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, time_zone_utc));
-    CHECK(to_str(in_utc) == "2025-07-03/13:30:00/123.456.789/UTC");
+    CHECK(to_str(in_utc) == "2025-07-03/13:30:00/123.456.789/Z");
     const auto half_hour = SILVA_REQUIRE(time_zone_t::from_string("-09:30"));
     CHECK(to_str(SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, half_hour))) ==
           "2025-07-03/04:00:00/123.456.789/-09:30");
@@ -153,15 +153,17 @@ namespace silva::test {
     CHECK(pretty_string(tokyo) == to_str(tokyo, time_of_day_format_t::ALWAYS_FULL));
 
     const auto ambiguous = zoned("2025-11-02/01:30/NYC");
-    CHECK(SILVA_REQUIRE(ambiguous.to_utc(EARLIEST)) == utc("2025-11-02/05:30"));
-    CHECK(SILVA_REQUIRE(ambiguous.to_utc(LATEST)) == utc("2025-11-02/06:30"));
+    CHECK(SILVA_REQUIRE(ambiguous.to_utc(EARLIEST)) == utc("2025-11-02/05:30/Z"));
+    CHECK(SILVA_REQUIRE(ambiguous.to_utc(LATEST)) == utc("2025-11-02/06:30/Z"));
     CHECK(!ambiguous.to_utc(ERROR).has_value());
-    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-04:00").to_utc(ERROR)) == utc("2025-11-02/05:30"));
-    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-05:00").to_utc(ERROR)) == utc("2025-11-02/06:30"));
+    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-04:00").to_utc(ERROR)) ==
+          utc("2025-11-02/05:30/Z"));
+    CHECK(SILVA_REQUIRE(zoned("2025-11-02/01:30/-05:00").to_utc(ERROR)) ==
+          utc("2025-11-02/06:30/Z"));
 
     const auto nonexistent = zoned("2025-03-09/02:30/NYC");
-    CHECK(SILVA_REQUIRE(nonexistent.to_utc(EARLIEST)) == utc("2025-03-09/07:00"));
-    CHECK(SILVA_REQUIRE(nonexistent.to_utc(LATEST)) == utc("2025-03-09/07:00"));
+    CHECK(SILVA_REQUIRE(nonexistent.to_utc(EARLIEST)) == utc("2025-03-09/07:00/Z"));
+    CHECK(SILVA_REQUIRE(nonexistent.to_utc(LATEST)) == utc("2025-03-09/07:00/Z"));
     CHECK(!nonexistent.to_utc(ERROR).has_value());
 
     for (const string_view_t str: {
@@ -200,7 +202,7 @@ namespace silva::test {
              std::pair{"2025-07-03/LON", "2025-07-03/LON"},
              std::pair{"2025-07-03/Europe/London", "2025-07-03/LON"},
              std::pair{"2025-07-03/Asia/Tokyo", "2025-07-03/Asia/Tokyo"},
-             std::pair{"2025-07-03/UTC", "2025-07-03/UTC"},
+             std::pair{"2025-07-03/Z", "2025-07-03/Z"},
              std::pair{"2025-07-03/-05:00", "2025-07-03/-05:00"},
              std::pair{"2025-07-03/+05:30", "2025-07-03/+05:30"},
          }) {
@@ -284,8 +286,11 @@ namespace silva::test {
              test_case_t{"09:30:01/250", {none, td_ms, none}},
              test_case_t{"09:30:01.250", {none, td_ms, none}},
              test_case_t{"09:30:01/123.456.789", {none, td_ns, none}},
-             test_case_t{"UTC", {none, none, time_zone_utc}},
              test_case_t{"Z", {none, none, time_zone_utc}},
+             test_case_t{"UTC", {none, none, time_zone_utc}},
+             test_case_t{"2025-07-03/UTC", {dt, none, time_zone_utc}},
+             test_case_t{"09:30/UTC", {none, td_min, time_zone_utc}},
+             test_case_t{"2025-07-03/09:30/UTC", {dt, td_min, time_zone_utc}},
              test_case_t{"NYC", {none, none, time_zone_nyc}},
              test_case_t{"America/New_York", {none, none, time_zone_nyc}},
              test_case_t{"-05:00", {none, none, west}},
@@ -301,7 +306,6 @@ namespace silva::test {
                          {dt, td_ns, time_zone_nyc}},
              test_case_t{"2025-07-03/09:30:01/250/-05:00", {dt, td_ms, west}},
              test_case_t{"2025-07-03T09:30Z", {dt, td_min, time_zone_utc}},
-             test_case_t{"2025-07-03T09:30UTC", {dt, td_min, time_zone_utc}},
              test_case_t{"2025-07-03T09:30:01.123456789Z", {dt, td_ns, time_zone_utc}},
              test_case_t{"2025-07-03 09:30:01.250-05:00", {dt, td_ms, west}},
              test_case_t{"2025-07-03T09:30+05:30", {dt, td_min, east}},
@@ -340,6 +344,7 @@ namespace silva::test {
              "2025-07-03T09:30:01/250",
              "2025-07-03T09:30:01/250Z",
              "2025-07-03T09:30Zulu",
+             "2025-07-03T09:30UTC",
              "2025-07-03T09:30+5:30",
              "LON/2025-07-03",
              "09:30/2025-07-03",
@@ -366,7 +371,7 @@ namespace silva::test {
 
     const result_t full{dt, td, time_zone_nyc};
     CHECK(SILVA_REQUIRE(full.as_time_point()) ==
-          SILVA_REQUIRE(time_point_t::from_string("2025-07-03/13:30")));
+          SILVA_REQUIRE(time_point_t::from_string("2025-07-03/13:30/Z")));
     CHECK(!result_t(dt, td, none).as_time_point().has_value());
 
     CHECK(SILVA_REQUIRE(result_t(none, none, time_zone_ber).as_time_zone()) == time_zone_ber);

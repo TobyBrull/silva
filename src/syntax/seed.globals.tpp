@@ -65,14 +65,16 @@ language TestSigned:
         {"23:56:04/123.456789", ni_none},
         {"23:56:04.123.456", ni_none},
         {"23:56:04/123.456.789.123", ni_none},
-        {"2026-03-07/23:56", ni_point},
-        {"2026-03-07/23:56:04/123.456", ni_point},
-        {"2026-03-07/23:56:04/123.456/UTC", ni_point},
+        {"2026-03-07/23:56", ni_none},
+        {"2026-03-07/23:56:04/123.456", ni_none},
+        {"2026-03-07/23:56:04/123.456/Z", ni_point},
+        {"2026-03-07/23:56:04/123.456/UTC", ni_zoned_time_point},
+        {"2026-03-07/23:56:04/123.456/Etc/UTC", ni_zoned_time_point},
         {"2026-03-07/23:56/Z", ni_point},
         {"2026-03-07/23:56/+01:00", ni_point},
         {"2026-03-07/23:56/+01:30", ni_point},
-        {"2025-05-04/13:03:44/123.456.789", ni_point},
-        {"2025-05-04/13:03:44/123/UTC", ni_point},
+        {"2025-05-04/13:03:44/123.456.789/Z", ni_point},
+        {"2025-05-04/13:03:44/123/Z", ni_point},
         {"2025-05-04/12:03/-01:00", ni_point},
         {"2025-05-04T13:03:44.123456789Z", ni_point},
         {"2025-05-04 12:03:44.123456789-01:00", ni_point},
@@ -81,6 +83,7 @@ language TestSigned:
         {"2026-03-07T23:56", ni_none},
         {"2026-03-07 23:56:04.123456", ni_none},
         {"2026-03-07T23:56Z", ni_point},
+        {"2026-03-07T23:56UTC", ni_none},
         {"2026-03-07T23:56:04.123456-07:00", ni_point},
         {"2026-03-07 23:56:04+01:00", ni_point},
         {"2026-03-07T23:56:04/123", ni_none},
@@ -97,12 +100,16 @@ language TestSigned:
         {"2026-03-07/Europe/London", ni_zoned_date},
         {"2026-03-07/-05:00", ni_zoned_date},
         {"2026-03-07/+05:30", ni_zoned_date},
+        {"2026-03-07/Z", ni_zoned_date},
+        {"2026-03-07/UTC", ni_zoned_date},
         {"2026-03-07/", ni_none},
         {"23:56/LON", ni_zoned_time_of_day},
         {"23:56:04/123.456/Europe/London", ni_zoned_time_of_day},
         {"23:56/+01:00", ni_zoned_time_of_day},
         {"23:56/+05:30", ni_zoned_time_of_day},
         {"23:56:04.123/LON", ni_none},
+        {"23:56/Z", ni_zoned_time_of_day},
+        {"23:56/UTC", ni_zoned_time_of_day},
         {"23:56/", ni_none},
         {"3d_4h_5m_6s_7ms_8us_9ns", ni_delta},
         {"-3days_4hours_5minutes", ni_signed},
@@ -172,6 +179,7 @@ language TestSigned:
         {"nan(1)", ni_none},
         {"1x", ni_none},
         {"UTC", ni_zone},
+        {"Etc/UTC", ni_zone},
         {"Z", ni_zone},
         {"+01:00", ni_zone},
         {"-05:00", ni_zone},
@@ -209,7 +217,8 @@ language TestSigned:
             : is_zone                                   ? ni_zone
             : is_sign                                   ? ni_signed
                                                         : ni_delta;
-        CHECK(actual == from_string_expected);
+        // time_point_t also accepts IANA names with a fixed offset, e.g., "UTC".
+        CHECK((actual == from_string_expected || (is_point && actual == ni_zoned_time_point)));
       }
       else {
         CHECK((actual == ni_none || actual == ni_number || actual == ni_signed));

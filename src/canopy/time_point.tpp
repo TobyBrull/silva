@@ -62,11 +62,11 @@ namespace silva::test {
     CHECK(to_str(zero, FLOOR_MILLI) == "09:30:00/000");
     CHECK(to_str(td("23:59:59/999.999.999"), FLOOR_MICRO) == "23:59:59/999.999");
 
-    const auto tp = SILVA_REQUIRE(time_point_t::from_string("2025-12-31/23:59:59/999.999.999"));
-    CHECK(to_str(tp, time_delta_t{}, FLOOR_MIN) == "2025-12-31/23:59");
+    const auto tp = SILVA_REQUIRE(time_point_t::from_string("2025-12-31/23:59:59/999.999.999/Z"));
+    CHECK(to_str(tp, time_delta_t{}, FLOOR_MIN) == "2025-12-31/23:59/Z");
     CHECK(to_str_iso(tp, 'T', {}, FLOOR_SEC) == "2025-12-31T23:59:59Z");
     const auto before_epoch = time_point_t::from_nanos_since_epoch(-1);
-    CHECK(to_str(before_epoch, time_delta_t{}, FLOOR_MILLI) == "1969-12-31/23:59:59/999");
+    CHECK(to_str(before_epoch, time_delta_t{}, FLOOR_MILLI) == "1969-12-31/23:59:59/999/Z");
   }
 
   TEST_CASE("time-of-day-civil")
@@ -229,7 +229,7 @@ namespace silva::test {
     const auto td       = SILVA_REQUIRE(time_of_day_t::from_string("09:30:44/123.456.789"));
     const auto composed = SILVA_REQUIRE(time_point_naive_compose(dt, td));
     CHECK(to_str(time_point_t::from_nanos_since_epoch(composed)) ==
-          "2025-05-04/09:30:44/123.456.789");
+          "2025-05-04/09:30:44/123.456.789/Z");
     const auto [dt2, td2] = time_point_naive_decompose(composed);
     CHECK(dt2 == dt);
     CHECK(td2 == td);
@@ -271,18 +271,16 @@ namespace silva::test {
   TEST_CASE("time-point")
   {
     const auto tp = time_point_t::from_nanos_since_epoch(1746363824123456789);
-    CHECK(to_str(tp) == "2025-05-04/13:03:44/123.456.789");
+    CHECK(to_str(tp) == "2025-05-04/13:03:44/123.456.789/Z");
     const auto offset = SILVA_REQUIRE(time_delta_t::from_string("-1h"));
     CHECK(to_str(tp, offset) == "2025-05-04/12:03:44/123.456.789/-01:00");
     const auto offset_east = SILVA_REQUIRE(time_delta_t::from_string("1h_30m"));
     CHECK(to_str(tp, offset_east) == "2025-05-04/14:33:44/123.456.789/+01:30");
     CHECK(to_str_iso(tp) == "2025-05-04T13:03:44.123456789Z");
     CHECK(to_str_iso(tp, ' ', offset) == "2025-05-04 12:03:44.123456789-01:00");
-    CHECK(fmt::format("{}", tp) == "2025-05-04/13:03:44/123.456.789");
+    CHECK(fmt::format("{}", tp) == "2025-05-04/13:03:44/123.456.789/Z");
 
     for (const string_view_t str: {
-             "2025-05-04/13:03:44/123.456.789",
-             "2025-05-04/13:03:44/123.456.789/UTC",
              "2025-05-04/13:03:44/123.456.789/Z",
              "2025-05-04/12:03:44/123.456.789/-01:00",
              "2025-05-04/14:33:44/123.456.789/+01:30",
@@ -291,49 +289,59 @@ namespace silva::test {
          }) {
       CHECK(SILVA_REQUIRE(time_point_t::from_string(str)) == tp);
     }
-    CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/UTC"))) ==
-          "2025-05-04/13:03");
+    CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/Z"))) ==
+          "2025-05-04/13:03/Z");
     CHECK(to_str(SILVA_REQUIRE(time_point_t::from_string("2025-05-04T13:03:44.500Z"))) ==
-          "2025-05-04/13:03:44/500");
+          "2025-05-04/13:03:44/500/Z");
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44.5Z").has_value());
-    const auto tp_short = SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03"));
-    CHECK(to_str(tp_short) == "2025-05-04/13:03");
+    const auto tp_short = SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/Z"));
+    CHECK(to_str(tp_short) == "2025-05-04/13:03/Z");
     CHECK(to_str(tp_short, time_delta_t{}, time_of_day_format_t::ALWAYS_FULL) ==
-          "2025-05-04/13:03:00/000.000.000");
+          "2025-05-04/13:03:00/000.000.000/Z");
     CHECK(to_str(tp_short, offset) == "2025-05-04/12:03/-01:00");
     CHECK(to_str_iso(tp_short) == "2025-05-04T13:03Z");
     CHECK(to_str_iso(tp_short, 'T', {}, time_of_day_format_t::ALWAYS_FULL) ==
           "2025-05-04T13:03:00.000000000Z");
-    CHECK(fmt::format("{}", tp_short) == "2025-05-04/13:03:00/000.000.000");
-    CHECK(pretty_string(tp_short) == "2025-05-04/13:03:00/000.000.000");
+    CHECK(fmt::format("{}", tp_short) == "2025-05-04/13:03:00/000.000.000/Z");
+    CHECK(pretty_string(tp_short) == "2025-05-04/13:03:00/000.000.000/Z");
     CHECK(!time_point_t::from_string("2025-05-04/13:03:44/123.456.789/").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44.123456789").has_value());
-    CHECK(!time_point_t::from_string("2025-05-04/13:03/NYC").has_value());
+    CHECK(SILVA_REQUIRE_ERROR(time_point_t::from_string("2025-05-04/13:03/NYC"))
+              .contains("2025-05-04/13:03/NYC"));
+    CHECK(!time_point_t::from_string("2025-05-04/13:03").has_value());
+    CHECK(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/UTC")) == tp_short);
+    CHECK(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:03/Etc/UTC")) == tp_short);
+    CHECK(SILVA_REQUIRE(time_point_t::from_string("2025-05-04/14:03/Etc/GMT-1")) == tp_short);
+    CHECK(!time_point_t::from_string("2025-05-04T13:03UTC").has_value());
+    CHECK(SILVA_REQUIRE(
+              time_point_t::from_string_naive_as_utc("2025-05-04/13:03:44/123.456.789")) == tp);
+    CHECK(SILVA_REQUIRE(time_point_t::from_string_naive_as_utc("2025-05-04T13:03")) == tp_short);
+    CHECK(!time_point_t::from_string_naive_as_utc("2025-05-04/13:03/Z").has_value());
+    CHECK(!time_point_t::from_string_naive_as_utc("2025-05-04/13:03/-01:00").has_value());
+    CHECK(!time_point_t::from_string_naive_as_utc("2025-05-04").has_value());
     CHECK(!time_point_t::from_string("2025-05-04").has_value());
-    CHECK(!time_point_t::from_string("2025-05-04/UTC").has_value());
+    CHECK(!time_point_t::from_string("2025-05-04/Z").has_value());
     CHECK(!time_point_t::from_string("13:03").has_value());
-    CHECK(!time_point_t::from_string("UTC").has_value());
-    CHECK(!time_point_t::from_string("2025-02-30/13:03:44/UTC").has_value());
-    CHECK(!time_point_t::from_string("2025-05-04/24:00/UTC").has_value());
+    CHECK(!time_point_t::from_string("Z").has_value());
+    CHECK(!time_point_t::from_string("2025-02-30/13:03:44/Z").has_value());
+    CHECK(!time_point_t::from_string("2025-05-04/24:00/Z").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:60:00Z").has_value());
     CHECK(time_point_t::from_string("2025-05-04T13:03:44+23:59").has_value());
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44+24:00").has_value());
     CHECK(!time_point_t::from_string("2025-05-04/13:03:44/-99:00").has_value());
 
     const auto tp0 = time_point_t::from_nanos_since_epoch(-1);
-    CHECK(to_str(tp0) == "1969-12-31/23:59:59/999.999.999");
+    CHECK(to_str(tp0) == "1969-12-31/23:59:59/999.999.999/Z");
     const auto tp_min =
         time_point_t::from_nanos_since_epoch(std::numeric_limits<time_repr_t>::min());
-    CHECK(to_str(tp_min) == "1677-09-21/00:12:43/145.224.192");
+    CHECK(to_str(tp_min) == "1677-09-21/00:12:43/145.224.192/Z");
     CHECK(!time_point_t::from_string("2262-04-11/23:47:00/-01:00").has_value());
   }
 
   TEST_CASE("time-point-arithmetic")
   {
-    const auto tp1 =
-        SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:32:29/123.456.789/UTC"));
-    const auto tp2 =
-        SILVA_REQUIRE(time_point_t::from_string("2026-06-05/14:33:30/124.457.790/UTC"));
+    const auto tp1 = SILVA_REQUIRE(time_point_t::from_string("2025-05-04/13:32:29/123.456.789/Z"));
+    const auto tp2 = SILVA_REQUIRE(time_point_t::from_string("2026-06-05/14:33:30/124.457.790/Z"));
     const auto d12 = SILVA_REQUIRE(time_delta_t::from_string("397d_1h_1m_1s_1ms_1us_1ns"));
     CHECK(tp2 - tp1 == d12);
     CHECK(tp1 + d12 == tp2);

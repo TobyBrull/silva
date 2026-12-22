@@ -102,18 +102,18 @@ namespace silva::test {
     const auto time_point = [](const string_view_t str) {
       return SILVA_REQUIRE(time_point_t::from_string(str));
     };
-    CHECK(string_to_time_point("2026-03-07/23:56:04/123.456/UTC") ==
-          time_point("2026-03-07/23:56:04/123.456.000"));
+    CHECK(string_to_time_point("2026-03-07/23:56:04/123.456/Z") ==
+          time_point("2026-03-07/23:56:04/123.456.000/Z"));
     CHECK(string_to_time_point("2026-03-07/23:56:04/Z") ==
-          time_point("2026-03-07/23:56:04/000.000.000"));
+          time_point("2026-03-07/23:56:04/000.000.000/Z"));
     CHECK(string_to_time_point("2026-03-07/23:56:04/+01:30") ==
-          time_point("2026-03-07/22:26:04/000.000.000"));
+          time_point("2026-03-07/22:26:04/000.000.000/Z"));
     CHECK(string_to_time_point("1979-05-27T07:32:00Z") ==
-          time_point("1979-05-27/07:32:00/000.000.000"));
+          time_point("1979-05-27/07:32:00/000.000.000/Z"));
     CHECK(string_to_time_point("1979-05-27T00:32:00.999999-07:00") ==
-          time_point("1979-05-27/07:32:00/999.999.000"));
-    CHECK(string_to_time_point("2026-03-07/23:56") ==
-          time_point("2026-03-07/23:56:00/000.000.000"));
+          time_point("1979-05-27/07:32:00/999.999.000/Z"));
+    CHECK(!string_to_time_point("2026-03-07/23:56").has_value());
+    CHECK(string_to_time_point("2026-03-07/23:56/UTC") == time_point("2026-03-07/23:56/Z"));
     CHECK(!string_to_time_point("1979-05-27T07:32:00").has_value());
     CHECK(!string_to_time_point("1979-05-27T07:32:00/Z").has_value());
     CHECK(!string_to_time_point("2026-03-07/23:56:04/America/New_York").has_value());
@@ -130,7 +130,7 @@ namespace silva::test {
     CHECK(string_to<time_delta_t>("-1.5h") == time_delta_t::from_nanos(-5'400'000'000'000));
     CHECK(!string_to<time_delta_t>("1.5x").has_value());
     CHECK(string_to<time_point_t>("1979-05-27T07:32:00Z") ==
-          time_point("1979-05-27/07:32:00/000.000.000"));
+          time_point("1979-05-27/07:32:00/000.000.000/Z"));
     CHECK(SILVA_REQUIRE(string_to<time_zone_t>("NYC")) == time_zone_nyc);
     CHECK(fmt::format("{}", SILVA_REQUIRE(string_to<zoned_time_point_t>("2026-03-07/23:56/NYC"))) ==
           "2026-03-07/23:56:00/000.000.000/NYC");
