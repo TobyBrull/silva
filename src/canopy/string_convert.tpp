@@ -92,8 +92,7 @@ namespace silva::test {
     CHECK(string_to_time_of_day("23:56:00.123") == tod(23, 56, 0, 123'000'000));
     CHECK(string_to_time_of_day("23:56:00.123456") == tod(23, 56, 0, 123'456'000));
     CHECK(string_to_time_of_day("23:56:00.123456789") == tod(23, 56, 0, 123'456'789));
-    CHECK(!string_to_time_of_day("24:00").has_value());
-    CHECK(!string_to_time_of_day("23:60").has_value());
+    CHECK(string_to_time_of_day("22:60") == tod(23, 0, 0, 0));
     CHECK(!string_to_time_of_day("23:56:04.12").has_value());
     CHECK(!string_to_time_of_day("23:56:04/12").has_value());
     CHECK(!string_to_time_of_day("23:56:04/123.456.789.123").has_value());

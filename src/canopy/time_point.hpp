@@ -22,12 +22,17 @@ namespace silva {
     FLOOR_MICRO,
   };
 
-  // A time-of-day, stored as hour, minute, second, nanosecond, as shown by a clock.
+  // A time-of-day, stored as hour, minute, second, milli-, micro-, and nanosecond, as
+  // shown by a clock.
   struct time_of_day_civil_t {
-    int8_t hour   = 0;
-    int8_t minute = 0;
-    int8_t second = 0;
-    int32_t nanos = 0;
+    time_repr_t hr  = 0;
+    time_repr_t min = 0;
+    time_repr_t sec = 0;
+    time_repr_t ms  = 0;
+    time_repr_t us  = 0;
+    time_repr_t ns  = 0;
+
+    bool is_valid() const;
 
     // silva: "23:55:08/123.456.789"
     //        "23:55:08/123.456"
@@ -35,6 +40,8 @@ namespace silva {
     // both:  "23:55:08"
     //        "23:55"
     // iso:   "23:55:08.123456789"
+    //        "23:55:08.123456"
+    //        "23:55:08.123"
     void to_string(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     void to_string_iso(string_t&, time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_of_day_civil_t> from_string(string_view_t);
@@ -93,15 +100,12 @@ namespace silva {
   expected_t<time_repr_t> time_point_naive_compose(date_t, time_of_day_t);
   tuple_t<date_t, time_of_day_t> time_point_naive_decompose(time_repr_t);
 
+  // time_point_naive_{compose,decompose} combined with date_t and time_of_day_t string conversion.
+  //
   // silva: "2025-05-04/13:03:44/123.456.789"
   // iso:   "2025-05-04T13:03:44.123456789"
-  void time_point_naive_to_string(string_t&,
-                                  time_repr_t,
-                                  time_of_day_format_t = time_of_day_format_t::SHORT_MIN);
-  void time_point_naive_to_string_iso(string_t&,
-                                      time_repr_t,
-                                      char sep             = 'T',
-                                      time_of_day_format_t = time_of_day_format_t::SHORT_MIN);
+  void time_point_naive_to_string(string_t&, time_repr_t, time_of_day_format_t);
+  void time_point_naive_to_string_iso(string_t&, time_repr_t, char sep, time_of_day_format_t);
   expected_t<time_repr_t> time_point_naive_from_string(string_view_t);
 
   // UTC timestamp.

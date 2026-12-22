@@ -85,26 +85,25 @@ namespace silva {
       expected_t<time_of_day_civil_t> time_of_day_civil(const bool silva)
       {
         time_of_day_civil_t retval;
-        retval.hour = static_cast<int8_t>(SILVA_EXPECT_FWD(digits(2)));
+        retval.hr = SILVA_EXPECT_FWD(digits(2));
         SILVA_EXPECT_FWD(expect_char(':'));
-        retval.minute = static_cast<int8_t>(SILVA_EXPECT_FWD(digits(2)));
+        retval.min = SILVA_EXPECT_FWD(digits(2));
         if (input.starts_with(':') && peek_digits(1, 2)) {
           input.remove_prefix(1);
-          retval.second   = static_cast<int8_t>(SILVA_EXPECT_FWD(digits(2)));
+          retval.sec      = SILVA_EXPECT_FWD(digits(2));
           const char sep1 = silva ? '/' : '.';
           if (input.starts_with(sep1) && peek_digits(1, 3)) {
             input.remove_prefix(1);
-            time_repr_t nanos  = SILVA_EXPECT_FWD(digits(3)) * ns_per_ms;
+            retval.ms          = SILVA_EXPECT_FWD(digits(3));
             const index_t skip = silva ? 1 : 0;
             if ((!silva || input.starts_with('.')) && peek_digits(skip, 3)) {
               input.remove_prefix(skip);
-              nanos += SILVA_EXPECT_FWD(digits(3)) * ns_per_us;
+              retval.us = SILVA_EXPECT_FWD(digits(3));
               if ((!silva || input.starts_with('.')) && peek_digits(skip, 3)) {
                 input.remove_prefix(skip);
-                nanos += SILVA_EXPECT_FWD(digits(3));
+                retval.ns = SILVA_EXPECT_FWD(digits(3));
               }
             }
-            retval.nanos = static_cast<int32_t>(nanos);
           }
         }
         SILVA_EXPECT(!peek_digits(0, 1), MINOR, "unexpected digit after time-of-day");
@@ -416,11 +415,7 @@ namespace silva {
   namespace {
     index_t time_of_day_level(const time_of_day_civil_t& x, const time_of_day_format_t format)
     {
-      const index_t shortest = x.nanos % 1'000 != 0 ? 4
-          : x.nanos % 1'000'000 != 0                ? 3
-          : x.nanos != 0                            ? 2
-          : x.second != 0                           ? 1
-                                                    : 0;
+      const index_t shortest = x.ns != 0 ? 4 : x.us != 0 ? 3 : x.ms != 0 ? 2 : x.sec != 0 ? 1 : 0;
       switch (format) {
         using enum time_of_day_format_t;
         case ALWAYS_FULL:
@@ -451,23 +446,26 @@ namespace silva {
                                const bool iso)
     {
       const index_t level = time_of_day_level(x, format);
-      const int32_t ms    = x.nanos / 1'000'000;
-      const int32_t us    = (x.nanos / 1'000) % 1'000;
-      const int32_t ns    = x.nanos % 1'000;
-      out += fmt::format("{:02}:{:02}", x.hour, x.minute);
+      out += fmt::format("{:02}:{:02}", x.hr, x.min);
       if (level >= 1) {
-        out += fmt::format(":{:02}", x.second);
+        out += fmt::format(":{:02}", x.sec);
       }
       if (level >= 2) {
-        out += fmt::format("{}{:03}", iso ? '.' : '/', ms);
+        out += fmt::format("{}{:03}", iso ? '.' : '/', x.ms);
       }
       if (level >= 3) {
-        out += iso ? fmt::format("{:03}", us) : fmt::format(".{:03}", us);
+        out += iso ? fmt::format("{:03}", x.us) : fmt::format(".{:03}", x.us);
       }
       if (level >= 4) {
-        out += iso ? fmt::format("{:03}", ns) : fmt::format(".{:03}", ns);
+        out += iso ? fmt::format("{:03}", x.ns) : fmt::format(".{:03}", x.ns);
       }
     }
+  }
+
+  bool time_of_day_civil_t::is_valid() const
+  {
+    return 0 <= hr && hr < 24 && 0 <= min && min < 60 && 0 <= sec && sec < 60 && 0 <= ms &&
+        ms < 1'000 && 0 <= us && us < 1'000 && 0 <= ns && ns < 1'000;
   }
 
   void time_of_day_civil_t::to_string(string_t& out, const time_of_day_format_t format) const
@@ -501,23 +499,20 @@ namespace silva {
 
   expected_t<time_of_day_t> time_of_day_t::from_civil(const time_of_day_civil_t civil)
   {
-    SILVA_EXPECT(0 <= civil.hour && civil.hour < 24 && 0 <= civil.minute && civil.minute < 60 &&
-                     0 <= civil.second && civil.second < 60 && 0 <= civil.nanos &&
-                     civil.nanos < ns_per_s,
-                 MINOR,
-                 "invalid time-of-day '{}'",
-                 civil);
-    return time_of_day_t::from_nanos_since_midnight(
-        civil.hour * ns_per_h + civil.minute * ns_per_min + civil.second * ns_per_s + civil.nanos);
+    return time_of_day_t::from_nanos_since_midnight(civil.hr * ns_per_h + civil.min * ns_per_min +
+                                                    civil.sec * ns_per_s + civil.ms * ns_per_ms +
+                                                    civil.us * ns_per_us + civil.ns);
   }
 
   time_of_day_civil_t time_of_day_t::to_civil() const
   {
     return time_of_day_civil_t{
-        .hour   = static_cast<int8_t>(nanos_since_midnight / ns_per_h),
-        .minute = static_cast<int8_t>((nanos_since_midnight / ns_per_min) % 60),
-        .second = static_cast<int8_t>((nanos_since_midnight / ns_per_s) % 60),
-        .nanos  = static_cast<int32_t>(nanos_since_midnight % ns_per_s),
+        .hr  = nanos_since_midnight / ns_per_h,
+        .min = (nanos_since_midnight / ns_per_min) % 60,
+        .sec = (nanos_since_midnight / ns_per_s) % 60,
+        .ms  = (nanos_since_midnight / ns_per_ms) % 1'000,
+        .us  = (nanos_since_midnight / ns_per_us) % 1'000,
+        .ns  = nanos_since_midnight % 1'000,
     };
   }
 

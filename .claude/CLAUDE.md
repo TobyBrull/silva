@@ -1,6 +1,7 @@
 - When I say "git staged changes", then I mean the output of "git diff --staged". When I say "git
   unstaged changes", then I mean the output of "git diff".
-- When I say "effect!", I mean "effect/realize and finish the current git staged changes".
+- When I say "effect!", I mean "effect/realize and finish the current git changes, staged or
+  unstaged".
 - In relation to git, never stage any changes, never make any commits, never create any branches,
   never push any branches.
 - Never read or write any files outside of the repo root. If you need to write temporary files, put

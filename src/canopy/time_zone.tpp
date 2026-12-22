@@ -177,7 +177,6 @@ namespace silva::test {
              "2025-07-03/09:30/Nowhere/Land",
              "2025-07-03/09:30/+24:00",
              "2025-02-30/09:30/LON",
-             "2025-07-03/24:00/LON",
          }) {
       INFO(str);
       CHECK(!zoned_time_point_t::from_string(str).has_value());
@@ -254,7 +253,6 @@ namespace silva::test {
              "23:55/",
              "23:55:08/250",
              "23:55:08.250/LON",
-             "24:00/LON",
              "2025-07-03/LON",
              "2025-07-03/23:55/LON",
          }) {
@@ -267,8 +265,7 @@ namespace silva::test {
   {
     const date_civil_t dt{.year = 2025, .month = 7, .day = 3};
     const date_civil_t bad_dt{.year = 2025, .month = 2, .day = 30};
-    const time_of_day_civil_t td{.hour = 9, .minute = 30};
-    const time_of_day_civil_t bad_td{.hour = 24};
+    const time_of_day_civil_t td{.hr = 9, .min = 30};
     const auto none = std::nullopt;
     using result_t  = time_parse_result_t;
 
@@ -277,7 +274,6 @@ namespace silva::test {
     CHECK(!result_t(dt, td, none).as_date().has_value());
 
     CHECK(SILVA_REQUIRE(result_t(none, td, none).as_time_of_day()).to_civil() == td);
-    CHECK(!result_t(none, bad_td, none).as_time_of_day().has_value());
     CHECK(!result_t(none, td, time_zone_nyc).as_time_of_day().has_value());
 
     CHECK(SILVA_REQUIRE(result_t(none, none, time_zone_ber).as_time_zone()) == time_zone_ber);
@@ -291,7 +287,6 @@ namespace silva::test {
     const auto zoned_td = SILVA_REQUIRE(result_t(none, td, time_zone_nyc).as_zoned_time_of_day());
     CHECK(zoned_td.time_of_day.to_civil() == td);
     CHECK(zoned_td.zone == time_zone_nyc);
-    CHECK(!result_t(none, bad_td, time_zone_nyc).as_zoned_time_of_day().has_value());
 
     const result_t full{dt, td, time_zone_nyc};
     CHECK(to_str(SILVA_REQUIRE(full.as_zoned_time_point())) == "2025-07-03/09:30/NYC");
@@ -299,6 +294,5 @@ namespace silva::test {
           SILVA_REQUIRE(time_point_t::from_string("2025-07-03/13:30")));
     CHECK(!result_t(dt, td, none).as_time_point().has_value());
     CHECK(!result_t(bad_dt, td, time_zone_nyc).as_zoned_time_point().has_value());
-    CHECK(!result_t(dt, bad_td, time_zone_nyc).as_zoned_time_point().has_value());
   }
 }

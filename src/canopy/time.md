@@ -30,8 +30,8 @@ time-of-days in the usual sexagesimal system as follows.
 09:30:44.123456789      # ISO 8601
 09:30                   # short for 09:30:00/000.000.000
 ```
-A `time_of_day_civil_t` then is a struct of four integers holding the hour, minute, second, and
-nanosecond explicitly.
+A `time_of_day_civil_t` then is a struct of six integers holding the hour, minute, second,
+millisecond, microsecond, and nanosecond explicitly.
 
 ## Time-delta
 
