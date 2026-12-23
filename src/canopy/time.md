@@ -51,7 +51,7 @@ revolution of the earth around itself (rev-e-self). The follow realities exist.
 1. The duration of rev-e-sun and rev-e-self change slightly over time, for astronomical/physical
    reasons.
 2. The duration of rev-e-sun is not anywhere close to an exact integer multiple of the duration of
-   rev-e-self; it is roughly rev-e-sun = 365.2325 rev-e-self.
+   rev-e-self; it is roughly rev-e-sun = 365.2422 rev-e-self.
 
 Point 2 means that a year cannot have a fixed number of days, since otherwise the seaons would drift
 out of sync with the calendar (January would no longer be a winter month at some point). The leap
@@ -74,7 +74,7 @@ As explained above, this then means that TAI time slowly drifts out of sync with
 The solar cycle is measured by solar time, called UT1. UTC time was introduced with the goal of
 regularly inserting leap seconds on top of TAI time to keep UTC time within one second of UT1. Leap
 seconds (and the |UT1-UTC| < 1 second rule) were abolished in 2026, though, so after this, UTC is
-just a fixed offset from TAI, precisely TAI + 37 seconds. However, to map accurately between
+just a fixed offset from TAI, precisely TAI - 37 seconds. However, to map accurately between
 historical TAI and UTC times, a database of the historical leap seconds is required (in C++, this is
 `std::chrono::get_tzdb().leap_seconds`).
 

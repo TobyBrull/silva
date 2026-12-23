@@ -14,26 +14,10 @@ namespace silva {
     constexpr time_repr_t ns_per_us  = 1'000;
     constexpr time_repr_t ns_per_ms  = 1'000'000;
     constexpr time_repr_t ns_per_s   = 1'000'000'000;
-    constexpr time_repr_t ns_per_min = 60 * ns_per_s;
     constexpr time_repr_t ns_per_h   = 60 * ns_per_min;
     constexpr time_repr_t ns_per_d   = 24 * ns_per_h;
     constexpr time_repr_t ns_per_agy = 31'556'952 * ns_per_s;
     constexpr time_repr_t ns_per_agm = 2'629'746 * ns_per_s;
-
-    void append_zone(string_t& out, const time_repr_t offset_minutes, const bool iso)
-    {
-      out += iso ? "" : "/";
-      if (offset_minutes == 0) {
-        out += 'Z';
-      }
-      else {
-        const time_repr_t abs_offset = offset_minutes < 0 ? -offset_minutes : offset_minutes;
-        out += fmt::format("{}{:02}:{:02}",
-                           offset_minutes < 0 ? '-' : '+',
-                           abs_offset / 60,
-                           abs_offset % 60);
-      }
-    }
 
     struct duration_unit_t {
       time_repr_t nanos;
@@ -355,7 +339,8 @@ namespace silva {
   {
     const time_repr_t offset_minutes = offset.nanos / ns_per_min;
     time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min, format);
-    append_zone(out, offset_minutes, false);
+    out += '/';
+    time_zone_t{.zone = offset}.to_string(out);
   }
 
   void time_point_t::to_string_iso(string_t& out,
@@ -368,7 +353,7 @@ namespace silva {
                                    nanos_since_epoch + offset_minutes * ns_per_min,
                                    sep,
                                    format);
-    append_zone(out, offset_minutes, true);
+    time_zone_t{.zone = offset}.to_string(out);
   }
 
   expected_t<time_point_t> time_point_t::from_string(const string_view_t str)

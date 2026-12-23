@@ -6,8 +6,6 @@
 
 namespace silva {
   namespace {
-    constexpr time_repr_t ns_per_min = 60'000'000'000;
-
     struct zone_code_t {
       string_view_t iata_code;
       string_view_t iana_name;

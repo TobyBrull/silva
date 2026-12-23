@@ -8,6 +8,8 @@ namespace silva {
 
   using time_repr_t = int64_t;
 
+  inline constexpr time_repr_t ns_per_min = 60'000'000'000;
+
   // SHORT_x: omit trailing zero components, but always print at least up to x (lossless).
   // FLOOR_x: print exactly up to x, dropping any smaller components.
   enum class time_of_day_format_t {
