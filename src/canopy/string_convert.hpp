@@ -3,7 +3,6 @@
 #include "enum.hpp"
 #include "expected.hpp"
 #include "string_or_view.hpp"
-#include "time_zone.hpp"
 
 #include <charconv>
 #include <utility>
@@ -31,15 +30,6 @@ namespace silva {
     requires(std::is_arithmetic_v<I> && !std::same_as<I, bool>)
   expected_t<I> string_to_number(string_view_t);
   expected_t<string_t> string_to_string(string_view_t);
-
-  expected_t<date_t> string_to_date(string_view_t);
-  expected_t<time_of_day_t> string_to_time_of_day(string_view_t);
-  expected_t<time_delta_t> string_to_time_delta(string_view_t);
-  expected_t<time_point_t> string_to_time_point(string_view_t);
-  expected_t<time_zone_t> string_to_time_zone(string_view_t);
-  expected_t<zoned_time_point_t> string_to_zoned_time_point(string_view_t);
-  expected_t<zoned_date_t> string_to_zoned_date(string_view_t);
-  expected_t<zoned_time_of_day_t> string_to_zoned_time_of_day(string_view_t);
 
   template<typename T>
   expected_t<T> string_to(string_view_t);
@@ -144,29 +134,10 @@ namespace silva {
     else if constexpr (std::same_as<string_t, T>) {
       return string_to_string(value);
     }
-    else if constexpr (std::same_as<date_t, T>) {
-      return string_to_date(value);
-    }
-    else if constexpr (std::same_as<time_of_day_t, T>) {
-      return string_to_time_of_day(value);
-    }
-    else if constexpr (std::same_as<time_delta_t, T>) {
-      return string_to_time_delta(value);
-    }
-    else if constexpr (std::same_as<time_point_t, T>) {
-      return string_to_time_point(value);
-    }
-    else if constexpr (std::same_as<time_zone_t, T>) {
-      return string_to_time_zone(value);
-    }
-    else if constexpr (std::same_as<zoned_time_point_t, T>) {
-      return string_to_zoned_time_point(value);
-    }
-    else if constexpr (std::same_as<zoned_date_t, T>) {
-      return string_to_zoned_date(value);
-    }
-    else if constexpr (std::same_as<zoned_time_of_day_t, T>) {
-      return string_to_zoned_time_of_day(value);
+    else if constexpr (requires {
+                         { T::from_string(value) } -> std::same_as<expected_t<T>>;
+                       }) {
+      return T::from_string(value);
     }
     else if constexpr (std::is_enum_v<T>) {
       const auto& hm = enum_hashmap_from_string<T>();

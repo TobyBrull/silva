@@ -234,44 +234,4 @@ namespace silva {
     }
     return retval;
   }
-
-  expected_t<date_t> string_to_date(const string_view_t text)
-  {
-    return date_t::from_string(text);
-  }
-
-  expected_t<time_of_day_t> string_to_time_of_day(const string_view_t text)
-  {
-    return time_of_day_t::from_string(text);
-  }
-
-  expected_t<time_delta_t> string_to_time_delta(const string_view_t text)
-  {
-    return time_delta_t::from_string(text);
-  }
-
-  expected_t<time_point_t> string_to_time_point(const string_view_t text)
-  {
-    return time_point_t::from_string(text);
-  }
-
-  expected_t<time_zone_t> string_to_time_zone(const string_view_t text)
-  {
-    return time_zone_t::from_string(text);
-  }
-
-  expected_t<zoned_time_point_t> string_to_zoned_time_point(const string_view_t text)
-  {
-    return zoned_time_point_t::from_string(text);
-  }
-
-  expected_t<zoned_date_t> string_to_zoned_date(const string_view_t text)
-  {
-    return zoned_date_t::from_string(text);
-  }
-
-  expected_t<zoned_time_of_day_t> string_to_zoned_time_of_day(const string_view_t text)
-  {
-    return zoned_time_of_day_t::from_string(text);
-  }
 }
