@@ -1,7 +1,7 @@
 #pragma once
 
 #include "source_location.hpp"
-#include "time.hpp"
+#include "time_point.hpp"
 #include "tree.hpp"
 #include "tree_nursery.hpp"
 
@@ -9,8 +9,8 @@ namespace silva {
   template<typename T>
   struct exec_trace_t {
     struct item_t {
-      time_point_t tp_entry;
-      time_point_t tp_exit;
+      optional_t<time_point_t> tp_entry;
+      optional_t<time_point_t> tp_exit;
       source_location_t sl;
       index_t depth = 0;
       T data        = {};
@@ -62,8 +62,8 @@ namespace silva {
     depth += 1;
     const index_t item_index = items.size();
     items.push_back(item_t{
-        .tp_entry = time_point_t::now(),
-        .tp_exit  = time_point_none,
+        .tp_entry = time_point_t::clock_gettime_now(),
+        .tp_exit  = std::nullopt,
         .sl       = sloc,
         .depth    = depth,
         .data     = T{std::forward<Args>(args)...},
@@ -75,7 +75,7 @@ namespace silva {
   exec_trace_t<T>::scope_t::~scope_t()
   {
     et->depth -= 1;
-    et->items[item_index].tp_exit = time_point_t::now();
+    et->items[item_index].tp_exit = time_point_t::clock_gettime_now();
   }
 
   namespace impl {

@@ -1,7 +1,7 @@
 #include "bytecode.hpp"
 #include "bytecode_compiler.hpp"
 #include "bytecode_vm.hpp"
-#include "canopy/time.hpp"
+#include "canopy/time_point.hpp"
 
 #include "lox.hpp"
 #include "test_suite.hpp"
@@ -113,7 +113,7 @@ CONSTANT 3 3
   TEST_CASE("lox-bytecode-performance", "[lox][bytecode][.]")
   {
     test_harness_t th;
-    const auto start        = time_point_t::now();
+    const auto start        = time_point_t::clock_gettime_now();
     const auto [ptp, chunk] = th.make_chunk(R"(
         fun fib(n) {
           if (n < 2) return n;
@@ -122,7 +122,7 @@ CONSTANT 3 3
         print fib(30);
 )");
     SILVA_REQUIRE(th.vm.run(*chunk));
-    const auto end = time_point_t::now();
+    const auto end = time_point_t::clock_gettime_now();
     fmt::println("FIBS TOOK {}\n", end - start);
   }
 }

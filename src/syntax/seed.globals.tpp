@@ -1,9 +1,10 @@
+#include "canopy/time_zone.hpp"
 #include "syntax.hpp"
 
 #include <catch2/catch_all.hpp>
 
 namespace silva::seed::test {
-  TEST_CASE("seed-globals-time", "[seed]")
+  TEST_CASE("scalar-literal", "[seed]")
   {
     syntax_farm_t sf;
     const auto se = standard_seed_interpreter(sf.ptr());
@@ -64,17 +65,25 @@ language TestSigned:
         {"23:56:04/123.456789", ni_none},
         {"23:56:04.123.456", ni_none},
         {"23:56:04/123.456.789.123", ni_none},
-        {"2026-03-07/23:56", ni_point},
-        {"2026-03-07/23:56:04/123.456", ni_point},
-        {"2026-03-07/23:56:04/123.456/UTC", ni_point},
+        {"2026-03-07/23:56", ni_none},
+        {"2026-03-07/23:56:04/123.456", ni_none},
+        {"2026-03-07/23:56:04/123.456/Z", ni_point},
+        {"2026-03-07/23:56:04/123.456/UTC", ni_zoned_time_point},
+        {"2026-03-07/23:56:04/123.456/Etc/UTC", ni_zoned_time_point},
         {"2026-03-07/23:56/Z", ni_point},
         {"2026-03-07/23:56/+01:00", ni_point},
         {"2026-03-07/23:56/+01:30", ni_point},
+        {"2025-05-04/13:03:44/123.456.789/Z", ni_point},
+        {"2025-05-04/13:03:44/123/Z", ni_point},
+        {"2025-05-04/12:03/-01:00", ni_point},
+        {"2025-05-04T13:03:44.123456789Z", ni_point},
+        {"2025-05-04 12:03:44.123456789-01:00", ni_point},
         {"2026-03-07/23:56:04.123", ni_none},
         {"2026-03-07/23:56Z", ni_none},
         {"2026-03-07T23:56", ni_none},
         {"2026-03-07 23:56:04.123456", ni_none},
         {"2026-03-07T23:56Z", ni_point},
+        {"2026-03-07T23:56UTC", ni_none},
         {"2026-03-07T23:56:04.123456-07:00", ni_point},
         {"2026-03-07 23:56:04+01:00", ni_point},
         {"2026-03-07T23:56:04/123", ni_none},
@@ -91,12 +100,16 @@ language TestSigned:
         {"2026-03-07/Europe/London", ni_zoned_date},
         {"2026-03-07/-05:00", ni_zoned_date},
         {"2026-03-07/+05:30", ni_zoned_date},
+        {"2026-03-07/Z", ni_zoned_date},
+        {"2026-03-07/UTC", ni_zoned_date},
         {"2026-03-07/", ni_none},
         {"23:56/LON", ni_zoned_time_of_day},
         {"23:56:04/123.456/Europe/London", ni_zoned_time_of_day},
         {"23:56/+01:00", ni_zoned_time_of_day},
         {"23:56/+05:30", ni_zoned_time_of_day},
         {"23:56:04.123/LON", ni_none},
+        {"23:56/Z", ni_zoned_time_of_day},
+        {"23:56/UTC", ni_zoned_time_of_day},
         {"23:56/", ni_none},
         {"3d_4h_5m_6s_7ms_8us_9ns", ni_delta},
         {"-3days_4hours_5minutes", ni_signed},
@@ -162,11 +175,11 @@ language TestSigned:
         {"1E5", ni_none},
         {"1.5.2", ni_none},
         {"0B1", ni_none},
-        {"INF", ni_zone},
         {"infinity", ni_none},
         {"nan(1)", ni_none},
         {"1x", ni_none},
         {"UTC", ni_zone},
+        {"Etc/UTC", ni_zone},
         {"Z", ni_zone},
         {"+01:00", ni_zone},
         {"-05:00", ni_zone},
@@ -184,6 +197,32 @@ language TestSigned:
       INFO(str);
       INFO(sf.name_id_str(actual, token_id_default_name_sep));
       CHECK(actual == expected);
+
+      const bool is_date  = date_t::from_string(str).has_value();
+      const bool is_td    = time_of_day_t::from_string(str).has_value();
+      const bool is_point = time_point_t::from_string(str).has_value();
+      const bool is_ztp   = zoned_time_point_t::from_string(str).has_value();
+      const bool is_zd    = zoned_date_t::from_string(str).has_value();
+      const bool is_ztd   = zoned_time_of_day_t::from_string(str).has_value();
+      const bool is_delta = time_delta_t::from_string(str).has_value();
+      const bool is_zone  = time_zone_t::from_string(str).has_value();
+      const bool is_sign  = str.starts_with('+') || str.starts_with('-');
+      if (is_date || is_td || is_point || is_ztp || is_zd || is_ztd || is_delta || is_zone) {
+        const name_id_t from_string_expected = is_point ? ni_point
+            : is_ztp                                    ? ni_zoned_time_point
+            : is_ztd                                    ? ni_zoned_time_of_day
+            : is_zd                                     ? ni_zoned_date
+            : is_td                                     ? ni_time_of_day
+            : is_date                                   ? ni_date
+            : is_zone                                   ? ni_zone
+            : is_sign                                   ? ni_signed
+                                                        : ni_delta;
+        // time_point_t also accepts IANA names with a fixed offset, e.g., "UTC".
+        CHECK((actual == from_string_expected || (is_point && actual == ni_zoned_time_point)));
+      }
+      else {
+        CHECK((actual == ni_none || actual == ni_number || actual == ni_signed));
+      }
     }
   }
 }

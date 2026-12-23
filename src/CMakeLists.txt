@@ -21,7 +21,7 @@ endforeach()
 add_library(silvalib ${SILVA_LIB_FILES})
 target_include_directories(silvalib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_include_directories(silvalib PUBLIC "${CMAKE_CURRENT_BINARY_DIR}")
-target_link_libraries(silvalib PUBLIC fmt::fmt reflect-cpp hh-date)
+target_link_libraries(silvalib PUBLIC fmt::fmt reflect-cpp)
 target_link_libraries(silvalib PUBLIC TracyClient)
 
 install(
