@@ -2,6 +2,7 @@
 
 #include "canopy/expected.hpp"
 #include "canopy/type_safe_wrapper.hpp"
+#include "canopy/type_values.hpp"
 #include "syntax/syntax_farm.hpp"
 
 namespace silva::fir {
@@ -37,19 +38,22 @@ namespace silva::fir {
   };
 
   template<typename T>
+    requires std::is_fundamental_v<T>
   vreg_value_t vreg_encode_value(T);
 
   template<typename T>
+    requires std::is_fundamental_v<T>
   T vreg_decode_value(vreg_value_t);
 
   template<typename F>
-  std::invoke_result_t<F, std::type_identity<bool>> visit_type(vreg_type_t, F&&);
+  std::invoke_result_t<F, type_t<bool>> visit_type(vreg_type_t, F&&);
 }
 
 // IMPLEMENTATION
 
 namespace silva::fir {
   template<typename T>
+    requires std::is_fundamental_v<T>
   vreg_value_t vreg_encode_value(const T x)
   {
     static_assert(sizeof(T) <= sizeof(uint64_t));
@@ -59,6 +63,7 @@ namespace silva::fir {
   }
 
   template<typename T>
+    requires std::is_fundamental_v<T>
   T vreg_decode_value(const vreg_value_t x)
   {
     static_assert(sizeof(T) <= sizeof(uint64_t));
@@ -68,37 +73,37 @@ namespace silva::fir {
   }
 
   template<typename F>
-  std::invoke_result_t<F, std::type_identity<bool>> visit_type(const vreg_type_t type, F&& f)
+  std::invoke_result_t<F, type_t<bool>> visit_type(const vreg_type_t type, F&& f)
   {
     switch (type) {
       case vreg_type_t::bool_t:
-        return f(std::type_identity<bool>{});
+        return f(type_c<bool>);
       case vreg_type_t::ptr_t:
-        return f(std::type_identity<uint64_t>{});
+        return f(type_c<uint64_t>);
       case vreg_type_t::ptrdiff_t:
-        return f(std::type_identity<int64_t>{});
+        return f(type_c<int64_t>);
       case vreg_type_t::u64_t:
-        return f(std::type_identity<uint64_t>{});
+        return f(type_c<uint64_t>);
       case vreg_type_t::u32_t:
-        return f(std::type_identity<uint32_t>{});
+        return f(type_c<uint32_t>);
       case vreg_type_t::u16_t:
-        return f(std::type_identity<uint16_t>{});
+        return f(type_c<uint16_t>);
       case vreg_type_t::u8_t:
-        return f(std::type_identity<uint8_t>{});
+        return f(type_c<uint8_t>);
       case vreg_type_t::i64_t:
-        return f(std::type_identity<int64_t>{});
+        return f(type_c<int64_t>);
       case vreg_type_t::i32_t:
-        return f(std::type_identity<int32_t>{});
+        return f(type_c<int32_t>);
       case vreg_type_t::i16_t:
-        return f(std::type_identity<int16_t>{});
+        return f(type_c<int16_t>);
       case vreg_type_t::i8_t:
-        return f(std::type_identity<int8_t>{});
+        return f(type_c<int8_t>);
       case vreg_type_t::f64_t:
       case vreg_type_t::ieee_f64_t:
-        return f(std::type_identity<double>{});
+        return f(type_c<double>);
       case vreg_type_t::f32_t:
       case vreg_type_t::ieee_f32_t:
-        return f(std::type_identity<float>{});
+        return f(type_c<float>);
       case vreg_type_t::none:
         break;
     }

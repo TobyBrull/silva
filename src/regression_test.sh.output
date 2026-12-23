@@ -9676,156 +9676,165 @@ Mr Jane
         [0] identifier                                                          ｢mutable｣
       [1] Fir.Function.BasicBlock                                               Entry ... it<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Entry｣
-        [1] Fir.Inst                                                            0 as  ... 64_t<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... f64_t¦
-            [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 sum:  ... f64_t¦
-              [0] Fir.vreg                                                      ｢sum｣
-              [1] Fir.Inst.mutable                                              mutable¦
-              [2] Fir.type                                                      ｢f64_t｣
-        [2] Fir.Inst                                                            0 as  ... able<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... table¦
-            [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 i: mutable¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.mutable                                              mutable¦
-        [3] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
-            [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_0¦
-              [0] Fir.vreg                                                      ｢c_0｣
-        [4] Fir.Inst                                                            count ... ol_t<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... ool_t¦
-            [0] Fir.Inst.Binary                                                 count ... _0   ¦
-              [0] Fir.vreg                                                      ｢count｣
-              [1] Fir.Inst.binaryOp                                             ｢>｣
-              [2] Fir.vreg                                                      ｢c_0｣
-            [1] Fir.Inst.Target                                                 count ... ool_t¦
-              [0] Fir.vreg                                                      ｢count_pos｣
-              [1] Fir.type                                                      ｢bool_t｣
-        [5] Fir.Terminator                                                      jump  ... xit<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ...  Exit¦
-            [0] Fir.Terminator.Destination                                      Loop ¦
-              [0] Fir.bbName                                                    ｢Loop｣
-            [1] Fir.vreg                                                        ｢count_pos｣
-            [2] Fir.Terminator.Destination                                      Exit¦
-              [0] Fir.bbName                                                    ｢Exit｣
+        [1] Fir.Instructions                                                    0 ::  ... xit<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            0 ::  ... ol_t<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   0 ::  ... 64_t<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... f64_t¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ... t    ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     sum:  ... f64_t¦
+                  [0] Fir.vreg                                                  ｢sum｣
+                  [1] Fir.Instructions.mutable                                  mutable¦
+                  [2] Fir.type                                                  ｢f64_t｣
+            [1] Fir.Instructions.Insts.Single                                   0 ::  ... able<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... table¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ... t    ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     i: mutable¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.mutable                                  mutable¦
+            [2] Fir.Instructions.Insts.Single                                   0 ::  ...  c_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_0¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ... t    ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_0¦
+                  [0] Fir.vreg                                                  ｢c_0｣
+            [3] Fir.Instructions.Insts.Single                                   count ... ol_t<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... ool_t¦
+                [0] Fir.Instructions.Insts.Binary                               count ... _0   ¦
+                  [0] Fir.vreg                                                  ｢count｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢>｣
+                  [2] Fir.vreg                                                  ｢c_0｣
+                [1] Fir.Instructions.Target                                     count ... ool_t¦
+                  [0] Fir.vreg                                                  ｢count_pos｣
+                  [1] Fir.type                                                  ｢bool_t｣
+          [2] Fir.Instructions.Terminator                                       jump  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ...  Exit¦
+              [0] Fir.Instructions.Terminator.Destination                       Loop ¦
+                [0] Fir.bbName                                                  ｢Loop｣
+              [1] Fir.vreg                                                      ｢count_pos｣
+              [2] Fir.Instructions.Terminator.Destination                       Exit¦
+                [0] Fir.bbName                                                  ｢Exit｣
       [2] Fir.Function.BasicBlock                                               Loop: ... it<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Loop｣
-        [1] Fir.Inst                                                            4 as  ...  c_4<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
-            [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     4¦
-                [0] number                                                      4¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_4¦
-              [0] Fir.vreg                                                      ｢c_4｣
-        [2] Fir.Inst                                                            i * c ...  i_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i * c ... > i_0¦
-            [0] Fir.Inst.Binary                                                 i * c ...      ¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.binaryOp                                             ｢*｣
-              [2] Fir.vreg                                                      ｢c_4｣
-            [1] Fir.Inst.Target                                                 i_0¦
-              [0] Fir.vreg                                                      ｢i_0｣
-        [3] Fir.Inst                                                            i_0 a ... pd_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_0 a ...  pd_0¦
-            [0] Fir.Inst.Cast                                                   i_0 a ...      ¦
-              [0] Fir.vreg                                                      ｢i_0｣
-              [1] Fir.type                                                      ｢ptrdiff_t｣
-            [1] Fir.Inst.Target                                                 pd_0¦
-              [0] Fir.vreg                                                      ｢pd_0｣
-        [4] Fir.Inst                                                            array ... tr_t<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... ptr_t¦
-            [0] Fir.Inst.Binary                                                 array ...      ¦
-              [0] Fir.vreg                                                      ｢array｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢pd_0｣
-            [1] Fir.Inst.Target                                                 array ... ptr_t¦
-              [0] Fir.vreg                                                      ｢array_0｣
-              [1] Fir.type                                                      ｢ptr_t｣
-        [5] Fir.Inst                                                            load  ... al_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... val_0¦
-            [0] Fir.Inst.Load                                                   load  ...      ¦
-              [0] Fir.type                                                      ｢f32_t｣
-              [1] Fir.vreg                                                      ｢array_0｣
-            [1] Fir.Inst.Target                                                 array ... val_0¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-        [6] Fir.Inst                                                            array ...  rhs<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... > rhs¦
-            [0] Fir.Inst.Cast                                                   array ... t    ¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 rhs¦
-              [0] Fir.vreg                                                      ｢rhs｣
-        [7] Fir.Inst                                                            sum + ... 64_t<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum + ... f64_t¦
-            [0] Fir.Inst.Binary                                                 sum + ...      ¦
-              [0] Fir.vreg                                                      ｢sum｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢rhs｣
-            [1] Fir.Inst.Target                                                 sum: f64_t¦
-              [0] Fir.vreg                                                      ｢sum｣
-              [1] Fir.type                                                      ｢f64_t｣
-        [8] Fir.Inst                                                            1 as  ...  c_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   1 as  ... > c_1¦
-            [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     1¦
-                [0] number                                                      1¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_1¦
-              [0] Fir.vreg                                                      ｢c_1｣
-        [9] Fir.Inst                                                            i + c ... -> i<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i + c ...  -> i¦
-            [0] Fir.Inst.Binary                                                 i + c ...      ¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢c_1｣
-            [1] Fir.Inst.Target                                                 i¦
-              [0] Fir.vreg                                                      ｢i｣
-        [10] Fir.Inst                                                           i < c ... true<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i < c ... _true¦
-            [0] Fir.Inst.Binary                                                 i < c ...      ¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.binaryOp                                             ｢<｣
-              [2] Fir.vreg                                                      ｢count｣
-            [1] Fir.Inst.Target                                                 i_true¦
-              [0] Fir.vreg                                                      ｢i_true｣
-        [11] Fir.Terminator                                                     jump  ... xit<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ...  Exit¦
-            [0] Fir.Terminator.Destination                                      Loop ¦
-              [0] Fir.bbName                                                    ｢Loop｣
-            [1] Fir.vreg                                                        ｢i_true｣
-            [2] Fir.Terminator.Destination                                      Exit¦
-              [0] Fir.bbName                                                    ｢Exit｣
+        [1] Fir.Instructions                                                    4 ::  ... xit<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            4 ::  ... true<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   4 ::  ...  c_4<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 4 ::  ... > c_4¦
+                [0] Fir.Instructions.Insts.Const                                4 ::  ...      ¦
+                  [0] Fir.value                                                 4¦
+                    [0] number                                                  4¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_4¦
+                  [0] Fir.vreg                                                  ｢c_4｣
+            [1] Fir.Instructions.Insts.Single                                   i * c ...  i_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i * c ... > i_0¦
+                [0] Fir.Instructions.Insts.Binary                               i * c ...      ¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢*｣
+                  [2] Fir.vreg                                                  ｢c_4｣
+                [1] Fir.Instructions.Target                                     i_0¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+            [2] Fir.Instructions.Insts.Single                                   i_0 c ... pd_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_0 c ...  pd_0¦
+                [0] Fir.Instructions.Insts.Cast                                 i_0 c ...      ¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+                  [1] Fir.type                                                  ｢ptrdiff_t｣
+                [1] Fir.Instructions.Target                                     pd_0¦
+                  [0] Fir.vreg                                                  ｢pd_0｣
+            [3] Fir.Instructions.Insts.Single                                   array ... tr_t<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... ptr_t¦
+                [0] Fir.Instructions.Insts.Binary                               array ...      ¦
+                  [0] Fir.vreg                                                  ｢array｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢pd_0｣
+                [1] Fir.Instructions.Target                                     array ... ptr_t¦
+                  [0] Fir.vreg                                                  ｢array_0｣
+                  [1] Fir.type                                                  ｢ptr_t｣
+            [4] Fir.Instructions.Insts.Single                                   load  ... al_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... val_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f32_t｣
+                  [1] Fir.vreg                                                  ｢array_0｣
+                [1] Fir.Instructions.Target                                     array ... val_0¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+            [5] Fir.Instructions.Insts.Single                                   array ...  rhs<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... > rhs¦
+                [0] Fir.Instructions.Insts.Cast                                 array ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     rhs¦
+                  [0] Fir.vreg                                                  ｢rhs｣
+            [6] Fir.Instructions.Insts.Single                                   sum + ... 64_t<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum + ... f64_t¦
+                [0] Fir.Instructions.Insts.Binary                               sum + ...      ¦
+                  [0] Fir.vreg                                                  ｢sum｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢rhs｣
+                [1] Fir.Instructions.Target                                     sum: f64_t¦
+                  [0] Fir.vreg                                                  ｢sum｣
+                  [1] Fir.type                                                  ｢f64_t｣
+            [7] Fir.Instructions.Insts.Single                                   1 ::  ...  c_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 1 ::  ... > c_1¦
+                [0] Fir.Instructions.Insts.Const                                1 ::  ...      ¦
+                  [0] Fir.value                                                 1¦
+                    [0] number                                                  1¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_1¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+            [8] Fir.Instructions.Insts.Single                                   i + c ... -> i<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i + c ...  -> i¦
+                [0] Fir.Instructions.Insts.Binary                               i + c ...      ¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢c_1｣
+                [1] Fir.Instructions.Target                                     i¦
+                  [0] Fir.vreg                                                  ｢i｣
+            [9] Fir.Instructions.Insts.Single                                   i < c ... true<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i < c ... _true¦
+                [0] Fir.Instructions.Insts.Binary                               i < c ...      ¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢<｣
+                  [2] Fir.vreg                                                  ｢count｣
+                [1] Fir.Instructions.Target                                     i_true¦
+                  [0] Fir.vreg                                                  ｢i_true｣
+          [2] Fir.Instructions.Terminator                                       jump  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ...  Exit¦
+              [0] Fir.Instructions.Terminator.Destination                       Loop ¦
+                [0] Fir.bbName                                                  ｢Loop｣
+              [1] Fir.vreg                                                      ｢i_true｣
+              [2] Fir.Instructions.Terminator.Destination                       Exit¦
+                [0] Fir.bbName                                                  ｢Exit｣
       [3] Fir.Function.BasicBlock                                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Exit｣
-        [1] Fir.Inst                                                            count ... nt_f<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... unt_f¦
-            [0] Fir.Inst.Cast                                                   count ... 4_t  ¦
-              [0] Fir.vreg                                                      ｢count｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 count_f¦
-              [0] Fir.vreg                                                      ｢count_f｣
-        [2] Fir.Inst                                                            sum / ...  avg<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum / ... > avg¦
-            [0] Fir.Inst.Binary                                                 sum / ... _f   ¦
-              [0] Fir.vreg                                                      ｢sum｣
-              [1] Fir.Inst.binaryOp                                             ｢/｣
-              [2] Fir.vreg                                                      ｢count_f｣
-            [1] Fir.Inst.Target                                                 avg¦
-              [0] Fir.vreg                                                      ｢avg｣
-        [3] Fir.Terminator                                                      return<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Return                                             return¦
+        [1] Fir.Instructions                                                    count ... urn<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            count ...  avg<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   count ... nt_f<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... unt_f¦
+                [0] Fir.Instructions.Insts.Cast                                 count ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢count｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     count_f¦
+                  [0] Fir.vreg                                                  ｢count_f｣
+            [1] Fir.Instructions.Insts.Single                                   sum / ...  avg<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum / ... > avg¦
+                [0] Fir.Instructions.Insts.Binary                               sum / ...      ¦
+                  [0] Fir.vreg                                                  ｢sum｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢/｣
+                  [2] Fir.vreg                                                  ｢count_f｣
+                [1] Fir.Instructions.Target                                     avg¦
+                  [0] Fir.vreg                                                  ｢avg｣
+          [2] Fir.Instructions.Terminator                                       return<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Return                              return¦
   [1] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_llvm｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
@@ -9854,223 +9863,238 @@ Mr Jane
         [1] Fir.vreg                                                            ｢ss_i｣
       [4] Fir.Function.BasicBlock                                               Entry ... nd<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Entry｣
-        [1] Fir.Inst                                                            store ... rray<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... array¦
-            [0] Fir.vreg                                                        ｢array｣
-            [1] Fir.vreg                                                        ｢ss_array｣
-        [2] Fir.Inst                                                            store ... ount<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... count¦
-            [0] Fir.vreg                                                        ｢count｣
-            [1] Fir.vreg                                                        ｢ss_count｣
-        [3] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
-            [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 c_0¦
-              [0] Fir.vreg                                                      ｢c_0｣
-        [4] Fir.Inst                                                            store ... _sum<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... s_sum¦
-            [0] Fir.vreg                                                        ｢c_0｣
-            [1] Fir.vreg                                                        ｢ss_sum｣
-        [5] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
-            [0] Fir.Inst.Const                                                  0 as  ... t    ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_1¦
-              [0] Fir.vreg                                                      ｢c_1｣
-        [6] Fir.Inst                                                            store ... ss_i<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... *ss_i¦
-            [0] Fir.vreg                                                        ｢c_1｣
-            [1] Fir.vreg                                                        ｢ss_i｣
-        [7] Fir.Terminator                                                      jump  ... ond<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... pCond¦
-            [0] Fir.Terminator.Destination                                      LoopCond¦
-              [0] Fir.bbName                                                    ｢LoopCond｣
+        [1] Fir.Instructions                                                    store ... ond<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            store ... ss_i<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   store ... rray<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... array¦
+                [0] Fir.vreg                                                    ｢array｣
+                [1] Fir.vreg                                                    ｢ss_array｣
+            [1] Fir.Instructions.Insts.Single                                   store ... ount<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... count¦
+                [0] Fir.vreg                                                    ｢count｣
+                [1] Fir.vreg                                                    ｢ss_count｣
+            [2] Fir.Instructions.Insts.Single                                   0 ::  ...  c_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_0¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ... t    ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     c_0¦
+                  [0] Fir.vreg                                                  ｢c_0｣
+            [3] Fir.Instructions.Insts.Single                                   store ... _sum<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... s_sum¦
+                [0] Fir.vreg                                                    ｢c_0｣
+                [1] Fir.vreg                                                    ｢ss_sum｣
+            [4] Fir.Instructions.Insts.Single                                   0 ::  ...  c_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_1¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ... t    ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_1¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+            [5] Fir.Instructions.Insts.Single                                   store ... ss_i<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... *ss_i¦
+                [0] Fir.vreg                                                    ｢c_1｣
+                [1] Fir.vreg                                                    ｢ss_i｣
+          [2] Fir.Instructions.Terminator                                       jump  ... ond<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... pCond¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopCond¦
+                [0] Fir.bbName                                                  ｢LoopCond｣
       [5] Fir.Function.BasicBlock                                               LoopC ... it<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopCond｣
-        [1] Fir.Inst                                                            load  ... nt_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... unt_0¦
-            [0] Fir.Inst.Load                                                   load  ... unt  ¦
-              [0] Fir.type                                                      ｢u64_t｣
-              [1] Fir.vreg                                                      ｢ss_count｣
-            [1] Fir.Inst.Target                                                 count_0¦
-              [0] Fir.vreg                                                      ｢count_0｣
-        [2] Fir.Inst                                                            load  ...  i_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... > i_0¦
-            [0] Fir.Inst.Load                                                   load  ...      ¦
-              [0] Fir.type                                                      ｢u64_t｣
-              [1] Fir.vreg                                                      ｢ss_i｣
-            [1] Fir.Inst.Target                                                 i_0¦
-              [0] Fir.vreg                                                      ｢i_0｣
-        [3] Fir.Inst                                                            i_0 < ...  cmp<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_0 < ... > cmp¦
-            [0] Fir.Inst.Binary                                                 i_0 < ...      ¦
-              [0] Fir.vreg                                                      ｢i_0｣
-              [1] Fir.Inst.binaryOp                                             ｢<｣
-              [2] Fir.vreg                                                      ｢count_0｣
-            [1] Fir.Inst.Target                                                 cmp¦
-              [0] Fir.vreg                                                      ｢cmp｣
-        [4] Fir.Terminator                                                      jump  ... xit<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ...  Exit¦
-            [0] Fir.Terminator.Destination                                      LoopBody ¦
-              [0] Fir.bbName                                                    ｢LoopBody｣
-            [1] Fir.vreg                                                        ｢cmp｣
-            [2] Fir.Terminator.Destination                                      Exit¦
-              [0] Fir.bbName                                                    ｢Exit｣
+        [1] Fir.Instructions                                                    load  ... xit<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            load  ...  cmp<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   load  ... nt_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... unt_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ... unt  ¦
+                  [0] Fir.type                                                  ｢u64_t｣
+                  [1] Fir.vreg                                                  ｢ss_count｣
+                [1] Fir.Instructions.Target                                     count_0¦
+                  [0] Fir.vreg                                                  ｢count_0｣
+            [1] Fir.Instructions.Insts.Single                                   load  ...  i_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... > i_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢u64_t｣
+                  [1] Fir.vreg                                                  ｢ss_i｣
+                [1] Fir.Instructions.Target                                     i_0¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+            [2] Fir.Instructions.Insts.Single                                   i_0 < ...  cmp<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_0 < ... > cmp¦
+                [0] Fir.Instructions.Insts.Binary                               i_0 < ...      ¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢<｣
+                  [2] Fir.vreg                                                  ｢count_0｣
+                [1] Fir.Instructions.Target                                     cmp¦
+                  [0] Fir.vreg                                                  ｢cmp｣
+          [2] Fir.Instructions.Terminator                                       jump  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ...  Exit¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopBody ¦
+                [0] Fir.bbName                                                  ｢LoopBody｣
+              [1] Fir.vreg                                                      ｢cmp｣
+              [2] Fir.Instructions.Terminator.Destination                       Exit¦
+                [0] Fir.bbName                                                  ｢Exit｣
       [6] Fir.Function.BasicBlock                                               LoopB ... nc<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopBody｣
-        [1] Fir.Inst                                                            load  ... ay_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... ray_0¦
-            [0] Fir.Inst.Load                                                   load  ... ray  ¦
-              [0] Fir.type                                                      ｢ptr_t｣
-              [1] Fir.vreg                                                      ｢ss_array｣
-            [1] Fir.Inst.Target                                                 array_0¦
-              [0] Fir.vreg                                                      ｢array_0｣
-        [2] Fir.Inst                                                            load  ...  i_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... > i_1¦
-            [0] Fir.Inst.Load                                                   load  ...      ¦
-              [0] Fir.type                                                      ｢u64_t｣
-              [1] Fir.vreg                                                      ｢ss_i｣
-            [1] Fir.Inst.Target                                                 i_1¦
-              [0] Fir.vreg                                                      ｢i_1｣
-        [3] Fir.Inst                                                            4 as  ...  c_4<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   4 as  ... > c_4¦
-            [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     4¦
-                [0] number                                                      4¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_4¦
-              [0] Fir.vreg                                                      ｢c_4｣
-        [4] Fir.Inst                                                            i_1 * ...  i_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_1 * ... > i_2¦
-            [0] Fir.Inst.Binary                                                 i_1 * ...      ¦
-              [0] Fir.vreg                                                      ｢i_1｣
-              [1] Fir.Inst.binaryOp                                             ｢*｣
-              [2] Fir.vreg                                                      ｢c_4｣
-            [1] Fir.Inst.Target                                                 i_2¦
-              [0] Fir.vreg                                                      ｢i_2｣
-        [5] Fir.Inst                                                            i_2 a ...  i_3<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_2 a ... > i_3¦
-            [0] Fir.Inst.Cast                                                   i_2 a ...      ¦
-              [0] Fir.vreg                                                      ｢i_2｣
-              [1] Fir.type                                                      ｢ptrdiff_t｣
-            [1] Fir.Inst.Target                                                 i_3¦
-              [0] Fir.vreg                                                      ｢i_3｣
-        [6] Fir.Inst                                                            array ... ay_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... ray_1¦
-            [0] Fir.Inst.Binary                                                 array ...      ¦
-              [0] Fir.vreg                                                      ｢array_0｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢i_3｣
-            [1] Fir.Inst.Target                                                 array_1¦
-              [0] Fir.vreg                                                      ｢array_1｣
-        [7] Fir.Inst                                                            load  ... al_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... val_0¦
-            [0] Fir.Inst.Load                                                   load  ... _1   ¦
-              [0] Fir.type                                                      ｢f32_t｣
-              [1] Fir.vreg                                                      ｢array_1｣
-            [1] Fir.Inst.Target                                                 array ... val_0¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-        [8] Fir.Inst                                                            array ... al_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... val_1¦
-            [0] Fir.Inst.Cast                                                   array ... 4_t  ¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 array ... val_1¦
-              [0] Fir.vreg                                                      ｢array_val_1｣
-        [9] Fir.Inst                                                            load  ... um_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... sum_0¦
-            [0] Fir.Inst.Load                                                   load  ... m    ¦
-              [0] Fir.type                                                      ｢f64_t｣
-              [1] Fir.vreg                                                      ｢ss_sum｣
-            [1] Fir.Inst.Target                                                 sum_0¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-        [10] Fir.Inst                                                           sum_0 ... um_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_0 ... sum_1¦
-            [0] Fir.Inst.Binary                                                 sum_0 ... _1   ¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢array_val_1｣
-            [1] Fir.Inst.Target                                                 sum_1¦
-              [0] Fir.vreg                                                      ｢sum_1｣
-        [11] Fir.Inst                                                           store ... _sum<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... s_sum¦
-            [0] Fir.vreg                                                        ｢sum_1｣
-            [1] Fir.vreg                                                        ｢ss_sum｣
-        [12] Fir.Terminator                                                     jump  ... Inc<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... opInc¦
-            [0] Fir.Terminator.Destination                                      LoopInc¦
-              [0] Fir.bbName                                                    ｢LoopInc｣
+        [1] Fir.Instructions                                                    load  ... Inc<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            load  ... _sum<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   load  ... ay_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... ray_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢ptr_t｣
+                  [1] Fir.vreg                                                  ｢ss_array｣
+                [1] Fir.Instructions.Target                                     array_0¦
+                  [0] Fir.vreg                                                  ｢array_0｣
+            [1] Fir.Instructions.Insts.Single                                   load  ...  i_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... > i_1¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢u64_t｣
+                  [1] Fir.vreg                                                  ｢ss_i｣
+                [1] Fir.Instructions.Target                                     i_1¦
+                  [0] Fir.vreg                                                  ｢i_1｣
+            [2] Fir.Instructions.Insts.Single                                   4 ::  ...  c_4<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 4 ::  ... > c_4¦
+                [0] Fir.Instructions.Insts.Const                                4 ::  ...      ¦
+                  [0] Fir.value                                                 4¦
+                    [0] number                                                  4¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_4¦
+                  [0] Fir.vreg                                                  ｢c_4｣
+            [3] Fir.Instructions.Insts.Single                                   i_1 * ...  i_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_1 * ... > i_2¦
+                [0] Fir.Instructions.Insts.Binary                               i_1 * ...      ¦
+                  [0] Fir.vreg                                                  ｢i_1｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢*｣
+                  [2] Fir.vreg                                                  ｢c_4｣
+                [1] Fir.Instructions.Target                                     i_2¦
+                  [0] Fir.vreg                                                  ｢i_2｣
+            [4] Fir.Instructions.Insts.Single                                   i_2 c ...  i_3<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_2 c ... > i_3¦
+                [0] Fir.Instructions.Insts.Cast                                 i_2 c ...      ¦
+                  [0] Fir.vreg                                                  ｢i_2｣
+                  [1] Fir.type                                                  ｢ptrdiff_t｣
+                [1] Fir.Instructions.Target                                     i_3¦
+                  [0] Fir.vreg                                                  ｢i_3｣
+            [5] Fir.Instructions.Insts.Single                                   array ... ay_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... ray_1¦
+                [0] Fir.Instructions.Insts.Binary                               array ...      ¦
+                  [0] Fir.vreg                                                  ｢array_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢i_3｣
+                [1] Fir.Instructions.Target                                     array_1¦
+                  [0] Fir.vreg                                                  ｢array_1｣
+            [6] Fir.Instructions.Insts.Single                                   load  ... al_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... val_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f32_t｣
+                  [1] Fir.vreg                                                  ｢array_1｣
+                [1] Fir.Instructions.Target                                     array ... val_0¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+            [7] Fir.Instructions.Insts.Single                                   array ... al_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... val_1¦
+                [0] Fir.Instructions.Insts.Cast                                 array ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     array ... val_1¦
+                  [0] Fir.vreg                                                  ｢array_val_1｣
+            [8] Fir.Instructions.Insts.Single                                   load  ... um_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... sum_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f64_t｣
+                  [1] Fir.vreg                                                  ｢ss_sum｣
+                [1] Fir.Instructions.Target                                     sum_0¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+            [9] Fir.Instructions.Insts.Single                                   sum_0 ... um_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_0 ... sum_1¦
+                [0] Fir.Instructions.Insts.Binary                               sum_0 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢array_val_1｣
+                [1] Fir.Instructions.Target                                     sum_1¦
+                  [0] Fir.vreg                                                  ｢sum_1｣
+            [10] Fir.Instructions.Insts.Single                                  store ... _sum<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... s_sum¦
+                [0] Fir.vreg                                                    ｢sum_1｣
+                [1] Fir.vreg                                                    ｢ss_sum｣
+          [2] Fir.Instructions.Terminator                                       jump  ... Inc<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... opInc¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopInc¦
+                [0] Fir.bbName                                                  ｢LoopInc｣
       [7] Fir.Function.BasicBlock                                               LoopI ... nd<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopInc｣
-        [1] Fir.Inst                                                            load  ...  i_4<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... > i_4¦
-            [0] Fir.Inst.Load                                                   load  ...      ¦
-              [0] Fir.type                                                      ｢u64_t｣
-              [1] Fir.vreg                                                      ｢ss_i｣
-            [1] Fir.Inst.Target                                                 i_4¦
-              [0] Fir.vreg                                                      ｢i_4｣
-        [2] Fir.Inst                                                            1 as  ...  c_5<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   1 as  ... > c_5¦
-            [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     1¦
-                [0] number                                                      1¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_5¦
-              [0] Fir.vreg                                                      ｢c_5｣
-        [3] Fir.Inst                                                            i_4 + ...  i_5<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_4 + ... > i_5¦
-            [0] Fir.Inst.Binary                                                 i_4 + ...      ¦
-              [0] Fir.vreg                                                      ｢i_4｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢c_5｣
-            [1] Fir.Inst.Target                                                 i_5¦
-              [0] Fir.vreg                                                      ｢i_5｣
-        [4] Fir.Inst                                                            store ... ss_i<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... *ss_i¦
-            [0] Fir.vreg                                                        ｢i_5｣
-            [1] Fir.vreg                                                        ｢ss_i｣
-        [5] Fir.Terminator                                                      jump  ... ond<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... pCond¦
-            [0] Fir.Terminator.Destination                                      LoopCond¦
-              [0] Fir.bbName                                                    ｢LoopCond｣
+        [1] Fir.Instructions                                                    load  ... ond<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            load  ... ss_i<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   load  ...  i_4<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... > i_4¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢u64_t｣
+                  [1] Fir.vreg                                                  ｢ss_i｣
+                [1] Fir.Instructions.Target                                     i_4¦
+                  [0] Fir.vreg                                                  ｢i_4｣
+            [1] Fir.Instructions.Insts.Single                                   1 ::  ...  c_5<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 1 ::  ... > c_5¦
+                [0] Fir.Instructions.Insts.Const                                1 ::  ...      ¦
+                  [0] Fir.value                                                 1¦
+                    [0] number                                                  1¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_5¦
+                  [0] Fir.vreg                                                  ｢c_5｣
+            [2] Fir.Instructions.Insts.Single                                   i_4 + ...  i_5<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_4 + ... > i_5¦
+                [0] Fir.Instructions.Insts.Binary                               i_4 + ...      ¦
+                  [0] Fir.vreg                                                  ｢i_4｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢c_5｣
+                [1] Fir.Instructions.Target                                     i_5¦
+                  [0] Fir.vreg                                                  ｢i_5｣
+            [3] Fir.Instructions.Insts.Single                                   store ... ss_i<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... *ss_i¦
+                [0] Fir.vreg                                                    ｢i_5｣
+                [1] Fir.vreg                                                    ｢ss_i｣
+          [2] Fir.Instructions.Terminator                                       jump  ... ond<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... pCond¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopCond¦
+                [0] Fir.bbName                                                  ｢LoopCond｣
       [8] Fir.Function.BasicBlock                                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Exit｣
-        [1] Fir.Inst                                                            load  ... um_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... sum_2¦
-            [0] Fir.Inst.Load                                                   load  ... m    ¦
-              [0] Fir.type                                                      ｢f64_t｣
-              [1] Fir.vreg                                                      ｢ss_sum｣
-            [1] Fir.Inst.Target                                                 sum_2¦
-              [0] Fir.vreg                                                      ｢sum_2｣
-        [2] Fir.Inst                                                            load  ... nt_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... unt_1¦
-            [0] Fir.Inst.Load                                                   load  ... unt  ¦
-              [0] Fir.type                                                      ｢u64_t｣
-              [1] Fir.vreg                                                      ｢ss_count｣
-            [1] Fir.Inst.Target                                                 count_1¦
-              [0] Fir.vreg                                                      ｢count_1｣
-        [3] Fir.Inst                                                            count ... nt_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... unt_2¦
-            [0] Fir.Inst.Cast                                                   count ...      ¦
-              [0] Fir.vreg                                                      ｢count_1｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 count_2¦
-              [0] Fir.vreg                                                      ｢count_2｣
-        [4] Fir.Inst                                                            sum_2 ...  avg<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_2 ... > avg¦
-            [0] Fir.Inst.Binary                                                 sum_2 ...      ¦
-              [0] Fir.vreg                                                      ｢sum_2｣
-              [1] Fir.Inst.binaryOp                                             ｢/｣
-              [2] Fir.vreg                                                      ｢count_2｣
-            [1] Fir.Inst.Target                                                 avg¦
-              [0] Fir.vreg                                                      ｢avg｣
-        [5] Fir.Terminator                                                      return<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Return                                             return¦
+        [1] Fir.Instructions                                                    load  ... urn<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            load  ...  avg<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   load  ... um_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... sum_2¦
+                [0] Fir.Instructions.Insts.Load                                 load  ... m    ¦
+                  [0] Fir.type                                                  ｢f64_t｣
+                  [1] Fir.vreg                                                  ｢ss_sum｣
+                [1] Fir.Instructions.Target                                     sum_2¦
+                  [0] Fir.vreg                                                  ｢sum_2｣
+            [1] Fir.Instructions.Insts.Single                                   load  ... nt_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... unt_1¦
+                [0] Fir.Instructions.Insts.Load                                 load  ... unt  ¦
+                  [0] Fir.type                                                  ｢u64_t｣
+                  [1] Fir.vreg                                                  ｢ss_count｣
+                [1] Fir.Instructions.Target                                     count_1¦
+                  [0] Fir.vreg                                                  ｢count_1｣
+            [2] Fir.Instructions.Insts.Single                                   count ... nt_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... unt_2¦
+                [0] Fir.Instructions.Insts.Cast                                 count ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢count_1｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     count_2¦
+                  [0] Fir.vreg                                                  ｢count_2｣
+            [3] Fir.Instructions.Insts.Single                                   sum_2 ...  avg<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_2 ... > avg¦
+                [0] Fir.Instructions.Insts.Binary                               sum_2 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_2｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢/｣
+                  [2] Fir.vreg                                                  ｢count_2｣
+                [1] Fir.Instructions.Target                                     avg¦
+                  [0] Fir.vreg                                                  ｢avg｣
+          [2] Fir.Instructions.Terminator                                       return<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Return                              return¦
   [2] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_llvm_mem2reg｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
@@ -10089,158 +10113,171 @@ Mr Jane
         [0] identifier                                                          ｢phi｣
       [1] Fir.Function.BasicBlock                                               Entry ... nd<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Entry｣
-        [1] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
-            [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 c_0¦
-              [0] Fir.vreg                                                      ｢c_0｣
-        [2] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
-            [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_1¦
-              [0] Fir.vreg                                                      ｢c_1｣
-        [3] Fir.Inst                                                            1 as  ...  c_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   1 as  ... > c_2¦
-            [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     1¦
-                [0] number                                                      1¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_2¦
-              [0] Fir.vreg                                                      ｢c_2｣
-        [4] Fir.Inst                                                            4 as  ...  c_3<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
-            [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     4¦
-                [0] number                                                      4¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_3¦
-              [0] Fir.vreg                                                      ｢c_3｣
-        [5] Fir.Terminator                                                      jump  ... ond<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... pCond¦
-            [0] Fir.Terminator.Destination                                      LoopCond¦
-              [0] Fir.bbName                                                    ｢LoopCond｣
+        [1] Fir.Instructions                                                    0 ::  ... ond<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            0 ::  ...  c_3<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   0 ::  ...  c_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_0¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ...      ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     c_0¦
+                  [0] Fir.vreg                                                  ｢c_0｣
+            [1] Fir.Instructions.Insts.Single                                   0 ::  ...  c_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_1¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ...      ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_1¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+            [2] Fir.Instructions.Insts.Single                                   1 ::  ...  c_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 1 ::  ... > c_2¦
+                [0] Fir.Instructions.Insts.Const                                1 ::  ...      ¦
+                  [0] Fir.value                                                 1¦
+                    [0] number                                                  1¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_2¦
+                  [0] Fir.vreg                                                  ｢c_2｣
+            [3] Fir.Instructions.Insts.Single                                   4 ::  ...  c_3<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 4 ::  ... > c_3¦
+                [0] Fir.Instructions.Insts.Const                                4 ::  ...      ¦
+                  [0] Fir.value                                                 4¦
+                    [0] number                                                  4¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_3¦
+                  [0] Fir.vreg                                                  ｢c_3｣
+          [2] Fir.Instructions.Terminator                                       jump  ... ond<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... pCond¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopCond¦
+                [0] Fir.bbName                                                  ｢LoopCond｣
       [2] Fir.Function.BasicBlock                                               LoopC ... it<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopCond｣
-        [1] Fir.Inst                                                            phi ( ... um_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   phi ( ... sum_0¦
-            [0] Fir.Inst.Phi                                                    phi ( ...      ¦
-              [0] Fir.Inst.Phi.Arg                                              (c_0) ... ntry ¦
-                [0] Fir.vreg                                                    ｢c_0｣
-                [1] Fir.bbName                                                  ｢Entry｣
-              [1] Fir.Inst.Phi.Arg                                              (add) ...      ¦
-                [0] Fir.vreg                                                    ｢add｣
-                [1] Fir.bbName                                                  ｢LoopInc｣
-            [1] Fir.Inst.Target                                                 sum_0¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-        [2] Fir.Inst                                                            phi ( ...  i_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   phi ( ... > i_0¦
-            [0] Fir.Inst.Phi                                                    phi ( ...      ¦
-              [0] Fir.Inst.Phi.Arg                                              (c_1) ... ntry ¦
-                [0] Fir.vreg                                                    ｢c_1｣
-                [1] Fir.bbName                                                  ｢Entry｣
-              [1] Fir.Inst.Phi.Arg                                              (inc) ...      ¦
-                [0] Fir.vreg                                                    ｢inc｣
-                [1] Fir.bbName                                                  ｢LoopInc｣
-            [1] Fir.Inst.Target                                                 i_0¦
-              [0] Fir.vreg                                                      ｢i_0｣
-        [3] Fir.Inst                                                            i_0 < ...  cmp<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_0 < ... > cmp¦
-            [0] Fir.Inst.Binary                                                 i_0 < ...      ¦
-              [0] Fir.vreg                                                      ｢i_0｣
-              [1] Fir.Inst.binaryOp                                             ｢<｣
-              [2] Fir.vreg                                                      ｢count｣
-            [1] Fir.Inst.Target                                                 cmp¦
-              [0] Fir.vreg                                                      ｢cmp｣
-        [4] Fir.Terminator                                                      jump  ... xit<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ...  Exit¦
-            [0] Fir.Terminator.Destination                                      LoopBody ¦
-              [0] Fir.bbName                                                    ｢LoopBody｣
-            [1] Fir.vreg                                                        ｢cmp｣
-            [2] Fir.Terminator.Destination                                      Exit¦
-              [0] Fir.bbName                                                    ｢Exit｣
+        [1] Fir.Instructions                                                    phi ( ... xit<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             phi ( ...  i_0<NEWLINE>¦
+            [0] Fir.Instructions.Phis.Single                                    phi ( ... um_0<NEWLINE>¦
+              [0] Fir.Instructions.Phis.Args                                    (c_0) ...      ¦
+                [0] Fir.Instructions.Phis.Arg                                   (c_0) ... ntry ¦
+                  [0] Fir.vreg                                                  ｢c_0｣
+                  [1] Fir.bbName                                                ｢Entry｣
+                [1] Fir.Instructions.Phis.Arg                                   (add) ...      ¦
+                  [0] Fir.vreg                                                  ｢add｣
+                  [1] Fir.bbName                                                ｢LoopInc｣
+              [1] Fir.Instructions.Target                                       sum_0¦
+                [0] Fir.vreg                                                    ｢sum_0｣
+            [1] Fir.Instructions.Phis.Single                                    phi ( ...  i_0<NEWLINE>¦
+              [0] Fir.Instructions.Phis.Args                                    (c_1) ...      ¦
+                [0] Fir.Instructions.Phis.Arg                                   (c_1) ... ntry ¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+                  [1] Fir.bbName                                                ｢Entry｣
+                [1] Fir.Instructions.Phis.Arg                                   (inc) ...      ¦
+                  [0] Fir.vreg                                                  ｢inc｣
+                  [1] Fir.bbName                                                ｢LoopInc｣
+              [1] Fir.Instructions.Target                                       i_0¦
+                [0] Fir.vreg                                                    ｢i_0｣
+          [1] Fir.Instructions.Insts                                            i_0 < ...  cmp<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   i_0 < ...  cmp<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_0 < ... > cmp¦
+                [0] Fir.Instructions.Insts.Binary                               i_0 < ...      ¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢<｣
+                  [2] Fir.vreg                                                  ｢count｣
+                [1] Fir.Instructions.Target                                     cmp¦
+                  [0] Fir.vreg                                                  ｢cmp｣
+          [2] Fir.Instructions.Terminator                                       jump  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ...  Exit¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopBody ¦
+                [0] Fir.bbName                                                  ｢LoopBody｣
+              [1] Fir.vreg                                                      ｢cmp｣
+              [2] Fir.Instructions.Terminator.Destination                       Exit¦
+                [0] Fir.bbName                                                  ｢Exit｣
       [3] Fir.Function.BasicBlock                                               LoopB ... nc<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopBody｣
-        [1] Fir.Inst                                                            i_0 * ...  i_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_0 * ... > i_1¦
-            [0] Fir.Inst.Binary                                                 i_0 * ...      ¦
-              [0] Fir.vreg                                                      ｢i_0｣
-              [1] Fir.Inst.binaryOp                                             ｢*｣
-              [2] Fir.vreg                                                      ｢c_3｣
-            [1] Fir.Inst.Target                                                 i_1¦
-              [0] Fir.vreg                                                      ｢i_1｣
-        [2] Fir.Inst                                                            array ... ay_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... ray_0¦
-            [0] Fir.Inst.Binary                                                 array ...      ¦
-              [0] Fir.vreg                                                      ｢array｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢i_1｣
-            [1] Fir.Inst.Target                                                 array_0¦
-              [0] Fir.vreg                                                      ｢array_0｣
-        [3] Fir.Inst                                                            load  ... al_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... val_0¦
-            [0] Fir.Inst.Load                                                   load  ... _0   ¦
-              [0] Fir.type                                                      ｢f32_t｣
-              [1] Fir.vreg                                                      ｢array_0｣
-            [1] Fir.Inst.Target                                                 array ... val_0¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-        [4] Fir.Inst                                                            array ... al_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... val_1¦
-            [0] Fir.Inst.Cast                                                   array ... 4_t  ¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 array ... val_1¦
-              [0] Fir.vreg                                                      ｢array_val_1｣
-        [5] Fir.Inst                                                            sum_0 ...  add<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_0 ... > add¦
-            [0] Fir.Inst.Binary                                                 sum_0 ... _1   ¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢array_val_1｣
-            [1] Fir.Inst.Target                                                 add¦
-              [0] Fir.vreg                                                      ｢add｣
-        [6] Fir.Terminator                                                      jump  ... Inc<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... opInc¦
-            [0] Fir.Terminator.Destination                                      LoopInc¦
-              [0] Fir.bbName                                                    ｢LoopInc｣
+        [1] Fir.Instructions                                                    i_0 * ... Inc<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            i_0 * ...  add<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   i_0 * ...  i_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_0 * ... > i_1¦
+                [0] Fir.Instructions.Insts.Binary                               i_0 * ...      ¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢*｣
+                  [2] Fir.vreg                                                  ｢c_3｣
+                [1] Fir.Instructions.Target                                     i_1¦
+                  [0] Fir.vreg                                                  ｢i_1｣
+            [1] Fir.Instructions.Insts.Single                                   array ... ay_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... ray_0¦
+                [0] Fir.Instructions.Insts.Binary                               array ...      ¦
+                  [0] Fir.vreg                                                  ｢array｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢i_1｣
+                [1] Fir.Instructions.Target                                     array_0¦
+                  [0] Fir.vreg                                                  ｢array_0｣
+            [2] Fir.Instructions.Insts.Single                                   load  ... al_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... val_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f32_t｣
+                  [1] Fir.vreg                                                  ｢array_0｣
+                [1] Fir.Instructions.Target                                     array ... val_0¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+            [3] Fir.Instructions.Insts.Single                                   array ... al_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... val_1¦
+                [0] Fir.Instructions.Insts.Cast                                 array ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     array ... val_1¦
+                  [0] Fir.vreg                                                  ｢array_val_1｣
+            [4] Fir.Instructions.Insts.Single                                   sum_0 ...  add<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_0 ... > add¦
+                [0] Fir.Instructions.Insts.Binary                               sum_0 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢array_val_1｣
+                [1] Fir.Instructions.Target                                     add¦
+                  [0] Fir.vreg                                                  ｢add｣
+          [2] Fir.Instructions.Terminator                                       jump  ... Inc<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... opInc¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopInc¦
+                [0] Fir.bbName                                                  ｢LoopInc｣
       [4] Fir.Function.BasicBlock                                               LoopI ... nd<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢LoopInc｣
-        [1] Fir.Inst                                                            i_0 + ...  inc<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i_0 + ... > inc¦
-            [0] Fir.Inst.Binary                                                 i_0 + ...      ¦
-              [0] Fir.vreg                                                      ｢i_0｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢c_2｣
-            [1] Fir.Inst.Target                                                 inc¦
-              [0] Fir.vreg                                                      ｢inc｣
-        [2] Fir.Terminator                                                      jump  ... ond<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... pCond¦
-            [0] Fir.Terminator.Destination                                      LoopCond¦
-              [0] Fir.bbName                                                    ｢LoopCond｣
+        [1] Fir.Instructions                                                    i_0 + ... ond<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            i_0 + ...  inc<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   i_0 + ...  inc<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i_0 + ... > inc¦
+                [0] Fir.Instructions.Insts.Binary                               i_0 + ...      ¦
+                  [0] Fir.vreg                                                  ｢i_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢c_2｣
+                [1] Fir.Instructions.Target                                     inc¦
+                  [0] Fir.vreg                                                  ｢inc｣
+          [2] Fir.Instructions.Terminator                                       jump  ... ond<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... pCond¦
+              [0] Fir.Instructions.Terminator.Destination                       LoopCond¦
+                [0] Fir.bbName                                                  ｢LoopCond｣
       [5] Fir.Function.BasicBlock                                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Exit｣
-        [1] Fir.Inst                                                            count ... nt_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... unt_1¦
-            [0] Fir.Inst.Cast                                                   count ...      ¦
-              [0] Fir.vreg                                                      ｢count｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 count_1¦
-              [0] Fir.vreg                                                      ｢count_1｣
-        [2] Fir.Inst                                                            sum_0 ...  avg<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_0 ... > avg¦
-            [0] Fir.Inst.Binary                                                 sum_0 ...      ¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-              [1] Fir.Inst.binaryOp                                             ｢/｣
-              [2] Fir.vreg                                                      ｢count_1｣
-            [1] Fir.Inst.Target                                                 avg¦
-              [0] Fir.vreg                                                      ｢avg｣
-        [3] Fir.Terminator                                                      return<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Return                                             return¦
+        [1] Fir.Instructions                                                    count ... urn<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            count ...  avg<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   count ... nt_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... unt_1¦
+                [0] Fir.Instructions.Insts.Cast                                 count ... _t   ¦
+                  [0] Fir.vreg                                                  ｢count｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     count_1¦
+                  [0] Fir.vreg                                                  ｢count_1｣
+            [1] Fir.Instructions.Insts.Single                                   sum_0 ...  avg<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_0 ... > avg¦
+                [0] Fir.Instructions.Insts.Binary                               sum_0 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢/｣
+                  [2] Fir.vreg                                                  ｢count_1｣
+                [1] Fir.Instructions.Target                                     avg¦
+                  [0] Fir.vreg                                                  ｢avg｣
+          [2] Fir.Instructions.Terminator                                       return<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Return                              return¦
   [3] Fir.Function                                                              avera ... rn<NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_cranelift｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
@@ -10262,191 +10299,206 @@ Mr Jane
         [1] Fir.vreg                                                            ｢ss_sum｣
       [2] Fir.Function.BasicBlock                                               Entry ... ut<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Entry｣
-        [1] Fir.Inst                                                            0 as  ...  c_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_0¦
-            [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 c_0¦
-              [0] Fir.vreg                                                      ｢c_0｣
-        [2] Fir.Inst                                                            0 as  ...  c_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   0 as  ... > c_1¦
-            [0] Fir.Inst.Const                                                  0 as  ...      ¦
-              [0] Fir.value                                                     0¦
-                [0] number                                                      0¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_1¦
-              [0] Fir.vreg                                                      ｢c_1｣
-        [3] Fir.Inst                                                            store ... _sum<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... s_sum¦
-            [0] Fir.vreg                                                        ｢c_0｣
-            [1] Fir.vreg                                                        ｢ss_sum｣
-        [4] Fir.Inst                                                            count ... os_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... pos_0¦
-            [0] Fir.Inst.Binary                                                 count ...      ¦
-              [0] Fir.vreg                                                      ｢count｣
-              [1] Fir.Inst.binaryOp                                             ｢>｣
-              [2] Fir.vreg                                                      ｢c_1｣
-            [1] Fir.Inst.Target                                                 count ... pos_0¦
-              [0] Fir.vreg                                                      ｢count_pos_0｣
-        [5] Fir.Terminator                                                      jump  ... cut<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... rtcut¦
-            [0] Fir.Terminator.Destination                                      Loop(c_1) ¦
-              [0] Fir.bbName                                                    ｢Loop｣
-              [1] Fir.Terminator.Arguments                                      (c_1) ¦
-                [0] Fir.vreg                                                    ｢c_1｣
-            [1] Fir.vreg                                                        ｢count_pos_0｣
-            [2] Fir.Terminator.Destination                                      Shortcut¦
-              [0] Fir.bbName                                                    ｢Shortcut｣
+        [1] Fir.Instructions                                                    0 ::  ... cut<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            0 ::  ... os_0<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   0 ::  ...  c_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_0¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ...      ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     c_0¦
+                  [0] Fir.vreg                                                  ｢c_0｣
+            [1] Fir.Instructions.Insts.Single                                   0 ::  ...  c_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 0 ::  ... > c_1¦
+                [0] Fir.Instructions.Insts.Const                                0 ::  ...      ¦
+                  [0] Fir.value                                                 0¦
+                    [0] number                                                  0¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_1¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+            [2] Fir.Instructions.Insts.Single                                   store ... _sum<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... s_sum¦
+                [0] Fir.vreg                                                    ｢c_0｣
+                [1] Fir.vreg                                                    ｢ss_sum｣
+            [3] Fir.Instructions.Insts.Single                                   count ... os_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... pos_0¦
+                [0] Fir.Instructions.Insts.Binary                               count ...      ¦
+                  [0] Fir.vreg                                                  ｢count｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢>｣
+                  [2] Fir.vreg                                                  ｢c_1｣
+                [1] Fir.Instructions.Target                                     count ... pos_0¦
+                  [0] Fir.vreg                                                  ｢count_pos_0｣
+          [2] Fir.Instructions.Terminator                                       jump  ... cut<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... rtcut¦
+              [0] Fir.Instructions.Terminator.Destination                       Loop(c_1) ¦
+                [0] Fir.bbName                                                  ｢Loop｣
+                [1] Fir.Instructions.Terminator.Arguments                       (c_1) ¦
+                  [0] Fir.vreg                                                  ｢c_1｣
+              [1] Fir.vreg                                                      ｢count_pos_0｣
+              [2] Fir.Instructions.Terminator.Destination                       Shortcut¦
+                [0] Fir.bbName                                                  ｢Shortcut｣
       [3] Fir.Function.BasicBlock                                               Short ... 2)<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Shortcut｣
-        [1] Fir.Inst                                                            nan a ...  c_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   nan a ... > c_2¦
-            [0] Fir.Inst.Const                                                  nan a ... t    ¦
-              [0] Fir.value                                                     nan¦
-                [0] number                                                      nan¦
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 c_2¦
-              [0] Fir.vreg                                                      ｢c_2｣
-        [2] Fir.Terminator                                                      jump  ... _2)<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... (c_2)¦
-            [0] Fir.Terminator.Destination                                      Exit(c_2)¦
-              [0] Fir.bbName                                                    ｢Exit｣
-              [1] Fir.Terminator.Arguments                                      (c_2)¦
-                [0] Fir.vreg                                                    ｢c_2｣
+        [1] Fir.Instructions                                                    nan : ... _2)<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            nan : ...  c_2<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   nan : ...  c_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 nan : ... > c_2¦
+                [0] Fir.Instructions.Insts.Const                                nan : ... t    ¦
+                  [0] Fir.value                                                 nan¦
+                    [0] number                                                  nan¦
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     c_2¦
+                  [0] Fir.vreg                                                  ｢c_2｣
+          [2] Fir.Instructions.Terminator                                       jump  ... _2)<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... (c_2)¦
+              [0] Fir.Instructions.Terminator.Destination                       Exit(c_2)¦
+                [0] Fir.bbName                                                  ｢Exit｣
+                [1] Fir.Instructions.Terminator.Arguments                       (c_2)¦
+                  [0] Fir.vreg                                                  ｢c_2｣
       [4] Fir.Function.BasicBlock                                               Loop( ... t1<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Loop｣
         [1] Fir.Function.Params                                                 ( i:  ... 4_t )¦
           [0] Fir.Function.Param                                                i: u64_t ¦
             [0] Fir.vreg                                                        ｢i｣
             [1] Fir.type                                                        ｢u64_t｣
-        [2] Fir.Inst                                                            4 as  ...  c_3<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   4 as  ... > c_3¦
-            [0] Fir.Inst.Const                                                  4 as  ...      ¦
-              [0] Fir.value                                                     4¦
-                [0] number                                                      4¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_3¦
-              [0] Fir.vreg                                                      ｢c_3｣
-        [3] Fir.Inst                                                            1 as  ...  c_4<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   1 as  ... > c_4¦
-            [0] Fir.Inst.Const                                                  1 as  ...      ¦
-              [0] Fir.value                                                     1¦
-                [0] number                                                      1¦
-              [1] Fir.type                                                      ｢u64_t｣
-            [1] Fir.Inst.Target                                                 c_4¦
-              [0] Fir.vreg                                                      ｢c_4｣
-        [4] Fir.Inst                                                            i * c ...  i_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i * c ... > i_1¦
-            [0] Fir.Inst.Binary                                                 i * c ...      ¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.binaryOp                                             ｢*｣
-              [2] Fir.vreg                                                      ｢c_3｣
-            [1] Fir.Inst.Target                                                 i_1¦
-              [0] Fir.vreg                                                      ｢i_1｣
-        [5] Fir.Inst                                                            array ... ay_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... ray_0¦
-            [0] Fir.Inst.Binary                                                 array ...      ¦
-              [0] Fir.vreg                                                      ｢array｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢i_1｣
-            [1] Fir.Inst.Target                                                 array_0¦
-              [0] Fir.vreg                                                      ｢array_0｣
-        [6] Fir.Inst                                                            load  ... al_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... val_0¦
-            [0] Fir.Inst.Load                                                   load  ... _0   ¦
-              [0] Fir.type                                                      ｢f32_t｣
-              [1] Fir.vreg                                                      ｢array_0｣
-            [1] Fir.Inst.Target                                                 array ... val_0¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-        [7] Fir.Inst                                                            array ... al_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   array ... val_1¦
-            [0] Fir.Inst.Cast                                                   array ... 4_t  ¦
-              [0] Fir.vreg                                                      ｢array_val_0｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 array ... val_1¦
-              [0] Fir.vreg                                                      ｢array_val_1｣
-        [8] Fir.Inst                                                            load  ... um_0<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... sum_0¦
-            [0] Fir.Inst.Load                                                   load  ... m    ¦
-              [0] Fir.type                                                      ｢f64_t｣
-              [1] Fir.vreg                                                      ｢ss_sum｣
-            [1] Fir.Inst.Target                                                 sum_0¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-        [9] Fir.Inst                                                            sum_0 ... um_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_0 ... sum_1¦
-            [0] Fir.Inst.Binary                                                 sum_0 ... _1   ¦
-              [0] Fir.vreg                                                      ｢sum_0｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢array_val_1｣
-            [1] Fir.Inst.Target                                                 sum_1¦
-              [0] Fir.vreg                                                      ｢sum_1｣
-        [10] Fir.Inst                                                           store ... _sum<NEWLINE>¦
-          [0] Fir.Inst.Store                                                    store ... s_sum¦
-            [0] Fir.vreg                                                        ｢sum_1｣
-            [1] Fir.vreg                                                        ｢ss_sum｣
-        [11] Fir.Inst                                                           i + c ...  inc<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   i + c ... > inc¦
-            [0] Fir.Inst.Binary                                                 i + c ...      ¦
-              [0] Fir.vreg                                                      ｢i｣
-              [1] Fir.Inst.binaryOp                                             ｢+｣
-              [2] Fir.vreg                                                      ｢c_4｣
-            [1] Fir.Inst.Target                                                 inc¦
-              [0] Fir.vreg                                                      ｢inc｣
-        [12] Fir.Inst                                                           inc < ...  cmp<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   inc < ... > cmp¦
-            [0] Fir.Inst.Binary                                                 inc < ...      ¦
-              [0] Fir.vreg                                                      ｢inc｣
-              [1] Fir.Inst.binaryOp                                             ｢<｣
-              [2] Fir.vreg                                                      ｢count｣
-            [1] Fir.Inst.Target                                                 cmp¦
-              [0] Fir.vreg                                                      ｢cmp｣
-        [13] Fir.Terminator                                                     jump  ... it1<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... Exit1¦
-            [0] Fir.Terminator.Destination                                      Loop(inc) ¦
-              [0] Fir.bbName                                                    ｢Loop｣
-              [1] Fir.Terminator.Arguments                                      (inc) ¦
-                [0] Fir.vreg                                                    ｢inc｣
-            [1] Fir.vreg                                                        ｢cmp｣
-            [2] Fir.Terminator.Destination                                      Exit1¦
-              [0] Fir.bbName                                                    ｢Exit1｣
+        [2] Fir.Instructions                                                    4 ::  ... it1<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            4 ::  ...  cmp<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   4 ::  ...  c_3<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 4 ::  ... > c_3¦
+                [0] Fir.Instructions.Insts.Const                                4 ::  ...      ¦
+                  [0] Fir.value                                                 4¦
+                    [0] number                                                  4¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_3¦
+                  [0] Fir.vreg                                                  ｢c_3｣
+            [1] Fir.Instructions.Insts.Single                                   1 ::  ...  c_4<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 1 ::  ... > c_4¦
+                [0] Fir.Instructions.Insts.Const                                1 ::  ...      ¦
+                  [0] Fir.value                                                 1¦
+                    [0] number                                                  1¦
+                  [1] Fir.type                                                  ｢u64_t｣
+                [1] Fir.Instructions.Target                                     c_4¦
+                  [0] Fir.vreg                                                  ｢c_4｣
+            [2] Fir.Instructions.Insts.Single                                   i * c ...  i_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i * c ... > i_1¦
+                [0] Fir.Instructions.Insts.Binary                               i * c ...      ¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢*｣
+                  [2] Fir.vreg                                                  ｢c_3｣
+                [1] Fir.Instructions.Target                                     i_1¦
+                  [0] Fir.vreg                                                  ｢i_1｣
+            [3] Fir.Instructions.Insts.Single                                   array ... ay_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... ray_0¦
+                [0] Fir.Instructions.Insts.Binary                               array ...      ¦
+                  [0] Fir.vreg                                                  ｢array｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢i_1｣
+                [1] Fir.Instructions.Target                                     array_0¦
+                  [0] Fir.vreg                                                  ｢array_0｣
+            [4] Fir.Instructions.Insts.Single                                   load  ... al_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... val_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f32_t｣
+                  [1] Fir.vreg                                                  ｢array_0｣
+                [1] Fir.Instructions.Target                                     array ... val_0¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+            [5] Fir.Instructions.Insts.Single                                   array ... al_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 array ... val_1¦
+                [0] Fir.Instructions.Insts.Cast                                 array ... 64_t ¦
+                  [0] Fir.vreg                                                  ｢array_val_0｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     array ... val_1¦
+                  [0] Fir.vreg                                                  ｢array_val_1｣
+            [6] Fir.Instructions.Insts.Single                                   load  ... um_0<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... sum_0¦
+                [0] Fir.Instructions.Insts.Load                                 load  ...      ¦
+                  [0] Fir.type                                                  ｢f64_t｣
+                  [1] Fir.vreg                                                  ｢ss_sum｣
+                [1] Fir.Instructions.Target                                     sum_0¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+            [7] Fir.Instructions.Insts.Single                                   sum_0 ... um_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_0 ... sum_1¦
+                [0] Fir.Instructions.Insts.Binary                               sum_0 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_0｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢array_val_1｣
+                [1] Fir.Instructions.Target                                     sum_1¦
+                  [0] Fir.vreg                                                  ｢sum_1｣
+            [8] Fir.Instructions.Insts.Single                                   store ... _sum<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Store                                  store ... s_sum¦
+                [0] Fir.vreg                                                    ｢sum_1｣
+                [1] Fir.vreg                                                    ｢ss_sum｣
+            [9] Fir.Instructions.Insts.Single                                   i + c ...  inc<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 i + c ... > inc¦
+                [0] Fir.Instructions.Insts.Binary                               i + c ...      ¦
+                  [0] Fir.vreg                                                  ｢i｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢+｣
+                  [2] Fir.vreg                                                  ｢c_4｣
+                [1] Fir.Instructions.Target                                     inc¦
+                  [0] Fir.vreg                                                  ｢inc｣
+            [10] Fir.Instructions.Insts.Single                                  inc < ...  cmp<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 inc < ... > cmp¦
+                [0] Fir.Instructions.Insts.Binary                               inc < ...      ¦
+                  [0] Fir.vreg                                                  ｢inc｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢<｣
+                  [2] Fir.vreg                                                  ｢count｣
+                [1] Fir.Instructions.Target                                     cmp¦
+                  [0] Fir.vreg                                                  ｢cmp｣
+          [2] Fir.Instructions.Terminator                                       jump  ... it1<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... Exit1¦
+              [0] Fir.Instructions.Terminator.Destination                       Loop(inc) ¦
+                [0] Fir.bbName                                                  ｢Loop｣
+                [1] Fir.Instructions.Terminator.Arguments                       (inc) ¦
+                  [0] Fir.vreg                                                  ｢inc｣
+              [1] Fir.vreg                                                      ｢cmp｣
+              [2] Fir.Instructions.Terminator.Destination                       Exit1¦
+                [0] Fir.bbName                                                  ｢Exit1｣
       [5] Fir.Function.BasicBlock                                               Exit1 ... 1)<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Exit1｣
-        [1] Fir.Inst                                                            load  ... um_2<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   load  ... sum_2¦
-            [0] Fir.Inst.Load                                                   load  ... m    ¦
-              [0] Fir.type                                                      ｢f64_t｣
-              [1] Fir.vreg                                                      ｢ss_sum｣
-            [1] Fir.Inst.Target                                                 sum_2¦
-              [0] Fir.vreg                                                      ｢sum_2｣
-        [2] Fir.Inst                                                            count ... nt_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   count ... unt_1¦
-            [0] Fir.Inst.Cast                                                   count ...      ¦
-              [0] Fir.vreg                                                      ｢count｣
-              [1] Fir.type                                                      ｢f64_t｣
-            [1] Fir.Inst.Target                                                 count_1¦
-              [0] Fir.vreg                                                      ｢count_1｣
-        [3] Fir.Inst                                                            sum_2 ... vg_1<NEWLINE>¦
-          [0] Fir.Inst.Assign                                                   sum_2 ... avg_1¦
-            [0] Fir.Inst.Binary                                                 sum_2 ...      ¦
-              [0] Fir.vreg                                                      ｢sum_2｣
-              [1] Fir.Inst.binaryOp                                             ｢/｣
-              [2] Fir.vreg                                                      ｢count_1｣
-            [1] Fir.Inst.Target                                                 avg_1¦
-              [0] Fir.vreg                                                      ｢avg_1｣
-        [4] Fir.Terminator                                                      jump  ... _1)<NEWLINE><NEWLINE>¦
-          [0] Fir.Terminator.Jump                                               jump  ... vg_1)¦
-            [0] Fir.Terminator.Destination                                      Exit( ... vg_1)¦
-              [0] Fir.bbName                                                    ｢Exit｣
-              [1] Fir.Terminator.Arguments                                      (avg_1)¦
-                [0] Fir.vreg                                                    ｢avg_1｣
+        [1] Fir.Instructions                                                    load  ... _1)<NEWLINE><NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            load  ... vg_1<NEWLINE>¦
+            [0] Fir.Instructions.Insts.Single                                   load  ... um_2<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 load  ... sum_2¦
+                [0] Fir.Instructions.Insts.Load                                 load  ... m    ¦
+                  [0] Fir.type                                                  ｢f64_t｣
+                  [1] Fir.vreg                                                  ｢ss_sum｣
+                [1] Fir.Instructions.Target                                     sum_2¦
+                  [0] Fir.vreg                                                  ｢sum_2｣
+            [1] Fir.Instructions.Insts.Single                                   count ... nt_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 count ... unt_1¦
+                [0] Fir.Instructions.Insts.Cast                                 count ... _t   ¦
+                  [0] Fir.vreg                                                  ｢count｣
+                  [1] Fir.type                                                  ｢f64_t｣
+                [1] Fir.Instructions.Target                                     count_1¦
+                  [0] Fir.vreg                                                  ｢count_1｣
+            [2] Fir.Instructions.Insts.Single                                   sum_2 ... vg_1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Assign                                 sum_2 ... avg_1¦
+                [0] Fir.Instructions.Insts.Binary                               sum_2 ...      ¦
+                  [0] Fir.vreg                                                  ｢sum_2｣
+                  [1] Fir.Instructions.Insts.binaryOp                           ｢/｣
+                  [2] Fir.vreg                                                  ｢count_1｣
+                [1] Fir.Instructions.Target                                     avg_1¦
+                  [0] Fir.vreg                                                  ｢avg_1｣
+          [2] Fir.Instructions.Terminator                                       jump  ... _1)<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Jump                                jump  ... vg_1)¦
+              [0] Fir.Instructions.Terminator.Destination                       Exit( ... vg_1)¦
+                [0] Fir.bbName                                                  ｢Exit｣
+                [1] Fir.Instructions.Terminator.Arguments                       (avg_1)¦
+                  [0] Fir.vreg                                                  ｢avg_1｣
       [6] Fir.Function.BasicBlock                                               Exit( ... urn<NEWLINE><DEDENT>¦
         [0] Fir.bbName                                                          ｢Exit｣
         [1] Fir.Function.Params                                                 ( avg ... 4_t )¦
           [0] Fir.Function.Param                                                avg:  ... 64_t ¦
             [0] Fir.vreg                                                        ｢avg｣
             [1] Fir.type                                                        ｢f64_t｣
-        [2] Fir.Terminator                                                      return<NEWLINE>¦
-          [0] Fir.Terminator.Return                                             return¦
+        [2] Fir.Instructions                                                    return<NEWLINE>¦
+          [0] Fir.Instructions.Phis                                             ¦
+          [1] Fir.Instructions.Insts                                            ¦
+          [2] Fir.Instructions.Terminator                                       return<NEWLINE>¦
+            [0] Fir.Instructions.Terminator.Return                              return¦
 

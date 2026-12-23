@@ -23,31 +23,38 @@ language Fir:
     Body = indent Attributes ? StackSlot * BasicBlock + dedent
     Attributes = '[' identifier ( ',' identifier ) * ']' newline
     StackSlot = "stack_slot" ~ type '->' vreg newline
-    BasicBlock = bbName Params ? ':' newline indent Inst * Terminator dedent
+    BasicBlock = bbName Params ? ':' newline indent Instructions dedent
 
-  Inst:
-    @ = ( Store | Assign ) newline
-    Store = "store" ~ vreg '->' '*' vreg
-    Assign = ( Load | Phi | Const | Cast | Binary) '->' Target
-    Load = "load" ~ type '*' vreg
-    Phi:
-      @ = "phi" ~ Arg +
-      Arg = '(' vreg ')' bbName
-    Const = value "as" type
-    Cast = vreg "as" type
-    Binary = vreg binaryOp vreg
-    binaryOp = $token [ '<=' '>=' '==' '!=' '<' '>' \
-                 '+' '-' '*' '/' '%' \
-                 '&' '|' '^' '<<' '>>' ]
+  Instructions:
+    @ = Phis Insts Terminator
     Target = vreg ( ':' ( mutable type ? | type ) ) ?
     mutable = "mutable"
 
-  Terminator:
-    @ = ( Jump | Return ) newline
-    Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
-    Destination = bbName Arguments ?
-    Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
-    Return = "return"
+    Phis:
+      @ = Single *
+      Single = "phi" ~ Args '->' Target newline
+      Args = Arg +
+      Arg = '(' vreg ')' bbName
+
+    Insts:
+      @ = Single *
+      Single = ( Store | Assign ) newline
+      Store = "store" ~ vreg '->' '*' vreg
+      Assign = ( Load | Const | Cast | Binary) '->' Target
+      Load = "load" ~ type '*' vreg
+      Const = value '::' type
+      Cast = vreg "cast_to" type
+      Binary = vreg binaryOp vreg
+      binaryOp = $token [ '<=' '>=' '==' '!=' '<' '>' \
+                   '+' '-' '*' '/' '%' \
+                   '&' '|' '^' '<<' '>>' ]
+
+    Terminator:
+      @ = ( Jump | Return ) newline
+      Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
+      Destination = bbName Arguments ?
+      Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
+      Return = "return"
 
   value = [ '+' '-' ] ? number | boolean
 )'";

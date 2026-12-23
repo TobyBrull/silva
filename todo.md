@@ -1,7 +1,10 @@
 # TODO
 
 * Fir:
-    * supported nested funcs
+    * support function calls
+    * unary ops
+    * serialize/deserialize to/from bytecode
+    * check "mutable" in Fir-interpreter
 
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?
