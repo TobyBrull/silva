@@ -159,9 +159,9 @@ namespace silva {
 
   // time_of_day_t
 
-  time_of_day_t time_of_day_t::from_nanos_since_midnight(const time_repr_t repr)
+  expected_t<time_of_day_t> time_of_day_t::from_nanos_since_midnight(const time_repr_t repr)
   {
-    SILVA_ASSERT(0 <= repr && repr < ns_per_d, "time-of-day repr {} out of range", repr);
+    SILVA_EXPECT(0 <= repr && repr < ns_per_d, MINOR, "time-of-day repr {} out of range", repr);
     time_of_day_t retval;
     retval.nanos_since_midnight = repr;
     return retval;
@@ -305,7 +305,7 @@ namespace silva {
   {
     const auto [days, rest] = euclid_division(nanos, ns_per_d);
     const date_t dt         = date_t::from_days_since_epoch(static_cast<date_repr_t>(days));
-    const time_of_day_t td  = time_of_day_t::from_nanos_since_midnight(rest);
+    const time_of_day_t td  = SILVA_ASSERT_FWD(time_of_day_t::from_nanos_since_midnight(rest));
     return tuple_t<date_t, time_of_day_t>{dt, td};
   }
 
@@ -374,11 +374,7 @@ namespace silva {
   expected_t<time_point_t> time_point_t::from_string(const string_view_t str)
   {
     const auto result = SILVA_EXPECT_FWD(time_parse_result_t::from_string(str));
-    SILVA_EXPECT(result.time_zone && std::holds_alternative<time_delta_t>(result.time_zone->zone),
-                 MINOR,
-                 "expected 'Z' or a fixed offset as time-zone in '{}'",
-                 str);
-    return result.as_time_point();
+    return SILVA_EXPECT_FWD(result.as_time_point(), "could not parse time-point '{}'", str);
   }
 
   expected_t<time_point_t> time_point_t::from_string_naive_as_utc(const string_view_t str)
@@ -387,10 +383,10 @@ namespace silva {
         SILVA_EXPECT_FWD(time_point_naive_from_string(str)));
   }
 
-  time_point_t time_point_t::syscall_now()
+  time_point_t time_point_t::clock_gettime_now()
   {
     timespec ts;
-    SILVA_ASSERT(clock_gettime(CLOCK_REALTIME, &ts) == 0, "could not read system clock");
+    SILVA_ASSERT(::clock_gettime(CLOCK_REALTIME, &ts) == 0, "could not read system clock");
     return time_point_t::from_nanos_since_epoch(time_repr_t{ts.tv_sec} * ns_per_s + ts.tv_nsec);
   }
 

@@ -32,6 +32,7 @@ namespace silva {
     time_repr_t us  = 0;
     time_repr_t ns  = 0;
 
+    // Whether all components are in range, i.e., not something like "99:99:99/9999.9999.9999".
     bool is_valid() const;
 
     // silva: "23:55:08/123.456.789"
@@ -49,13 +50,13 @@ namespace silva {
     friend bool operator==(const time_of_day_civil_t&, const time_of_day_civil_t&) = default;
   };
 
-  // A time-of-day, stored nanoseconds since midnight.
+  // A time-of-day, stored as nanoseconds since some unspecified midnight.
   struct time_of_day_t {
     time_repr_t nanos_since_midnight = 0;
 
     time_of_day_t() = default;
 
-    static time_of_day_t from_nanos_since_midnight(time_repr_t);
+    static expected_t<time_of_day_t> from_nanos_since_midnight(time_repr_t);
 
     static expected_t<time_of_day_t> from_civil(time_of_day_civil_t);
     time_of_day_civil_t to_civil() const;
@@ -96,11 +97,12 @@ namespace silva {
     friend auto operator<=>(const time_delta_t&, const time_delta_t&) = default;
   };
 
-  // Basically, mulitplication/division by (24 * 60 * 60) = 86400 nanoseconds.
+  // Basically, multiplication/division by the nanoseconds per day (86400 * 10^9).
   expected_t<time_repr_t> time_point_naive_compose(date_t, time_of_day_t);
   tuple_t<date_t, time_of_day_t> time_point_naive_decompose(time_repr_t);
 
-  // time_point_naive_{compose,decompose} combined with date_t and time_of_day_t string conversion.
+  // time_point_naive_{compose,decompose} combined with the date_t and time_of_day_t string
+  // conversions.
   //
   // silva: "2025-05-04/13:03:44/123.456.789"
   // iso:   "2025-05-04T13:03:44.123456789"
@@ -117,9 +119,9 @@ namespace silva {
     static time_point_t from_nanos_since_epoch(time_repr_t);
 
     // silva: "2025-05-04/13:03:44/123.456.789/Z"
-    //        "2025-05-04/12:03:44/123.456.789/-01:00"
+    //        "2025-05-04/12:03/-01:00"
     // iso:   "2025-05-04T13:03:44.123456789Z"
-    //        "2025-05-04 12:03:44.123456789-01:00"
+    //        "2025-05-04 12:03-01:00"
     void to_string(string_t&,
                    time_delta_t offset  = {},
                    time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
@@ -129,12 +131,15 @@ namespace silva {
                        time_of_day_format_t = time_of_day_format_t::SHORT_MIN) const;
     static expected_t<time_point_t> from_string(string_view_t);
 
-    // "2025-05-04/13:03:44/123.456.789"
+    // silva: "2025-05-04/13:03:44/123.456.789"
+    //        "2025-05-04/12:03"
+    // iso:   "2025-05-04T13:03:44.123456789"
+    //        "2025-05-04 12:03"
     static expected_t<time_point_t> from_string_naive_as_utc(string_view_t);
 
     friend auto operator<=>(const time_point_t&, const time_point_t&) = default;
 
-    static time_point_t syscall_now();
+    static time_point_t clock_gettime_now();
 
    private:
     explicit time_point_t(time_repr_t);

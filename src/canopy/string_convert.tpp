@@ -81,8 +81,8 @@ namespace silva::test {
     CHECK(!string_to_date("2026-03-077").has_value());
 
     const auto tod = [](const int h, const int m, const int s, const int64_t ns) {
-      return time_of_day_t::from_nanos_since_midnight(
-          duration_cast<nanoseconds>(hours{h} + minutes{m} + seconds{s}).count() + ns);
+      return SILVA_REQUIRE(time_of_day_t::from_nanos_since_midnight(
+          duration_cast<nanoseconds>(hours{h} + minutes{m} + seconds{s}).count() + ns));
     };
     CHECK(string_to_time_of_day("23:56") == tod(23, 56, 0, 0));
     CHECK(string_to_time_of_day("23:56:04") == tod(23, 56, 4, 0));

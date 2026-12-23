@@ -108,6 +108,9 @@ namespace silva::test {
     CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ms = 1'000}))) == "00:00:01");
     CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.us = 1'000}))) == "00:00:00/001");
     CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ns = 1'000}))) == "00:00:00/000.001");
+    CHECK(!time_of_day_t::from_civil({.hr = 24}).has_value());
+    CHECK(!time_of_day_t::from_civil({.hr = -1}).has_value());
+    CHECK(!time_of_day_t::from_nanos_since_midnight(-1).has_value());
     CHECK(td.to_civil() == civil);
 
     CHECK(to_str(td, time_of_day_format_t::ALWAYS_FULL) == "09:30:44/123.456.789");

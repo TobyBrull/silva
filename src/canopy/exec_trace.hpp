@@ -62,7 +62,7 @@ namespace silva {
     depth += 1;
     const index_t item_index = items.size();
     items.push_back(item_t{
-        .tp_entry = time_point_t::syscall_now(),
+        .tp_entry = time_point_t::clock_gettime_now(),
         .tp_exit  = std::nullopt,
         .sl       = sloc,
         .depth    = depth,
@@ -75,7 +75,7 @@ namespace silva {
   exec_trace_t<T>::scope_t::~scope_t()
   {
     et->depth -= 1;
-    et->items[item_index].tp_exit = time_point_t::syscall_now();
+    et->items[item_index].tp_exit = time_point_t::clock_gettime_now();
   }
 
   namespace impl {

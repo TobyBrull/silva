@@ -134,8 +134,7 @@ ERROR (MAJOR):
 │ │   │   │   │ min-repeat (=4) not reached, only found 0
 │ │   │   │   │ [example.broken.fern:10:5] .Seed.date: expected sequence[ DIGIT ... DIGIT ]
 │ │   │   │   │ [example.broken.fern:10:5] .Seed.date
-│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ date  ... ilva  ]
-│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ ( dat ...  !'/' ]
+│ │   │   │   │ [example.broken.fern:10:5] .Seed.time.point.silva: expected sequence[ date  ... ivial ]
 │ │   │   │   ├─[example.broken.fern:10:5] .Seed.time.point.silva
 │ │   │   │   [example.broken.fern:10:5] .Seed.time.point: expected alternation[ iso | ... silva ]
 │ │   │   │ ┌─[example.broken.fern:10:5] .Seed.time.point

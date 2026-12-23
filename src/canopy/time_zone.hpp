@@ -11,15 +11,16 @@ namespace silva {
     // Either a fixed offset from UTC, or a time-zone from the IANA database (never nullptr).
     variant_t<time_delta_t, const std::chrono::time_zone*> zone;
 
-    // If a short-hand IATA code is mapped for a time-zone, this is printed, unless "prefer_iana" is
-    // set. The same principle applies to time_delta_t offsets like "+01:00" (prefer_iana = false)
-    // that have an IANA equivalent like "Etc/GMT-1" (prefer_iana = true).
-    //
-    // "Z"
-    // "+01:00"
-    // "+05:30"
-    // "NYC"
-    // "America/New_York"
+    // The default constructor creates the UTC timezone.
+
+    // | !prefer_iana        | prefer_iana         |
+    // |---------------------|---------------------|
+    // | `Z`                 | `Etc/UTC`           |
+    // | `+01:00`            | `Etc/GMT-1`         | # inverted sign
+    // | `-05:00`            | `Etc/GMT+5`         |
+    // | `+05:30`            | `+05:30`            | # no IANA equivalent
+    // | `NYC`               | `America/New_York`  |
+    // | `Antarctica/Vostok` | `Antarctica/Vostok` | # no IATA code
     //
     void to_string(string_t&, bool prefer_iana = false) const;
     static expected_t<time_zone_t> from_string(string_view_t);
@@ -105,20 +106,19 @@ namespace silva {
     //
     // silva: "2025-07-03"                              as_date()
     //        "23:55:08/123.456.789"                    as_time_of_day()
-    //        "2025-07-03/23:55:08/123.456.789/Z"       as_time_point()
+    //        "2025-07-03/23:55:08/123.456.789/Z"       as_time_point() (and as_zoned_time_point())
     //        "LON"                                     as_time_zone()
     //        "2025-07-03/LON"                          as_zoned_date()
     //        "23:55/LON"                               as_zoned_time_of_day()
     //        "2025-07-03/23:55/LON"                    as_zoned_time_point()
     // iso:   "23:55:08.123"                            as_time_of_day()
-    //        "2025-07-03T23:55:08.123456789Z"          as_time_point()
-    //        "2025-07-03 23:55:08+01:00"               as_zoned_time_point()
+    //        "2025-07-03T23:55:08.123456789Z"          as_time_point() (and as_zoned_time_point())
+    //        "2025-07-03 23:55:08+01:00"               as_time_point() (and as_zoned_time_point())
     //
     static expected_t<time_parse_result_t> from_string(string_view_t);
 
     expected_t<date_t> as_date() const;
     expected_t<time_of_day_t> as_time_of_day() const;
-    // A short-cut for as_zoned_time_point().to_utc().
     expected_t<time_point_t> as_time_point() const;
     expected_t<time_zone_t> as_time_zone() const;
     expected_t<zoned_date_t> as_zoned_date() const;

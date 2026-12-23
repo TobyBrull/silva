@@ -13,7 +13,8 @@ namespace silva {
     date_repr_t month = 0;
     date_repr_t day   = 0;
 
-    // Not something like 2025-99-99 or Feb 28 in a non-leap year.
+    // Whether the components represent a valid Gregorian date, i.e., not something like 2025-99-99
+    // or Feb 29 in a non-leap year.
     bool is_valid() const;
 
     // "2025-07-03"
