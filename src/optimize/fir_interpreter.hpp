@@ -1,7 +1,8 @@
 #pragma once
 
-#include "fir.hpp"
 #include "fir_types.hpp"
+
+#include "syntax/parse_tree.hpp"
 
 namespace silva::fir {
   struct interpreter_t {

@@ -275,7 +275,7 @@ namespace silva::fir::impl {
 
     expected_t<vreg_t> eval_phi(const parse_tree_span_t& pts, const token_id_t prev_bb)
     {
-      SILVA_EXPECT(prev_bb.is_valid(), MINOR, "{} phi in entry block", pts);
+      SILVA_EXPECT(prev_bb != token_id_invalid, MINOR, "{} phi in entry block", pts);
       for (const auto pts_arg: pts.children_range()) {
         SILVA_EXPECT(pts_arg.rule_name() == lexicon.ni_phi_arg, MINOR);
         const auto [pts_vreg, pts_bb] = SILVA_EXPECT_FWD(pts_arg.get_children<2>());
@@ -471,7 +471,7 @@ namespace silva::fir::impl {
       while (true) {
         const token_id_t curr_bb = SILVA_EXPECT_FWD(pts_curr.subspan_at(1).token());
         const jump_t jump        = SILVA_EXPECT_FWD(run_block(pts_curr, prev_bb));
-        if (!jump.target.is_valid()) {
+        if (jump.target == token_id_invalid) {
           break;
         }
         const auto it = func_def.basic_blocks.find(jump.target);

@@ -71,20 +71,21 @@ namespace silva::test {
     CHECK(!string_to_string("¶abc\nxyz").has_value());
 
     const auto date = [](const int y, const unsigned m, const unsigned d) {
+      const sys_days days{year_month_day{year{y}, month{m}, day{d}}};
       return date_t::from_days_since_epoch(
-          sys_days{year_month_day{year{y}, month{m}, day{d}}}.time_since_epoch().count());
+          date_repr_t{static_cast<date_repr_t::wrapped_t>(days.time_since_epoch().count())});
     };
     CHECK(string_to<date_t>("2026-03-07") == date(2026, 3, 7));
     CHECK(string_to<date_t>("2024-02-29") == date(2024, 2, 29));
-    CHECK(string_to<date_t>("1969-12-31")->days_since_epoch == -1);
+    CHECK(string_to<date_t>("1969-12-31")->days_since_epoch.val == -1);
     CHECK(fmt::format("{}", SILVA_REQUIRE(string_to<date_t>("2026-03-07"))) == "2026-03-07");
     CHECK(!string_to<date_t>("2026-02-29").has_value());
     CHECK(!string_to<date_t>("2026-3-07").has_value());
     CHECK(!string_to<date_t>("2026-03-077").has_value());
 
-    const auto tod = [](const int h, const int m, const int s, const int64_t ns) {
-      return SILVA_REQUIRE(time_of_day_t::from_nanos_since_midnight(
-          duration_cast<nanoseconds>(hours{h} + minutes{m} + seconds{s}).count() + ns));
+    const auto tod = [](const int h, const int m, const int s, const time_repr_t::wrapped_t ns) {
+      return SILVA_REQUIRE(time_of_day_t::from_nanos_since_midnight(time_repr_t{
+          duration_cast<nanoseconds>(hours{h} + minutes{m} + seconds{s}).count() + ns}));
     };
     CHECK(string_to<time_of_day_t>("23:56") == tod(23, 56, 0, 0));
     CHECK(string_to<time_of_day_t>("23:56:04") == tod(23, 56, 4, 0));
@@ -127,7 +128,8 @@ namespace silva::test {
 
     CHECK(string_to<none_t>("none") == none);
     CHECK(string_to<string_t>("'abc'") == "abc");
-    CHECK(string_to<time_delta_t>("-1.5h") == time_delta_t::from_nanos(-5'400'000'000'000));
+    CHECK(string_to<time_delta_t>("-1.5h") ==
+          time_delta_t::from_nanos(time_repr_t{-5'400'000'000'000}));
     CHECK(!string_to<time_delta_t>("1.5x").has_value());
     CHECK(fmt::format("{}", SILVA_REQUIRE(string_to<zoned_time_point_t>("2026-03-07/23:56/NYC"))) ==
           "2026-03-07/23:56:00/000.000.000/NYC");

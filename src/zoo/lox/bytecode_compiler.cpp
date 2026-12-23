@@ -180,7 +180,7 @@ namespace silva::lox {
         cfs().nursery.append_simple_instr(pts, FALSE);
       }
       else if (token.token_id == lexicon.ti_super) {
-        SILVA_EXPECT(token.member_token_id.is_valid(), MAJOR);
+        SILVA_EXPECT(token.member_token_id != token_id_invalid, MAJOR);
         SILVA_EXPECT_FWD(get_variable(pts, lexicon.ti_this));
         SILVA_EXPECT_FWD(get_variable(pts, lexicon.ti_super));
         cfs().nursery.append_index_instr(pts, GET_SUPER, token.member_token_id.val);
@@ -424,7 +424,7 @@ namespace silva::lox {
         SILVA_EXPECT_FWD(get_variable(pts, decl_name));
         cfs().locals.push_back(func_scope_t::local_t{});
 
-        if (superclass_name.is_valid()) {
+        if (superclass_name != token_id_invalid) {
           cfs().nursery.append_simple_instr(pts_super, INHERIT);
         }
 

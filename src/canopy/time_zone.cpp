@@ -19,7 +19,7 @@ namespace silva {
 
     time_delta_t to_time_delta(const std::chrono::nanoseconds x)
     {
-      return time_delta_t::from_nanos(x.count());
+      return time_delta_t::from_nanos(time_repr_t{x.count()});
     }
 
     expected_t<time_zone_t> zone_locate(const string_view_t iana_name)
@@ -52,7 +52,7 @@ namespace silva {
         return *offset;
       }
       const std::chrono::sys_time<std::chrono::nanoseconds> sys{
-          std::chrono::nanoseconds{tp.nanos_since_epoch}};
+          std::chrono::nanoseconds{tp.nanos_since_epoch.val}};
       const auto* iana_zone = std::get<const std::chrono::time_zone*>(zone.zone);
       return to_time_delta(
           iana_zone->get_info(std::chrono::floor<std::chrono::seconds>(sys)).offset);
@@ -61,8 +61,8 @@ namespace silva {
     expected_t<time_point_t> utc_from_local(const time_repr_t local_nanos,
                                             const time_delta_t offset)
     {
-      time_repr_t retval = 0;
-      SILVA_EXPECT(!__builtin_sub_overflow(local_nanos, offset.nanos, &retval),
+      time_repr_t retval;
+      SILVA_EXPECT(!__builtin_sub_overflow(local_nanos.val, offset.nanos.val, &retval.val),
                    MINOR,
                    "time-point out of range");
       return time_point_t::from_nanos_since_epoch(retval);
@@ -70,22 +70,22 @@ namespace silva {
 
     void append_offset(string_t& out, const time_delta_t offset, const bool prefer_iana)
     {
-      const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-      if (offset_minutes == 0) {
+      const time_repr_t offset_minutes{offset.nanos.val / ns_per_min.val};
+      if (offset_minutes.val == 0) {
         out += prefer_iana ? "Etc/UTC" : "Z";
         return;
       }
-      const time_repr_t h = offset_minutes / 60;
-      if (prefer_iana && offset_minutes % 60 == 0 && -12 <= h && h <= 14) {
+      const time_repr_t h{offset_minutes.val / 60};
+      if (prefer_iana && offset_minutes.val % 60 == 0 && -12 <= h.val && h.val <= 14) {
         // The sign in these names is inverted, i.e., "Etc/GMT-1" means "+01:00".
-        out += fmt::format("Etc/GMT{:+}", -h);
+        out += fmt::format("Etc/GMT{:+}", -h.val);
         return;
       }
-      const time_repr_t abs_offset = std::abs(offset_minutes);
+      const time_repr_t abs_offset{std::abs(offset_minutes.val)};
       out += fmt::format("{}{:02}:{:02}",
-                         offset_minutes < 0 ? '-' : '+',
-                         abs_offset / 60,
-                         abs_offset % 60);
+                         offset_minutes.val < 0 ? '-' : '+',
+                         abs_offset.val / 60,
+                         abs_offset.val % 60);
     }
 
     bool is_digit(const string_view_t str, const index_t i)
@@ -177,7 +177,8 @@ namespace silva {
     if (const auto* offset = std::get_if<time_delta_t>(&zone.zone)) {
       return utc_from_local(repr, *offset);
     }
-    const std::chrono::local_time<std::chrono::nanoseconds> local{std::chrono::nanoseconds{repr}};
+    const std::chrono::local_time<std::chrono::nanoseconds> local{
+        std::chrono::nanoseconds{repr.val}};
     const auto* iana_zone = std::get<const std::chrono::time_zone*>(zone.zone);
     const std::chrono::local_info info =
         iana_zone->get_info(std::chrono::floor<std::chrono::seconds>(local));
@@ -194,7 +195,7 @@ namespace silva {
     }
     if (info.result == std::chrono::local_info::nonexistent) {
       return time_point_t::from_nanos_since_epoch(
-          std::chrono::nanoseconds{info.first.end.time_since_epoch()}.count());
+          time_repr_t{std::chrono::nanoseconds{info.first.end.time_since_epoch()}.count()});
     }
     const bool use_second = info.result == std::chrono::local_info::ambiguous && mode == LATEST;
     return utc_from_local(repr, to_time_delta(use_second ? info.second.offset : info.first.offset));
@@ -204,8 +205,8 @@ namespace silva {
                                                               const time_zone_t zone)
   {
     const time_delta_t offset = zone_utc_offset(zone, tp);
-    time_repr_t nanos         = 0;
-    SILVA_EXPECT(!__builtin_add_overflow(tp.nanos_since_epoch, offset.nanos, &nanos),
+    time_repr_t nanos;
+    SILVA_EXPECT(!__builtin_add_overflow(tp.nanos_since_epoch.val, offset.nanos.val, &nanos.val),
                  MINOR,
                  "time-point out of range");
     return zoned_time_point_t{nanos, zone};

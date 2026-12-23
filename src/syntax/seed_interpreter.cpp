@@ -396,7 +396,7 @@ namespace silva::seed::impl {
                    "a language may only appear at the top-level of a Seed program");
       const auto pts_rulename  = SILVA_EXPECT_FWD(pts_language.iterate_to_child(0));
       const token_id_t lang_id = SILVA_EXPECT_FWD(pts_rulename.token());
-      SILVA_EXPECT(lang_id.is_valid(), MINOR, "invalid language name");
+      SILVA_EXPECT(lang_id != token_id_invalid, MINOR, "invalid language name");
       const name_id_t lang_name = sfp->name_id(scope_name, lang_id);
       current_language_name     = lang_name;
       interpreter_t::language_data_t lang_data;

@@ -11,13 +11,13 @@
 
 namespace silva {
   namespace {
-    constexpr time_repr_t ns_per_us  = 1'000;
-    constexpr time_repr_t ns_per_ms  = 1'000'000;
-    constexpr time_repr_t ns_per_s   = 1'000'000'000;
-    constexpr time_repr_t ns_per_h   = 60 * ns_per_min;
-    constexpr time_repr_t ns_per_d   = 24 * ns_per_h;
-    constexpr time_repr_t ns_per_agy = 31'556'952 * ns_per_s;
-    constexpr time_repr_t ns_per_agm = 2'629'746 * ns_per_s;
+    constexpr time_repr_t ns_per_us{1'000};
+    constexpr time_repr_t ns_per_ms{1'000'000};
+    constexpr time_repr_t ns_per_s{1'000'000'000};
+    constexpr time_repr_t ns_per_h{60 * ns_per_min.val};
+    constexpr time_repr_t ns_per_d{24 * ns_per_h.val};
+    constexpr time_repr_t ns_per_agy{31'556'952 * ns_per_s.val};
+    constexpr time_repr_t ns_per_agm{2'629'746 * ns_per_s.val};
 
     struct duration_unit_t {
       time_repr_t nanos;
@@ -34,7 +34,7 @@ namespace silva {
         {ns_per_s, "s", "seconds", "second"},
         {ns_per_ms, "ms", "millis", "milli"},
         {ns_per_us, "us", "micros", "micro"},
-        {1, "ns", "nanos", "nano"},
+        {{1}, "ns", "nanos", "nano"},
     };
   }
 
@@ -43,7 +43,11 @@ namespace silva {
   namespace {
     index_t time_of_day_level(const time_of_day_civil_t& x, const time_of_day_format_t format)
     {
-      const index_t shortest = x.ns != 0 ? 4 : x.us != 0 ? 3 : x.ms != 0 ? 2 : x.sec != 0 ? 1 : 0;
+      const index_t shortest = x.ns.val != 0 ? 4
+          : x.us.val != 0                    ? 3
+          : x.ms.val != 0                    ? 2
+          : x.sec.val != 0                   ? 1
+                                             : 0;
       switch (format) {
         using enum time_of_day_format_t;
         case ALWAYS_FULL:
@@ -74,26 +78,27 @@ namespace silva {
                                const bool iso)
     {
       const index_t level = time_of_day_level(x, format);
-      out += fmt::format("{:02}:{:02}", x.hr, x.min);
+      out += fmt::format("{:02}:{:02}", x.hr.val, x.min.val);
       if (level >= 1) {
-        out += fmt::format(":{:02}", x.sec);
+        out += fmt::format(":{:02}", x.sec.val);
       }
       if (level >= 2) {
-        out += fmt::format("{}{:03}", iso ? '.' : '/', x.ms);
+        out += fmt::format("{}{:03}", iso ? '.' : '/', x.ms.val);
       }
       if (level >= 3) {
-        out += iso ? fmt::format("{:03}", x.us) : fmt::format(".{:03}", x.us);
+        out += iso ? fmt::format("{:03}", x.us.val) : fmt::format(".{:03}", x.us.val);
       }
       if (level >= 4) {
-        out += iso ? fmt::format("{:03}", x.ns) : fmt::format(".{:03}", x.ns);
+        out += iso ? fmt::format("{:03}", x.ns.val) : fmt::format(".{:03}", x.ns.val);
       }
     }
   }
 
   bool time_of_day_civil_t::is_valid() const
   {
-    return 0 <= hr && hr < 24 && 0 <= min && min < 60 && 0 <= sec && sec < 60 && 0 <= ms &&
-        ms < 1'000 && 0 <= us && us < 1'000 && 0 <= ns && ns < 1'000;
+    return 0 <= hr.val && hr.val < 24 && 0 <= min.val && min.val < 60 && 0 <= sec.val &&
+        sec.val < 60 && 0 <= ms.val && ms.val < 1'000 && 0 <= us.val && us.val < 1'000 &&
+        0 <= ns.val && ns.val < 1'000;
   }
 
   void time_of_day_civil_t::to_string(string_t& out, const time_of_day_format_t format) const
@@ -119,7 +124,7 @@ namespace silva {
       }
       matches           = '0' <= str[i] && str[i] <= '9';
       time_repr_t& part = parts[num_digits < 6 ? num_digits / 2 : num_digits / 3 + 1];
-      part              = part * 10 + (str[i] - '0');
+      part.val          = part.val * 10 + (str[i] - '0');
       num_digits += 1;
     }
     // Must end after a complete component.
@@ -145,7 +150,10 @@ namespace silva {
 
   expected_t<time_of_day_t> time_of_day_t::from_nanos_since_midnight(const time_repr_t repr)
   {
-    SILVA_EXPECT(0 <= repr && repr < ns_per_d, MINOR, "time-of-day repr {} out of range", repr);
+    SILVA_EXPECT(0 <= repr.val && repr < ns_per_d,
+                 MINOR,
+                 "time-of-day repr {} out of range",
+                 repr.val);
     time_of_day_t retval;
     retval.nanos_since_midnight = repr;
     return retval;
@@ -153,20 +161,21 @@ namespace silva {
 
   expected_t<time_of_day_t> time_of_day_t::from_civil(const time_of_day_civil_t civil)
   {
-    return time_of_day_t::from_nanos_since_midnight(civil.hr * ns_per_h + civil.min * ns_per_min +
-                                                    civil.sec * ns_per_s + civil.ms * ns_per_ms +
-                                                    civil.us * ns_per_us + civil.ns);
+    return time_of_day_t::from_nanos_since_midnight(
+        time_repr_t{civil.hr.val * ns_per_h.val + civil.min.val * ns_per_min.val +
+                    civil.sec.val * ns_per_s.val + civil.ms.val * ns_per_ms.val +
+                    civil.us.val * ns_per_us.val + civil.ns.val});
   }
 
   time_of_day_civil_t time_of_day_t::to_civil() const
   {
     return time_of_day_civil_t{
-        .hr  = nanos_since_midnight / ns_per_h,
-        .min = (nanos_since_midnight / ns_per_min) % 60,
-        .sec = (nanos_since_midnight / ns_per_s) % 60,
-        .ms  = (nanos_since_midnight / ns_per_ms) % 1'000,
-        .us  = (nanos_since_midnight / ns_per_us) % 1'000,
-        .ns  = nanos_since_midnight % 1'000,
+        .hr  = {nanos_since_midnight.val / ns_per_h.val},
+        .min = {(nanos_since_midnight.val / ns_per_min.val) % 60},
+        .sec = {(nanos_since_midnight.val / ns_per_s.val) % 60},
+        .ms  = {(nanos_since_midnight.val / ns_per_ms.val) % 1'000},
+        .us  = {(nanos_since_midnight.val / ns_per_us.val) % 1'000},
+        .ns  = {nanos_since_midnight.val % 1'000},
     };
   }
 
@@ -196,21 +205,21 @@ namespace silva {
 
   void time_delta_t::to_string(string_t& out, const bool short_form) const
   {
-    if (nanos == 0) {
+    if (nanos.val == 0) {
       out += short_form ? "0s" : "0seconds";
       return;
     }
     // Avoid overflow when negating the minimum value.
-    unsigned long long rest = nanos < 0 ? 0ULL - static_cast<unsigned long long>(nanos)
-                                        : static_cast<unsigned long long>(nanos);
-    if (nanos < 0) {
+    unsigned long long rest = nanos.val < 0 ? 0ULL - static_cast<unsigned long long>(nanos.val)
+                                            : static_cast<unsigned long long>(nanos.val);
+    if (nanos.val < 0) {
       out += '-';
     }
     bool first = true;
     for (index_t i = 0; i < index_t(std::size(duration_units)); ++i) {
       const auto& unit             = duration_units[i];
-      const unsigned long long cnt = rest / static_cast<unsigned long long>(unit.nanos);
-      rest -= cnt * static_cast<unsigned long long>(unit.nanos);
+      const unsigned long long cnt = rest / static_cast<unsigned long long>(unit.nanos.val);
+      rest -= cnt * static_cast<unsigned long long>(unit.nanos.val);
       if (cnt != 0) {
         if (!first) {
           out += '_';
@@ -250,10 +259,10 @@ namespace silva {
         }
       }
       SILVA_EXPECT(unit != nullptr, MINOR, "unknown duration unit '{}' in '{}'", unit_str, str);
-      const long double part_nanos = number * unit->nanos;
+      const long double part_nanos = number * unit->nanos.val;
       SILVA_EXPECT(part_nanos <= 0x1p63L, MINOR, "duration out of range '{}'", str);
       total += static_cast<__int128>(std::round(part_nanos));
-      SILVA_EXPECT(total <= __int128{std::numeric_limits<time_repr_t>::max()} + 1,
+      SILVA_EXPECT(total <= __int128{std::numeric_limits<time_repr_t::wrapped_t>::max()} + 1,
                    MINOR,
                    "duration out of range '{}'",
                    str);
@@ -266,20 +275,22 @@ namespace silva {
     if (negative) {
       total = -total;
     }
-    SILVA_EXPECT(total <= std::numeric_limits<time_repr_t>::max(),
+    SILVA_EXPECT(total <= std::numeric_limits<time_repr_t::wrapped_t>::max(),
                  MINOR,
                  "duration out of range '{}'",
                  str);
-    return time_delta_t::from_nanos(static_cast<time_repr_t>(total));
+    return time_delta_t::from_nanos(time_repr_t{static_cast<time_repr_t::wrapped_t>(total)});
   }
 
   // time_point_naive
 
   expected_t<time_repr_t> time_point_naive_compose(const date_t dt, const time_of_day_t td)
   {
-    time_repr_t repr = 0;
-    SILVA_EXPECT(!__builtin_mul_overflow(time_repr_t{dt.days_since_epoch}, ns_per_d, &repr) &&
-                     !__builtin_add_overflow(repr, td.nanos_since_midnight, &repr),
+    time_repr_t repr;
+    SILVA_EXPECT(!__builtin_mul_overflow(time_repr_t::wrapped_t{dt.days_since_epoch.val},
+                                         ns_per_d.val,
+                                         &repr.val) &&
+                     !__builtin_add_overflow(repr.val, td.nanos_since_midnight.val, &repr.val),
                  MINOR,
                  "time-point out of range");
     return repr;
@@ -287,9 +298,11 @@ namespace silva {
 
   tuple_t<date_t, time_of_day_t> time_point_naive_decompose(const time_repr_t nanos)
   {
-    const auto [days, rest] = euclid_division(nanos, ns_per_d);
-    const date_t dt         = date_t::from_days_since_epoch(static_cast<date_repr_t>(days));
-    const time_of_day_t td  = SILVA_ASSERT_FWD(time_of_day_t::from_nanos_since_midnight(rest));
+    const auto [days, rest] = euclid_division(nanos.val, ns_per_d.val);
+    const date_t dt =
+        date_t::from_days_since_epoch(date_repr_t{static_cast<date_repr_t::wrapped_t>(days)});
+    const time_of_day_t td =
+        SILVA_ASSERT_FWD(time_of_day_t::from_nanos_since_midnight(time_repr_t{rest}));
     return tuple_t<date_t, time_of_day_t>{dt, td};
   }
 
@@ -337,8 +350,11 @@ namespace silva {
                                const time_delta_t offset,
                                const time_of_day_format_t format) const
   {
-    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string(out, nanos_since_epoch + offset_minutes * ns_per_min, format);
+    const time_repr_t offset_minutes{offset.nanos.val / ns_per_min.val};
+    time_point_naive_to_string(
+        out,
+        time_repr_t{nanos_since_epoch.val + offset_minutes.val * ns_per_min.val},
+        format);
     out += '/';
     time_zone_t{.zone = offset}.to_string(out);
   }
@@ -348,11 +364,12 @@ namespace silva {
                                    const time_delta_t offset,
                                    const time_of_day_format_t format) const
   {
-    const time_repr_t offset_minutes = offset.nanos / ns_per_min;
-    time_point_naive_to_string_iso(out,
-                                   nanos_since_epoch + offset_minutes * ns_per_min,
-                                   sep,
-                                   format);
+    const time_repr_t offset_minutes{offset.nanos.val / ns_per_min.val};
+    time_point_naive_to_string_iso(
+        out,
+        time_repr_t{nanos_since_epoch.val + offset_minutes.val * ns_per_min.val},
+        sep,
+        format);
     time_zone_t{.zone = offset}.to_string(out);
   }
 
@@ -372,7 +389,7 @@ namespace silva {
   {
     timespec ts;
     SILVA_ASSERT(::clock_gettime(CLOCK_REALTIME, &ts) == 0, "could not read system clock");
-    return time_point_t::from_nanos_since_epoch(time_repr_t{ts.tv_sec} * ns_per_s + ts.tv_nsec);
+    return time_point_t::from_nanos_since_epoch(time_repr_t{ts.tv_sec * ns_per_s.val + ts.tv_nsec});
   }
 
   time_point_t::time_point_t(const time_repr_t nanos) : nanos_since_epoch(nanos) {}
@@ -381,27 +398,30 @@ namespace silva {
 
   time_delta_t operator+(const time_delta_t lhs, const time_delta_t rhs)
   {
-    return time_delta_t::from_nanos(lhs.nanos + rhs.nanos);
+    return time_delta_t::from_nanos(time_repr_t{lhs.nanos.val + rhs.nanos.val});
   }
 
   time_delta_t operator-(const time_delta_t lhs, const time_delta_t rhs)
   {
-    return time_delta_t::from_nanos(lhs.nanos - rhs.nanos);
+    return time_delta_t::from_nanos(time_repr_t{lhs.nanos.val - rhs.nanos.val});
   }
 
   time_delta_t operator-(const time_point_t lhs, const time_point_t rhs)
   {
-    return time_delta_t::from_nanos(lhs.nanos_since_epoch - rhs.nanos_since_epoch);
+    return time_delta_t::from_nanos(
+        time_repr_t{lhs.nanos_since_epoch.val - rhs.nanos_since_epoch.val});
   }
 
   time_point_t operator+(const time_point_t lhs, const time_delta_t rhs)
   {
-    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch + rhs.nanos);
+    return time_point_t::from_nanos_since_epoch(
+        time_repr_t{lhs.nanos_since_epoch.val + rhs.nanos.val});
   }
 
   time_point_t operator-(const time_point_t lhs, const time_delta_t rhs)
   {
-    return time_point_t::from_nanos_since_epoch(lhs.nanos_since_epoch - rhs.nanos);
+    return time_point_t::from_nanos_since_epoch(
+        time_repr_t{lhs.nanos_since_epoch.val - rhs.nanos.val});
   }
 
   // pretty_write

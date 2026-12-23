@@ -1,14 +1,15 @@
 #pragma once
 
 #include "time_date.hpp"
+#include "type_safe_wrapper.hpp"
 
 #include <fmt/format.h>
 
 namespace silva {
 
-  using time_repr_t = int64_t;
+  SILVA_TYPE_SAFE_WRAPPER(time_repr_t, int64_t, 0);
 
-  inline constexpr time_repr_t ns_per_min = 60'000'000'000;
+  inline constexpr time_repr_t ns_per_min{60'000'000'000};
 
   // SHORT_x: omit trailing zero components, but always print at least up to x (lossless).
   // FLOOR_x: print exactly up to x, dropping any smaller components.
@@ -27,12 +28,12 @@ namespace silva {
   // A time-of-day, stored as hour, minute, second, milli-, micro-, and nanosecond, as
   // shown by a clock.
   struct time_of_day_civil_t {
-    time_repr_t hr  = 0;
-    time_repr_t min = 0;
-    time_repr_t sec = 0;
-    time_repr_t ms  = 0;
-    time_repr_t us  = 0;
-    time_repr_t ns  = 0;
+    time_repr_t hr  = {0};
+    time_repr_t min = {0};
+    time_repr_t sec = {0};
+    time_repr_t ms  = {0};
+    time_repr_t us  = {0};
+    time_repr_t ns  = {0};
 
     // Whether all components are in range, i.e., not something like "99:99:99/9999.9999.9999".
     bool is_valid() const;
@@ -54,7 +55,7 @@ namespace silva {
 
   // A time-of-day, stored as nanoseconds since some unspecified midnight.
   struct time_of_day_t {
-    time_repr_t nanos_since_midnight = 0;
+    time_repr_t nanos_since_midnight = {0};
 
     time_of_day_t() = default;
 
@@ -72,7 +73,7 @@ namespace silva {
   };
 
   struct time_delta_t {
-    time_repr_t nanos = 0;
+    time_repr_t nanos = {0};
 
     time_delta_t() = default;
 

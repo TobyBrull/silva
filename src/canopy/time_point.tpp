@@ -65,28 +65,33 @@ namespace silva::test {
     const auto tp = SILVA_REQUIRE(time_point_t::from_string("2025-12-31/23:59:59/999.999.999/Z"));
     CHECK(to_str(tp, time_delta_t{}, FLOOR_MIN) == "2025-12-31/23:59/Z");
     CHECK(to_str_iso(tp, 'T', {}, FLOOR_SEC) == "2025-12-31T23:59:59Z");
-    const auto before_epoch = time_point_t::from_nanos_since_epoch(-1);
+    const auto before_epoch = time_point_t::from_nanos_since_epoch(time_repr_t{-1});
     CHECK(to_str(before_epoch, time_delta_t{}, FLOOR_MILLI) == "1969-12-31/23:59:59/999/Z");
   }
 
   TEST_CASE("time-of-day-civil")
   {
-    const time_of_day_civil_t civil{.hr = 9, .min = 30, .sec = 44, .ms = 123, .us = 456, .ns = 789};
+    const time_of_day_civil_t civil{.hr  = {9},
+                                    .min = {30},
+                                    .sec = {44},
+                                    .ms  = {123},
+                                    .us  = {456},
+                                    .ns  = {789}};
     CHECK(civil.is_valid());
     CHECK(time_of_day_civil_t{}.is_valid());
-    CHECK(time_of_day_civil_t{23, 59, 59, 999, 999, 999}.is_valid());
-    CHECK(!time_of_day_civil_t{.hr = 24}.is_valid());
-    CHECK(!time_of_day_civil_t{.hr = -1}.is_valid());
-    CHECK(!time_of_day_civil_t{.min = 60}.is_valid());
-    CHECK(!time_of_day_civil_t{.min = -1}.is_valid());
-    CHECK(!time_of_day_civil_t{.sec = 60}.is_valid());
-    CHECK(!time_of_day_civil_t{.sec = -1}.is_valid());
-    CHECK(!time_of_day_civil_t{.ms = 1'000}.is_valid());
-    CHECK(!time_of_day_civil_t{.ms = -1}.is_valid());
-    CHECK(!time_of_day_civil_t{.us = 1'000}.is_valid());
-    CHECK(!time_of_day_civil_t{.us = -1}.is_valid());
-    CHECK(!time_of_day_civil_t{.ns = 1'000}.is_valid());
-    CHECK(!time_of_day_civil_t{.ns = -1}.is_valid());
+    CHECK(time_of_day_civil_t{{23}, {59}, {59}, {999}, {999}, {999}}.is_valid());
+    CHECK(!time_of_day_civil_t{.hr = {24}}.is_valid());
+    CHECK(!time_of_day_civil_t{.hr = {-1}}.is_valid());
+    CHECK(!time_of_day_civil_t{.min = {60}}.is_valid());
+    CHECK(!time_of_day_civil_t{.min = {-1}}.is_valid());
+    CHECK(!time_of_day_civil_t{.sec = {60}}.is_valid());
+    CHECK(!time_of_day_civil_t{.sec = {-1}}.is_valid());
+    CHECK(!time_of_day_civil_t{.ms = {1'000}}.is_valid());
+    CHECK(!time_of_day_civil_t{.ms = {-1}}.is_valid());
+    CHECK(!time_of_day_civil_t{.us = {1'000}}.is_valid());
+    CHECK(!time_of_day_civil_t{.us = {-1}}.is_valid());
+    CHECK(!time_of_day_civil_t{.ns = {1'000}}.is_valid());
+    CHECK(!time_of_day_civil_t{.ns = {-1}}.is_valid());
     CHECK(to_str(civil, time_of_day_format_t::SHORT_MIN) == "09:30:44/123.456.789");
     CHECK(SILVA_REQUIRE(time_of_day_civil_t::from_string("09:30:44.123456789")) == civil);
     CHECK(!time_of_day_civil_t::from_string("24:00").has_value());
@@ -98,19 +103,24 @@ namespace silva::test {
   TEST_CASE("time-of-day")
   {
     const auto td = SILVA_REQUIRE(time_of_day_t::from_string("09:30:44/123.456.789"));
-    const time_of_day_civil_t civil{.hr = 9, .min = 30, .sec = 44, .ms = 123, .us = 456, .ns = 789};
+    const time_of_day_civil_t civil{.hr  = {9},
+                                    .min = {30},
+                                    .sec = {44},
+                                    .ms  = {123},
+                                    .us  = {456},
+                                    .ns  = {789}};
     CHECK(SILVA_REQUIRE(time_of_day_t::from_civil(civil)) == td);
-    CHECK(SILVA_REQUIRE(time_of_day_t::from_civil({23, 59, 59, 999, 999, 999}))
-              .nanos_since_midnight == 86'399'999'999'999);
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.hr = 9, .min = 75}))) == "10:15");
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.hr = 9, .min = -1}))) == "08:59");
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.sec = 60}))) == "00:01");
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ms = 1'000}))) == "00:00:01");
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.us = 1'000}))) == "00:00:00/001");
-    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ns = 1'000}))) == "00:00:00/000.001");
-    CHECK(!time_of_day_t::from_civil({.hr = 24}).has_value());
-    CHECK(!time_of_day_t::from_civil({.hr = -1}).has_value());
-    CHECK(!time_of_day_t::from_nanos_since_midnight(-1).has_value());
+    CHECK(SILVA_REQUIRE(time_of_day_t::from_civil({{23}, {59}, {59}, {999}, {999}, {999}}))
+              .nanos_since_midnight.val == 86'399'999'999'999);
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.hr = {9}, .min = {75}}))) == "10:15");
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.hr = {9}, .min = {-1}}))) == "08:59");
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.sec = {60}}))) == "00:01");
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ms = {1'000}}))) == "00:00:01");
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.us = {1'000}}))) == "00:00:00/001");
+    CHECK(to_str(SILVA_REQUIRE(time_of_day_t::from_civil({.ns = {1'000}}))) == "00:00:00/000.001");
+    CHECK(!time_of_day_t::from_civil({.hr = {24}}).has_value());
+    CHECK(!time_of_day_t::from_civil({.hr = {-1}}).has_value());
+    CHECK(!time_of_day_t::from_nanos_since_midnight(time_repr_t{-1}).has_value());
     CHECK(td.to_civil() == civil);
 
     CHECK(to_str(td, time_of_day_format_t::ALWAYS_FULL) == "09:30:44/123.456.789");
@@ -160,24 +170,24 @@ namespace silva::test {
   {
     CHECK(to_str(time_delta_t{}) == "0s");
     CHECK(to_str(time_delta_t{}, false) == "0seconds");
-    const auto d =
-        time_delta_t::from_nanos((((3 * 24 + 4) * 60 + 5) * 60 + 6) * 1'000'000'000LL + 7'008'009);
+    const auto d = time_delta_t::from_nanos(
+        time_repr_t{(((3 * 24 + 4) * 60 + 5) * 60 + 6) * 1'000'000'000LL + 7'008'009});
     CHECK(to_str(d) == "3d_4h_5m_6s_7ms_8us_9ns");
-    CHECK(to_str(time_delta_t::from_nanos(-d.nanos), false) ==
+    CHECK(to_str(time_delta_t::from_nanos(time_repr_t{-d.nanos.val}), false) ==
           "-3days_4hours_5minutes_6seconds_7millis_8micros_9nanos");
     CHECK(SILVA_REQUIRE(time_delta_t::from_string("3d_4h_5m_6s_7ms_8us_9ns")) == d);
     CHECK(SILVA_REQUIRE(time_delta_t::from_string(
               "-3days_4hours_5minutes_6seconds_7millis_8micros_9nanos")) ==
-          time_delta_t::from_nanos(-d.nanos));
+          time_delta_t::from_nanos(time_repr_t{-d.nanos.val}));
     CHECK(SILVA_REQUIRE(time_delta_t::from_string("1agy")) ==
           SILVA_REQUIRE(time_delta_t::from_string("365.2425d")));
     CHECK(SILVA_REQUIRE(time_delta_t::from_string("1agm")) ==
           SILVA_REQUIRE(time_delta_t::from_string("30.436875d")));
     CHECK(SILVA_REQUIRE(time_delta_t::from_string("1.5s")) ==
-          time_delta_t::from_nanos(1'500'000'000));
-    CHECK(SILVA_REQUIRE(time_delta_t::from_string("1.1agy_2agm_3d")).nanos > 0);
+          time_delta_t::from_nanos(time_repr_t{1'500'000'000}));
+    CHECK(SILVA_REQUIRE(time_delta_t::from_string("1.1agy_2agm_3d")).nanos.val > 0);
     const auto nanos = [](const string_view_t str) {
-      return SILVA_REQUIRE(time_delta_t::from_string(str)).nanos;
+      return SILVA_REQUIRE(time_delta_t::from_string(str)).nanos.val;
     };
     const auto normalized = [](const string_view_t str) {
       return to_str(SILVA_REQUIRE(time_delta_t::from_string(str)));
@@ -194,13 +204,13 @@ namespace silva::test {
         SILVA_REQUIRE(time_delta_t::from_string("1agy_1agm_1d_1h_1m_1s_1ms_1us_1ns"));
     CHECK(to_str(d_ones, false) ==
           "1agyear_1agmonth_1day_1hour_1minute_1second_1milli_1micro_1nano");
-    CHECK(nanos(to_str(d_ones, false)) == d_ones.nanos);
+    CHECK(nanos(to_str(d_ones, false)) == d_ones.nanos.val);
     for (const time_repr_t x: {
-             std::numeric_limits<time_repr_t>::min(),
-             std::numeric_limits<time_repr_t>::max(),
+             time_repr_t{std::numeric_limits<time_repr_t::wrapped_t>::min()},
+             time_repr_t{std::numeric_limits<time_repr_t::wrapped_t>::max()},
          }) {
-      CHECK(nanos(to_str(time_delta_t::from_nanos(x))) == x);
-      CHECK(nanos(to_str(time_delta_t::from_nanos(x), false)) == x);
+      CHECK(nanos(to_str(time_delta_t::from_nanos(x))) == x.val);
+      CHECK(nanos(to_str(time_delta_t::from_nanos(x), false)) == x.val);
     }
     CHECK(nanos("3_000d") == 3'000 * 86'400'000'000'000);
     CHECK(nanos("3_000d_1_0h") == 3'000 * 86'400'000'000'000 + 36'000'000'000'000);
@@ -212,8 +222,8 @@ namespace silva::test {
     CHECK(nanos("0.4ns") == 0);
     CHECK(nanos("0.5ns") == 1);
     CHECK(nanos("-0.5ns") == -1);
-    CHECK(nanos("9223372036854775807ns") == std::numeric_limits<time_repr_t>::max());
-    CHECK(nanos("-9223372036854775808ns") == std::numeric_limits<time_repr_t>::min());
+    CHECK(nanos("9223372036854775807ns") == std::numeric_limits<time_repr_t::wrapped_t>::max());
+    CHECK(nanos("-9223372036854775808ns") == std::numeric_limits<time_repr_t::wrapped_t>::min());
     CHECK(!time_delta_t::from_string("9223372036854775808ns").has_value());
     CHECK(!time_delta_t::from_string("1e30d").has_value());
     CHECK(!time_delta_t::from_string("3d_x").has_value());
@@ -240,7 +250,7 @@ namespace silva::test {
     const string_view_t silva_str = "2025-05-04/13:03:44/123.456.789";
     const string_view_t iso_str   = "2025-05-04T13:03:44.123456789";
     const time_repr_t nanos       = SILVA_REQUIRE(time_point_naive_from_string(silva_str));
-    CHECK(nanos == 1746363824123456789);
+    CHECK(nanos.val == 1746363824123456789);
     CHECK(SILVA_REQUIRE(time_point_naive_from_string(iso_str)) == nanos);
     string_t out;
     time_point_naive_to_string(out, nanos, time_of_day_format_t::SHORT_MIN);
@@ -273,7 +283,7 @@ namespace silva::test {
 
   TEST_CASE("time-point")
   {
-    const auto tp = time_point_t::from_nanos_since_epoch(1746363824123456789);
+    const auto tp = time_point_t::from_nanos_since_epoch(time_repr_t{1746363824123456789});
     CHECK(to_str(tp) == "2025-05-04/13:03:44/123.456.789/Z");
     const auto offset = SILVA_REQUIRE(time_delta_t::from_string("-1h"));
     CHECK(to_str(tp, offset) == "2025-05-04/12:03:44/123.456.789/-01:00");
@@ -333,10 +343,10 @@ namespace silva::test {
     CHECK(!time_point_t::from_string("2025-05-04T13:03:44+24:00").has_value());
     CHECK(!time_point_t::from_string("2025-05-04/13:03:44/-99:00").has_value());
 
-    const auto tp0 = time_point_t::from_nanos_since_epoch(-1);
+    const auto tp0 = time_point_t::from_nanos_since_epoch(time_repr_t{-1});
     CHECK(to_str(tp0) == "1969-12-31/23:59:59/999.999.999/Z");
-    const auto tp_min =
-        time_point_t::from_nanos_since_epoch(std::numeric_limits<time_repr_t>::min());
+    const auto tp_min = time_point_t::from_nanos_since_epoch(
+        time_repr_t{std::numeric_limits<time_repr_t::wrapped_t>::min()});
     CHECK(to_str(tp_min) == "1677-09-21/00:12:43/145.224.192/Z");
     CHECK(!time_point_t::from_string("2262-04-11/23:47:00/-01:00").has_value());
   }

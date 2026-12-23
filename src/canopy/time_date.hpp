@@ -1,17 +1,18 @@
 #pragma once
 
 #include "expected.hpp"
+#include "type_safe_wrapper.hpp"
 
 #include <fmt/format.h>
 
 namespace silva {
-  using date_repr_t = int32_t;
+  SILVA_TYPE_SAFE_WRAPPER(date_repr_t, int32_t, 0);
 
   // A date in the Gregorian calendar, stored as year, month, day.
   struct date_civil_t {
-    date_repr_t year  = 0;
-    date_repr_t month = 0;
-    date_repr_t day   = 0;
+    date_repr_t year  = {};
+    date_repr_t month = {};
+    date_repr_t day   = {};
 
     // Whether the components represent a valid Gregorian date, i.e., not something like 2025-99-99
     // or Feb 29 in a non-leap year.

@@ -120,9 +120,9 @@ namespace silva::test {
     const auto half_hour = SILVA_REQUIRE(time_zone_t::from_string("-09:30"));
     CHECK(to_str(SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, half_hour))) ==
           "2025-07-03/04:00:00/123.456.789/-09:30");
-    const time_zone_t sub_second{.zone = time_delta_t::from_nanos(1)};
+    const time_zone_t sub_second{.zone = time_delta_t::from_nanos(time_repr_t{1})};
     const auto in_sub_second = SILVA_REQUIRE(zoned_time_point_t::from_utc(tp, sub_second));
-    CHECK(in_sub_second.repr == tp.nanos_since_epoch + 1);
+    CHECK(in_sub_second.repr.val == tp.nanos_since_epoch.val + 1);
     CHECK(SILVA_REQUIRE(in_sub_second.to_utc()) == tp);
 
     for (const string_view_t str: {
@@ -190,12 +190,13 @@ namespace silva::test {
       CHECK(!zoned_time_point_t::from_string(str).has_value());
     }
 
-    using limits_t    = std::numeric_limits<time_repr_t>;
-    const auto tp_min = time_point_t::from_nanos_since_epoch(limits_t::min());
-    const auto tp_max = time_point_t::from_nanos_since_epoch(limits_t::max());
+    using limits_t    = std::numeric_limits<time_repr_t::wrapped_t>;
+    const auto tp_min = time_point_t::from_nanos_since_epoch(time_repr_t{limits_t::min()});
+    const auto tp_max = time_point_t::from_nanos_since_epoch(time_repr_t{limits_t::max()});
     CHECK(!zoned_time_point_t::from_utc(tp_min, time_zone_nyc).has_value());
     CHECK(!zoned_time_point_t::from_utc(tp_max, time_zone_bjs).has_value());
-    CHECK(!SILVA_REQUIRE(zoned_time_point_t::from_repr_and_zone(limits_t::max(), time_zone_nyc))
+    CHECK(!SILVA_REQUIRE(
+               zoned_time_point_t::from_repr_and_zone(time_repr_t{limits_t::max()}, time_zone_nyc))
                .to_utc()
                .has_value());
   }
@@ -277,10 +278,15 @@ namespace silva::test {
       string_view_t input;
       time_parse_result_t expected;
     };
-    const date_civil_t dt{.year = 2025, .month = 7, .day = 3};
-    const time_of_day_civil_t td_min{.hr = 9, .min = 30};
-    const time_of_day_civil_t td_ms{.hr = 9, .min = 30, .sec = 1, .ms = 250};
-    const time_of_day_civil_t td_ns{.hr = 9, .min = 30, .sec = 1, .ms = 123, .us = 456, .ns = 789};
+    const date_civil_t dt{.year = {2025}, .month = {7}, .day = {3}};
+    const time_of_day_civil_t td_min{.hr = {9}, .min = {30}};
+    const time_of_day_civil_t td_ms{.hr = {9}, .min = {30}, .sec = {1}, .ms = {250}};
+    const time_of_day_civil_t td_ns{.hr  = {9},
+                                    .min = {30},
+                                    .sec = {1},
+                                    .ms  = {123},
+                                    .us  = {456},
+                                    .ns  = {789}};
     const auto none = std::nullopt;
     const auto east = SILVA_REQUIRE(time_zone_t::from_string("+05:30"));
     const auto west = SILVA_REQUIRE(time_zone_t::from_string("-05:00"));
@@ -360,10 +366,10 @@ namespace silva::test {
 
   TEST_CASE("time-parse-result")
   {
-    const date_civil_t dt{.year = 2025, .month = 7, .day = 3};
-    const date_civil_t bad_dt{.year = 2025, .month = 2, .day = 30};
-    const time_of_day_civil_t td{.hr = 9, .min = 30};
-    const time_of_day_civil_t bad_td{.hr = 9, .min = 75};
+    const date_civil_t dt{.year = {2025}, .month = {7}, .day = {3}};
+    const date_civil_t bad_dt{.year = {2025}, .month = {2}, .day = {30}};
+    const time_of_day_civil_t td{.hr = {9}, .min = {30}};
+    const time_of_day_civil_t bad_td{.hr = {9}, .min = {75}};
     const auto none = std::nullopt;
     using result_t  = time_parse_result_t;
 

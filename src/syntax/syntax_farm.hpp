@@ -9,7 +9,7 @@ namespace silva {
 
   // An index in the "token_infos" vector of "syntax_farm_t". Equality of two tokens is then
   // equivalent to the equality of their token_info_index_t.
-  SILVA_TYPE_SAFE_WRAPPER(token_id_t, index_t);
+  SILVA_TYPE_SAFE_WRAPPER(token_id_t, index_t, 0);
 
   // Index in "name_infos".
   struct name_id_t {
@@ -21,7 +21,7 @@ namespace silva {
     bool is_parent_of(name_id_t, const syntax_farm_t&) const;
   };
 
-  constexpr inline token_id_t token_id_invalid{0};
+  constexpr inline token_id_t token_id_invalid{};
 
   constexpr inline token_id_t token_id_min_valid{8};
 

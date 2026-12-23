@@ -24,7 +24,7 @@ namespace silva::fir {
     ieee_f32_t,
   };
 
-  SILVA_TYPE_SAFE_WRAPPER(vreg_value_t, uint64_t);
+  SILVA_TYPE_SAFE_WRAPPER(vreg_value_t, uint64_t, 0);
 
   struct vreg_t {
     vreg_type_t type = vreg_type_t::none;
