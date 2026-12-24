@@ -20,10 +20,13 @@ language Fir:
     name = $token identifier.snakeCase
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
     Param = vreg ':' type
-    Body = indent Attributes ? StackSlot * BasicBlock + dedent
-    Attributes = '[' identifier ( ',' identifier ) * ']' newline
-    StackSlot = "stack_slot" ~ type '->' vreg newline
-    BasicBlock = bbName Params ? ':' newline indent Instructions dedent
+    Body = indent Mutables BasicBlocks dedent
+    Mutables:
+      @ = Single *
+      Single = "mutable" ~ type vreg newline
+    BasicBlocks:
+      @ = Single +
+      Single = bbName Params ? ':' newline indent Instructions dedent
 
   Instructions:
     @ = Insts Terminator
@@ -32,9 +35,8 @@ language Fir:
       @ = Single *
       Single = ( Store | Assign ) newline
       Store = "store" ~ vreg '->' '*' vreg
-      Assign = ( Load | Const | Cast | Binary) '->' Target
-      Target = vreg ( ':' ( mutable type ? | type ) ) ?
-      mutable = "mutable"
+      Assign = ( Load | Const | Cast | Binary | Copy ) '->' Target
+      Target = vreg ( ':' type ) ?
       Load = "load" ~ type '*' vreg
       Const = value '::' type
       Cast = vreg "cast_to" type
@@ -42,6 +44,7 @@ language Fir:
       binaryOp = $token [ '<<' '>>' '&' '|' '^' \
                    '<=' '>=' '==' '!=' '<' '>' \
                    '+' '-' '*' '/' '%' ]
+      Copy = vreg
 
     Terminator:
       @ = ( Jump | Return ) newline

@@ -8,23 +8,24 @@
 # }
 
 average_normal = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
-  [mutable]
+  mutable f64_t sum
+  mutable u64_t i
 
   Entry:
-    0 :: f64_t    -> sum: mutable f64_t
-    0 :: u64_t    -> i: mutable
+    0 :: f64_t    -> sum
+    0 :: u64_t    -> i
     0 :: u64_t    -> c_0
-    count > c_0   -> count_pos: bool_t
+    count > c_0   -> count_pos : bool_t
     jump Loop if count_pos else Exit
 
   Loop:
     4 :: u64_t                -> c_4
     i * c_4                   -> i_0
     i_0 cast_to ptrdiff_t     -> pd_0
-    array + pd_0              -> array_0: ptr_t
+    array + pd_0              -> array_0 : ptr_t
     load f32_t *array_0       -> array_val_0
     array_val_0 cast_to f64_t -> rhs
-    sum + rhs                 -> sum: f64_t
+    sum + rhs                 -> sum : f64_t
     1 :: u64_t                -> c_1
     i + c_1                   -> i
     i < count                 -> i_true
@@ -36,62 +37,60 @@ average_normal = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     return
 
 average_llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
-  stack_slot ptr_t -> ss_array
-  stack_slot u64_t -> ss_count
-  stack_slot f64_t -> ss_sum
-  stack_slot u64_t -> ss_i
+  mutable ptr_t mut_array
+  mutable u64_t mut_count
+  mutable f64_t mut_sum
+  mutable u64_t mut_i
 
   Entry:
-    store array   -> *ss_array
-    store count   -> *ss_count
+    array         -> mut_array
+    count         -> mut_count
     0 :: f64_t    -> c_0
-    store c_0     -> *ss_sum
+    c_0           -> mut_sum
     0 :: u64_t    -> c_1
-    store c_1     -> *ss_i
+    c_1           -> mut_i
     jump LoopCond
 
   LoopCond:
-    load u64_t *ss_count  -> count_0
-    load u64_t *ss_i      -> i_0
-    i_0 < count_0         -> cmp
+    mut_count         -> count_0
+    mut_i             -> i_0
+    i_0 < count_0     -> cmp
     jump LoopBody if cmp else Exit
 
   LoopBody:
-    load ptr_t *ss_array      -> array_0
-    load u64_t *ss_i          -> i_1
+    mut_array                 -> array_0
+    mut_i                     -> i_1
     4 :: u64_t                -> c_4
     i_1 * c_4                 -> i_2
     i_2 cast_to ptrdiff_t     -> i_3
     array_0 + i_3             -> array_1
     load f32_t *array_1       -> array_val_0
     array_val_0 cast_to f64_t -> array_val_1
-    load f64_t *ss_sum        -> sum_0
+    mut_sum                   -> sum_0
     sum_0 + array_val_1       -> sum_1
-    store sum_1               -> *ss_sum
+    sum_1                     -> mut_sum
     jump LoopInc
 
   LoopInc:
-    load u64_t *ss_i      -> i_4
+    mut_i                 -> i_4
     1 :: u64_t            -> c_5
     i_4 + c_5             -> i_5
-    store i_5             -> *ss_i
+    i_5                   -> mut_i
     jump LoopCond
 
   Exit:
-    load f64_t *ss_sum    -> sum_2
-    load u64_t *ss_count  -> count_1
+    mut_sum               -> sum_2
+    mut_count             -> count_1
     count_1 cast_to f64_t -> count_2
     sum_2 / count_2       -> avg
     return
 
 average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
-  [bb_params]
-
   Entry:
-    0 :: f64_t                -> c_0
-    0 :: u64_t                -> c_1
-    1 :: u64_t                -> c_2
-    4 :: u64_t                -> c_3
+    0 :: f64_t  -> c_0
+    0 :: u64_t  -> c_1
+    1 :: u64_t  -> c_2
+    4 :: u64_t  -> c_3
     jump LoopCond(c_0, c_1)
 
   LoopCond( sum_0: f64_t, i_0: u64_t ):
@@ -116,14 +115,11 @@ average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     return
 
 average_cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
-  [bb_params]
-
-  stack_slot f64_t      -> ss_sum
+  mutable f64_t mut_sum
 
   Entry:
-    0 :: f64_t      -> c_0
+    0 :: f64_t      -> mut_sum
     0 :: u64_t      -> c_1
-    store c_0       -> *ss_sum
     count > c_1     -> count_pos_0
     jump Loop(c_1) if count_pos_0 else Shortcut
 
@@ -138,15 +134,15 @@ average_cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     array + i_1               -> array_0
     load f32_t *array_0       -> array_val_0
     array_val_0 cast_to f64_t -> array_val_1
-    load f64_t *ss_sum        -> sum_0
+    mut_sum                   -> sum_0
     sum_0 + array_val_1       -> sum_1
-    store sum_1               -> *ss_sum
+    sum_1                     -> mut_sum
     i + c_4                   -> inc
     inc < count               -> cmp
     jump Loop(inc) if cmp else Exit1
 
   Exit1:
-    load f64_t *ss_sum    -> sum_2
+    mut_sum               -> sum_2
     count cast_to f64_t   -> count_1
     sum_2 / count_1       -> avg_1
     jump Exit(avg_1)

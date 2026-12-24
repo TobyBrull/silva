@@ -40,7 +40,6 @@ namespace silva::fir::impl {
     const interpreter_t::func_def_t& func_def;
 
     hash_map_t<token_id_t, vreg_t> vregs;
-    array_t<vreg_value_t> stack_memory;
 
     executor_t(syntax_farm_ptr_t sfp, const interpreter_t::func_def_t& func_def)
       : sfp(sfp), lexicon(sfp->get_lexicon<lexicon_t>()), func_def(func_def)
@@ -330,6 +329,10 @@ namespace silva::fir::impl {
       if (rn == lexicon.ni_binary) {
         return eval_binary(pts);
       }
+      if (rn == lexicon.ni_copy) {
+        const auto [pts_vreg] = SILVA_EXPECT_FWD(pts.get_children<1>());
+        return get_vreg(pts_vreg);
+      }
       SILVA_EXPECT(false, MINOR, "{} unknown instruction", pts);
       return vreg_t{};
     }
@@ -337,13 +340,19 @@ namespace silva::fir::impl {
     expected_t<void> set_target(const parse_tree_span_t& pts_target, const vreg_t tv)
     {
       SILVA_EXPECT(pts_target.rule_name() == lexicon.ni_target, MINOR);
-      for (const auto pts_child: pts_target.children_range()) {
-        if (pts_child.rule_name() == lexicon.ni_type) {
-          const vreg_type_t declared = SILVA_EXPECT_FWD(get_type(pts_child));
-          SILVA_EXPECT(declared == tv.type, MINOR, "{} type mismatch", pts_target);
-        }
+      const auto pts_children = SILVA_EXPECT_FWD(pts_target.get_children_up_to<2>());
+      SILVA_EXPECT(pts_children.size >= 1, MINOR);
+      if (pts_children.size == 2) {
+        const vreg_type_t declared = SILVA_EXPECT_FWD(get_type(pts_children[1]));
+        SILVA_EXPECT(declared == tv.type, MINOR, "{} type mismatch", pts_target);
       }
-      return set_vreg(SILVA_EXPECT_FWD(pts_target.iterate_to_child(0)), tv);
+      const auto pts_vreg = pts_children[0];
+      const auto it       = func_def.mutables.find(SILVA_EXPECT_FWD(pts_vreg.token()));
+      SILVA_EXPECT(it == func_def.mutables.end() || it->second == tv.type,
+                   MINOR,
+                   "{} type mismatch with mutable declaration",
+                   pts_target);
+      return set_vreg(pts_vreg, tv);
     }
 
     expected_t<void> exec_inst(const parse_tree_span_t& pts)
@@ -450,24 +459,13 @@ namespace silva::fir::impl {
       }
       SILVA_EXPECT_FWD(bind_params(pts_in, inputs));
 
-      const index_t num_stack_slots = pts_body.count_children_with(lexicon.ni_stack_slot);
-      stack_memory.assign(num_stack_slots, vreg_value_t{});
-      index_t stack_slot_idx = 0;
-      parse_tree_span_t pts_entry;
-      for (const auto pts_child: pts_body.children_range()) {
-        if (pts_child.rule_name() == lexicon.ni_stack_slot) {
-          const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
-          SILVA_EXPECT_FWD(get_type(pts_type));
-          const auto addr = reinterpret_cast<uintptr_t>(&stack_memory[stack_slot_idx++].val);
-          SILVA_EXPECT_FWD(set_vreg(pts_vreg, vreg_t{vreg_type_t::ptr_t, vreg_value_t{addr}}));
-        }
-        else if (pts_child.rule_name() == lexicon.ni_bb && pts_entry.root == nullptr) {
-          pts_entry = pts_child;
-        }
-      }
-      SILVA_EXPECT(pts_entry.root != nullptr, MINOR, "{} function without basic blocks", pts_body);
+      const auto it_entry = func_def.basic_blocks.find(lexicon.ti_entry);
+      SILVA_EXPECT(it_entry != func_def.basic_blocks.end(),
+                   MINOR,
+                   "{} function without basic blocks",
+                   pts_body);
 
-      parse_tree_span_t pts_curr = pts_entry;
+      parse_tree_span_t pts_curr = it_entry->second;
       while (true) {
         const jump_t jump = SILVA_EXPECT_FWD(run_block(pts_curr));
         if (jump.target == token_id_invalid) {
@@ -523,6 +521,69 @@ namespace silva::fir {
       }
       return retval;
     }
+
+    expected_t<void> add_mutables(const syntax_farm_ptr_t& sfp,
+                                  const lexicon_t& lexicon,
+                                  interpreter_t::func_def_t& func_def,
+                                  const parse_tree_span_t& pts_mutables)
+    {
+      SILVA_EXPECT(pts_mutables.rule_name() == lexicon.ni_mutables, MINOR);
+      for (const auto pts_mutable: pts_mutables.children_range()) {
+        SILVA_EXPECT(pts_mutable.rule_name() == lexicon.ni_mutable, MINOR);
+        const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts_mutable.get_children<2>());
+        const vreg_type_t type          = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type));
+        const token_id_t name           = SILVA_EXPECT_FWD(pts_vreg.token());
+        const auto [it, inserted]       = func_def.mutables.emplace(name, type);
+        SILVA_EXPECT(inserted, MINOR, "{} mutable declared twice", pts_mutable);
+      }
+      return {};
+    }
+
+    expected_t<void> check_ssa(const lexicon_t& lexicon,
+                               const interpreter_t::func_def_t& func_def,
+                               const parse_tree_span_t& pts_in,
+                               const parse_tree_span_t& pts_bbs)
+    {
+      hash_set_t<token_id_t> defined;
+      const auto define_params = [&](const parse_tree_span_t& pts_params) -> expected_t<void> {
+        for (const auto pts_param: pts_params.children_range()) {
+          const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
+          const token_id_t name           = SILVA_EXPECT_FWD(pts_vreg.token());
+          SILVA_EXPECT(!func_def.mutables.contains(name),
+                       MINOR,
+                       "{} parameter also declared mutable",
+                       pts_param);
+          SILVA_EXPECT(defined.insert(name).second, MINOR, "{} vreg defined twice", pts_param);
+        }
+        return {};
+      };
+      SILVA_EXPECT_FWD(define_params(pts_in));
+      for (const auto pts_bb: pts_bbs.children_range()) {
+        for (const auto pts_child: pts_bb.children_range()) {
+          if (pts_child.rule_name() == lexicon.ni_params) {
+            SILVA_EXPECT_FWD(define_params(pts_child));
+          }
+          else if (pts_child.rule_name() == lexicon.ni_instructions) {
+            const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
+            for (const auto pts_inst: pts_insts.children_range()) {
+              const auto [pts_assign] = SILVA_EXPECT_FWD(pts_inst.get_children<1>());
+              if (pts_assign.rule_name() != lexicon.ni_assign) {
+                continue;
+              }
+              const auto [pts_src, pts_target] = SILVA_EXPECT_FWD(pts_assign.get_children<2>());
+              const auto pts_children = SILVA_EXPECT_FWD(pts_target.get_children_up_to<2>());
+              SILVA_EXPECT(pts_children.size >= 1, MINOR);
+              const token_id_t name = SILVA_EXPECT_FWD(pts_children[0].token());
+              SILVA_EXPECT(func_def.mutables.contains(name) || defined.insert(name).second,
+                           MINOR,
+                           "{} vreg assigned more than once, but not declared mutable",
+                           pts_target);
+            }
+          }
+        }
+      }
+      return {};
+    }
   }
 
   interpreter_t::interpreter_t(syntax_farm_ptr_t sfp) : sfp(sfp) {}
@@ -542,10 +603,12 @@ namespace silva::fir {
           .in_params  = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_in)),
           .out_params = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_out)),
       };
-      for (const auto pts_child: pts_body.children_range()) {
-        if (pts_child.rule_name() != lexicon.ni_bb) {
-          continue;
-        }
+      const auto [pts_mutables, pts_bbs] = SILVA_EXPECT_FWD(pts_body.get_children<2>());
+      SILVA_EXPECT(pts_bbs.rule_name() == lexicon.ni_bbs, MINOR);
+      SILVA_EXPECT_FWD(impl::add_mutables(sfp, lexicon, func_def, pts_mutables));
+      SILVA_EXPECT_FWD(impl::check_ssa(lexicon, func_def, pts_in, pts_bbs));
+      for (const auto pts_child: pts_bbs.children_range()) {
+        SILVA_EXPECT(pts_child.rule_name() == lexicon.ni_bb, MINOR);
         const token_id_t bb_name = SILVA_EXPECT_FWD(pts_child.subspan_at(1).token());
         SILVA_EXPECT(!func_def.basic_blocks.empty() || bb_name == lexicon.ti_entry,
                      MINOR,
