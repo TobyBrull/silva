@@ -7,10 +7,13 @@
 #include "canopy/string_convert.hpp"
 #include "syntax/syntax_farm.hpp"
 
+#include <cmath>
 #include <concepts>
 #include <cstring>
+#include <functional>
 #include <limits>
 #include <type_traits>
+#include <utility>
 
 using enum silva::error_level_t;
 
@@ -112,6 +115,20 @@ namespace silva::fir::impl {
       return vreg_t{type, value};
     }
 
+    template<std::integral I, std::floating_point F>
+    expected_t<void> check_float_to_int(const parse_tree_span_t& pts, const F x) const
+    {
+      const F lower   = static_cast<F>(std::numeric_limits<I>::min());
+      const F upper   = std::ldexp(F{1}, std::numeric_limits<I>::digits);
+      const F x_trunc = std::trunc(x);
+      SILVA_EXPECT(lower <= x_trunc && x_trunc < upper,
+                   MINOR,
+                   "{} value {} out of range for cast",
+                   pts,
+                   x);
+      return {};
+    }
+
     expected_t<vreg_t> eval_cast(const parse_tree_span_t& pts)
     {
       const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts.get_children<2>());
@@ -121,6 +138,10 @@ namespace silva::fir::impl {
           visit_type(src.type, [&]<typename S>(type_t<S>) -> expected_t<vreg_value_t> {
             const S x = vreg_decode_value<S>(src.value);
             return visit_type(dst_type, [&]<typename D>(type_t<D>) -> expected_t<vreg_value_t> {
+              if constexpr (std::is_floating_point_v<S> && std::is_integral_v<D> &&
+                            !std::is_same_v<D, bool>) {
+                SILVA_EXPECT_FWD(check_float_to_int<D>(pts, x));
+              }
               return vreg_encode_value<D>(static_cast<D>(x));
             });
           }));
@@ -168,6 +189,27 @@ namespace silva::fir::impl {
                      pts);
       }
       return {};
+    }
+
+    template<std::integral T>
+    expected_t<void> check_shift(const parse_tree_span_t& pts, const T count) const
+    {
+      SILVA_EXPECT(std::cmp_greater_equal(count, 0) && std::cmp_less(count, 8 * sizeof(T)),
+                   MINOR,
+                   "{} shift count out of range",
+                   pts);
+      return {};
+    }
+
+    template<typename T, typename Op>
+    static T check_int_wrap_around(const T x, const T y, const Op op)
+    {
+      if constexpr (std::is_integral_v<T>) {
+        return static_cast<T>(op(static_cast<uint64_t>(x), static_cast<uint64_t>(y)));
+      }
+      else {
+        return op(x, y);
+      }
     }
 
     expected_t<vreg_t> eval_binary(const parse_tree_span_t& pts)
@@ -234,13 +276,13 @@ namespace silva::fir::impl {
             }
             if constexpr (!std::is_same_v<T, bool>) {
               if (op == lexicon.ti_add) {
-                return vreg_encode_value<T>(static_cast<T>(x + y));
+                return vreg_encode_value<T>(check_int_wrap_around(x, y, std::plus<>{}));
               }
               if (op == lexicon.ti_sub) {
-                return vreg_encode_value<T>(static_cast<T>(x - y));
+                return vreg_encode_value<T>(check_int_wrap_around(x, y, std::minus<>{}));
               }
               if (op == lexicon.ti_mul) {
-                return vreg_encode_value<T>(static_cast<T>(x * y));
+                return vreg_encode_value<T>(check_int_wrap_around(x, y, std::multiplies<>{}));
               }
               if (op == lexicon.ti_div) {
                 if constexpr (std::is_integral_v<T>) {
@@ -254,9 +296,11 @@ namespace silva::fir::impl {
                   return vreg_encode_value<T>(static_cast<T>(x % y));
                 }
                 if (op == lexicon.ti_shl) {
+                  SILVA_EXPECT_FWD(check_shift(pts, y));
                   return vreg_encode_value<T>(static_cast<T>(x << y));
                 }
                 if (op == lexicon.ti_shr) {
+                  SILVA_EXPECT_FWD(check_shift(pts, y));
                   return vreg_encode_value<T>(static_cast<T>(x >> y));
                 }
               }
