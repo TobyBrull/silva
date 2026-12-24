@@ -85,19 +85,17 @@ average_llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     return
 
 average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
-  [phi]
+  [bb_params]
 
   Entry:
-    0 :: f64_t                      -> c_0
-    0 :: u64_t                      -> c_1
-    1 :: u64_t                      -> c_2
-    4 :: u64_t                      -> c_3
-    jump LoopCond
+    0 :: f64_t                -> c_0
+    0 :: u64_t                -> c_1
+    1 :: u64_t                -> c_2
+    4 :: u64_t                -> c_3
+    jump LoopCond(c_0, c_1)
 
-  LoopCond:
-    phi (c_0)Entry (add)LoopInc     -> sum_0
-    phi (c_1)Entry (inc)LoopInc     -> i_0
-    i_0 < count                     -> cmp
+  LoopCond( sum_0: f64_t, i_0: u64_t ):
+    i_0 < count               -> cmp
     jump LoopBody if cmp else Exit
 
   LoopBody:
@@ -110,7 +108,7 @@ average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
 
   LoopInc:
     i_0 + c_2             -> inc
-    jump LoopCond
+    jump LoopCond(add, inc)
 
   Exit:
     count cast_to f64_t   -> count_1

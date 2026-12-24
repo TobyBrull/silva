@@ -26,28 +26,22 @@ language Fir:
     BasicBlock = bbName Params ? ':' newline indent Instructions dedent
 
   Instructions:
-    @ = Phis Insts Terminator
-    Target = vreg ( ':' ( mutable type ? | type ) ) ?
-    mutable = "mutable"
-
-    Phis:
-      @ = Single *
-      Single = "phi" ~ Args '->' Target newline
-      Args = Arg +
-      Arg = '(' vreg ')' bbName
+    @ = Insts Terminator
 
     Insts:
       @ = Single *
       Single = ( Store | Assign ) newline
       Store = "store" ~ vreg '->' '*' vreg
       Assign = ( Load | Const | Cast | Binary) '->' Target
+      Target = vreg ( ':' ( mutable type ? | type ) ) ?
+      mutable = "mutable"
       Load = "load" ~ type '*' vreg
       Const = value '::' type
       Cast = vreg "cast_to" type
       Binary = vreg binaryOp vreg
-      binaryOp = $token [ '<=' '>=' '==' '!=' '<' '>' \
-                   '+' '-' '*' '/' '%' \
-                   '&' '|' '^' '<<' '>>' ]
+      binaryOp = $token [ '<<' '>>' '&' '|' '^' \
+                   '<=' '>=' '==' '!=' '<' '>' \
+                   '+' '-' '*' '/' '%' ]
 
     Terminator:
       @ = ( Jump | Return ) newline

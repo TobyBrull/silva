@@ -7,7 +7,9 @@
 #include "canopy/string_convert.hpp"
 #include "syntax/syntax_farm.hpp"
 
+#include <concepts>
 #include <cstring>
+#include <limits>
 #include <type_traits>
 
 using enum silva::error_level_t;
@@ -155,6 +157,19 @@ namespace silva::fir::impl {
       return {};
     }
 
+    template<std::integral T>
+    expected_t<void> check_division(const parse_tree_span_t& pts, const T x, const T y) const
+    {
+      SILVA_EXPECT(y != 0, MINOR, "{} division by zero", pts);
+      if constexpr (std::is_signed_v<T>) {
+        SILVA_EXPECT(x != std::numeric_limits<T>::min() || y != -1,
+                     MINOR,
+                     "{} division overflow",
+                     pts);
+      }
+      return {};
+    }
+
     expected_t<vreg_t> eval_binary(const parse_tree_span_t& pts)
     {
       const auto [pts_lhs, pts_op, pts_rhs] = SILVA_EXPECT_FWD(pts.get_children<3>());
@@ -178,6 +193,11 @@ namespace silva::fir::impl {
       }
 
       SILVA_EXPECT(lhs.type == rhs.type, MINOR, "{} operand types differ", pts);
+      if (!is_cmp && lhs.type == vreg_type_t::ptr_t) {
+        SILVA_EXPECT(op == lexicon.ti_sub, MINOR, "{} unsupported pointer arithmetic", pts);
+        const uint64_t diff = lhs.value.val - rhs.value.val;
+        return vreg_t{vreg_type_t::ptrdiff_t, vreg_value_t{diff}};
+      }
       const vreg_type_t result_type = is_cmp ? vreg_type_t::bool_t : lhs.type;
       const auto value              = SILVA_EXPECT_FWD(
           visit_type(lhs.type, [&]<typename T>(type_t<T>) -> expected_t<vreg_value_t> {
@@ -224,13 +244,13 @@ namespace silva::fir::impl {
               }
               if (op == lexicon.ti_div) {
                 if constexpr (std::is_integral_v<T>) {
-                  SILVA_EXPECT(y != 0, MINOR, "{} division by zero", pts);
+                  SILVA_EXPECT_FWD(check_division(pts, x, y));
                 }
                 return vreg_encode_value<T>(static_cast<T>(x / y));
               }
               if constexpr (std::is_integral_v<T>) {
                 if (op == lexicon.ti_mod) {
-                  SILVA_EXPECT(y != 0, MINOR, "{} division by zero", pts);
+                  SILVA_EXPECT_FWD(check_division(pts, x, y));
                   return vreg_encode_value<T>(static_cast<T>(x % y));
                 }
                 if (op == lexicon.ti_shl) {
@@ -280,36 +300,6 @@ namespace silva::fir::impl {
         }
       }
       return set_vreg(SILVA_EXPECT_FWD(pts_target.iterate_to_child(0)), tv);
-    }
-
-    expected_t<void> exec_phis(const parse_tree_span_t& pts, const token_id_t prev_bb)
-    {
-      SILVA_EXPECT(pts.rule_name() == lexicon.ni_phis, MINOR, "{} expected phis", pts);
-      array_t<pair_t<parse_tree_span_t, vreg_t>> results;
-      for (const auto pts_phi: pts.children_range()) {
-        SILVA_EXPECT(pts_phi.rule_name() == lexicon.ni_phi, MINOR);
-        const auto [pts_args, pts_target] = SILVA_EXPECT_FWD(pts_phi.get_children<2>());
-        SILVA_EXPECT(pts_args.rule_name() == lexicon.ni_phi_args, MINOR);
-        optional_t<vreg_t> tv;
-        for (const auto pts_arg: pts_args.children_range()) {
-          SILVA_EXPECT(pts_arg.rule_name() == lexicon.ni_phi_arg, MINOR);
-          const auto [pts_vreg, pts_bb] = SILVA_EXPECT_FWD(pts_arg.get_children<2>());
-          if (SILVA_EXPECT_FWD(pts_bb.token()) == prev_bb) {
-            tv = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
-            break;
-          }
-        }
-        SILVA_EXPECT(tv.has_value(),
-                     MINOR,
-                     "{} phi has no argument for predecessor {}",
-                     pts_phi,
-                     token_str(prev_bb));
-        results.emplace_back(pts_target, *tv);
-      }
-      for (const auto& [pts_target, tv]: results) {
-        SILVA_EXPECT_FWD(set_target(pts_target, tv));
-      }
-      return {};
     }
 
     expected_t<void> exec_inst(const parse_tree_span_t& pts)
@@ -366,15 +356,11 @@ namespace silva::fir::impl {
       return retval;
     }
 
-    expected_t<jump_t> run_block(const parse_tree_span_t& pts_bb, const token_id_t prev_bb)
+    expected_t<jump_t> run_block(const parse_tree_span_t& pts_bb)
     {
       const auto pts_instructions = SILVA_EXPECT_FWD(pts_bb.iterate_to_child(-1));
       SILVA_EXPECT(pts_instructions.rule_name() == lexicon.ni_instructions, MINOR);
-      const auto [pts_phis, pts_insts, pts_term] =
-          SILVA_EXPECT_FWD(pts_instructions.get_children<3>());
-      if (prev_bb != token_id_invalid) {
-        SILVA_EXPECT_FWD(exec_phis(pts_phis, prev_bb));
-      }
+      const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
       SILVA_EXPECT(pts_insts.rule_name() == lexicon.ni_insts, MINOR);
       for (const auto pts_inst: pts_insts.children_range()) {
         SILVA_EXPECT_FWD(exec_inst(pts_inst));
@@ -438,10 +424,8 @@ namespace silva::fir::impl {
       SILVA_EXPECT(pts_entry.root != nullptr, MINOR, "{} function without basic blocks", pts_body);
 
       parse_tree_span_t pts_curr = pts_entry;
-      token_id_t prev_bb;
       while (true) {
-        const token_id_t curr_bb = SILVA_EXPECT_FWD(pts_curr.subspan_at(1).token());
-        const jump_t jump        = SILVA_EXPECT_FWD(run_block(pts_curr, prev_bb));
+        const jump_t jump = SILVA_EXPECT_FWD(run_block(pts_curr));
         if (jump.target == token_id_invalid) {
           break;
         }
@@ -459,7 +443,6 @@ namespace silva::fir::impl {
         else {
           SILVA_EXPECT(jump.args.empty(), MINOR, "{} block takes no arguments", pts_curr);
         }
-        prev_bb = curr_bb;
       }
 
       params.clear();
@@ -523,6 +506,11 @@ namespace silva::fir {
         SILVA_EXPECT(!func_def.basic_blocks.empty() || bb_name == lexicon.ti_entry,
                      MINOR,
                      "{} first basic block must be named 'Entry'",
+                     pts_child);
+        SILVA_EXPECT(bb_name != lexicon.ti_entry ||
+                         pts_child.count_children_with(lexicon.ni_params) == 0,
+                     MINOR,
+                     "{} basic block 'Entry' must not have parameters",
                      pts_child);
         const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_child);
         SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_child);
