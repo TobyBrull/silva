@@ -35,7 +35,7 @@ language Fir:
       @ = Single *
       Single = ( Store | Assign ) newline
       Store = "store" ~ vreg '->' '*' vreg
-      Assign = ( Load | Const | Cast | Binary | Copy ) '->' Target
+      Assign = ( Load | Const | Cast | Binary | Unary | Copy ) '->' Target
       Target = vreg ( ':' type ) ?
       Load = "load" ~ type '*' vreg
       Const = value '::' type
@@ -44,6 +44,8 @@ language Fir:
       binaryOp = $token [ '<<' '>>' '&' '|' '^' \
                    '<=' '>=' '==' '!=' '<' '>' \
                    '+' '-' '*' '/' '%' ]
+      Unary = unaryOp vreg
+      unaryOp = $token [ '-' '~' '!' ]
       Copy = vreg
 
     Terminator:

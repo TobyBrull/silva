@@ -2,7 +2,6 @@
 
 * Fir:
     * support function calls
-    * unary ops
     * serialize/deserialize to/from bytecode
 
 * Implement Lox on top of Fir?:

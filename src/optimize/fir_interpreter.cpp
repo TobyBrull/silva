@@ -314,6 +314,46 @@ namespace silva::fir::impl {
       return vreg_t{result_type, value};
     }
 
+    expected_t<vreg_t> eval_unary(const parse_tree_span_t& pts)
+    {
+      const auto [pts_op, pts_vreg] = SILVA_EXPECT_FWD(pts.get_children<2>());
+      SILVA_EXPECT(pts_op.rule_name() == lexicon.ni_unary_op, MINOR);
+      const vreg_t src    = SILVA_EXPECT_FWD(get_vreg(pts_vreg));
+      const token_id_t op = SILVA_EXPECT_FWD(pts_op.token());
+      SILVA_EXPECT(src.type != vreg_type_t::ptr_t, MINOR, "{} unsupported pointer arithmetic", pts);
+      const auto value = SILVA_EXPECT_FWD(
+          visit_type(src.type, [&]<typename T>(type_t<T>) -> expected_t<vreg_value_t> {
+            const T x = vreg_decode_value<T>(src.value);
+            if constexpr (std::is_same_v<T, bool>) {
+              if (op == lexicon.ti_not) {
+                return vreg_encode_value<bool>(!x);
+              }
+            }
+            else {
+              if (op == lexicon.ti_sub) {
+                if constexpr (std::is_integral_v<T>) {
+                  return vreg_encode_value<T>(check_int_wrap_around(T{0}, x, std::minus<>{}));
+                }
+                else {
+                  return vreg_encode_value<T>(-x);
+                }
+              }
+              if constexpr (std::is_integral_v<T>) {
+                if (op == lexicon.ti_inv) {
+                  return vreg_encode_value<T>(static_cast<T>(~x));
+                }
+              }
+            }
+            SILVA_EXPECT(false,
+                         MINOR,
+                         "{} unsupported operator '{}' for this type",
+                         pts,
+                         token_str(op));
+            return vreg_value_t{};
+          }));
+      return vreg_t{src.type, value};
+    }
+
     expected_t<vreg_t> eval_src(const parse_tree_span_t& pts)
     {
       const name_id_t rn = pts.rule_name();
@@ -328,6 +368,9 @@ namespace silva::fir::impl {
       }
       if (rn == lexicon.ni_binary) {
         return eval_binary(pts);
+      }
+      if (rn == lexicon.ni_unary) {
+        return eval_unary(pts);
       }
       if (rn == lexicon.ni_copy) {
         const auto [pts_vreg] = SILVA_EXPECT_FWD(pts.get_children<1>());

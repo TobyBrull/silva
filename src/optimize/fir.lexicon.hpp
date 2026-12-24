@@ -28,6 +28,8 @@ namespace silva::fir {
     const token_id_t ti_xor = sfp->token_id("^");
     const token_id_t ti_shl = sfp->token_id("<<");
     const token_id_t ti_shr = sfp->token_id(">>");
+    const token_id_t ti_inv = sfp->token_id("~");
+    const token_id_t ti_not = sfp->token_id("!");
 
     const token_id_t ti_entry = sfp->token_id("Entry");
 
@@ -58,6 +60,8 @@ namespace silva::fir {
     const name_id_t ni_cast         = sfp->name_id_of(ni_insts, "Cast");
     const name_id_t ni_binary       = sfp->name_id_of(ni_insts, "Binary");
     const name_id_t ni_binary_op    = sfp->name_id_of(ni_insts, "binaryOp");
+    const name_id_t ni_unary        = sfp->name_id_of(ni_insts, "Unary");
+    const name_id_t ni_unary_op     = sfp->name_id_of(ni_insts, "unaryOp");
     const name_id_t ni_copy         = sfp->name_id_of(ni_insts, "Copy");
     const name_id_t ni_term         = sfp->name_id_of(ni_instructions, "Terminator");
     const name_id_t ni_jump         = sfp->name_id_of(ni_term, "Jump");
