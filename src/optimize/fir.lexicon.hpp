@@ -50,9 +50,12 @@ namespace silva::fir {
     const name_id_t ni_bbs          = sfp->name_id_of(ni_func, "BasicBlocks");
     const name_id_t ni_bb           = sfp->name_id_of(ni_bbs, "Single");
     const name_id_t ni_instructions = sfp->name_id_of(ni_fir, "Instructions");
+    const name_id_t ni_arguments    = sfp->name_id_of(ni_instructions, "Arguments");
     const name_id_t ni_insts        = sfp->name_id_of(ni_instructions, "Insts");
     const name_id_t ni_inst         = sfp->name_id_of(ni_insts, "Single");
     const name_id_t ni_store        = sfp->name_id_of(ni_insts, "Store");
+    const name_id_t ni_call         = sfp->name_id_of(ni_insts, "Call");
+    const name_id_t ni_targets      = sfp->name_id_of(ni_insts, "Targets");
     const name_id_t ni_assign       = sfp->name_id_of(ni_insts, "Assign");
     const name_id_t ni_target       = sfp->name_id_of(ni_insts, "Target");
     const name_id_t ni_load         = sfp->name_id_of(ni_insts, "Load");
@@ -66,7 +69,6 @@ namespace silva::fir {
     const name_id_t ni_term         = sfp->name_id_of(ni_instructions, "Terminator");
     const name_id_t ni_jump         = sfp->name_id_of(ni_term, "Jump");
     const name_id_t ni_dest         = sfp->name_id_of(ni_term, "Destination");
-    const name_id_t ni_arguments    = sfp->name_id_of(ni_term, "Arguments");
     const name_id_t ni_return       = sfp->name_id_of(ni_term, "Return");
   };
 }

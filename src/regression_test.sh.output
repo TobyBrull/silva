@@ -9657,8 +9657,87 @@ Mr Jane
           [0] Qbe.Val                                                           %y¦
             [0] Qbe.temporary                                                   %y¦
 
-[0] Fir                                                                         avera ... rn<NEWLINE><DEDENT><DEDENT>¦
-  [0] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+[0] Fir                                                                         sum_u ... rn<NEWLINE><DEDENT><DEDENT>¦
+  [0] Fir.Function                                                              sum_u ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+    [0] Fir.Function.name                                                       ｢sum_up_value｣
+    [1] Fir.Function.Params                                                     ( x0: ... _t ) ¦
+      [0] Fir.Function.Param                                                    x0: f64_t¦
+        [0] Fir.vreg                                                            ｢x0｣
+        [1] Fir.type                                                            ｢f64_t｣
+      [1] Fir.Function.Param                                                    offse ... u64_t¦
+        [0] Fir.vreg                                                            ｢offset｣
+        [1] Fir.type                                                            ｢u64_t｣
+      [2] Fir.Function.Param                                                    array ... tr_t ¦
+        [0] Fir.vreg                                                            ｢array｣
+        [1] Fir.type                                                            ｢ptr_t｣
+    [2] Fir.Function.Params                                                     ( x1: ... 4_t )¦
+      [0] Fir.Function.Param                                                    x1: f64_t ¦
+        [0] Fir.vreg                                                            ｢x1｣
+        [1] Fir.type                                                            ｢f64_t｣
+    [3] Fir.Function.Body                                                       <INDENT>Entr ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+      [0] Fir.Function.Mutables                                                 ¦
+      [1] Fir.Function.BasicBlocks                                              Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+        [0] Fir.Function.BasicBlocks.Single                                     Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+          [0] Fir.bbName                                                        ｢Entry｣
+          [1] Fir.Instructions                                                  4 ::  ... urn<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Insts                                          4 ::  ... > x1<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Single                                 4 ::  ...  c_4<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               4 ::  ... > c_4¦
+                  [0] Fir.Instructions.Insts.Const                              4 ::  ...      ¦
+                    [0] Fir.value                                               4¦
+                      [0] number                                                4¦
+                    [1] Fir.type                                                ｢u64_t｣
+                  [1] Fir.Instructions.Insts.Target                             c_4¦
+                    [0] Fir.vreg                                                ｢c_4｣
+              [1] Fir.Instructions.Insts.Single                                 offse ...  i_0<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               offse ... > i_0¦
+                  [0] Fir.Instructions.Insts.Binary                             offse ...      ¦
+                    [0] Fir.vreg                                                ｢offset｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢*｣
+                    [2] Fir.vreg                                                ｢c_4｣
+                  [1] Fir.Instructions.Insts.Target                             i_0¦
+                    [0] Fir.vreg                                                ｢i_0｣
+              [2] Fir.Instructions.Insts.Single                                 i_0 c ... pd_0<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               i_0 c ...  pd_0¦
+                  [0] Fir.Instructions.Insts.Cast                               i_0 c ...      ¦
+                    [0] Fir.vreg                                                ｢i_0｣
+                    [1] Fir.type                                                ｢ptrdiff_t｣
+                  [1] Fir.Instructions.Insts.Target                             pd_0¦
+                    [0] Fir.vreg                                                ｢pd_0｣
+              [3] Fir.Instructions.Insts.Single                                 array ... tr_t<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               array ... ptr_t¦
+                  [0] Fir.Instructions.Insts.Binary                             array ...      ¦
+                    [0] Fir.vreg                                                ｢array｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
+                    [2] Fir.vreg                                                ｢pd_0｣
+                  [1] Fir.Instructions.Insts.Target                             array ... ptr_t¦
+                    [0] Fir.vreg                                                ｢array_0｣
+                    [1] Fir.type                                                ｢ptr_t｣
+              [4] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               load  ... val_0¦
+                  [0] Fir.Instructions.Insts.Load                               load  ...      ¦
+                    [0] Fir.type                                                ｢f32_t｣
+                    [1] Fir.vreg                                                ｢array_0｣
+                  [1] Fir.Instructions.Insts.Target                             array ... val_0¦
+                    [0] Fir.vreg                                                ｢array_val_0｣
+              [5] Fir.Instructions.Insts.Single                                 array ...  rhs<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               array ... > rhs¦
+                  [0] Fir.Instructions.Insts.Cast                               array ... 64_t ¦
+                    [0] Fir.vreg                                                ｢array_val_0｣
+                    [1] Fir.type                                                ｢f64_t｣
+                  [1] Fir.Instructions.Insts.Target                             rhs¦
+                    [0] Fir.vreg                                                ｢rhs｣
+              [6] Fir.Instructions.Insts.Single                                 x0 +  ... > x1<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               x0 +  ... -> x1¦
+                  [0] Fir.Instructions.Insts.Binary                             x0 +  ...      ¦
+                    [0] Fir.vreg                                                ｢x0｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
+                    [2] Fir.vreg                                                ｢rhs｣
+                  [1] Fir.Instructions.Insts.Target                             x1¦
+                    [0] Fir.vreg                                                ｢x1｣
+            [1] Fir.Instructions.Terminator                                     return<NEWLINE><NEWLINE>¦
+              [0] Fir.Instructions.Terminator.Return                            return¦
+  [1] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_normal｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
       [0] Fir.Function.Param                                                    array ... ptr_t¦
@@ -9726,64 +9805,19 @@ Mr Jane
                   [0] Fir.bbName                                                ｢Exit｣
         [1] Fir.Function.BasicBlocks.Single                                     Loop: ... it<NEWLINE><NEWLINE><DEDENT>¦
           [0] Fir.bbName                                                        ｢Loop｣
-          [1] Fir.Instructions                                                  4 ::  ... xit<NEWLINE><NEWLINE>¦
-            [0] Fir.Instructions.Insts                                          4 ::  ... true<NEWLINE>¦
-              [0] Fir.Instructions.Insts.Single                                 4 ::  ...  c_4<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               4 ::  ... > c_4¦
-                  [0] Fir.Instructions.Insts.Const                              4 ::  ...      ¦
-                    [0] Fir.value                                               4¦
-                      [0] number                                                4¦
-                    [1] Fir.type                                                ｢u64_t｣
-                  [1] Fir.Instructions.Insts.Target                             c_4¦
-                    [0] Fir.vreg                                                ｢c_4｣
-              [1] Fir.Instructions.Insts.Single                                 i * c ...  i_0<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               i * c ... > i_0¦
-                  [0] Fir.Instructions.Insts.Binary                             i * c ...      ¦
-                    [0] Fir.vreg                                                ｢i｣
-                    [1] Fir.Instructions.Insts.binaryOp                         ｢*｣
-                    [2] Fir.vreg                                                ｢c_4｣
-                  [1] Fir.Instructions.Insts.Target                             i_0¦
-                    [0] Fir.vreg                                                ｢i_0｣
-              [2] Fir.Instructions.Insts.Single                                 i_0 c ... pd_0<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               i_0 c ...  pd_0¦
-                  [0] Fir.Instructions.Insts.Cast                               i_0 c ...      ¦
-                    [0] Fir.vreg                                                ｢i_0｣
-                    [1] Fir.type                                                ｢ptrdiff_t｣
-                  [1] Fir.Instructions.Insts.Target                             pd_0¦
-                    [0] Fir.vreg                                                ｢pd_0｣
-              [3] Fir.Instructions.Insts.Single                                 array ... tr_t<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               array ... ptr_t¦
-                  [0] Fir.Instructions.Insts.Binary                             array ...      ¦
-                    [0] Fir.vreg                                                ｢array｣
-                    [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
-                    [2] Fir.vreg                                                ｢pd_0｣
-                  [1] Fir.Instructions.Insts.Target                             array ... ptr_t¦
-                    [0] Fir.vreg                                                ｢array_0｣
-                    [1] Fir.type                                                ｢ptr_t｣
-              [4] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               load  ... val_0¦
-                  [0] Fir.Instructions.Insts.Load                               load  ...      ¦
-                    [0] Fir.type                                                ｢f32_t｣
-                    [1] Fir.vreg                                                ｢array_0｣
-                  [1] Fir.Instructions.Insts.Target                             array ... val_0¦
-                    [0] Fir.vreg                                                ｢array_val_0｣
-              [5] Fir.Instructions.Insts.Single                                 array ...  rhs<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               array ... > rhs¦
-                  [0] Fir.Instructions.Insts.Cast                               array ... 64_t ¦
-                    [0] Fir.vreg                                                ｢array_val_0｣
-                    [1] Fir.type                                                ｢f64_t｣
-                  [1] Fir.Instructions.Insts.Target                             rhs¦
-                    [0] Fir.vreg                                                ｢rhs｣
-              [6] Fir.Instructions.Insts.Single                                 sum + ... 64_t<NEWLINE>¦
-                [0] Fir.Instructions.Insts.Assign                               sum + ... f64_t¦
-                  [0] Fir.Instructions.Insts.Binary                             sum + ...      ¦
+          [1] Fir.Instructions                                                  call  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Insts                                          call  ... true<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Single                                 call  ... um )<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Call                                 call  ... sum )¦
+                  [0] Fir.Function.name                                         ｢sum_up_value｣
+                  [1] Fir.Instructions.Arguments                                ( sum ... ay ) ¦
                     [0] Fir.vreg                                                ｢sum｣
-                    [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
-                    [2] Fir.vreg                                                ｢rhs｣
-                  [1] Fir.Instructions.Insts.Target                             sum : ... f64_t¦
-                    [0] Fir.vreg                                                ｢sum｣
-                    [1] Fir.type                                                ｢f64_t｣
-              [7] Fir.Instructions.Insts.Single                                 1 ::  ...  c_1<NEWLINE>¦
+                    [1] Fir.vreg                                                ｢i｣
+                    [2] Fir.vreg                                                ｢array｣
+                  [2] Fir.Instructions.Insts.Targets                            ( sum )¦
+                    [0] Fir.Instructions.Insts.Target                           sum ¦
+                      [0] Fir.vreg                                              ｢sum｣
+              [1] Fir.Instructions.Insts.Single                                 1 ::  ...  c_1<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               1 ::  ... > c_1¦
                   [0] Fir.Instructions.Insts.Const                              1 ::  ...      ¦
                     [0] Fir.value                                               1¦
@@ -9791,7 +9825,7 @@ Mr Jane
                     [1] Fir.type                                                ｢u64_t｣
                   [1] Fir.Instructions.Insts.Target                             c_1¦
                     [0] Fir.vreg                                                ｢c_1｣
-              [8] Fir.Instructions.Insts.Single                                 i + c ... -> i<NEWLINE>¦
+              [2] Fir.Instructions.Insts.Single                                 i + c ... -> i<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               i + c ...  -> i¦
                   [0] Fir.Instructions.Insts.Binary                             i + c ...      ¦
                     [0] Fir.vreg                                                ｢i｣
@@ -9799,7 +9833,7 @@ Mr Jane
                     [2] Fir.vreg                                                ｢c_1｣
                   [1] Fir.Instructions.Insts.Target                             i¦
                     [0] Fir.vreg                                                ｢i｣
-              [9] Fir.Instructions.Insts.Single                                 i < c ... true<NEWLINE>¦
+              [3] Fir.Instructions.Insts.Single                                 i < c ... true<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               i < c ... _true¦
                   [0] Fir.Instructions.Insts.Binary                             i < c ...      ¦
                     [0] Fir.vreg                                                ｢i｣
@@ -9835,7 +9869,7 @@ Mr Jane
                     [0] Fir.vreg                                                ｢avg｣
             [1] Fir.Instructions.Terminator                                     return<NEWLINE><NEWLINE>¦
               [0] Fir.Instructions.Terminator.Return                            return¦
-  [1] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+  [2] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_llvm｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
       [0] Fir.Function.Param                                                    array ... ptr_t¦
@@ -10096,7 +10130,7 @@ Mr Jane
                     [0] Fir.vreg                                                ｢avg｣
             [1] Fir.Instructions.Terminator                                     return<NEWLINE><NEWLINE>¦
               [0] Fir.Instructions.Terminator.Return                            return¦
-  [2] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+  [3] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_llvm_mem2reg｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
       [0] Fir.Function.Param                                                    array ... ptr_t¦
@@ -10152,7 +10186,7 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ...  c_1)¦
                 [0] Fir.Instructions.Terminator.Destination                     LoopC ...  c_1)¦
                   [0] Fir.bbName                                                ｢LoopCond｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (c_0, c_1)¦
+                  [1] Fir.Instructions.Arguments                                (c_0, c_1)¦
                     [0] Fir.vreg                                                ｢c_0｣
                     [1] Fir.vreg                                                ｢c_1｣
         [1] Fir.Function.BasicBlocks.Single                                     LoopC ... it<NEWLINE><NEWLINE><DEDENT>¦
@@ -10243,7 +10277,7 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ...  inc)¦
                 [0] Fir.Instructions.Terminator.Destination                     LoopC ...  inc)¦
                   [0] Fir.bbName                                                ｢LoopCond｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (add, inc)¦
+                  [1] Fir.Instructions.Arguments                                (add, inc)¦
                     [0] Fir.vreg                                                ｢add｣
                     [1] Fir.vreg                                                ｢inc｣
         [4] Fir.Function.BasicBlocks.Single                                     Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
@@ -10267,7 +10301,7 @@ Mr Jane
                     [0] Fir.vreg                                                ｢avg｣
             [1] Fir.Instructions.Terminator                                     return<NEWLINE><NEWLINE>¦
               [0] Fir.Instructions.Terminator.Return                            return¦
-  [3] Fir.Function                                                              avera ... rn<NEWLINE><DEDENT><DEDENT>¦
+  [4] Fir.Function                                                              avera ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
     [0] Fir.Function.name                                                       ｢average_cranelift｣
     [1] Fir.Function.Params                                                     ( arr ... _t ) ¦
       [0] Fir.Function.Param                                                    array ... ptr_t¦
@@ -10280,12 +10314,12 @@ Mr Jane
       [0] Fir.Function.Param                                                    avg:  ... 64_t ¦
         [0] Fir.vreg                                                            ｢avg｣
         [1] Fir.type                                                            ｢f64_t｣
-    [3] Fir.Function.Body                                                       <INDENT>muta ... rn<NEWLINE><DEDENT><DEDENT>¦
+    [3] Fir.Function.Body                                                       <INDENT>muta ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
       [0] Fir.Function.Mutables                                                 mutab ... sum<NEWLINE><NEWLINE>¦
         [0] Fir.Function.Mutables.Single                                        mutab ... sum<NEWLINE><NEWLINE>¦
           [0] Fir.type                                                          ｢f64_t｣
           [1] Fir.vreg                                                          ｢mut_sum｣
-      [1] Fir.Function.BasicBlocks                                              Entry ... urn<NEWLINE><DEDENT>¦
+      [1] Fir.Function.BasicBlocks                                              Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
         [0] Fir.Function.BasicBlocks.Single                                     Entry ... ut<NEWLINE><NEWLINE><DEDENT>¦
           [0] Fir.bbName                                                        ｢Entry｣
           [1] Fir.Instructions                                                  0 ::  ... cut<NEWLINE><NEWLINE>¦
@@ -10318,7 +10352,7 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ... rtcut¦
                 [0] Fir.Instructions.Terminator.Destination                     Loop(c_1) ¦
                   [0] Fir.bbName                                                ｢Loop｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (c_1) ¦
+                  [1] Fir.Instructions.Arguments                                (c_1) ¦
                     [0] Fir.vreg                                                ｢c_1｣
                 [1] Fir.vreg                                                    ｢count_pos_0｣
                 [2] Fir.Instructions.Terminator.Destination                     Shortcut¦
@@ -10339,7 +10373,7 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ... (c_2)¦
                 [0] Fir.Instructions.Terminator.Destination                     Exit(c_2)¦
                   [0] Fir.bbName                                                ｢Exit｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (c_2)¦
+                  [1] Fir.Instructions.Arguments                                (c_2)¦
                     [0] Fir.vreg                                                ｢c_2｣
         [2] Fir.Function.BasicBlocks.Single                                     Loop( ... t1<NEWLINE><NEWLINE><DEDENT>¦
           [0] Fir.bbName                                                        ｢Loop｣
@@ -10435,7 +10469,7 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ... Exit1¦
                 [0] Fir.Instructions.Terminator.Destination                     Loop(inc) ¦
                   [0] Fir.bbName                                                ｢Loop｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (inc) ¦
+                  [1] Fir.Instructions.Arguments                                (inc) ¦
                     [0] Fir.vreg                                                ｢inc｣
                 [1] Fir.vreg                                                    ｢cmp｣
                 [2] Fir.Instructions.Terminator.Destination                     Exit1¦
@@ -10469,15 +10503,104 @@ Mr Jane
               [0] Fir.Instructions.Terminator.Jump                              jump  ... vg_1)¦
                 [0] Fir.Instructions.Terminator.Destination                     Exit( ... vg_1)¦
                   [0] Fir.bbName                                                ｢Exit｣
-                  [1] Fir.Instructions.Terminator.Arguments                     (avg_1)¦
+                  [1] Fir.Instructions.Arguments                                (avg_1)¦
                     [0] Fir.vreg                                                ｢avg_1｣
-        [4] Fir.Function.BasicBlocks.Single                                     Exit( ... urn<NEWLINE><DEDENT>¦
+        [4] Fir.Function.BasicBlocks.Single                                     Exit( ... rn<NEWLINE><NEWLINE><DEDENT>¦
           [0] Fir.bbName                                                        ｢Exit｣
           [1] Fir.Function.Params                                               ( avg ... 4_t )¦
             [0] Fir.Function.Param                                              avg:  ... 64_t ¦
               [0] Fir.vreg                                                      ｢avg｣
               [1] Fir.type                                                      ｢f64_t｣
-          [2] Fir.Instructions                                                  return<NEWLINE>¦
+          [2] Fir.Instructions                                                  return<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Insts                                          ¦
+            [1] Fir.Instructions.Terminator                                     return<NEWLINE><NEWLINE>¦
+              [0] Fir.Instructions.Terminator.Return                            return¦
+  [5] Fir.Function                                                              facto ... rn<NEWLINE><DEDENT><DEDENT>¦
+    [0] Fir.Function.name                                                       ｢factorial｣
+    [1] Fir.Function.Params                                                     ( n:  ... _t ) ¦
+      [0] Fir.Function.Param                                                    n: u64_t ¦
+        [0] Fir.vreg                                                            ｢n｣
+        [1] Fir.type                                                            ｢u64_t｣
+    [2] Fir.Function.Params                                                     ( r:  ... 4_t )¦
+      [0] Fir.Function.Param                                                    r: u64_t ¦
+        [0] Fir.vreg                                                            ｢r｣
+        [1] Fir.type                                                            ｢u64_t｣
+    [3] Fir.Function.Body                                                       <INDENT>muta ... rn<NEWLINE><DEDENT><DEDENT>¦
+      [0] Fir.Function.Mutables                                                 mutab ... t r<NEWLINE><NEWLINE>¦
+        [0] Fir.Function.Mutables.Single                                        mutab ... t r<NEWLINE><NEWLINE>¦
+          [0] Fir.type                                                          ｢u64_t｣
+          [1] Fir.vreg                                                          ｢r｣
+      [1] Fir.Function.BasicBlocks                                              Entry ... urn<NEWLINE><DEDENT>¦
+        [0] Fir.Function.BasicBlocks.Single                                     Entry ... it<NEWLINE><NEWLINE><DEDENT>¦
+          [0] Fir.bbName                                                        ｢Entry｣
+          [1] Fir.Instructions                                                  1 ::  ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Insts                                          1 ::  ... cond<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Single                                 1 ::  ... -> r<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               1 ::  ...  -> r¦
+                  [0] Fir.Instructions.Insts.Const                              1 ::  ... 64_t ¦
+                    [0] Fir.value                                               1¦
+                      [0] number                                                1¦
+                    [1] Fir.type                                                ｢u64_t｣
+                  [1] Fir.Instructions.Insts.Target                             r¦
+                    [0] Fir.vreg                                                ｢r｣
+              [1] Fir.Instructions.Insts.Single                                 1 ::  ...  c_1<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               1 ::  ... > c_1¦
+                  [0] Fir.Instructions.Insts.Const                              1 ::  ... 64_t ¦
+                    [0] Fir.value                                               1¦
+                      [0] number                                                1¦
+                    [1] Fir.type                                                ｢u64_t｣
+                  [1] Fir.Instructions.Insts.Target                             c_1¦
+                    [0] Fir.vreg                                                ｢c_1｣
+              [2] Fir.Instructions.Insts.Single                                 n > c ... cond<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               n > c ...  cond¦
+                  [0] Fir.Instructions.Insts.Binary                             n > c_1 ¦
+                    [0] Fir.vreg                                                ｢n｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢>｣
+                    [2] Fir.vreg                                                ｢c_1｣
+                  [1] Fir.Instructions.Insts.Target                             cond¦
+                    [0] Fir.vreg                                                ｢cond｣
+            [1] Fir.Instructions.Terminator                                     jump  ... xit<NEWLINE><NEWLINE>¦
+              [0] Fir.Instructions.Terminator.Jump                              jump  ...  Exit¦
+                [0] Fir.Instructions.Terminator.Destination                     Recurse ¦
+                  [0] Fir.bbName                                                ｢Recurse｣
+                [1] Fir.vreg                                                    ｢cond｣
+                [2] Fir.Instructions.Terminator.Destination                     Exit¦
+                  [0] Fir.bbName                                                ｢Exit｣
+        [1] Fir.Function.BasicBlocks.Single                                     Recur ... it<NEWLINE><NEWLINE><DEDENT>¦
+          [0] Fir.bbName                                                        ｢Recurse｣
+          [1] Fir.Instructions                                                  n - c ... xit<NEWLINE><NEWLINE>¦
+            [0] Fir.Instructions.Insts                                          n - c ... -> r<NEWLINE>¦
+              [0] Fir.Instructions.Insts.Single                                 n - c ...  n_1<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               n - c ... > n_1¦
+                  [0] Fir.Instructions.Insts.Binary                             n - c_1 ¦
+                    [0] Fir.vreg                                                ｢n｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢-｣
+                    [2] Fir.vreg                                                ｢c_1｣
+                  [1] Fir.Instructions.Insts.Target                             n_1¦
+                    [0] Fir.vreg                                                ｢n_1｣
+              [1] Fir.Instructions.Insts.Single                                 call  ... r_1)<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Call                                 call  ... (r_1)¦
+                  [0] Fir.Function.name                                         ｢factorial｣
+                  [1] Fir.Instructions.Arguments                                (n_1) ¦
+                    [0] Fir.vreg                                                ｢n_1｣
+                  [2] Fir.Instructions.Insts.Targets                            (r_1)¦
+                    [0] Fir.Instructions.Insts.Target                           r_1¦
+                      [0] Fir.vreg                                              ｢r_1｣
+              [2] Fir.Instructions.Insts.Single                                 n * r ... -> r<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               n * r ...  -> r¦
+                  [0] Fir.Instructions.Insts.Binary                             n * r_1 ¦
+                    [0] Fir.vreg                                                ｢n｣
+                    [1] Fir.Instructions.Insts.binaryOp                         ｢*｣
+                    [2] Fir.vreg                                                ｢r_1｣
+                  [1] Fir.Instructions.Insts.Target                             r¦
+                    [0] Fir.vreg                                                ｢r｣
+            [1] Fir.Instructions.Terminator                                     jump  ... xit<NEWLINE><NEWLINE>¦
+              [0] Fir.Instructions.Terminator.Jump                              jump Exit¦
+                [0] Fir.Instructions.Terminator.Destination                     Exit¦
+                  [0] Fir.bbName                                                ｢Exit｣
+        [2] Fir.Function.BasicBlocks.Single                                     Exit: ... urn<NEWLINE><DEDENT>¦
+          [0] Fir.bbName                                                        ｢Exit｣
+          [1] Fir.Instructions                                                  return<NEWLINE>¦
             [0] Fir.Instructions.Insts                                          ¦
             [1] Fir.Instructions.Terminator                                     return<NEWLINE>¦
               [0] Fir.Instructions.Terminator.Return                            return¦

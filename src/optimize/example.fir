@@ -7,6 +7,17 @@
 #     return sum / count;
 # }
 
+sum_up_value = func ( x0: f64_t, offset: u64_t, array: ptr_t ) -> ( x1: f64_t ):
+  Entry:
+    4 :: u64_t                -> c_4
+    offset * c_4              -> i_0
+    i_0 cast_to ptrdiff_t     -> pd_0
+    array + pd_0              -> array_0 : ptr_t
+    load f32_t *array_0       -> array_val_0
+    array_val_0 cast_to f64_t -> rhs
+    x0 + rhs                 -> x1
+    return
+
 average_normal = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
   mutable f64_t sum
   mutable u64_t i
@@ -19,16 +30,10 @@ average_normal = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     jump Loop if count_pos else Exit
 
   Loop:
-    4 :: u64_t                -> c_4
-    i * c_4                   -> i_0
-    i_0 cast_to ptrdiff_t     -> pd_0
-    array + pd_0              -> array_0 : ptr_t
-    load f32_t *array_0       -> array_val_0
-    array_val_0 cast_to f64_t -> rhs
-    sum + rhs                 -> sum : f64_t
-    1 :: u64_t                -> c_1
-    i + c_1                   -> i
-    i < count                 -> i_true
+    call sum_up_value( sum, i, array ) -> ( sum )
+    1 :: u64_t      -> c_1
+    i + c_1         -> i
+    i < count       -> i_true
     jump Loop if i_true else Exit
 
   Exit:
@@ -148,4 +153,22 @@ average_cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     jump Exit(avg_1)
 
   Exit( avg: f64_t ):
+    return
+
+factorial = func ( n: u64_t ) -> ( r: u64_t ):
+  mutable u64_t r
+
+  Entry:
+    1 :: u64_t -> r
+    1 :: u64_t -> c_1
+    n > c_1 -> cond
+    jump Recurse if cond else Exit
+
+  Recurse:
+    n - c_1 -> n_1
+    call factorial(n_1) -> (r_1)
+    n * r_1 -> r
+    jump Exit
+
+  Exit:
     return

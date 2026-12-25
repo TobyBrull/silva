@@ -23,6 +23,8 @@ namespace silva::fir {
     expected_t<void> add_fir(parse_tree_span_t pts_seed);
     expected_t<void> add_fir_copy(const parse_tree_span_t& pts_seed);
 
-    expected_t<void> apply(name_id_t, array_t<vreg_value_t>& params);
+    expected_t<const func_def_t*> get_func(name_id_t) const;
+
+    expected_t<array_t<vreg_t>> apply(name_id_t, span_t<const vreg_t> inputs) const;
   };
 }

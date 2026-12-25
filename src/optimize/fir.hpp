@@ -30,11 +30,14 @@ language Fir:
 
   Instructions:
     @ = Insts Terminator
+    Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
 
     Insts:
       @ = Single *
-      Single = ( Store | Assign ) newline
+      Single = ( Store | Call | Assign ) newline
       Store = "store" ~ vreg '->' '*' vreg
+      Call = "call" ~ Function.name Arguments '->' Targets
+      Targets = '(' ( Target ( ',' Target ) * ) ? ')'
       Assign = ( Load | Const | Cast | Binary | Unary | Copy ) '->' Target
       Target = vreg ( ':' type ) ?
       Load = "load" ~ type '*' vreg
@@ -52,7 +55,6 @@ language Fir:
       @ = ( Jump | Return ) newline
       Jump = "jump" ~ Destination ( "if" ~ vreg "else" Destination ) ?
       Destination = bbName Arguments ?
-      Arguments = '(' ( vreg ( ',' vreg ) * ) ? ')'
       Return = "return"
 
   value = [ '+' '-' ] ? number | boolean
