@@ -74,20 +74,6 @@ namespace silva::fir::impl {
       return {};
     }
 
-    expected_t<int64_t> widen_as_int64(const vreg_t tv) const
-    {
-      return SILVA_EXPECT_FWD(
-          visit_type(tv.type, [&]<typename T>(type_t<T>) -> expected_t<int64_t> {
-            if constexpr (std::is_integral_v<T> && !std::is_same_v<T, bool>) {
-              return static_cast<int64_t>(vreg_decode_value<T>(tv.value));
-            }
-            else {
-              SILVA_EXPECT(false, MINOR, "expected integer type");
-              return 0;
-            }
-          }));
-    }
-
     expected_t<vreg_t> eval_const(const parse_tree_span_t& pts)
     {
       const auto [pts_value, pts_type] = SILVA_EXPECT_FWD(pts.get_children<2>());
@@ -230,10 +216,13 @@ namespace silva::fir::impl {
                      MINOR,
                      "{} unsupported pointer arithmetic",
                      pts);
-        const int64_t offset = SILVA_EXPECT_FWD(widen_as_int64(rhs));
-        const uint64_t base  = lhs.value.val;
-        const uint64_t ptr   = (op == lexicon.ti_add) ? base + static_cast<uint64_t>(offset)
-                                                      : base - static_cast<uint64_t>(offset);
+        SILVA_EXPECT(rhs.type == vreg_type_t::ptrdiff_t,
+                     MINOR,
+                     "{} pointer offset must be ptrdiff_t",
+                     pts);
+        const uint64_t base   = lhs.value.val;
+        const uint64_t offset = rhs.value.val;
+        const uint64_t ptr    = (op == lexicon.ti_add) ? base + offset : base - offset;
         return vreg_t{vreg_type_t::ptr_t, vreg_value_t{ptr}};
       }
 

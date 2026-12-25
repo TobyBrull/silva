@@ -10227,29 +10227,36 @@ Mr Jane
                     [2] Fir.vreg                                                ｢c_3｣
                   [1] Fir.Instructions.Insts.Target                             i_1¦
                     [0] Fir.vreg                                                ｢i_1｣
-              [1] Fir.Instructions.Insts.Single                                 array ... ay_0<NEWLINE>¦
+              [1] Fir.Instructions.Insts.Single                                 i_1 c ... pd_0<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               i_1 c ...  pd_0¦
+                  [0] Fir.Instructions.Insts.Cast                               i_1 c ...      ¦
+                    [0] Fir.vreg                                                ｢i_1｣
+                    [1] Fir.type                                                ｢ptrdiff_t｣
+                  [1] Fir.Instructions.Insts.Target                             pd_0¦
+                    [0] Fir.vreg                                                ｢pd_0｣
+              [2] Fir.Instructions.Insts.Single                                 array ... ay_0<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               array ... ray_0¦
                   [0] Fir.Instructions.Insts.Binary                             array ...      ¦
                     [0] Fir.vreg                                                ｢array｣
                     [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
-                    [2] Fir.vreg                                                ｢i_1｣
+                    [2] Fir.vreg                                                ｢pd_0｣
                   [1] Fir.Instructions.Insts.Target                             array_0¦
                     [0] Fir.vreg                                                ｢array_0｣
-              [2] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
+              [3] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               load  ... val_0¦
                   [0] Fir.Instructions.Insts.Load                               load  ...      ¦
                     [0] Fir.type                                                ｢f32_t｣
                     [1] Fir.vreg                                                ｢array_0｣
                   [1] Fir.Instructions.Insts.Target                             array ... val_0¦
                     [0] Fir.vreg                                                ｢array_val_0｣
-              [3] Fir.Instructions.Insts.Single                                 array ... al_1<NEWLINE>¦
+              [4] Fir.Instructions.Insts.Single                                 array ... al_1<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               array ... val_1¦
                   [0] Fir.Instructions.Insts.Cast                               array ... 64_t ¦
                     [0] Fir.vreg                                                ｢array_val_0｣
                     [1] Fir.type                                                ｢f64_t｣
                   [1] Fir.Instructions.Insts.Target                             array ... val_1¦
                     [0] Fir.vreg                                                ｢array_val_1｣
-              [4] Fir.Instructions.Insts.Single                                 sum_0 ...  add<NEWLINE>¦
+              [5] Fir.Instructions.Insts.Single                                 sum_0 ...  add<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               sum_0 ... > add¦
                   [0] Fir.Instructions.Insts.Binary                             sum_0 ...      ¦
                     [0] Fir.vreg                                                ｢sum_0｣
@@ -10407,35 +10414,42 @@ Mr Jane
                     [2] Fir.vreg                                                ｢c_3｣
                   [1] Fir.Instructions.Insts.Target                             i_1¦
                     [0] Fir.vreg                                                ｢i_1｣
-              [3] Fir.Instructions.Insts.Single                                 array ... ay_0<NEWLINE>¦
+              [3] Fir.Instructions.Insts.Single                                 i_1 c ... pd_0<NEWLINE>¦
+                [0] Fir.Instructions.Insts.Assign                               i_1 c ...  pd_0¦
+                  [0] Fir.Instructions.Insts.Cast                               i_1 c ...      ¦
+                    [0] Fir.vreg                                                ｢i_1｣
+                    [1] Fir.type                                                ｢ptrdiff_t｣
+                  [1] Fir.Instructions.Insts.Target                             pd_0¦
+                    [0] Fir.vreg                                                ｢pd_0｣
+              [4] Fir.Instructions.Insts.Single                                 array ... ay_0<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               array ... ray_0¦
                   [0] Fir.Instructions.Insts.Binary                             array ...      ¦
                     [0] Fir.vreg                                                ｢array｣
                     [1] Fir.Instructions.Insts.binaryOp                         ｢+｣
-                    [2] Fir.vreg                                                ｢i_1｣
+                    [2] Fir.vreg                                                ｢pd_0｣
                   [1] Fir.Instructions.Insts.Target                             array_0¦
                     [0] Fir.vreg                                                ｢array_0｣
-              [4] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
+              [5] Fir.Instructions.Insts.Single                                 load  ... al_0<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               load  ... val_0¦
                   [0] Fir.Instructions.Insts.Load                               load  ...      ¦
                     [0] Fir.type                                                ｢f32_t｣
                     [1] Fir.vreg                                                ｢array_0｣
                   [1] Fir.Instructions.Insts.Target                             array ... val_0¦
                     [0] Fir.vreg                                                ｢array_val_0｣
-              [5] Fir.Instructions.Insts.Single                                 array ... al_1<NEWLINE>¦
+              [6] Fir.Instructions.Insts.Single                                 array ... al_1<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               array ... val_1¦
                   [0] Fir.Instructions.Insts.Cast                               array ... 64_t ¦
                     [0] Fir.vreg                                                ｢array_val_0｣
                     [1] Fir.type                                                ｢f64_t｣
                   [1] Fir.Instructions.Insts.Target                             array ... val_1¦
                     [0] Fir.vreg                                                ｢array_val_1｣
-              [6] Fir.Instructions.Insts.Single                                 mut_s ... um_0<NEWLINE>¦
+              [7] Fir.Instructions.Insts.Single                                 mut_s ... um_0<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               mut_s ... sum_0¦
                   [0] Fir.Instructions.Insts.Copy                               mut_s ...      ¦
                     [0] Fir.vreg                                                ｢mut_sum｣
                   [1] Fir.Instructions.Insts.Target                             sum_0¦
                     [0] Fir.vreg                                                ｢sum_0｣
-              [7] Fir.Instructions.Insts.Single                                 sum_0 ... um_1<NEWLINE>¦
+              [8] Fir.Instructions.Insts.Single                                 sum_0 ... um_1<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               sum_0 ... sum_1¦
                   [0] Fir.Instructions.Insts.Binary                             sum_0 ...      ¦
                     [0] Fir.vreg                                                ｢sum_0｣
@@ -10443,13 +10457,13 @@ Mr Jane
                     [2] Fir.vreg                                                ｢array_val_1｣
                   [1] Fir.Instructions.Insts.Target                             sum_1¦
                     [0] Fir.vreg                                                ｢sum_1｣
-              [8] Fir.Instructions.Insts.Single                                 sum_1 ... _sum<NEWLINE>¦
+              [9] Fir.Instructions.Insts.Single                                 sum_1 ... _sum<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               sum_1 ... t_sum¦
                   [0] Fir.Instructions.Insts.Copy                               sum_1 ...      ¦
                     [0] Fir.vreg                                                ｢sum_1｣
                   [1] Fir.Instructions.Insts.Target                             mut_sum¦
                     [0] Fir.vreg                                                ｢mut_sum｣
-              [9] Fir.Instructions.Insts.Single                                 i + c ...  inc<NEWLINE>¦
+              [10] Fir.Instructions.Insts.Single                                i + c ...  inc<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               i + c ... > inc¦
                   [0] Fir.Instructions.Insts.Binary                             i + c ...      ¦
                     [0] Fir.vreg                                                ｢i｣
@@ -10457,7 +10471,7 @@ Mr Jane
                     [2] Fir.vreg                                                ｢c_4｣
                   [1] Fir.Instructions.Insts.Target                             inc¦
                     [0] Fir.vreg                                                ｢inc｣
-              [10] Fir.Instructions.Insts.Single                                inc < ...  cmp<NEWLINE>¦
+              [11] Fir.Instructions.Insts.Single                                inc < ...  cmp<NEWLINE>¦
                 [0] Fir.Instructions.Insts.Assign                               inc < ... > cmp¦
                   [0] Fir.Instructions.Insts.Binary                             inc < ...      ¦
                     [0] Fir.vreg                                                ｢inc｣

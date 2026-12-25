@@ -2,7 +2,6 @@
 
 * Fir:
     * serialize/deserialize to/from bytecode
-    * only allow ptrdiff_t when adding/subtracting to ptr_t
     * namespaces in Fir
 
 * Implement Lox on top of Fir?:

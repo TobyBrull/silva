@@ -104,7 +104,8 @@ average_llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
 
   LoopBody:
     i_0 * c_3                 -> i_1
-    array + i_1               -> array_0
+    i_1 cast_to ptrdiff_t     -> pd_0
+    array + pd_0              -> array_0
     load f32_t *array_0       -> array_val_0
     array_val_0 cast_to f64_t -> array_val_1
     sum_0 + array_val_1       -> add
@@ -136,7 +137,8 @@ average_cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
     4 :: u64_t                -> c_3
     1 :: u64_t                -> c_4
     i * c_3                   -> i_1
-    array + i_1               -> array_0
+    i_1 cast_to ptrdiff_t     -> pd_0
+    array + pd_0              -> array_0
     load f32_t *array_0       -> array_val_0
     array_val_0 cast_to f64_t -> array_val_1
     mut_sum                   -> sum_0
