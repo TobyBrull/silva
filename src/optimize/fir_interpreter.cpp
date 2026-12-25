@@ -659,25 +659,19 @@ namespace silva::fir {
       return {};
     }
 
+    static bool is_scope(const interpreter_t::definition_t& def)
+    {
+      return std::holds_alternative<interpreter_t::scope_def_t>(def);
+    }
+
     expected_t<void>
     register_scope(interpreter_t& interpreter, const lexicon_t& lexicon, const name_id_t scope_name)
     {
-      if (!scope_name.is_valid()) {
-        return {};
-      }
-      const name_info_t ni = lexicon.sfp->get(scope_name);
-      SILVA_EXPECT(ni.base_name != lexicon.ti_at,
-                   MINOR,
-                   "{} '@' must always be a function, never a scope",
-                   lexicon.name_id_wrap(scope_name));
-      SILVA_EXPECT_FWD(register_scope(interpreter, lexicon, ni.parent_name));
-      const auto [it, inserted] =
-          interpreter.definitions.try_emplace(scope_name, interpreter_t::scope_def_t{});
-      SILVA_EXPECT(std::holds_alternative<interpreter_t::scope_def_t>(it->second),
-                   MINOR,
-                   "{} expected scope, but it is defined as function",
-                   lexicon.name_id_wrap(scope_name));
-      return {};
+      return symbol_register_scope<interpreter_t::scope_def_t>(lexicon,
+                                                               interpreter.definitions,
+                                                               scope_name,
+                                                               lexicon.ti_at,
+                                                               is_scope);
     }
 
     expected_t<void> add_function(interpreter_t& interpreter,
@@ -728,8 +722,7 @@ namespace silva::fir {
         SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_child);
       }
       const auto [it, inserted] = interpreter.definitions.emplace(full_name, std::move(func_def));
-      const string_view_t kind =
-          std::holds_alternative<interpreter_t::scope_def_t>(it->second) ? "scope" : "function";
+      const string_view_t kind  = is_scope(it->second) ? "scope" : "function";
       SILVA_EXPECT(inserted,
                    MINOR,
                    "{} {} already defined as {}",
@@ -786,11 +779,8 @@ namespace silva::fir {
   expected_t<const interpreter_t::func_def_t*> interpreter_t::get_func(const name_id_t name) const
   {
     const auto& lexicon = sfp->get_lexicon<lexicon_t>();
-    const auto is_scope = [](const definition_t& def) {
-      return std::holds_alternative<scope_def_t>(def);
-    };
     const auto* def =
-        SILVA_EXPECT_FWD(symbol_lookup(lexicon, definitions, name, lexicon.ti_at, is_scope),
+        SILVA_EXPECT_FWD(symbol_lookup(lexicon, definitions, name, lexicon.ti_at, impl::is_scope),
                          "unable to find function {}",
                          lexicon.name_id_wrap(name));
     const auto* func_def = std::get_if<func_def_t>(def);

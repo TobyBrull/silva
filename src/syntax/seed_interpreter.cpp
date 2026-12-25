@@ -32,6 +32,12 @@ namespace silva::seed::impl {
         pts.subspan_at(1).token() == lexicon.ti_commit.token_id;
   }
 
+  static bool is_scope(const interpreter_t::definition_t& def)
+  {
+    return std::holds_alternative<interpreter_t::scope_data_t>(def) ||
+        std::holds_alternative<interpreter_t::language_data_t>(def);
+  }
+
   struct interpreter_adder_t {
     interpreter_t* se     = nullptr;
     syntax_farm_ptr_t sfp = se->sfp;
@@ -68,23 +74,11 @@ namespace silva::seed::impl {
 
     expected_t<void> register_scope(const name_id_t scope_name)
     {
-      if (!scope_name.is_valid()) {
-        return {};
-      }
-      SILVA_EXPECT(sfp->get(scope_name).base_name != lexicon.ti_at.token_id,
-                   MINOR,
-                   "{} '@' must always be a rule, never a scope",
-                   lexicon.name_id_wrap(scope_name));
-      SILVA_EXPECT_FWD(register_scope(sfp->get(scope_name).parent_name));
-      const auto [it, inserted] =
-          se->definitions.try_emplace(scope_name, interpreter_t::scope_data_t{});
-      SILVA_EXPECT(std::holds_alternative<interpreter_t::scope_data_t>(it->second) ||
-                       std::holds_alternative<interpreter_t::language_data_t>(it->second),
-                   MINOR,
-                   "{} expected scope, but it is defined as {}",
-                   lexicon.name_id_wrap(scope_name),
-                   definition_kind(it->second));
-      return {};
+      return symbol_register_scope<interpreter_t::scope_data_t>(lexicon,
+                                                                se->definitions,
+                                                                scope_name,
+                                                                lexicon.ti_at.token_id,
+                                                                is_scope);
     }
 
     expected_t<void> register_rule_or_axe(const name_id_t name,
@@ -464,10 +458,6 @@ namespace silva::seed::impl {
   expected_t<const interpreter_t::definition_t*>
   find_callable(const interpreter_t& se, const lexicon_t& lexicon, const name_id_t name)
   {
-    const auto is_scope = [](const interpreter_t::definition_t& def) {
-      return std::holds_alternative<interpreter_t::scope_data_t>(def) ||
-          std::holds_alternative<interpreter_t::language_data_t>(def);
-    };
     return SILVA_EXPECT_FWD(
         symbol_lookup(lexicon, se.definitions, name, lexicon.ti_at.token_id, is_scope),
         MAJOR,

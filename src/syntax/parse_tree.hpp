@@ -70,6 +70,15 @@ namespace silva {
                                               token_id_t main_name,
                                               const IsScope& is_scope);
 
+  // Makes sure that the given name and all its parents are defined as scopes (according to
+  // "is_scope"), adding a default-constructed "ScopeDef" for each one that is not defined yet.
+  template<typename ScopeDef, typename Definition, typename IsScope>
+  expected_t<void> symbol_register_scope(const lexicon_t&,
+                                         hash_map_t<name_id_t, Definition>&,
+                                         name_id_t scope_name,
+                                         token_id_t main_name,
+                                         const IsScope& is_scope);
+
   struct name_id_ref_t {
     parse_tree_span_t pts;
 
@@ -176,6 +185,31 @@ namespace silva {
                  "{} must not be a scope",
                  lexicon.name_id_wrap(full_main_name));
     return &main_it->second;
+  }
+
+  template<typename ScopeDef, typename Definition, typename IsScope>
+  expected_t<void> symbol_register_scope(const lexicon_t& lexicon,
+                                         hash_map_t<name_id_t, Definition>& definitions,
+                                         const name_id_t scope_name,
+                                         const token_id_t main_name,
+                                         const IsScope& is_scope)
+  {
+    if (!scope_name.is_valid()) {
+      return {};
+    }
+    const name_info_t ni = lexicon.sfp->get(scope_name);
+    SILVA_EXPECT(ni.base_name != main_name,
+                 MINOR,
+                 "{} must not be a scope",
+                 lexicon.name_id_wrap(scope_name));
+    SILVA_EXPECT_FWD(
+        symbol_register_scope<ScopeDef>(lexicon, definitions, ni.parent_name, main_name, is_scope));
+    const auto [it, inserted] = definitions.try_emplace(scope_name, ScopeDef{});
+    SILVA_EXPECT(is_scope(it->second),
+                 MINOR,
+                 "{} expected scope, but it is already defined as something else",
+                 lexicon.name_id_wrap(scope_name));
+    return {};
   }
 
   template<Namespace Ns>

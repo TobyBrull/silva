@@ -3,9 +3,6 @@
 * Fir:
     * serialize/deserialize to/from bytecode
 
-* we should probably also commit to '.' as name_sep, and not do the silly name_sep per lexicon
-  thing
-
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?
         * get rid of object_t::clear_scopes()
