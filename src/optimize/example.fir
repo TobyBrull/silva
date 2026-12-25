@@ -10,8 +10,9 @@
 Test.Average:
   Impl:
     sum_up_value = func ( x0: f64_t, offset: u64_t, array: ptr_t ) -> ( x1: f64_t ):
+      const u64_t c_4 = 4
+
       Entry:
-        4 :: u64_t                -> c_4
         offset * c_4              -> i_0
         i_0 cast_to ptrdiff_t     -> pd_0
         array + pd_0              -> array_0 : ptr_t
@@ -21,20 +22,22 @@ Test.Average:
         return
 
   normal = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
+    const f64_t c_0 = 0
+    const u64_t c_1 = 0
+    const u64_t c_2 = 1
+
     mutable f64_t sum
     mutable u64_t i
 
     Entry:
-      0 :: f64_t    -> sum
-      0 :: u64_t    -> i
-      0 :: u64_t    -> c_0
-      count > c_0   -> count_pos : bool_t
+      c_0           -> sum
+      c_1           -> i
+      count > c_1   -> count_pos : bool_t
       jump Loop if count_pos else Exit
 
     Loop:
       call Impl.sum_up_value( sum, i, array ) -> ( sum )
-      1 :: u64_t      -> c_1
-      i + c_1         -> i
+      i + c_2         -> i
       i < count       -> i_true
       jump Loop if i_true else Exit
 
@@ -44,6 +47,11 @@ Test.Average:
       return
 
   llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
+    const f64_t c_0 = 0
+    const u64_t c_1 = 0
+    const u64_t c_4 = 4
+    const u64_t c_5 = 1
+
     mutable ptr_t mut_array
     mutable u64_t mut_count
     mutable f64_t mut_sum
@@ -52,9 +60,7 @@ Test.Average:
     Entry:
       array         -> mut_array
       count         -> mut_count
-      0 :: f64_t    -> c_0
       c_0           -> mut_sum
-      0 :: u64_t    -> c_1
       c_1           -> mut_i
       jump LoopCond
 
@@ -67,7 +73,6 @@ Test.Average:
     LoopBody:
       mut_array                 -> array_0
       mut_i                     -> i_1
-      4 :: u64_t                -> c_4
       i_1 * c_4                 -> i_2
       i_2 cast_to ptrdiff_t     -> i_3
       array_0 + i_3             -> array_1
@@ -80,7 +85,6 @@ Test.Average:
 
     LoopInc:
       mut_i                 -> i_4
-      1 :: u64_t            -> c_5
       i_4 + c_5             -> i_5
       i_5                   -> mut_i
       jump LoopCond
@@ -93,11 +97,12 @@ Test.Average:
       return
 
   llvm_mem2reg = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
+    const f64_t c_0 = 0
+    const u64_t c_1 = 0
+    const u64_t c_2 = 1
+    const u64_t c_3 = 4
+
     Entry:
-      0 :: f64_t  -> c_0
-      0 :: u64_t  -> c_1
-      1 :: u64_t  -> c_2
-      4 :: u64_t  -> c_3
       jump LoopCond(c_0, c_1)
 
     LoopCond( sum_0: f64_t, i_0: u64_t ):
@@ -123,21 +128,23 @@ Test.Average:
       return
 
   cranelift = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
+    const f64_t c_0 = 0
+    const u64_t c_1 = 0
+    const f64_t c_2 = nan
+    const u64_t c_3 = 4
+    const u64_t c_4 = 1
+
     mutable f64_t mut_sum
 
     Entry:
-      0 :: f64_t      -> mut_sum
-      0 :: u64_t      -> c_1
+      c_0             -> mut_sum
       count > c_1     -> count_pos_0
       jump Loop(c_1) if count_pos_0 else Shortcut
 
     Shortcut:
-      nan :: f64_t    -> c_2
       jump Exit(c_2)
 
     Loop( i: u64_t ):
-      4 :: u64_t                -> c_3
-      1 :: u64_t                -> c_4
       i * c_3                   -> i_1
       i_1 cast_to ptrdiff_t     -> pd_0
       array + pd_0              -> array_0
@@ -161,11 +168,12 @@ Test.Average:
 
 Test:
   @ = func ( n: u64_t ) -> ( r: u64_t ):
+    const u64_t c_1 = 1
+
     mutable u64_t r
 
     Entry:
-      1 :: u64_t -> r
-      1 :: u64_t -> c_1
+      c_1 -> r
       n > c_1 -> cond
       jump Recurse if cond else Exit
 

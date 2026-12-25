@@ -50,6 +50,8 @@ namespace silva::fir {
     const name_id_t ni_params       = sfp->name_id_of(ni_func, "Params");
     const name_id_t ni_param        = sfp->name_id_of(ni_func, "Param");
     const name_id_t ni_body         = sfp->name_id_of(ni_func, "Body");
+    const name_id_t ni_consts       = sfp->name_id_of(ni_func, "Consts");
+    const name_id_t ni_const        = sfp->name_id_of(ni_consts, "Single");
     const name_id_t ni_mutables     = sfp->name_id_of(ni_func, "Mutables");
     const name_id_t ni_mutable      = sfp->name_id_of(ni_mutables, "Single");
     const name_id_t ni_bbs          = sfp->name_id_of(ni_func, "BasicBlocks");
@@ -64,7 +66,6 @@ namespace silva::fir {
     const name_id_t ni_assign       = sfp->name_id_of(ni_insts, "Assign");
     const name_id_t ni_target       = sfp->name_id_of(ni_insts, "Target");
     const name_id_t ni_load         = sfp->name_id_of(ni_insts, "Load");
-    const name_id_t ni_const        = sfp->name_id_of(ni_insts, "Const");
     const name_id_t ni_cast         = sfp->name_id_of(ni_insts, "Cast");
     const name_id_t ni_binary       = sfp->name_id_of(ni_insts, "Binary");
     const name_id_t ni_binary_op    = sfp->name_id_of(ni_insts, "binaryOp");

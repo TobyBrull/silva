@@ -23,7 +23,10 @@ language Fir:
     @ = SymbolName '=' "func" ~ Params '->' Params ':' newline Body
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
     Param = vregName ':' typeName
-    Body = indent Mutables BasicBlocks dedent
+    Body = indent Consts Mutables BasicBlocks dedent
+    Consts:
+      @ = Single *
+      Single = "const" ~ typeName vregName '=' value newline
     Mutables:
       @ = Single *
       Single = "mutable" ~ typeName vregName newline
@@ -41,10 +44,9 @@ language Fir:
       Store = "store" ~ vregName '->' '*' vregName
       Call = "call" ~ SymbolName Arguments '->' Targets
       Targets = '(' ( Target ( ',' Target ) * ) ? ')'
-      Assign = ( Load | Const | Cast | Binary | Unary | Copy ) '->' Target
+      Assign = ( Load | Cast | Binary | Unary | Copy ) '->' Target
       Target = vregName ( ':' typeName ) ?
       Load = "load" ~ typeName '*' vregName
-      Const = value '::' typeName
       Cast = vregName "cast_to" typeName
       Binary = vregName binaryOp vregName
       binaryOp = $token [ '<<' '>>' '&' '|' '^' \

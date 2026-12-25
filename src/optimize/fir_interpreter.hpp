@@ -14,6 +14,7 @@ namespace silva::fir {
       parse_tree_span_t pts;
       array_t<vreg_param_t> in_params;
       array_t<vreg_param_t> out_params;
+      hash_map_t<token_id_t, vreg_t> consts;
       hash_map_t<token_id_t, vreg_type_t> mutables;
       hash_map_t<token_id_t, parse_tree_span_t> basic_blocks;
     };
