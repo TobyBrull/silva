@@ -136,7 +136,7 @@ namespace silva::seed::impl {
 
       auto [axe_it, axe_end] = pts.children_range();
       SILVA_EXPECT(axe_it != axe_end, MINOR);
-      SILVA_EXPECT((*axe_it).rule_name() == lexicon.ni_nt, MINOR);
+      SILVA_EXPECT((*axe_it).rule_name() == lexicon.ni_symbol_name, MINOR);
       ++axe_it;
       while (axe_it != axe_end) {
         SILVA_EXPECT((*axe_it).rule_name() == lexicon.ni_axe_level, MINOR);
@@ -196,18 +196,32 @@ namespace silva::seed::impl {
       return {};
     }
 
-    expected_t<void> handle_rule(const name_id_t scope_name,
-                                 const parse_tree_span_t pts_rule,
-                                 const bool scope_is_twig_rule)
+    expected_t<bool> is_twig_name(const name_id_t name) const
+    {
+      const name_info_t& ni = sfp->get(name);
+      if (ni.base_name == lexicon.ti_at.token_id) {
+        return is_twig_name(ni.parent_name);
+      }
+      const auto [cp, len] = SILVA_EXPECT_FWD(unicode::utf8_decode_one(sfp->get(ni.base_name).str));
+      const codepoint_category_t cc = codepoint_category_table[cp];
+      SILVA_EXPECT(cc == codepoint_category_t::XID_Lowercase ||
+                       cc == codepoint_category_t::XID_Uppercase,
+                   MINOR,
+                   "rule name {} must start with a lowercase or uppercase letter",
+                   lexicon.name_id_wrap(name));
+      return cc == codepoint_category_t::XID_Lowercase;
+    }
+
+    expected_t<void> handle_rule(const name_id_t scope_name, const parse_tree_span_t pts_rule)
     {
       SILVA_EXPECT(pts_rule.rule_name() == lexicon.ni_rule, MINOR, "expected Rule");
 
       auto [it, end] = pts_rule.children_range();
       SILVA_EXPECT(it != end, MINOR, "{} rule must have at least two children", pts_rule);
 
-      const auto pts_nt = *it;
+      const auto pts_name = *it;
       const name_id_t curr_rule_name =
-          SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_nt));
+          SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_name));
       const name_info_t ni = sfp->get(curr_rule_name);
       const bool is_main   = (ni.base_name == lexicon.ti_at.token_id);
       SILVA_EXPECT(!is_main || (ni.parent_name.is_valid() && ni.parent_name != name_id_seed),
@@ -215,17 +229,8 @@ namespace silva::seed::impl {
                    "{} '@' rule must be inside a scope",
                    pts_rule);
 
-      optional_t<parse_tree_span_t> pts_last_name;
-      for (const auto pts_child: pts_nt.children_range()) {
-        const name_id_t cn = pts_child.rule_name();
-        if (cn == lexicon.ni_rule_name || cn == lexicon.ni_token_cat_name) {
-          pts_last_name = pts_child;
-        }
-      }
-      SILVA_EXPECT(is_main || pts_last_name.has_value(), MINOR, "{} rule without name", pts_rule);
-      const bool is_twig_rule = pts_last_name.has_value()
-          ? pts_last_name->rule_name() == lexicon.ni_token_cat_name
-          : scope_is_twig_rule;
+      const bool is_twig_rule =
+          SILVA_EXPECT_FWD(is_twig_name(curr_rule_name), "{} invalid rule name", pts_rule);
       ++it;
       SILVA_EXPECT(it != end, MINOR, "{} rule must have at least two children", pts_rule);
 
@@ -336,10 +341,7 @@ namespace silva::seed::impl {
     }
 
     template<typename Iter, typename Sentinel>
-    expected_t<void> handle_scope_impl(const name_id_t scope_name,
-                                       Iter it,
-                                       const Sentinel end,
-                                       const bool scope_is_twig_rule)
+    expected_t<void> handle_scope_impl(const name_id_t scope_name, Iter it, const Sentinel end)
     {
       while (it != end) {
         const auto pts_child = *it;
@@ -348,7 +350,7 @@ namespace silva::seed::impl {
           SILVA_EXPECT_FWD(handle_scope(scope_name, pts_child));
         }
         else if (cn == lexicon.ni_rule) {
-          SILVA_EXPECT_FWD(handle_rule(scope_name, pts_child, scope_is_twig_rule));
+          SILVA_EXPECT_FWD(handle_rule(scope_name, pts_child));
         }
         else {
           SILVA_EXPECT(false,
@@ -368,18 +370,16 @@ namespace silva::seed::impl {
       auto [it, end] = pts_scope.children_range();
       SILVA_EXPECT(it != end, MINOR, "{} scope must have at least one child", pts_scope);
 
-      const auto pts_nt = *it;
+      const auto pts_name = *it;
       const name_id_t curr_scope_name =
-          SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_nt));
+          SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_name));
       SILVA_EXPECT_FWD(register_scope(curr_scope_name), "{} when defining scope", pts_scope);
-      const auto back_name_pts      = SILVA_EXPECT_FWD(pts_nt.iterate_to_child(-1));
-      const bool scope_is_twig_rule = (back_name_pts.rule_name() == lexicon.ni_token_cat_name);
       ++it;
       SILVA_EXPECT(it != end,
                    MINOR,
                    "{} scope must have at least one sub-rule or sub-scope",
                    pts_scope);
-      SILVA_EXPECT_FWD(handle_scope_impl(curr_scope_name, it, end, scope_is_twig_rule));
+      SILVA_EXPECT_FWD(handle_scope_impl(curr_scope_name, it, end));
       return {};
     }
 
@@ -426,7 +426,7 @@ namespace silva::seed::impl {
                    "expected first child node at {}, to be ruleName",
                    pts_language);
       ++it;
-      SILVA_EXPECT_FWD(handle_scope_impl(lang_name, it, end, false));
+      SILVA_EXPECT_FWD(handle_scope_impl(lang_name, it, end));
       return {};
     }
 
@@ -436,7 +436,9 @@ namespace silva::seed::impl {
                    MINOR,
                    "Seed parse_tree should start with Seed node");
 
-      for (const auto pts_child: pts_seed.children_range()) {
+      for (const auto pts_def: pts_seed.children_range()) {
+        SILVA_EXPECT(pts_def.rule_name() == lexicon.ni_definition, MINOR, "expected Definition");
+        const auto [pts_child] = SILVA_EXPECT_FWD(pts_def.get_children<1>());
         if (pts_child.rule_name() == lexicon.ni_language) {
           SILVA_EXPECT_FWD(handle_language(scope_name, pts_child));
         }
@@ -444,7 +446,7 @@ namespace silva::seed::impl {
           SILVA_EXPECT_FWD(handle_scope(scope_name, pts_child));
         }
         else {
-          SILVA_EXPECT_FWD(handle_rule(scope_name, pts_child, false));
+          SILVA_EXPECT_FWD(handle_rule(scope_name, pts_child));
         }
       }
       return {};
@@ -579,13 +581,13 @@ namespace silva::seed::impl {
       SILVA_EXPECT(pts.rule_name() == lexicon.ni_term, MAJOR);
       const auto [s_token_pts] =
           SILVA_EXPECT_FWD(pts.get_children<1>(), BROKEN_SEED, "{} Terminal without child", pts);
-      if (s_token_pts.rule_name() == lexicon.ni_nt) {
-        const auto nt_it = se->resolved_names.find(s_token_pts);
-        SILVA_EXPECT(nt_it != se->resolved_names.end(),
+      if (s_token_pts.rule_name() == lexicon.ni_symbol_name) {
+        const auto name_it = se->resolved_names.find(s_token_pts);
+        SILVA_EXPECT(name_it != se->resolved_names.end(),
                      MAJOR,
-                     "{} couldn't lookup nonterminal",
+                     "{} couldn't lookup SymbolName",
                      pts);
-        const name_id_t literal_scope = nt_it->resolved_name;
+        const name_id_t literal_scope = name_it->resolved_name;
         const auto ls_it              = se->definitions.find(literal_scope);
         SILVA_EXPECT(ls_it != se->definitions.end(),
                      MAJOR,
@@ -1005,12 +1007,15 @@ namespace silva::seed::impl {
                                          pts.fragment_span()));
     }
 
-    expected_t<node_and_error_t> s_nonterminal(const parse_tree_span_t pts,
+    expected_t<node_and_error_t> s_symbol_name(const parse_tree_span_t pts,
                                                const name_id_t t_rule_name)
     {
-      const auto nt_it = se->resolved_names.find(pts);
-      SILVA_EXPECT(nt_it != se->resolved_names.end(), MAJOR, "{} couldn't lookup nonterminal", pts);
-      const name_id_t next_t_rule_name = nt_it->resolved_name;
+      const auto name_it = se->resolved_names.find(pts);
+      SILVA_EXPECT(name_it != se->resolved_names.end(),
+                   MAJOR,
+                   "{} couldn't lookup SymbolName",
+                   pts);
+      const name_id_t next_t_rule_name = name_it->resolved_name;
       return SILVA_EXPECT_FWD_IF(MAJOR, handle_rule(next_t_rule_name));
     }
 
@@ -1045,8 +1050,8 @@ namespace silva::seed::impl {
       else if (s_rule_name == lexicon.ni_term) {
         return s_terminal(pts, t_rule_name);
       }
-      else if (s_rule_name == lexicon.ni_nt) {
-        return s_nonterminal(pts, t_rule_name);
+      else if (s_rule_name == lexicon.ni_symbol_name) {
+        return s_symbol_name(pts, t_rule_name);
       }
       else {
         SILVA_EXPECT(false, MAJOR, "unknown Seed expression {}", pts);
@@ -1265,11 +1270,11 @@ namespace silva::seed {
         if (!is_on_entry(event)) {
           return true;
         }
-        if (pts_rule.node_at(path.back().node_index).rule_name != lexicon.ni_nt) {
+        if (pts_rule.node_at(path.back().node_index).rule_name != lexicon.ni_symbol_name) {
           return true;
         }
-        const auto pts_nt   = pts_rule.subspan_at(path.back().node_index);
-        auto [it, inserted] = resolved_names.emplace(pts_nt);
+        const auto pts_name = pts_rule.subspan_at(path.back().node_index);
+        auto [it, inserted] = resolved_names.emplace(pts_name);
         SILVA_EXPECT(inserted, ASSERT);
         SILVA_EXPECT_FWD(it->resolve(scope_name, lexicon, definitions));
         return true;

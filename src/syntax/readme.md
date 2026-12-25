@@ -188,10 +188,10 @@ example, every function might begin with "fun". In this case, Seed allows the pa
 "fun" or the entire parse is considered to be failed.
 
 Committing behaviour can be triggered in two ways: via the prefix directive or by explicitly using
-the commit operator ('~'). Both approaches work on the level of a Seed.Expr.Concat (concatenated)
-expression. The prefix directive says that if a concatenated expression starts with at least one
-literal, the parser commits if all leading literals are matched; this is as-if the commit operator
-is put after a consecutive streak of leading literals.
+the commit operator ('~'). Both approaches work on the level of a Seed.Rule.Expr.Concat
+(concatenated) expression. The prefix directive says that if a concatenated expression starts with
+at least one literal, the parser commits if all leading literals are matched; this is as-if the
+commit operator is put after a consecutive streak of leading literals.
 
 For example, if the Seed rule
    ⎢ ConstFunc = "static" "func" ~ identifier | "static" identifier number

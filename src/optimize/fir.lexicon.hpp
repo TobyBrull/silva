@@ -40,7 +40,7 @@ namespace silva::fir {
     const name_id_t ni_vreg_name    = sfp->name_id_of(ni_fir, "vregName");
     const name_id_t ni_type_name    = sfp->name_id_of(ni_fir, "typeName");
     const name_id_t ni_bb_name      = sfp->name_id_of(ni_fir, "bbName");
-    const name_id_t ni_symbol_name  = sfp->name_id_of(ni_fir, "symbolName");
+    const name_id_t ni_symbol_name  = sfp->name_id_of(name_id_seed, "SymbolName");
     const name_id_t ni_definition   = sfp->name_id_of(ni_fir, "Definition");
     const name_id_t ni_scope        = sfp->name_id_of(ni_definition, "Scope");
     const name_id_t ni_value        = sfp->name_id_of(ni_fir, "value");

@@ -74,7 +74,6 @@ namespace silva::seed {
     const token_id_t ti_r_fern     = sfp->token_id("Fern");
 
     const name_id_t ni_id        = sfp->name_id_of(name_id_seed, "identifier");
-    const name_id_t ni_id_camel  = sfp->name_id_of(name_id_seed, "identifier_camel_case");
     const name_id_t ni_id_pascal = sfp->name_id_of(name_id_seed, "identifier_pascal_case");
     const name_id_t ni_id_macro  = sfp->name_id_of(name_id_seed, "identifier_macro_case");
     const name_id_t ni_string    = sfp->name_id_of(name_id_seed, "string");
@@ -84,25 +83,28 @@ namespace silva::seed {
     const name_id_t ni_indent    = sfp->name_id_of(name_id_seed, "indent");
     const name_id_t ni_dedent    = sfp->name_id_of(name_id_seed, "dedent");
 
+    const name_id_t ni_symbol_name = sfp->name_id_of(name_id_seed, "SymbolName");
+
     const name_id_t ni_seed = sfp->name_id_of(name_id_seed, "Seed");
 
-    const name_id_t ni_frag_name      = sfp->name_id_of(ni_seed, "fragName");
-    const name_id_t ni_rule_name      = sfp->name_id_of(ni_seed, "ruleName");
-    const name_id_t ni_token_cat_name = sfp->name_id_of(ni_seed, "tokenCategoryName");
+    const name_id_t ni_frag_name = sfp->name_id_of(ni_seed, "fragName");
+    const name_id_t ni_rule_name = sfp->name_id_of(ni_seed, "ruleName");
 
-    const name_id_t ni_language    = sfp->name_id_of(ni_seed, "Language");
-    const name_id_t ni_scope       = sfp->name_id_of(ni_seed, "Scope");
+    const name_id_t ni_definition = sfp->name_id_of(ni_seed, "Definition");
+    const name_id_t ni_language   = sfp->name_id_of(ni_definition, "Language");
+    const name_id_t ni_scope      = sfp->name_id_of(ni_definition, "Scope");
+
     const name_id_t ni_rule        = sfp->name_id_of(ni_seed, "Rule");
-    const name_id_t ni_qualifier   = sfp->name_id_of(ni_seed, "qualifier");
+    const name_id_t ni_qualifier   = sfp->name_id_of(ni_rule, "qualifier");
     const name_id_t ni_qual_name   = sfp->name_id_of(ni_qualifier, "name");
-    const name_id_t ni_expr        = sfp->name_id_of(ni_seed, "Expr");
+    const name_id_t ni_expr        = sfp->name_id_of(ni_rule, "Expr");
     const name_id_t ni_atom        = sfp->name_id_of(ni_expr, "Atom");
     const name_id_t ni_alternation = sfp->name_id_of(ni_expr, "Alternation");
     const name_id_t ni_quantifier  = sfp->name_id_of(ni_expr, "Quantifier");
     const name_id_t ni_comma       = sfp->name_id_of(ni_expr, "comma");
-    const name_id_t ni_term        = sfp->name_id_of(ni_seed, "Terminal");
-    const name_id_t ni_keyword     = sfp->name_id_of(ni_seed, "keyword");
-    const name_id_t ni_tok_cat     = sfp->name_id_of(ni_seed, "TokenCategory");
+    const name_id_t ni_term        = sfp->name_id_of(ni_rule, "Terminal");
+    const name_id_t ni_keyword     = sfp->name_id_of(ni_rule, "keyword");
+    const name_id_t ni_tok_cat     = sfp->name_id_of(ni_rule, "TokenCategory");
 
     const name_id_t ni_expr_lookahead  = sfp->name_id_of(ni_expr, "Lookahead");
     const name_id_t ni_expr_repetition = sfp->name_id_of(ni_expr, "Repetition");
@@ -110,9 +112,6 @@ namespace silva::seed {
     const name_id_t ni_expr_followup   = sfp->name_id_of(ni_expr, "Followup");
     const name_id_t ni_expr_affix      = sfp->name_id_of(ni_expr, "Affix");
     const name_id_t ni_expr_choice     = sfp->name_id_of(ni_expr, "Choice");
-
-    const name_id_t ni_nt   = sfp->name_id_of(ni_seed, "Nonterminal");
-    const name_id_t ni_name = sfp->name_id_of(ni_seed, "Name");
 
     const name_id_t ni_axe         = sfp->name_id_of(ni_seed, "Axe");
     const name_id_t ni_axe_level   = sfp->name_id_of(ni_axe, "Level");

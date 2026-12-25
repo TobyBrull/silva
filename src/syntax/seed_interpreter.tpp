@@ -25,92 +25,93 @@ language Frog:
     auto ptp = SILVA_REQUIRE(se.add_seed_text("frog.seed", string_t{frog_seed}));
     const string_view_t expected_seed_pt = R"(
 [0] Seed                                          langu ... 3'<NEWLINE><DEDENT><DEDENT>¦
-  [0] Seed.Language                               langu ... 3'<NEWLINE><DEDENT><DEDENT>¦
-    [0] Seed.ruleName                             ｢Frog｣
-    [1] Seed.Rule                                 @ = R ... le *<NEWLINE>¦
-      [0] Seed.Nonterminal                        @ ¦
-        [0] literal                               ｢@｣
-      [1] Seed.Expr                               Rule *¦
-        [0] Seed.Expr.Repetition.*                Rule *¦
-          [0] Seed.Nonterminal                    Rule ¦
-            [0] Seed.ruleName                     ｢Rule｣
-    [2] Seed.Rule                                 skip. ...  ) *<NEWLINE>¦
-      [0] Seed.Nonterminal                        skip.@ ¦
-        [0] Seed.tokenCategoryName                ｢skip｣
-        [1] literal                               ｢.｣
-        [2] literal                               ｢@｣
-      [1] Seed.Expr                               ( SPA ... E ) *¦
-        [0] Seed.Expr.Repetition.*                ( SPA ... E ) *¦
-          [0] Seed.Expr                           SPACE ... LINE ¦
-            [0] Seed.Expr.Choice.|                SPACE ... LINE ¦
-              [0] Seed.Terminal                   SPACE ¦
-                [0] Seed.fragName                 ｢SPACE｣
-              [1] Seed.Terminal                   LINE_ ... TION ¦
-                [0] Seed.fragName                 ｢LINE_CONTINUATION｣
-              [2] Seed.Terminal                   INDENT ¦
-                [0] Seed.fragName                 ｢INDENT｣
-              [3] Seed.Terminal                   DEDENT ¦
-                [0] Seed.fragName                 ｢DEDENT｣
-              [4] Seed.Terminal                   NEWLINE ¦
-                [0] Seed.fragName                 ｢NEWLINE｣
-    [3] Seed.Rule                                 ident ... UE *<NEWLINE>¦
-      [0] Seed.Nonterminal                        ident ... fier ¦
-        [0] Seed.tokenCategoryName                ｢identifier｣
-      [1] Seed.Expr                               ID_ST ... NUE *¦
-        [0] Seed.Expr.Concat.concat               ID_ST ... NUE *¦
-          [0] Seed.Terminal                       ID_START ¦
-            [0] Seed.fragName                     ｢ID_START｣
-          [1] Seed.Expr.Repetition.*              ID_CO ... NUE *¦
-            [0] Seed.Terminal                     ID_CO ... INUE ¦
-              [0] Seed.fragName                   ｢ID_CONTINUE｣
-    [4] Seed.Rule                                 Rule  ... Expr<NEWLINE>¦
-      [0] Seed.Nonterminal                        Rule ¦
-        [0] Seed.ruleName                         ｢Rule｣
-      [1] Seed.Expr                               RuleN ...  Expr¦
-        [0] Seed.Expr.Concat.concat               RuleN ...  Expr¦
-          [0] Seed.Nonterminal                    RuleName ¦
-            [0] Seed.ruleName                     ｢RuleName｣
-          [1] Seed.Nonterminal                    Expr¦
-            [0] Seed.ruleName                     ｢Expr｣
-    [5] Seed.Rule                                 RuleN ... word<NEWLINE>¦
-      [0] Seed.Nonterminal                        RuleName ¦
-        [0] Seed.ruleName                         ｢RuleName｣
-      [1] Seed.qualifier.name                     ｢no_node｣
-      [2] Seed.Expr                               Keyword¦
-        [0] Seed.Nonterminal                      Keyword¦
-          [0] Seed.ruleName                       ｢Keyword｣
-    [6] Seed.Rule                                 Expr  ... ry +<NEWLINE>¦
-      [0] Seed.Nonterminal                        Expr ¦
-        [0] Seed.ruleName                         ｢Expr｣
-      [1] Seed.Expr                               Primary +¦
-        [0] Seed.Expr.Repetition.+                Primary +¦
-          [0] Seed.Nonterminal                    Primary ¦
-            [0] Seed.ruleName                     ｢Primary｣
-    [7] Seed.Rule                                 Prima ... fier<NEWLINE>¦
-      [0] Seed.Nonterminal                        Primary ¦
-        [0] Seed.ruleName                         ｢Primary｣
-      [1] Seed.Expr                               !lite ... ifier¦
-        [0] Seed.Expr.Concat.concat               !lite ... ifier¦
-          [0] Seed.Expr.Lookahead.!               !lite ... word ¦
-            [0] Seed.Terminal                     liter ... word ¦
-              [0] Seed.Nonterminal                Keyword ¦
-                [0] Seed.ruleName                 ｢Keyword｣
-          [1] Seed.Nonterminal                    identifier¦
-            [0] Seed.tokenCategoryName            ｢identifier｣
-    [8] Seed.Scope                                Keywo ... d3'<NEWLINE><DEDENT>¦
-      [0] Seed.Nonterminal                        Keyword¦
-        [0] Seed.ruleName                         ｢Keyword｣
-      [1] Seed.Rule                               @ = ' ... rd3'<NEWLINE>¦
-        [0] Seed.Nonterminal                      @ ¦
+  [0] Seed.Definition                             langu ... 3'<NEWLINE><DEDENT><DEDENT>¦
+    [0] Seed.Definition.Language                  langu ... 3'<NEWLINE><DEDENT><DEDENT>¦
+      [0] Seed.ruleName                           ｢Frog｣
+      [1] Seed.Rule                               @ = R ... le *<NEWLINE>¦
+        [0] SymbolName                            @ ¦
           [0] literal                             ｢@｣
-        [1] Seed.Expr                             'keyw ... ord3'¦
-          [0] Seed.Expr.Choice.|                  'keyw ... ord3'¦
-            [0] Seed.Terminal                     'keyw ... rd1' ¦
-              [0] string                          'keyword1'¦
-            [1] Seed.Terminal                     'keyw ... rd2' ¦
-              [0] string                          'keyword2'¦
-            [2] Seed.Terminal                     'keyword3'¦
-              [0] string                          'keyword3'¦
+        [1] Seed.Rule.Expr                        Rule *¦
+          [0] Seed.Rule.Expr.Repetition.*         Rule *¦
+            [0] SymbolName                        Rule ¦
+              [0] identifier                      ｢Rule｣
+      [2] Seed.Rule                               skip. ...  ) *<NEWLINE>¦
+        [0] SymbolName                            skip.@ ¦
+          [0] identifier                          ｢skip｣
+          [1] literal                             ｢.｣
+          [2] literal                             ｢@｣
+        [1] Seed.Rule.Expr                        ( SPA ... E ) *¦
+          [0] Seed.Rule.Expr.Repetition.*         ( SPA ... E ) *¦
+            [0] Seed.Rule.Expr                    SPACE ... LINE ¦
+              [0] Seed.Rule.Expr.Choice.|         SPACE ... LINE ¦
+                [0] Seed.Rule.Terminal            SPACE ¦
+                  [0] Seed.fragName               ｢SPACE｣
+                [1] Seed.Rule.Terminal            LINE_ ... TION ¦
+                  [0] Seed.fragName               ｢LINE_CONTINUATION｣
+                [2] Seed.Rule.Terminal            INDENT ¦
+                  [0] Seed.fragName               ｢INDENT｣
+                [3] Seed.Rule.Terminal            DEDENT ¦
+                  [0] Seed.fragName               ｢DEDENT｣
+                [4] Seed.Rule.Terminal            NEWLINE ¦
+                  [0] Seed.fragName               ｢NEWLINE｣
+      [3] Seed.Rule                               ident ... UE *<NEWLINE>¦
+        [0] SymbolName                            ident ... fier ¦
+          [0] identifier                          ｢identifier｣
+        [1] Seed.Rule.Expr                        ID_ST ... NUE *¦
+          [0] Seed.Rule.Expr.Concat.concat        ID_ST ... NUE *¦
+            [0] Seed.Rule.Terminal                ID_START ¦
+              [0] Seed.fragName                   ｢ID_START｣
+            [1] Seed.Rule.Expr.Repetition.*       ID_CO ... NUE *¦
+              [0] Seed.Rule.Terminal              ID_CO ... INUE ¦
+                [0] Seed.fragName                 ｢ID_CONTINUE｣
+      [4] Seed.Rule                               Rule  ... Expr<NEWLINE>¦
+        [0] SymbolName                            Rule ¦
+          [0] identifier                          ｢Rule｣
+        [1] Seed.Rule.Expr                        RuleN ...  Expr¦
+          [0] Seed.Rule.Expr.Concat.concat        RuleN ...  Expr¦
+            [0] SymbolName                        RuleName ¦
+              [0] identifier                      ｢RuleName｣
+            [1] SymbolName                        Expr¦
+              [0] identifier                      ｢Expr｣
+      [5] Seed.Rule                               RuleN ... word<NEWLINE>¦
+        [0] SymbolName                            RuleName ¦
+          [0] identifier                          ｢RuleName｣
+        [1] Seed.Rule.qualifier.name              ｢no_node｣
+        [2] Seed.Rule.Expr                        Keyword¦
+          [0] SymbolName                          Keyword¦
+            [0] identifier                        ｢Keyword｣
+      [6] Seed.Rule                               Expr  ... ry +<NEWLINE>¦
+        [0] SymbolName                            Expr ¦
+          [0] identifier                          ｢Expr｣
+        [1] Seed.Rule.Expr                        Primary +¦
+          [0] Seed.Rule.Expr.Repetition.+         Primary +¦
+            [0] SymbolName                        Primary ¦
+              [0] identifier                      ｢Primary｣
+      [7] Seed.Rule                               Prima ... fier<NEWLINE>¦
+        [0] SymbolName                            Primary ¦
+          [0] identifier                          ｢Primary｣
+        [1] Seed.Rule.Expr                        !lite ... ifier¦
+          [0] Seed.Rule.Expr.Concat.concat        !lite ... ifier¦
+            [0] Seed.Rule.Expr.Lookahead.!        !lite ... word ¦
+              [0] Seed.Rule.Terminal              liter ... word ¦
+                [0] SymbolName                    Keyword ¦
+                  [0] identifier                  ｢Keyword｣
+            [1] SymbolName                        identifier¦
+              [0] identifier                      ｢identifier｣
+      [8] Seed.Definition.Scope                   Keywo ... d3'<NEWLINE><DEDENT>¦
+        [0] SymbolName                            Keyword¦
+          [0] identifier                          ｢Keyword｣
+        [1] Seed.Rule                             @ = ' ... rd3'<NEWLINE>¦
+          [0] SymbolName                          @ ¦
+            [0] literal                           ｢@｣
+          [1] Seed.Rule.Expr                      'keyw ... ord3'¦
+            [0] Seed.Rule.Expr.Choice.|           'keyw ... ord3'¦
+              [0] Seed.Rule.Terminal              'keyw ... rd1' ¦
+                [0] string                        'keyword1'¦
+              [1] Seed.Rule.Terminal              'keyw ... rd2' ¦
+                [0] string                        'keyword2'¦
+              [2] Seed.Rule.Terminal              'keyword3'¦
+                [0] string                        'keyword3'¦
 )";
     const string_t seed_pt_str{SILVA_REQUIRE(ptp->span().to_string())};
     CHECK(seed_pt_str == expected_seed_pt.substr(1));
@@ -309,6 +310,17 @@ language Fstr:
 )";
     const string_t result        = SILVA_REQUIRE(pt->span().to_string());
     CHECK(result == expected.substr(1));
+  }
+
+  TEST_CASE("definition-name-case", "[seed-interpreter]")
+  {
+    syntax_farm_t sf;
+    auto se = standard_seed_interpreter(sf.ptr());
+    CHECK(se->add_seed_text("", "fooBar = $token 'a'\n").has_value());
+    CHECK(se->add_seed_text("", "fooScope:\n  @ = $token 'a'\n").has_value());
+    CHECK(!se->add_seed_text("", "FooBar = $token 'a'\n").has_value());
+    CHECK(!se->add_seed_text("", "FooScope:\n  @ = $token 'a'\n").has_value());
+    CHECK(!se->add_seed_text("", "_foo = 'a'\n").has_value());
   }
 
   TEST_CASE("branch-rule-in-twig-rule-unskip-backtrack", "[seed-interpreter]")

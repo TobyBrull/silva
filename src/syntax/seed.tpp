@@ -41,99 +41,102 @@ language SimpleFern:
     CHECK(pts_1->nodes == pts_2->nodes);
     const std::string_view expected = R"(
 [0] Seed                                          strin ... ber<NEWLINE><DEDENT>¦
-  [0] Seed.Rule                                   strin ... '\\''<NEWLINE>¦
-    [0] Seed.Nonterminal                          string ¦
-      [0] Seed.tokenCategoryName                  ｢string｣
-    [1] Seed.Expr                                 '\\''  ...  '\\''¦
-      [0] Seed.Expr.Concat.concat                 '\\''  ...  '\\''¦
-        [0] Seed.Terminal                         '\\'' ¦
-          [0] string                              '\\''¦
-        [1] Seed.Expr.Repetition.*                ( !'\\ ...  ) * ¦
-          [0] Seed.Expr                           !'\\'' ANY ¦
-            [0] Seed.Expr.Concat.concat           !'\\'' ANY ¦
-              [0] Seed.Expr.Lookahead.!           !'\\'' ¦
-                [0] Seed.Terminal                 '\\'' ¦
-                  [0] string                      '\\''¦
-              [1] Seed.Terminal                   ANY ¦
-                [0] Seed.fragName                 ｢ANY｣
-        [2] Seed.Terminal                         '\\''¦
-          [0] string                              '\\''¦
-  [1] Seed.Rule                                   numbe ... T +<NEWLINE><NEWLINE>¦
-    [0] Seed.Nonterminal                          number ¦
-      [0] Seed.tokenCategoryName                  ｢number｣
-    [1] Seed.Expr                                 DIGIT +¦
-      [0] Seed.Expr.Repetition.+                  DIGIT +¦
-        [0] Seed.Terminal                         DIGIT ¦
-          [0] Seed.fragName                       ｢DIGIT｣
-  [2] Seed.Language                               langu ... ber<NEWLINE><DEDENT>¦
-    [0] Seed.ruleName                             ｢SimpleFern｣
-    [1] Seed.Rule                                 @ = ' ... ']'<NEWLINE><NEWLINE>¦
-      [0] Seed.Nonterminal                        @ ¦
-        [0] literal                               ｢@｣
-      [1] Seed.Expr                               '[' ( ... * ']'¦
-        [0] Seed.Expr.Concat.concat               '[' ( ... * ']'¦
-          [0] Seed.Terminal                       '[' ¦
-            [0] string                            '['¦
-          [1] Seed.Expr.Repetition.*              ( Lab ...  ) * ¦
-            [0] Seed.Expr                         Label ... ;' ? ¦
-              [0] Seed.Expr.Concat.concat         Label ... ;' ? ¦
-                [0] Seed.Nonterminal              Label ... Item ¦
-                  [0] Seed.ruleName               ｢LabeledItem｣
-                [1] Seed.Expr.Repetition.?        ';' ? ¦
-                  [0] Seed.Terminal               ';' ¦
-                    [0] string                    ';'¦
-          [2] Seed.Terminal                       ']'¦
-            [0] string                            ']'¦
-    [2] Seed.Rule                                 skip. ... ) *<NEWLINE><NEWLINE>¦
-      [0] Seed.Nonterminal                        skip.@ ¦
-        [0] Seed.tokenCategoryName                ｢skip｣
-        [1] literal                               ｢.｣
-        [2] literal                               ｢@｣
-      [1] Seed.Expr                               ( SPA ... E ) *¦
-        [0] Seed.Expr.Repetition.*                ( SPA ... E ) *¦
-          [0] Seed.Expr                           SPACE ... LINE ¦
-            [0] Seed.Expr.Choice.|                SPACE ... LINE ¦
-              [0] Seed.Terminal                   SPACE ¦
-                [0] Seed.fragName                 ｢SPACE｣
-              [1] Seed.Terminal                   LINE_ ... TION ¦
-                [0] Seed.fragName                 ｢LINE_CONTINUATION｣
-              [2] Seed.Terminal                   INDENT ¦
-                [0] Seed.fragName                 ｢INDENT｣
-              [3] Seed.Terminal                   DEDENT ¦
-                [0] Seed.fragName                 ｢DEDENT｣
-              [4] Seed.Terminal                   NEWLINE ¦
-                [0] Seed.fragName                 ｢NEWLINE｣
-    [3] Seed.Rule                                 Label ... Item<NEWLINE>¦
-      [0] Seed.Nonterminal                        Label ... Item ¦
-        [0] Seed.ruleName                         ｢LabeledItem｣
-      [1] Seed.Expr                               ( Lab ...  Item¦
-        [0] Seed.Expr.Concat.concat               ( Lab ...  Item¦
-          [0] Seed.Expr.Repetition.?              ( Lab ...  ) ? ¦
-            [0] Seed.Expr                         Label ':' ¦
-              [0] Seed.Expr.Concat.concat         Label ':' ¦
-                [0] Seed.Nonterminal              Label ¦
-                  [0] Seed.ruleName               ｢Label｣
-                [1] Seed.Terminal                 ':' ¦
-                  [0] string                      ':'¦
-          [1] Seed.Nonterminal                    Item¦
-            [0] Seed.ruleName                     ｢Item｣
-    [4] Seed.Rule                                 Label ... ring<NEWLINE>¦
-      [0] Seed.Nonterminal                        Label ¦
-        [0] Seed.ruleName                         ｢Label｣
-      [1] Seed.Expr                               string¦
-        [0] Seed.Nonterminal                      string¦
-          [0] Seed.tokenCategoryName              ｢string｣
-    [5] Seed.Rule                                 Item  ... mber<NEWLINE>¦
-      [0] Seed.Nonterminal                        Item ¦
-        [0] Seed.ruleName                         ｢Item｣
-      [1] Seed.Expr                               Simpl ... umber¦
-        [0] Seed.Expr.Choice.|                    Simpl ... umber¦
-          [0] Seed.Nonterminal                    Simpl ... Fern ¦
-            [0] Seed.ruleName                     ｢SimpleFern｣
-          [1] Seed.Nonterminal                    string ¦
-            [0] Seed.tokenCategoryName            ｢string｣
-          [2] Seed.Nonterminal                    number¦
-            [0] Seed.tokenCategoryName            ｢number｣
+  [0] Seed.Definition                             strin ... '\\''<NEWLINE>¦
+    [0] Seed.Rule                                 strin ... '\\''<NEWLINE>¦
+      [0] SymbolName                              string ¦
+        [0] identifier                            ｢string｣
+      [1] Seed.Rule.Expr                          '\\''  ...  '\\''¦
+        [0] Seed.Rule.Expr.Concat.concat          '\\''  ...  '\\''¦
+          [0] Seed.Rule.Terminal                  '\\'' ¦
+            [0] string                            '\\''¦
+          [1] Seed.Rule.Expr.Repetition.*         ( !'\\ ...  ) * ¦
+            [0] Seed.Rule.Expr                    !'\\'' ANY ¦
+              [0] Seed.Rule.Expr.Concat.concat    !'\\'' ANY ¦
+                [0] Seed.Rule.Expr.Lookahead.!    !'\\'' ¦
+                  [0] Seed.Rule.Terminal          '\\'' ¦
+                    [0] string                    '\\''¦
+                [1] Seed.Rule.Terminal            ANY ¦
+                  [0] Seed.fragName               ｢ANY｣
+          [2] Seed.Rule.Terminal                  '\\''¦
+            [0] string                            '\\''¦
+  [1] Seed.Definition                             numbe ... T +<NEWLINE><NEWLINE>¦
+    [0] Seed.Rule                                 numbe ... T +<NEWLINE><NEWLINE>¦
+      [0] SymbolName                              number ¦
+        [0] identifier                            ｢number｣
+      [1] Seed.Rule.Expr                          DIGIT +¦
+        [0] Seed.Rule.Expr.Repetition.+           DIGIT +¦
+          [0] Seed.Rule.Terminal                  DIGIT ¦
+            [0] Seed.fragName                     ｢DIGIT｣
+  [2] Seed.Definition                             langu ... ber<NEWLINE><DEDENT>¦
+    [0] Seed.Definition.Language                  langu ... ber<NEWLINE><DEDENT>¦
+      [0] Seed.ruleName                           ｢SimpleFern｣
+      [1] Seed.Rule                               @ = ' ... ']'<NEWLINE><NEWLINE>¦
+        [0] SymbolName                            @ ¦
+          [0] literal                             ｢@｣
+        [1] Seed.Rule.Expr                        '[' ( ... * ']'¦
+          [0] Seed.Rule.Expr.Concat.concat        '[' ( ... * ']'¦
+            [0] Seed.Rule.Terminal                '[' ¦
+              [0] string                          '['¦
+            [1] Seed.Rule.Expr.Repetition.*       ( Lab ...  ) * ¦
+              [0] Seed.Rule.Expr                  Label ... ;' ? ¦
+                [0] Seed.Rule.Expr.Concat.concat  Label ... ;' ? ¦
+                  [0] SymbolName                  Label ... Item ¦
+                    [0] identifier                ｢LabeledItem｣
+                  [1] Seed.Rule.Expr.Repetition.? ';' ? ¦
+                    [0] Seed.Rule.Terminal        ';' ¦
+                      [0] string                  ';'¦
+            [2] Seed.Rule.Terminal                ']'¦
+              [0] string                          ']'¦
+      [2] Seed.Rule                               skip. ... ) *<NEWLINE><NEWLINE>¦
+        [0] SymbolName                            skip.@ ¦
+          [0] identifier                          ｢skip｣
+          [1] literal                             ｢.｣
+          [2] literal                             ｢@｣
+        [1] Seed.Rule.Expr                        ( SPA ... E ) *¦
+          [0] Seed.Rule.Expr.Repetition.*         ( SPA ... E ) *¦
+            [0] Seed.Rule.Expr                    SPACE ... LINE ¦
+              [0] Seed.Rule.Expr.Choice.|         SPACE ... LINE ¦
+                [0] Seed.Rule.Terminal            SPACE ¦
+                  [0] Seed.fragName               ｢SPACE｣
+                [1] Seed.Rule.Terminal            LINE_ ... TION ¦
+                  [0] Seed.fragName               ｢LINE_CONTINUATION｣
+                [2] Seed.Rule.Terminal            INDENT ¦
+                  [0] Seed.fragName               ｢INDENT｣
+                [3] Seed.Rule.Terminal            DEDENT ¦
+                  [0] Seed.fragName               ｢DEDENT｣
+                [4] Seed.Rule.Terminal            NEWLINE ¦
+                  [0] Seed.fragName               ｢NEWLINE｣
+      [3] Seed.Rule                               Label ... Item<NEWLINE>¦
+        [0] SymbolName                            Label ... Item ¦
+          [0] identifier                          ｢LabeledItem｣
+        [1] Seed.Rule.Expr                        ( Lab ...  Item¦
+          [0] Seed.Rule.Expr.Concat.concat        ( Lab ...  Item¦
+            [0] Seed.Rule.Expr.Repetition.?       ( Lab ...  ) ? ¦
+              [0] Seed.Rule.Expr                  Label ':' ¦
+                [0] Seed.Rule.Expr.Concat.concat  Label ':' ¦
+                  [0] SymbolName                  Label ¦
+                    [0] identifier                ｢Label｣
+                  [1] Seed.Rule.Terminal          ':' ¦
+                    [0] string                    ':'¦
+            [1] SymbolName                        Item¦
+              [0] identifier                      ｢Item｣
+      [4] Seed.Rule                               Label ... ring<NEWLINE>¦
+        [0] SymbolName                            Label ¦
+          [0] identifier                          ｢Label｣
+        [1] Seed.Rule.Expr                        string¦
+          [0] SymbolName                          string¦
+            [0] identifier                        ｢string｣
+      [5] Seed.Rule                               Item  ... mber<NEWLINE>¦
+        [0] SymbolName                            Item ¦
+          [0] identifier                          ｢Item｣
+        [1] Seed.Rule.Expr                        Simpl ... umber¦
+          [0] Seed.Rule.Expr.Choice.|             Simpl ... umber¦
+            [0] SymbolName                        Simpl ... Fern ¦
+              [0] identifier                      ｢SimpleFern｣
+            [1] SymbolName                        string ¦
+              [0] identifier                      ｢string｣
+            [2] SymbolName                        number¦
+              [0] identifier                      ｢number｣
 )";
 
     const string_t pts_1_str = SILVA_REQUIRE(pts_1->span().to_string());

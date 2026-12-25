@@ -44,8 +44,8 @@ namespace silva::seed {
         variant_t<language_data_t, scope_data_t, rule_data_t, axe_data_t, axe_level_data_t>;
     hash_map_t<name_id_t, definition_t> definitions;
 
-    // Maps each string node of the form 'word' in a .Seed.Terminal to the token [word] (i.e., of
-    // category: identifier or operator).
+    // Maps each string node of the form 'word' in a .Seed.Rule.Terminal to the token [word] (i.e.,
+    // of category: identifier or operator).
     hash_map_t<parse_tree_span_t, fragmented_token_t> string_to_ft;
 
     struct sub_expr_data_t {
@@ -66,9 +66,9 @@ namespace silva::seed {
     expected_t<void> compile();
     bool is_compiled = false;
 
-    // For each parse_tree_span_t with rule-name = .Seed.Nonterminal, contains the full name of the
-    // rule that this nonterminal references, taking into account the relative scope in which the
-    // rule was encountered.
+    // For each parse_tree_span_t with rule-name = .Seed.SymbolName, contains the full name of
+    // the rule that this symbol-name references, taking into account the relative scope in which
+    // the rule was encountered.
     hash_set_t<name_id_ref_t> resolved_names;
 
     expected_t<parse_tree_ptr_t> apply(fragment_span_t, name_id_t goal_rule_name);

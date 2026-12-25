@@ -57,22 +57,21 @@ namespace silva::seed::impl {
       return {};
     }
 
-    expected_t<parse_tree_node_t> identifier_camel_case()
+    expected_t<parse_tree_node_t> identifier()
     {
       auto ss = stake();
-      SILVA_EXPECT_PARSE(lexicon.ni_id_camel,
-                         num_fragments_left() >= 1 && fragment_category_by() == ID_LOWER,
-                         "expected fragment with category ID_LOWER; got {}",
+      ss.create_node(lexicon.ni_id);
+      SILVA_EXPECT_PARSE(lexicon.ni_id,
+                         num_fragments_left() >= 1 &&
+                             is_fragment_category_id_start(fragment_category_by()),
+                         "expected fragment with category ID_START; got {}",
                          fragment_category_by());
       fragment_index += 1;
       while (num_fragments_left() >= 1 &&
-             (fragment_category_by() == ID_UPPER || fragment_category_by() == ID_LOWER ||
-              fragment_category_by() == DIGIT)) {
+             is_fragment_category_id_continue(fragment_category_by())) {
         fragment_index += 1;
       }
-      SILVA_EXPECT(num_fragments_left() == 0 ||
-                       !is_fragment_category_id_continue(fragment_category_by()),
-                   MINOR);
+      compute_token_id(ss.proto_node);
       return ss.commit();
     }
 
@@ -224,14 +223,6 @@ namespace silva::seed::impl {
       compute_token_id(ss.proto_node);
       return ss.commit();
     }
-    expected_t<parse_tree_node_t> token_category_name()
-    {
-      auto ss = stake();
-      ss.create_node(lexicon.ni_token_cat_name);
-      ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_token_cat_name, identifier_camel_case()));
-      compute_token_id(ss.proto_node);
-      return ss.commit();
-    }
 
     expected_t<parse_tree_node_t> literal(const fragmented_token_t& ft)
     {
@@ -281,7 +272,7 @@ namespace silva::seed::impl {
         auto result = literal(lexicon.ti_literals_of);
         if (result) {
           SILVA_EXPECT_FWD(skip());
-          ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_term, nonterminal()));
+          ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_term, symbol_name()));
           return ss_rule.commit();
         }
         error_nursery.add_child_error(std::move(result).error());
@@ -320,41 +311,11 @@ namespace silva::seed::impl {
                                                lexicon.name_id_wrap(lexicon.ni_atom)));
     }
 
-    expected_t<parse_tree_node_t> name()
-    {
-      auto ss_rule                = stake();
-      const index_t orig_frag_idx = fragment_index;
-      error_nursery_t error_nursery;
-      {
-        auto result = rule_name();
-        if (result) {
-          SILVA_EXPECT_FWD(skip());
-          ss_rule.add_proto_node(*result);
-          return ss_rule.commit();
-        }
-        error_nursery.add_child_error(std::move(result).error());
-      }
-      {
-        auto result = token_category_name();
-        if (result) {
-          SILVA_EXPECT_FWD(skip());
-          ss_rule.add_proto_node(*result);
-          return ss_rule.commit();
-        }
-        error_nursery.add_child_error(std::move(result).error());
-      }
-      return std::unexpected(std::move(error_nursery)
-                                 .finish_short(error_level_t::MINOR,
-                                               "[{}] {}",
-                                               fragment_location_at(orig_frag_idx),
-                                               lexicon.name_id_wrap(lexicon.ni_name)));
-    }
-
-    expected_t<parse_tree_node_t> nonterminal()
+    expected_t<parse_tree_node_t> symbol_name()
     {
       auto ss_rule = stake();
 
-      ss_rule.create_node(lexicon.ni_nt);
+      ss_rule.create_node(lexicon.ni_symbol_name);
       {
         if (auto result = literal_node(lexicon.ti_dot); result) {
           SILVA_EXPECT_FWD(skip());
@@ -365,10 +326,11 @@ namespace silva::seed::impl {
       while (true) {
         auto ss_local = stake();
         {
-          auto result = name();
+          auto result = identifier();
           if (!result) {
             break;
           }
+          SILVA_EXPECT_FWD(skip());
           ss_local.add_proto_node(*result);
         }
         {
@@ -384,8 +346,9 @@ namespace silva::seed::impl {
 
       error_nursery_t error_nursery;
       {
-        auto result = name();
+        auto result = identifier();
         if (result) {
+          SILVA_EXPECT_FWD(skip());
           ss_rule.add_proto_node(*result);
           return ss_rule.commit();
         }
@@ -404,7 +367,7 @@ namespace silva::seed::impl {
                                  .finish_short(error_level_t::MINOR,
                                                "[{}] {}",
                                                fragment_location_by(),
-                                               lexicon.name_id_wrap(lexicon.ni_nt)));
+                                               lexicon.name_id_wrap(lexicon.ni_symbol_name)));
     }
 
     expected_t<parse_tree_node_t> axe_op_special()
@@ -497,7 +460,7 @@ namespace silva::seed::impl {
         if (auto result = literal(lexicon.ti_right_arrow); result) {
           SILVA_EXPECT_FWD(skip());
           ss_rule.add_proto_node(*result);
-          ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_axe_ops, nonterminal()));
+          ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_axe_ops, symbol_name()));
         }
       }
       while (auto result = axe_op()) {
@@ -556,7 +519,7 @@ namespace silva::seed::impl {
     {
       auto ss_rule = stake();
       ss_rule.create_node(lexicon.ni_axe);
-      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_axe, nonterminal()));
+      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_axe, symbol_name()));
       {
         ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_scope, newline()));
         SILVA_EXPECT_FWD(skip());
@@ -596,7 +559,7 @@ namespace silva::seed::impl {
 
   axe_t make_bootstrap_seed_expr_axe(syntax_farm_ptr_t sfp, const lexicon_t& lexicon)
   {
-    const auto axe_text = find_subsection(seed_str, "= axe ", "    Atom = $no_node");
+    const auto axe_text = find_subsection(seed_str, "= axe ", "      Atom = $no_node");
     const auto axe_frag = SILVA_EXPECT_ASSERT(fragmentize(sfp, "seed.axe", string_t{axe_text}));
     impl::base_parse_tree_nursery_t nursery(axe_frag, lexicon);
     SILVA_EXPECT_ASSERT(nursery.init(nursery.lexicon.ni_axe, nursery.lexicon));
@@ -653,7 +616,7 @@ namespace silva::seed::impl {
           }
         }
         {
-          if (auto result = nonterminal(); result) {
+          if (auto result = symbol_name(); result) {
             ss.add_proto_node(*result);
             count += 1;
             continue;
@@ -663,7 +626,7 @@ namespace silva::seed::impl {
       }
       SILVA_EXPECT_PARSE(lexicon.ni_atom,
                          count >= 1,
-                         "expected at least one Terminal or Nonterminal inside '[' ']'");
+                         "expected at least one Terminal or SymbolName inside '[' ']'");
       {
         ss.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_atom, literal(lexicon.ti_brack_close)));
         SILVA_EXPECT_FWD(skip());
@@ -685,7 +648,7 @@ namespace silva::seed::impl {
         error_nursery.add_child_error(std::move(result).error());
       }
       {
-        auto result = nonterminal();
+        auto result = symbol_name();
         if (result) {
           ss.add_proto_node(*result);
           return ss.commit();
@@ -838,7 +801,7 @@ namespace silva::seed::impl {
     {
       auto ss_rule = stake();
       ss_rule.create_node(lexicon.ni_scope);
-      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_scope, nonterminal()));
+      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_scope, symbol_name()));
       {
         ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_scope, literal(lexicon.ti_colon)));
         SILVA_EXPECT_FWD(skip());
@@ -874,7 +837,7 @@ namespace silva::seed::impl {
       auto ss_rule = stake();
       ss_rule.create_node(lexicon.ni_rule);
 
-      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_rule, nonterminal()));
+      ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_rule, symbol_name()));
 
       {
         ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_rule, literal(lexicon.ti_equal)));
@@ -908,42 +871,49 @@ namespace silva::seed::impl {
       return ss_rule.commit();
     }
 
+    expected_t<parse_tree_node_t> definition()
+    {
+      auto ss_rule                = stake();
+      const index_t orig_frag_idx = fragment_index;
+      ss_rule.create_node(lexicon.ni_definition);
+      error_nursery_t error_nursery;
+      {
+        auto result = language();
+        if (result) {
+          ss_rule.add_proto_node(*result);
+          return ss_rule.commit();
+        }
+        error_nursery.add_child_error(std::move(result).error());
+      }
+      {
+        auto result = scope();
+        if (result) {
+          ss_rule.add_proto_node(*result);
+          return ss_rule.commit();
+        }
+        error_nursery.add_child_error(std::move(result).error());
+      }
+      {
+        auto result = rule();
+        if (result) {
+          ss_rule.add_proto_node(*result);
+          return ss_rule.commit();
+        }
+        error_nursery.add_child_error(std::move(result).error());
+      }
+      return std::unexpected(std::move(error_nursery)
+                                 .finish_short(error_level_t::MINOR,
+                                               "[{}] {}",
+                                               fragment_location_at(orig_frag_idx),
+                                               lexicon.name_id_wrap(lexicon.ni_definition)));
+    }
+
     expected_t<parse_tree_node_t> seed()
     {
       auto ss_rule = stake();
       ss_rule.create_node(lexicon.ni_seed);
       while (num_fragments_left() >= 1 && fragment_category_by() != LANG_END) {
-        const index_t orig_frag_idx = fragment_index;
-        error_nursery_t error_nursery;
-        {
-          auto result = language();
-          if (result) {
-            ss_rule.add_proto_node(*result);
-            continue;
-          }
-          error_nursery.add_child_error(std::move(result).error());
-        }
-        {
-          auto result = scope();
-          if (result) {
-            ss_rule.add_proto_node(*result);
-            continue;
-          }
-          error_nursery.add_child_error(std::move(result).error());
-        }
-        {
-          auto result = rule();
-          if (result) {
-            ss_rule.add_proto_node(*result);
-            continue;
-          }
-          error_nursery.add_child_error(std::move(result).error());
-        }
-        return std::unexpected(std::move(error_nursery)
-                                   .finish_short(error_level_t::MINOR,
-                                                 "[{}] {}",
-                                                 fragment_location_at(orig_frag_idx),
-                                                 lexicon.name_id_wrap(lexicon.ni_seed)));
+        ss_rule.add_proto_node(SILVA_EXPECT_PARSE_FWD(lexicon.ni_seed, definition()));
       }
       return ss_rule.commit();
     }

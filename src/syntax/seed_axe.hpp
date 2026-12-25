@@ -11,10 +11,10 @@ namespace silva::seed {
 
   const string_view_t axe_str = R"'(
 Seed.Axe:
-  @ = Seed.Nonterminal newline indent ( Level newline ) * dedent
+  @ = SymbolName newline indent ( Level newline ) * dedent
   Level = ruleName '=' assoc Ops *
   assoc = $token "ltr" | "rtl"
-  Ops = opType ( '->' Seed.Nonterminal ) ? op *
+  Ops = opType ( '->' SymbolName ) ? op *
   opType = $token "prefix_nest" | "prefix" \
          | "infix_flat" | "infix_open" | "infix" | "ternary" \
          | "postfix_nest" | "postfix"

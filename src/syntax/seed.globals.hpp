@@ -19,6 +19,8 @@ identifier:
   pascalCase  = $no_node ID_UPPER [ ID_UPPER ID_LOWER DIGIT ] *      !ID_CONTINUE
   macroCase   = $no_node ID_UPPER [ '_' ID_UPPER DIGIT ] +           !ID_CONTINUE
 
+SymbolName = $literal_nodes '.' ? ( identifier '.' ) * [ identifier '@' ]
+
 comment = $no_node '#' ( LANGUAGE | ANY ) *
 
 indent  = $no_node INDENT offSide.blankLines

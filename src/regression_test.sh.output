@@ -9660,22 +9660,18 @@ Mr Jane
 [0] Fir                                                                         Test. ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
   [0] Fir.Definition                                                            Test. ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
     [0] Fir.Definition.Scope                                                    Test. ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
-      [0] Fir.symbolName                                                        Test. ... erage¦
-        [0] Fir.symbolName.part                                                 ｢Test｣
-          [0] identifier                                                        ｢Test｣
+      [0] SymbolName                                                            Test. ... erage¦
+        [0] identifier                                                          ｢Test｣
         [1] literal                                                             ｢.｣
-        [2] Fir.symbolName.part                                                 ｢Average｣
-          [0] identifier                                                        ｢Average｣
+        [2] identifier                                                          ｢Average｣
       [1] Fir.Definition                                                        Impl: ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
         [0] Fir.Definition.Scope                                                Impl: ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    Impl¦
-            [0] Fir.symbolName.part                                             ｢Impl｣
-              [0] identifier                                                    ｢Impl｣
+          [0] SymbolName                                                        Impl¦
+            [0] identifier                                                      ｢Impl｣
           [1] Fir.Definition                                                    sum_u ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
             [0] Fir.Function                                                    sum_u ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-              [0] Fir.symbolName                                                sum_u ... value¦
-                [0] Fir.symbolName.part                                         ｢sum_up_value｣
-                  [0] identifier                                                ｢sum_up_value｣
+              [0] SymbolName                                                    sum_u ... alue ¦
+                [0] identifier                                                  ｢sum_up_value｣
               [1] Fir.Function.Params                                           ( x0: ... _t ) ¦
                 [0] Fir.Function.Param                                          x0: f64_t¦
                   [0] Fir.vregName                                              ｢x0｣
@@ -9755,9 +9751,8 @@ Mr Jane
                         [0] Fir.Instructions.Terminator.Return                  return¦
       [2] Fir.Definition                                                        norma ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
         [0] Fir.Function                                                        norma ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    normal¦
-            [0] Fir.symbolName.part                                             ｢normal｣
-              [0] identifier                                                    ｢normal｣
+          [0] SymbolName                                                        normal ¦
+            [0] identifier                                                      ｢normal｣
           [1] Fir.Function.Params                                               ( arr ... _t ) ¦
             [0] Fir.Function.Param                                              array ... ptr_t¦
               [0] Fir.vregName                                                  ｢array｣
@@ -9828,12 +9823,10 @@ Mr Jane
                   [0] Fir.Instructions.Insts                                    call  ... true<NEWLINE>¦
                     [0] Fir.Instructions.Insts.Single                           call  ... um )<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Call                           call  ... sum )¦
-                        [0] Fir.symbolName                                      Impl. ... value¦
-                          [0] Fir.symbolName.part                               ｢Impl｣
-                            [0] identifier                                      ｢Impl｣
+                        [0] SymbolName                                          Impl. ... value¦
+                          [0] identifier                                        ｢Impl｣
                           [1] literal                                           ｢.｣
-                          [2] Fir.symbolName.part                               ｢sum_up_value｣
-                            [0] identifier                                      ｢sum_up_value｣
+                          [2] identifier                                        ｢sum_up_value｣
                         [1] Fir.Instructions.Arguments                          ( sum ... ay ) ¦
                           [0] Fir.vregName                                      ｢sum｣
                           [1] Fir.vregName                                      ｢i｣
@@ -9895,9 +9888,8 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Return                      return¦
       [3] Fir.Definition                                                        llvm  ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
         [0] Fir.Function                                                        llvm  ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    llvm¦
-            [0] Fir.symbolName.part                                             ｢llvm｣
-              [0] identifier                                                    ｢llvm｣
+          [0] SymbolName                                                        llvm ¦
+            [0] identifier                                                      ｢llvm｣
           [1] Fir.Function.Params                                               ( arr ... _t ) ¦
             [0] Fir.Function.Param                                              array ... ptr_t¦
               [0] Fir.vregName                                                  ｢array｣
@@ -10159,9 +10151,8 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Return                      return¦
       [4] Fir.Definition                                                        llvm_ ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
         [0] Fir.Function                                                        llvm_ ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    llvm_ ... m2reg¦
-            [0] Fir.symbolName.part                                             ｢llvm_mem2reg｣
-              [0] identifier                                                    ｢llvm_mem2reg｣
+          [0] SymbolName                                                        llvm_ ... 2reg ¦
+            [0] identifier                                                      ｢llvm_mem2reg｣
           [1] Fir.Function.Params                                               ( arr ... _t ) ¦
             [0] Fir.Function.Param                                              array ... ptr_t¦
               [0] Fir.vregName                                                  ｢array｣
@@ -10340,9 +10331,8 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Return                      return¦
       [5] Fir.Definition                                                        crane ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
         [0] Fir.Function                                                        crane ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    cranelift¦
-            [0] Fir.symbolName.part                                             ｢cranelift｣
-              [0] identifier                                                    ｢cranelift｣
+          [0] SymbolName                                                        cranelift ¦
+            [0] identifier                                                      ｢cranelift｣
           [1] Fir.Function.Params                                               ( arr ... _t ) ¦
             [0] Fir.Function.Param                                              array ... ptr_t¦
               [0] Fir.vregName                                                  ｢array｣
@@ -10564,12 +10554,11 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Return                      return¦
   [1] Fir.Definition                                                            Test: ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
     [0] Fir.Definition.Scope                                                    Test: ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
-      [0] Fir.symbolName                                                        Test¦
-        [0] Fir.symbolName.part                                                 ｢Test｣
-          [0] identifier                                                        ｢Test｣
+      [0] SymbolName                                                            Test¦
+        [0] identifier                                                          ｢Test｣
       [1] Fir.Definition                                                        @ = f ... rn<NEWLINE><DEDENT><DEDENT>¦
         [0] Fir.Function                                                        @ = f ... rn<NEWLINE><DEDENT><DEDENT>¦
-          [0] Fir.symbolName                                                    @¦
+          [0] SymbolName                                                        @ ¦
             [0] literal                                                         ｢@｣
           [1] Fir.Function.Params                                               ( n:  ... _t ) ¦
             [0] Fir.Function.Param                                              n: u64_t ¦
@@ -10634,9 +10623,8 @@ Mr Jane
                           [0] Fir.vregName                                      ｢n_1｣
                     [1] Fir.Instructions.Insts.Single                           call  ... r_1)<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Call                           call  ... (r_1)¦
-                        [0] Fir.symbolName                                      Test¦
-                          [0] Fir.symbolName.part                               ｢Test｣
-                            [0] identifier                                      ｢Test｣
+                        [0] SymbolName                                          Test¦
+                          [0] identifier                                        ｢Test｣
                         [1] Fir.Instructions.Arguments                          (n_1) ¦
                           [0] Fir.vregName                                      ｢n_1｣
                         [2] Fir.Instructions.Insts.Targets                      (r_1)¦

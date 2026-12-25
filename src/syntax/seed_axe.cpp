@@ -188,11 +188,11 @@ namespace silva::seed::impl {
       ++it;
 
       optional_t<index_t> nest_rule_name;
-      optional_t<parse_tree_span_t> pts_nt;
+      optional_t<parse_tree_span_t> pts_name;
       if (it != end) {
         const auto curr_pts = *it;
-        if (curr_pts.rule_name() == lexicon.ni_nt) {
-          pts_nt = curr_pts;
+        if (curr_pts.rule_name() == lexicon.ni_symbol_name) {
+          pts_name = curr_pts;
           ++it;
         }
       }
@@ -295,7 +295,7 @@ namespace silva::seed::impl {
                                        prefix_nest_t{
                                            .left_bracket   = ti_left,
                                            .right_bracket  = ti_right,
-                                           .nest_rule_name = pts_nt,
+                                           .nest_rule_name = pts_name,
                                        },
                                        full_name,
                                        precedence,
@@ -353,7 +353,7 @@ namespace silva::seed::impl {
                                        ternary_t{
                                            .first          = ti_first,
                                            .second         = ti_second,
-                                           .nest_rule_name = pts_nt,
+                                           .nest_rule_name = pts_name,
                                        },
                                        full_name,
                                        precedence,
@@ -378,7 +378,7 @@ namespace silva::seed::impl {
                                        postfix_nest_t{
                                            .left_bracket   = ti_left,
                                            .right_bracket  = ti_right,
-                                           .nest_rule_name = pts_nt,
+                                           .nest_rule_name = pts_name,
                                        },
                                        full_name,
                                        precedence,
@@ -433,9 +433,9 @@ namespace silva::seed::impl {
     {
       auto [it, end] = pts_axe.children_range();
       SILVA_EXPECT(it != end, MINOR, "{} should have at least one child", pts_axe);
-      const auto pts_axe_atom_nt = *it;
-      SILVA_EXPECT(pts_axe_atom_nt.rule_name() == lexicon.ni_nt, MINOR);
-      retval.atom_rule = pts_axe_atom_nt;
+      const auto pts_axe_atom_name = *it;
+      SILVA_EXPECT(pts_axe_atom_name.rule_name() == lexicon.ni_symbol_name, MINOR);
+      retval.atom_rule = pts_axe_atom_name;
       ++it;
 
       level_index_t curr_level = pts_axe.count_num_children();

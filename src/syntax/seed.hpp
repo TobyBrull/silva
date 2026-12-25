@@ -13,33 +13,35 @@ language Seed:
 
   fragName = $token identifier.macroCase
   ruleName = $token identifier.pascalCase
-  tokenCategoryName = $token identifier.camelCase
 
-  @ = [ Language Scope Rule ] *
-  Language = "language" ruleName ':' ScopeImpl
-  Scope = Nonterminal ':' ScopeImpl
-  ScopeImpl = $no_node newline indent ( Scope | Rule ) * dedent
-  Rule = Nonterminal '=' qualifier * ( "axe" Axe | Expr newline )
-  qualifier:
-    @ = $no_node '$' name
-    name = $token [ "token" "no_node" "no_whitespace" "literal_nodes" ]
-  Expr:
-    @ = axe Atom
-      Affix         = ltr   infix "ending_with" "starting_with"
-      Lookahead     = rtl   prefix '!' '&'
-      Repetition    = ltr   postfix '?' '*' '+' \
-                            postfix_nest -> Quantifier '{' '}'
-      Concat        = ltr   infix_flat concat
-      Followup      = ltr   infix_flat '⇒'
-      Choice        = ltr   infix_flat '|'
-    Atom = $no_node Terminal | Nonterminal | '(' Expr ')' | Alternation
-    Alternation = '[' ( Terminal | Nonterminal ) + ']'
-    Quantifier = $literal_nodes number ? ',' number ? | number
-    NoNode = Expr
-  Terminal = "literals_of" Nonterminal | [ keyword string fragName ]
-  keyword = $token [ "ε" "language" '~' ]
-  Nonterminal = $literal_nodes '.' ? ( Name '.' ) * [ Name '@' ]
-  Name = $no_node [ ruleName tokenCategoryName ]
+  @ = Definition *
+
+  Definition:
+    @ = Language | Scope | Rule
+    Scope = SymbolName ':' ScopeImpl
+    ScopeImpl = $no_node newline indent ( Scope | Rule ) * dedent
+    Language = "language" ruleName ':' ScopeImpl
+
+  Rule:
+    @ = SymbolName '=' qualifier * ( "axe" Axe | Expr newline )
+    qualifier:
+      @ = $no_node '$' name
+      name = $token [ "token" "no_node" "no_whitespace" "literal_nodes" ]
+    Expr:
+      @ = axe Atom
+        Affix         = ltr   infix "ending_with" "starting_with"
+        Lookahead     = rtl   prefix '!' '&'
+        Repetition    = ltr   postfix '?' '*' '+' \
+                              postfix_nest -> Quantifier '{' '}'
+        Concat        = ltr   infix_flat concat
+        Followup      = ltr   infix_flat '⇒'
+        Choice        = ltr   infix_flat '|'
+      Atom = $no_node Terminal | SymbolName | '(' Expr ')' | Alternation
+      Alternation = '[' ( Terminal | SymbolName ) + ']'
+      Quantifier = $literal_nodes number ? ',' number ? | number
+      NoNode = Expr
+    Terminal = "literals_of" SymbolName | [ keyword string fragName ]
+    keyword = $token [ "ε" "language" '~' ]
 )'";
 
   // Handcrafted Seed parser for bootstrapping purposes.

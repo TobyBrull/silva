@@ -12,18 +12,15 @@ language Fir:
   typeName = $token identifier.snakeCase ending_with '_t'
   bbName = $token identifier.pascalCase
   vregName = $token identifier.snakeCase
-  symbolName:
-    @ = $literal_nodes '.' ? ( part '.' ) * [ part '@' ]
-    part = $token identifier
 
   @ = Definition *
 
   Definition:
     @ = Scope | Function
-    Scope = symbolName ':' newline indent Definition + dedent
+    Scope = SymbolName ':' newline indent Definition + dedent
 
   Function:
-    @ = symbolName '=' "func" ~ Params '->' Params ':' newline Body
+    @ = SymbolName '=' "func" ~ Params '->' Params ':' newline Body
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
     Param = vregName ':' typeName
     Body = indent Mutables BasicBlocks dedent
@@ -42,7 +39,7 @@ language Fir:
       @ = Single *
       Single = ( Store | Call | Assign ) newline
       Store = "store" ~ vregName '->' '*' vregName
-      Call = "call" ~ symbolName Arguments '->' Targets
+      Call = "call" ~ SymbolName Arguments '->' Targets
       Targets = '(' ( Target ( ',' Target ) * ) ? ')'
       Assign = ( Load | Const | Cast | Binary | Unary | Copy ) '->' Target
       Target = vregName ( ':' typeName ) ?
