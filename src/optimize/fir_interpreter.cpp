@@ -68,6 +68,7 @@ namespace silva::fir::impl {
     const interpreter_t::func_def_t& func_def;
 
     hash_map_t<token_id_t, vreg_t> vregs;
+    array_t<vreg_value_t> stack_memory;
 
     executor_t(const interpreter_t& interpreter, const interpreter_t::func_def_t& func_def)
       : sfp(interpreter.sfp)
@@ -75,7 +76,13 @@ namespace silva::fir::impl {
       , interpreter(interpreter)
       , func_def(func_def)
       , vregs(func_def.consts)
+      , stack_memory(func_def.stack_slots.size())
     {
+      index_t idx = 0;
+      for (const auto& [name, type]: func_def.stack_slots) {
+        const auto addr = reinterpret_cast<uintptr_t>(&stack_memory[idx++].val);
+        vregs[name]     = vreg_t{vreg_type_t::ptr_t, vreg_value_t{addr}};
+      }
     }
 
     string_view_t token_str(const token_id_t ti) const { return sfp->get(ti).str; }
@@ -377,13 +384,7 @@ namespace silva::fir::impl {
         const vreg_type_t declared = SILVA_EXPECT_FWD(get_type(pts_children[1]));
         SILVA_EXPECT(declared == tv.type, MINOR, "{} type mismatch", pts_target);
       }
-      const auto pts_vreg = pts_children[0];
-      const auto it       = func_def.mutables.find(SILVA_EXPECT_FWD(pts_vreg.token()));
-      SILVA_EXPECT(it == func_def.mutables.end() || it->second == tv.type,
-                   MINOR,
-                   "{} type mismatch with mutable declaration",
-                   pts_target);
-      return set_vreg(pts_vreg, tv);
+      return set_vreg(pts_children[0], tv);
     }
 
     expected_t<array_t<vreg_t>> eval_arguments(const parse_tree_span_t& pts) const
@@ -598,23 +599,23 @@ namespace silva::fir {
       return {};
     }
 
-    expected_t<void> add_mutables(const syntax_farm_ptr_t& sfp,
-                                  const lexicon_t& lexicon,
-                                  interpreter_t::func_def_t& func_def,
-                                  const parse_tree_span_t& pts_mutables)
+    expected_t<void> add_stack_slots(const syntax_farm_ptr_t& sfp,
+                                     const lexicon_t& lexicon,
+                                     interpreter_t::func_def_t& func_def,
+                                     const parse_tree_span_t& pts_stack_slots)
     {
-      SILVA_EXPECT(pts_mutables.rule_name() == lexicon.ni_mutables, MINOR);
-      for (const auto pts_mutable: pts_mutables.children_range()) {
-        SILVA_EXPECT(pts_mutable.rule_name() == lexicon.ni_mutable, MINOR);
-        const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts_mutable.get_children<2>());
+      SILVA_EXPECT(pts_stack_slots.rule_name() == lexicon.ni_stack_slots, MINOR);
+      for (const auto pts_stack_slot: pts_stack_slots.children_range()) {
+        SILVA_EXPECT(pts_stack_slot.rule_name() == lexicon.ni_stack_slot, MINOR);
+        const auto [pts_type, pts_vreg] = SILVA_EXPECT_FWD(pts_stack_slot.get_children<2>());
         const vreg_type_t type          = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type));
         const token_id_t name           = SILVA_EXPECT_FWD(pts_vreg.token());
         SILVA_EXPECT(!func_def.consts.contains(name),
                      MINOR,
-                     "{} mutable also declared const",
-                     pts_mutable);
-        const auto [it, inserted] = func_def.mutables.emplace(name, type);
-        SILVA_EXPECT(inserted, MINOR, "{} mutable declared twice", pts_mutable);
+                     "{} stack slot also declared const",
+                     pts_stack_slot);
+        const auto [it, inserted] = func_def.stack_slots.emplace(name, type);
+        SILVA_EXPECT(inserted, MINOR, "{} stack slot declared twice", pts_stack_slot);
       }
       return {};
     }
@@ -629,9 +630,9 @@ namespace silva::fir {
         for (const auto pts_param: pts_params.children_range()) {
           const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
           const token_id_t name           = SILVA_EXPECT_FWD(pts_vreg.token());
-          SILVA_EXPECT(!func_def.mutables.contains(name),
+          SILVA_EXPECT(!func_def.stack_slots.contains(name),
                        MINOR,
-                       "{} parameter also declared mutable",
+                       "{} parameter also declared stack slot",
                        pts_param);
           SILVA_EXPECT(!func_def.consts.contains(name),
                        MINOR,
@@ -646,9 +647,13 @@ namespace silva::fir {
         SILVA_EXPECT(pts_children.size >= 1, MINOR);
         const token_id_t name = SILVA_EXPECT_FWD(pts_children[0].token());
         SILVA_EXPECT(!func_def.consts.contains(name), MINOR, "{} assignment to const", pts_target);
-        SILVA_EXPECT(func_def.mutables.contains(name) || defined.insert(name).second,
+        SILVA_EXPECT(!func_def.stack_slots.contains(name),
                      MINOR,
-                     "{} vreg assigned more than once, but not declared mutable",
+                     "{} assignment to stack slot",
+                     pts_target);
+        SILVA_EXPECT(defined.insert(name).second,
+                     MINOR,
+                     "{} vreg assigned more than once",
                      pts_target);
         return {};
       };
@@ -724,10 +729,11 @@ namespace silva::fir {
           .in_params  = SILVA_EXPECT_FWD(get_params(sfp, lexicon, pts_in)),
           .out_params = SILVA_EXPECT_FWD(get_params(sfp, lexicon, pts_out)),
       };
-      const auto [pts_consts, pts_mutables, pts_bbs] = SILVA_EXPECT_FWD(pts_body.get_children<3>());
+      const auto [pts_consts, pts_stack_slots, pts_bbs] =
+          SILVA_EXPECT_FWD(pts_body.get_children<3>());
       SILVA_EXPECT(pts_bbs.rule_name() == lexicon.ni_bbs, MINOR);
       SILVA_EXPECT_FWD(add_consts(sfp, lexicon, func_def, pts_consts));
-      SILVA_EXPECT_FWD(add_mutables(sfp, lexicon, func_def, pts_mutables));
+      SILVA_EXPECT_FWD(add_stack_slots(sfp, lexicon, func_def, pts_stack_slots));
       SILVA_EXPECT_FWD(check_ssa(lexicon, func_def, pts_in, pts_bbs));
       for (const auto pts_child: pts_bbs.children_range()) {
         SILVA_EXPECT(pts_child.rule_name() == lexicon.ni_bb, MINOR);

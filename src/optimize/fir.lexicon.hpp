@@ -52,8 +52,8 @@ namespace silva::fir {
     const name_id_t ni_body         = sfp->name_id_of(ni_func, "Body");
     const name_id_t ni_consts       = sfp->name_id_of(ni_func, "Consts");
     const name_id_t ni_const        = sfp->name_id_of(ni_consts, "Single");
-    const name_id_t ni_mutables     = sfp->name_id_of(ni_func, "Mutables");
-    const name_id_t ni_mutable      = sfp->name_id_of(ni_mutables, "Single");
+    const name_id_t ni_stack_slots  = sfp->name_id_of(ni_func, "StackSlots");
+    const name_id_t ni_stack_slot   = sfp->name_id_of(ni_stack_slots, "Single");
     const name_id_t ni_bbs          = sfp->name_id_of(ni_func, "BasicBlocks");
     const name_id_t ni_bb           = sfp->name_id_of(ni_bbs, "Single");
     const name_id_t ni_instructions = sfp->name_id_of(ni_fir, "Instructions");

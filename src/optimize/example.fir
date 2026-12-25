@@ -26,24 +26,29 @@ Test.Average:
     const u64_t c_1 = 0
     const u64_t c_2 = 1
 
-    mutable f64_t sum
-    mutable u64_t i
+    stack_slot f64_t ss_sum
+    stack_slot u64_t ss_i
 
     Entry:
-      c_0           -> sum
-      c_1           -> i
+      store c_0     -> *ss_sum
+      store c_1     -> *ss_i
       count > c_1   -> count_pos : bool_t
       jump Loop if count_pos else Exit
 
     Loop:
-      call Impl.sum_up_value( sum, i, array ) -> ( sum )
-      i + c_2         -> i
-      i < count       -> i_true
+      load f64_t *ss_sum  -> sum_0
+      load u64_t *ss_i    -> i_0
+      call Impl.sum_up_value( sum_0, i_0, array ) -> ( sum_1 )
+      store sum_1         -> *ss_sum
+      i_0 + c_2           -> i_1
+      store i_1           -> *ss_i
+      i_1 < count         -> i_true
       jump Loop if i_true else Exit
 
     Exit:
+      load f64_t *ss_sum  -> sum_2
       count cast_to f64_t -> count_f
-      sum / count_f       -> avg
+      sum_2 / count_f     -> avg
       return
 
   llvm = func ( array: ptr_t, count: u64_t ) -> ( avg: f64_t ):
@@ -52,46 +57,46 @@ Test.Average:
     const u64_t c_4 = 4
     const u64_t c_5 = 1
 
-    mutable ptr_t mut_array
-    mutable u64_t mut_count
-    mutable f64_t mut_sum
-    mutable u64_t mut_i
+    stack_slot ptr_t ss_array
+    stack_slot u64_t ss_count
+    stack_slot f64_t ss_sum
+    stack_slot u64_t ss_i
 
     Entry:
-      array         -> mut_array
-      count         -> mut_count
-      c_0           -> mut_sum
-      c_1           -> mut_i
+      store array   -> *ss_array
+      store count   -> *ss_count
+      store c_0     -> *ss_sum
+      store c_1     -> *ss_i
       jump LoopCond
 
     LoopCond:
-      mut_count         -> count_0
-      mut_i             -> i_0
-      i_0 < count_0     -> cmp
+      load u64_t *ss_count  -> count_0
+      load u64_t *ss_i      -> i_0
+      i_0 < count_0         -> cmp
       jump LoopBody if cmp else Exit
 
     LoopBody:
-      mut_array                 -> array_0
-      mut_i                     -> i_1
+      load ptr_t *ss_array      -> array_0
+      load u64_t *ss_i          -> i_1
       i_1 * c_4                 -> i_2
       i_2 cast_to ptrdiff_t     -> i_3
       array_0 + i_3             -> array_1
       load f32_t *array_1       -> array_val_0
       array_val_0 cast_to f64_t -> array_val_1
-      mut_sum                   -> sum_0
+      load f64_t *ss_sum        -> sum_0
       sum_0 + array_val_1       -> sum_1
-      sum_1                     -> mut_sum
+      store sum_1               -> *ss_sum
       jump LoopInc
 
     LoopInc:
-      mut_i                 -> i_4
+      load u64_t *ss_i      -> i_4
       i_4 + c_5             -> i_5
-      i_5                   -> mut_i
+      store i_5             -> *ss_i
       jump LoopCond
 
     Exit:
-      mut_sum               -> sum_2
-      mut_count             -> count_1
+      load f64_t *ss_sum    -> sum_2
+      load u64_t *ss_count  -> count_1
       count_1 cast_to f64_t -> count_2
       sum_2 / count_2       -> avg
       return
@@ -134,10 +139,10 @@ Test.Average:
     const u64_t c_3 = 4
     const u64_t c_4 = 1
 
-    mutable f64_t mut_sum
+    stack_slot f64_t ss_sum
 
     Entry:
-      c_0             -> mut_sum
+      store c_0       -> *ss_sum
       count > c_1     -> count_pos_0
       jump Loop(c_1) if count_pos_0 else Shortcut
 
@@ -150,15 +155,15 @@ Test.Average:
       array + pd_0              -> array_0
       load f32_t *array_0       -> array_val_0
       array_val_0 cast_to f64_t -> array_val_1
-      mut_sum                   -> sum_0
+      load f64_t *ss_sum        -> sum_0
       sum_0 + array_val_1       -> sum_1
-      sum_1                     -> mut_sum
+      store sum_1               -> *ss_sum
       i + c_4                   -> inc
       inc < count               -> cmp
       jump Loop(inc) if cmp else Exit1
 
     Exit1:
-      mut_sum               -> sum_2
+      load f64_t *ss_sum    -> sum_2
       count cast_to f64_t   -> count_1
       sum_2 / count_1       -> avg_1
       jump Exit(avg_1)
@@ -170,18 +175,20 @@ Test:
   @ = func ( n: u64_t ) -> ( r: u64_t ):
     const u64_t c_1 = 1
 
-    mutable u64_t r
+    stack_slot u64_t ss_r
 
     Entry:
-      c_1 -> r
+      store c_1 -> *ss_r
       n > c_1 -> cond
       jump Recurse if cond else Exit
 
     Recurse:
       n - c_1 -> n_1
       call Test(n_1) -> (r_1)
-      n * r_1 -> r
+      n * r_1 -> r_2
+      store r_2 -> *ss_r
       jump Exit
 
     Exit:
+      load u64_t *ss_r -> r
       return

@@ -23,13 +23,13 @@ language Fir:
     @ = SymbolName '=' "func" ~ Params '->' Params ':' newline Body
     Params = '(' ( Param ( ',' Param ) * ) ? ')'
     Param = vregName ':' typeName
-    Body = indent Consts Mutables BasicBlocks dedent
+    Body = indent Consts StackSlots BasicBlocks dedent
     Consts:
       @ = Single *
       Single = "const" ~ typeName vregName '=' value newline
-    Mutables:
+    StackSlots:
       @ = Single *
-      Single = "mutable" ~ typeName vregName newline
+      Single = "stack_slot" ~ typeName vregName newline
     BasicBlocks:
       @ = Single +
       Single = bbName Params ? ':' newline indent Instructions dedent

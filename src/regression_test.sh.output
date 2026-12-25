@@ -9686,22 +9686,20 @@ Mr Jane
                 [0] Fir.Function.Param                                          x1: f64_t ¦
                   [0] Fir.vregName                                              ｢x1｣
                   [1] Fir.typeName                                              ｢f64_t｣
-              [3] Fir.Function.Body                                             <INDENT>Entr ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-                [0] Fir.Function.Mutables                                       ¦
-                [1] Fir.Function.BasicBlocks                                    Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+              [3] Fir.Function.Body                                             <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+                [0] Fir.Function.Consts                                         const ... = 4<NEWLINE><NEWLINE>¦
+                  [0] Fir.Function.Consts.Single                                const ... = 4<NEWLINE><NEWLINE>¦
+                    [0] Fir.typeName                                            ｢u64_t｣
+                    [1] Fir.vregName                                            ｢c_4｣
+                    [2] Fir.value                                               4¦
+                      [0] number                                                4¦
+                [1] Fir.Function.StackSlots                                     ¦
+                [2] Fir.Function.BasicBlocks                                    Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
                   [0] Fir.Function.BasicBlocks.Single                           Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
                     [0] Fir.bbName                                              ｢Entry｣
-                    [1] Fir.Instructions                                        4 ::  ... urn<NEWLINE><NEWLINE>¦
-                      [0] Fir.Instructions.Insts                                4 ::  ... > x1<NEWLINE>¦
-                        [0] Fir.Instructions.Insts.Single                       4 ::  ...  c_4<NEWLINE>¦
-                          [0] Fir.Instructions.Insts.Assign                     4 ::  ... > c_4¦
-                            [0] Fir.Instructions.Insts.Const                    4 ::  ...      ¦
-                              [0] Fir.value                                     4¦
-                                [0] number                                      4¦
-                              [1] Fir.typeName                                  ｢u64_t｣
-                            [1] Fir.Instructions.Insts.Target                   c_4¦
-                              [0] Fir.vregName                                  ｢c_4｣
-                        [1] Fir.Instructions.Insts.Single                       offse ...  i_0<NEWLINE>¦
+                    [1] Fir.Instructions                                        offse ... urn<NEWLINE><NEWLINE>¦
+                      [0] Fir.Instructions.Insts                                offse ... > x1<NEWLINE>¦
+                        [0] Fir.Instructions.Insts.Single                       offse ...  i_0<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     offse ... > i_0¦
                             [0] Fir.Instructions.Insts.Binary                   offse ...      ¦
                               [0] Fir.vregName                                  ｢offset｣
@@ -9709,14 +9707,14 @@ Mr Jane
                               [2] Fir.vregName                                  ｢c_4｣
                             [1] Fir.Instructions.Insts.Target                   i_0¦
                               [0] Fir.vregName                                  ｢i_0｣
-                        [2] Fir.Instructions.Insts.Single                       i_0 c ... pd_0<NEWLINE>¦
+                        [1] Fir.Instructions.Insts.Single                       i_0 c ... pd_0<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     i_0 c ...  pd_0¦
                             [0] Fir.Instructions.Insts.Cast                     i_0 c ...      ¦
                               [0] Fir.vregName                                  ｢i_0｣
                               [1] Fir.typeName                                  ｢ptrdiff_t｣
                             [1] Fir.Instructions.Insts.Target                   pd_0¦
                               [0] Fir.vregName                                  ｢pd_0｣
-                        [3] Fir.Instructions.Insts.Single                       array ... tr_t<NEWLINE>¦
+                        [2] Fir.Instructions.Insts.Single                       array ... tr_t<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     array ... ptr_t¦
                             [0] Fir.Instructions.Insts.Binary                   array ...      ¦
                               [0] Fir.vregName                                  ｢array｣
@@ -9725,21 +9723,21 @@ Mr Jane
                             [1] Fir.Instructions.Insts.Target                   array ... ptr_t¦
                               [0] Fir.vregName                                  ｢array_0｣
                               [1] Fir.typeName                                  ｢ptr_t｣
-                        [4] Fir.Instructions.Insts.Single                       load  ... al_0<NEWLINE>¦
+                        [3] Fir.Instructions.Insts.Single                       load  ... al_0<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     load  ... val_0¦
                             [0] Fir.Instructions.Insts.Load                     load  ...      ¦
                               [0] Fir.typeName                                  ｢f32_t｣
                               [1] Fir.vregName                                  ｢array_0｣
                             [1] Fir.Instructions.Insts.Target                   array ... val_0¦
                               [0] Fir.vregName                                  ｢array_val_0｣
-                        [5] Fir.Instructions.Insts.Single                       array ...  rhs<NEWLINE>¦
+                        [4] Fir.Instructions.Insts.Single                       array ...  rhs<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     array ... > rhs¦
                             [0] Fir.Instructions.Insts.Cast                     array ... 64_t ¦
                               [0] Fir.vregName                                  ｢array_val_0｣
                               [1] Fir.typeName                                  ｢f64_t｣
                             [1] Fir.Instructions.Insts.Target                   rhs¦
                               [0] Fir.vregName                                  ｢rhs｣
-                        [6] Fir.Instructions.Insts.Single                       x0 +  ... > x1<NEWLINE>¦
+                        [5] Fir.Instructions.Insts.Single                       x0 +  ... > x1<NEWLINE>¦
                           [0] Fir.Instructions.Insts.Assign                     x0 +  ... -> x1¦
                             [0] Fir.Instructions.Insts.Binary                   x0 +  ...      ¦
                               [0] Fir.vregName                                  ｢x0｣
@@ -9764,49 +9762,49 @@ Mr Jane
             [0] Fir.Function.Param                                              avg:  ... 64_t ¦
               [0] Fir.vregName                                                  ｢avg｣
               [1] Fir.typeName                                                  ｢f64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>muta ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-            [0] Fir.Function.Mutables                                           mutab ... t i<NEWLINE><NEWLINE>¦
-              [0] Fir.Function.Mutables.Single                                  mutab ...  sum<NEWLINE>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 1<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
                 [0] Fir.typeName                                                ｢f64_t｣
-                [1] Fir.vregName                                                ｢sum｣
-              [1] Fir.Function.Mutables.Single                                  mutab ... t i<NEWLINE><NEWLINE>¦
+                [1] Fir.vregName                                                ｢c_0｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [1] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
                 [0] Fir.typeName                                                ｢u64_t｣
-                [1] Fir.vregName                                                ｢i｣
-            [1] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [2] Fir.Function.Consts.Single                                    const ... = 1<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_2｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+            [1] Fir.Function.StackSlots                                         stack ... s_i<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.StackSlots.Single                                stack ... _sum<NEWLINE>¦
+                [0] Fir.typeName                                                ｢f64_t｣
+                [1] Fir.vregName                                                ｢ss_sum｣
+              [1] Fir.Function.StackSlots.Single                                stack ... s_i<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_i｣
+            [2] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            0 ::  ... xit<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    0 ::  ... ol_t<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           0 ::  ...  sum<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > sum¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... t    ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢f64_t｣
-                        [1] Fir.Instructions.Insts.Target                       sum¦
-                          [0] Fir.vregName                                      ｢sum｣
-                    [1] Fir.Instructions.Insts.Single                           0 ::  ... -> i<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ...  -> i¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... t    ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       i¦
-                          [0] Fir.vregName                                      ｢i｣
-                    [2] Fir.Instructions.Insts.Single                           0 ::  ...  c_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_0¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... t    ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_0¦
-                          [0] Fir.vregName                                      ｢c_0｣
-                    [3] Fir.Instructions.Insts.Single                           count ... ol_t<NEWLINE>¦
+                [1] Fir.Instructions                                            store ... xit<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... ol_t<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢c_0｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
+                    [1] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_i｣
+                    [2] Fir.Instructions.Insts.Single                           count ... ol_t<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         count ... ool_t¦
-                        [0] Fir.Instructions.Insts.Binary                       count ... _0   ¦
+                        [0] Fir.Instructions.Insts.Binary                       count ... _1   ¦
                           [0] Fir.vregName                                      ｢count｣
                           [1] Fir.Instructions.Insts.binaryOp                   ｢>｣
-                          [2] Fir.vregName                                      ｢c_0｣
+                          [2] Fir.vregName                                      ｢c_1｣
                         [1] Fir.Instructions.Insts.Target                       count ... ool_t¦
                           [0] Fir.vregName                                      ｢count_pos｣
                           [1] Fir.typeName                                      ｢bool_t｣
@@ -9819,41 +9817,55 @@ Mr Jane
                         [0] Fir.bbName                                          ｢Exit｣
               [1] Fir.Function.BasicBlocks.Single                               Loop: ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Loop｣
-                [1] Fir.Instructions                                            call  ... xit<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    call  ... true<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           call  ... um )<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Call                           call  ... sum )¦
+                [1] Fir.Instructions                                            load  ... xit<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... true<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... um_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... sum  ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
+                        [1] Fir.Instructions.Insts.Target                       sum_0¦
+                          [0] Fir.vregName                                      ｢sum_0｣
+                    [1] Fir.Instructions.Insts.Single                           load  ...  i_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... i    ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
+                        [1] Fir.Instructions.Insts.Target                       i_0¦
+                          [0] Fir.vregName                                      ｢i_0｣
+                    [2] Fir.Instructions.Insts.Single                           call  ... _1 )<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... m_1 )¦
                         [0] SymbolName                                          Impl. ... value¦
                           [0] identifier                                        ｢Impl｣
                           [1] literal                                           ｢.｣
                           [2] identifier                                        ｢sum_up_value｣
                         [1] Fir.Instructions.Arguments                          ( sum ... ay ) ¦
-                          [0] Fir.vregName                                      ｢sum｣
-                          [1] Fir.vregName                                      ｢i｣
+                          [0] Fir.vregName                                      ｢sum_0｣
+                          [1] Fir.vregName                                      ｢i_0｣
                           [2] Fir.vregName                                      ｢array｣
-                        [2] Fir.Instructions.Insts.Targets                      ( sum )¦
-                          [0] Fir.Instructions.Insts.Target                     sum ¦
-                            [0] Fir.vregName                                    ｢sum｣
-                    [1] Fir.Instructions.Insts.Single                           1 ::  ...  c_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ... > c_1¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ...      ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_1¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                    [2] Fir.Instructions.Insts.Single                           i + c ... -> i<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         i + c ...  -> i¦
-                        [0] Fir.Instructions.Insts.Binary                       i + c ...      ¦
-                          [0] Fir.vregName                                      ｢i｣
+                        [2] Fir.Instructions.Insts.Targets                      ( sum_1 )¦
+                          [0] Fir.Instructions.Insts.Target                     sum_1 ¦
+                            [0] Fir.vregName                                    ｢sum_1｣
+                    [3] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢sum_1｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
+                    [4] Fir.Instructions.Insts.Single                           i_0 + ...  i_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         i_0 + ... > i_1¦
+                        [0] Fir.Instructions.Insts.Binary                       i_0 + ...      ¦
+                          [0] Fir.vregName                                      ｢i_0｣
                           [1] Fir.Instructions.Insts.binaryOp                   ｢+｣
-                          [2] Fir.vregName                                      ｢c_1｣
-                        [1] Fir.Instructions.Insts.Target                       i¦
-                          [0] Fir.vregName                                      ｢i｣
-                    [3] Fir.Instructions.Insts.Single                           i < c ... true<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         i < c ... _true¦
-                        [0] Fir.Instructions.Insts.Binary                       i < c ...      ¦
-                          [0] Fir.vregName                                      ｢i｣
+                          [2] Fir.vregName                                      ｢c_2｣
+                        [1] Fir.Instructions.Insts.Target                       i_1¦
+                          [0] Fir.vregName                                      ｢i_1｣
+                    [5] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢i_1｣
+                        [1] Fir.vregName                                        ｢ss_i｣
+                    [6] Fir.Instructions.Insts.Single                           i_1 < ... true<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         i_1 < ... _true¦
+                        [0] Fir.Instructions.Insts.Binary                       i_1 < ...      ¦
+                          [0] Fir.vregName                                      ｢i_1｣
                           [1] Fir.Instructions.Insts.binaryOp                   ｢<｣
                           [2] Fir.vregName                                      ｢count｣
                         [1] Fir.Instructions.Insts.Target                       i_true¦
@@ -9867,19 +9879,26 @@ Mr Jane
                         [0] Fir.bbName                                          ｢Exit｣
               [2] Fir.Function.BasicBlocks.Single                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit｣
-                [1] Fir.Instructions                                            count ... urn<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    count ...  avg<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           count ... nt_f<NEWLINE>¦
+                [1] Fir.Instructions                                            load  ... urn<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ...  avg<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... um_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_2¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... sum  ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
+                        [1] Fir.Instructions.Insts.Target                       sum_2¦
+                          [0] Fir.vregName                                      ｢sum_2｣
+                    [1] Fir.Instructions.Insts.Single                           count ... nt_f<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         count ... unt_f¦
                         [0] Fir.Instructions.Insts.Cast                         count ... 64_t ¦
                           [0] Fir.vregName                                      ｢count｣
                           [1] Fir.typeName                                      ｢f64_t｣
                         [1] Fir.Instructions.Insts.Target                       count_f¦
                           [0] Fir.vregName                                      ｢count_f｣
-                    [1] Fir.Instructions.Insts.Single                           sum / ...  avg<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         sum / ... > avg¦
-                        [0] Fir.Instructions.Insts.Binary                       sum / ...      ¦
-                          [0] Fir.vregName                                      ｢sum｣
+                    [2] Fir.Instructions.Insts.Single                           sum_2 ...  avg<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         sum_2 ... > avg¦
+                        [0] Fir.Instructions.Insts.Binary                       sum_2 ...      ¦
+                          [0] Fir.vregName                                      ｢sum_2｣
                           [1] Fir.Instructions.Insts.binaryOp                   ｢/｣
                           [2] Fir.vregName                                      ｢count_f｣
                         [1] Fir.Instructions.Insts.Target                       avg¦
@@ -9901,83 +9920,82 @@ Mr Jane
             [0] Fir.Function.Param                                              avg:  ... 64_t ¦
               [0] Fir.vregName                                                  ｢avg｣
               [1] Fir.typeName                                                  ｢f64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>muta ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-            [0] Fir.Function.Mutables                                           mutab ... t_i<NEWLINE><NEWLINE>¦
-              [0] Fir.Function.Mutables.Single                                  mutab ... rray<NEWLINE>¦
-                [0] Fir.typeName                                                ｢ptr_t｣
-                [1] Fir.vregName                                                ｢mut_array｣
-              [1] Fir.Function.Mutables.Single                                  mutab ... ount<NEWLINE>¦
-                [0] Fir.typeName                                                ｢u64_t｣
-                [1] Fir.vregName                                                ｢mut_count｣
-              [2] Fir.Function.Mutables.Single                                  mutab ... _sum<NEWLINE>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 1<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
                 [0] Fir.typeName                                                ｢f64_t｣
-                [1] Fir.vregName                                                ｢mut_sum｣
-              [3] Fir.Function.Mutables.Single                                  mutab ... t_i<NEWLINE><NEWLINE>¦
+                [1] Fir.vregName                                                ｢c_0｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [1] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
                 [0] Fir.typeName                                                ｢u64_t｣
-                [1] Fir.vregName                                                ｢mut_i｣
-            [1] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [2] Fir.Function.Consts.Single                                    const ...  = 4<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_4｣
+                [2] Fir.value                                                   4¦
+                  [0] number                                                    4¦
+              [3] Fir.Function.Consts.Single                                    const ... = 1<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_5｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+            [1] Fir.Function.StackSlots                                         stack ... s_i<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.StackSlots.Single                                stack ... rray<NEWLINE>¦
+                [0] Fir.typeName                                                ｢ptr_t｣
+                [1] Fir.vregName                                                ｢ss_array｣
+              [1] Fir.Function.StackSlots.Single                                stack ... ount<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_count｣
+              [2] Fir.Function.StackSlots.Single                                stack ... _sum<NEWLINE>¦
+                [0] Fir.typeName                                                ｢f64_t｣
+                [1] Fir.vregName                                                ｢ss_sum｣
+              [3] Fir.Function.StackSlots.Single                                stack ... s_i<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_i｣
+            [2] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... nd<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            array ... ond<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    array ... ut_i<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           array ... rray<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         array ... array¦
-                        [0] Fir.Instructions.Insts.Copy                         array ...      ¦
-                          [0] Fir.vregName                                      ｢array｣
-                        [1] Fir.Instructions.Insts.Target                       mut_array¦
-                          [0] Fir.vregName                                      ｢mut_array｣
-                    [1] Fir.Instructions.Insts.Single                           count ... ount<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         count ... count¦
-                        [0] Fir.Instructions.Insts.Copy                         count ...      ¦
-                          [0] Fir.vregName                                      ｢count｣
-                        [1] Fir.Instructions.Insts.Target                       mut_count¦
-                          [0] Fir.vregName                                      ｢mut_count｣
-                    [2] Fir.Instructions.Insts.Single                           0 ::  ...  c_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_0¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... t    ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢f64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_0¦
-                          [0] Fir.vregName                                      ｢c_0｣
-                    [3] Fir.Instructions.Insts.Single                           c_0   ... _sum<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         c_0   ... t_sum¦
-                        [0] Fir.Instructions.Insts.Copy                         c_0   ...      ¦
-                          [0] Fir.vregName                                      ｢c_0｣
-                        [1] Fir.Instructions.Insts.Target                       mut_sum¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
-                    [4] Fir.Instructions.Insts.Single                           0 ::  ...  c_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_1¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... t    ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_1¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                    [5] Fir.Instructions.Insts.Single                           c_1   ... ut_i<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         c_1   ... mut_i¦
-                        [0] Fir.Instructions.Insts.Copy                         c_1   ...      ¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                        [1] Fir.Instructions.Insts.Target                       mut_i¦
-                          [0] Fir.vregName                                      ｢mut_i｣
+                [1] Fir.Instructions                                            store ... ond<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... ss_i<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... rray<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... array¦
+                        [0] Fir.vregName                                        ｢array｣
+                        [1] Fir.vregName                                        ｢ss_array｣
+                    [1] Fir.Instructions.Insts.Single                           store ... ount<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... count¦
+                        [0] Fir.vregName                                        ｢count｣
+                        [1] Fir.vregName                                        ｢ss_count｣
+                    [2] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢c_0｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
+                    [3] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_i｣
                   [1] Fir.Instructions.Terminator                               jump  ... ond<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump  ... pCond¦
                       [0] Fir.Instructions.Terminator.Destination               LoopCond¦
                         [0] Fir.bbName                                          ｢LoopCond｣
               [1] Fir.Function.BasicBlocks.Single                               LoopC ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢LoopCond｣
-                [1] Fir.Instructions                                            mut_c ... xit<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    mut_c ...  cmp<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           mut_c ... nt_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_c ... unt_0¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_c ...      ¦
-                          [0] Fir.vregName                                      ｢mut_count｣
+                [1] Fir.Instructions                                            load  ... xit<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ...  cmp<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... nt_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... unt_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... unt  ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_count｣
                         [1] Fir.Instructions.Insts.Target                       count_0¦
                           [0] Fir.vregName                                      ｢count_0｣
-                    [1] Fir.Instructions.Insts.Single                           mut_i ...  i_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_i ... > i_0¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_i ...      ¦
-                          [0] Fir.vregName                                      ｢mut_i｣
+                    [1] Fir.Instructions.Insts.Single                           load  ...  i_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
                         [1] Fir.Instructions.Insts.Target                       i_0¦
                           [0] Fir.vregName                                      ｢i_0｣
                     [2] Fir.Instructions.Insts.Single                           i_0 < ...  cmp<NEWLINE>¦
@@ -9997,29 +10015,23 @@ Mr Jane
                         [0] Fir.bbName                                          ｢Exit｣
               [2] Fir.Function.BasicBlocks.Single                               LoopB ... nc<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢LoopBody｣
-                [1] Fir.Instructions                                            mut_a ... Inc<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    mut_a ... _sum<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           mut_a ... ay_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_a ... ray_0¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_a ...      ¦
-                          [0] Fir.vregName                                      ｢mut_array｣
+                [1] Fir.Instructions                                            load  ... Inc<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... _sum<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... ay_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... ray_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢ptr_t｣
+                          [1] Fir.vregName                                      ｢ss_array｣
                         [1] Fir.Instructions.Insts.Target                       array_0¦
                           [0] Fir.vregName                                      ｢array_0｣
-                    [1] Fir.Instructions.Insts.Single                           mut_i ...  i_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_i ... > i_1¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_i ...      ¦
-                          [0] Fir.vregName                                      ｢mut_i｣
+                    [1] Fir.Instructions.Insts.Single                           load  ...  i_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_1¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
                         [1] Fir.Instructions.Insts.Target                       i_1¦
                           [0] Fir.vregName                                      ｢i_1｣
-                    [2] Fir.Instructions.Insts.Single                           4 ::  ...  c_4<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         4 ::  ... > c_4¦
-                        [0] Fir.Instructions.Insts.Const                        4 ::  ...      ¦
-                          [0] Fir.value                                         4¦
-                            [0] number                                          4¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_4¦
-                          [0] Fir.vregName                                      ｢c_4｣
-                    [3] Fir.Instructions.Insts.Single                           i_1 * ...  i_2<NEWLINE>¦
+                    [2] Fir.Instructions.Insts.Single                           i_1 * ...  i_2<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i_1 * ... > i_2¦
                         [0] Fir.Instructions.Insts.Binary                       i_1 * ...      ¦
                           [0] Fir.vregName                                      ｢i_1｣
@@ -10027,14 +10039,14 @@ Mr Jane
                           [2] Fir.vregName                                      ｢c_4｣
                         [1] Fir.Instructions.Insts.Target                       i_2¦
                           [0] Fir.vregName                                      ｢i_2｣
-                    [4] Fir.Instructions.Insts.Single                           i_2 c ...  i_3<NEWLINE>¦
+                    [3] Fir.Instructions.Insts.Single                           i_2 c ...  i_3<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i_2 c ... > i_3¦
                         [0] Fir.Instructions.Insts.Cast                         i_2 c ...      ¦
                           [0] Fir.vregName                                      ｢i_2｣
                           [1] Fir.typeName                                      ｢ptrdiff_t｣
                         [1] Fir.Instructions.Insts.Target                       i_3¦
                           [0] Fir.vregName                                      ｢i_3｣
-                    [5] Fir.Instructions.Insts.Single                           array ... ay_1<NEWLINE>¦
+                    [4] Fir.Instructions.Insts.Single                           array ... ay_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         array ... ray_1¦
                         [0] Fir.Instructions.Insts.Binary                       array ...      ¦
                           [0] Fir.vregName                                      ｢array_0｣
@@ -10042,27 +10054,28 @@ Mr Jane
                           [2] Fir.vregName                                      ｢i_3｣
                         [1] Fir.Instructions.Insts.Target                       array_1¦
                           [0] Fir.vregName                                      ｢array_1｣
-                    [6] Fir.Instructions.Insts.Single                           load  ... al_0<NEWLINE>¦
+                    [5] Fir.Instructions.Insts.Single                           load  ... al_0<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         load  ... val_0¦
                         [0] Fir.Instructions.Insts.Load                         load  ...      ¦
                           [0] Fir.typeName                                      ｢f32_t｣
                           [1] Fir.vregName                                      ｢array_1｣
                         [1] Fir.Instructions.Insts.Target                       array ... val_0¦
                           [0] Fir.vregName                                      ｢array_val_0｣
-                    [7] Fir.Instructions.Insts.Single                           array ... al_1<NEWLINE>¦
+                    [6] Fir.Instructions.Insts.Single                           array ... al_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         array ... val_1¦
                         [0] Fir.Instructions.Insts.Cast                         array ... 64_t ¦
                           [0] Fir.vregName                                      ｢array_val_0｣
                           [1] Fir.typeName                                      ｢f64_t｣
                         [1] Fir.Instructions.Insts.Target                       array ... val_1¦
                           [0] Fir.vregName                                      ｢array_val_1｣
-                    [8] Fir.Instructions.Insts.Single                           mut_s ... um_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_s ... sum_0¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_s ...      ¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
+                    [7] Fir.Instructions.Insts.Single                           load  ... um_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
                         [1] Fir.Instructions.Insts.Target                       sum_0¦
                           [0] Fir.vregName                                      ｢sum_0｣
-                    [9] Fir.Instructions.Insts.Single                           sum_0 ... um_1<NEWLINE>¦
+                    [8] Fir.Instructions.Insts.Single                           sum_0 ... um_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         sum_0 ... sum_1¦
                         [0] Fir.Instructions.Insts.Binary                       sum_0 ...      ¦
                           [0] Fir.vregName                                      ｢sum_0｣
@@ -10070,35 +10083,26 @@ Mr Jane
                           [2] Fir.vregName                                      ｢array_val_1｣
                         [1] Fir.Instructions.Insts.Target                       sum_1¦
                           [0] Fir.vregName                                      ｢sum_1｣
-                    [10] Fir.Instructions.Insts.Single                          sum_1 ... _sum<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         sum_1 ... t_sum¦
-                        [0] Fir.Instructions.Insts.Copy                         sum_1 ...      ¦
-                          [0] Fir.vregName                                      ｢sum_1｣
-                        [1] Fir.Instructions.Insts.Target                       mut_sum¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
+                    [9] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢sum_1｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
                   [1] Fir.Instructions.Terminator                               jump  ... Inc<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump  ... opInc¦
                       [0] Fir.Instructions.Terminator.Destination               LoopInc¦
                         [0] Fir.bbName                                          ｢LoopInc｣
               [3] Fir.Function.BasicBlocks.Single                               LoopI ... nd<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢LoopInc｣
-                [1] Fir.Instructions                                            mut_i ... ond<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    mut_i ... ut_i<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           mut_i ...  i_4<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_i ... > i_4¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_i ...      ¦
-                          [0] Fir.vregName                                      ｢mut_i｣
+                [1] Fir.Instructions                                            load  ... ond<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... ss_i<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  i_4<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_4¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
                         [1] Fir.Instructions.Insts.Target                       i_4¦
                           [0] Fir.vregName                                      ｢i_4｣
-                    [1] Fir.Instructions.Insts.Single                           1 ::  ...  c_5<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ... > c_5¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ...      ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_5¦
-                          [0] Fir.vregName                                      ｢c_5｣
-                    [2] Fir.Instructions.Insts.Single                           i_4 + ...  i_5<NEWLINE>¦
+                    [1] Fir.Instructions.Insts.Single                           i_4 + ...  i_5<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i_4 + ... > i_5¦
                         [0] Fir.Instructions.Insts.Binary                       i_4 + ...      ¦
                           [0] Fir.vregName                                      ｢i_4｣
@@ -10106,30 +10110,30 @@ Mr Jane
                           [2] Fir.vregName                                      ｢c_5｣
                         [1] Fir.Instructions.Insts.Target                       i_5¦
                           [0] Fir.vregName                                      ｢i_5｣
-                    [3] Fir.Instructions.Insts.Single                           i_5   ... ut_i<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         i_5   ... mut_i¦
-                        [0] Fir.Instructions.Insts.Copy                         i_5   ...      ¦
-                          [0] Fir.vregName                                      ｢i_5｣
-                        [1] Fir.Instructions.Insts.Target                       mut_i¦
-                          [0] Fir.vregName                                      ｢mut_i｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢i_5｣
+                        [1] Fir.vregName                                        ｢ss_i｣
                   [1] Fir.Instructions.Terminator                               jump  ... ond<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump  ... pCond¦
                       [0] Fir.Instructions.Terminator.Destination               LoopCond¦
                         [0] Fir.bbName                                          ｢LoopCond｣
               [4] Fir.Function.BasicBlocks.Single                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit｣
-                [1] Fir.Instructions                                            mut_s ... urn<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    mut_s ...  avg<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           mut_s ... um_2<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_s ... sum_2¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_s ...      ¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
+                [1] Fir.Instructions                                            load  ... urn<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ...  avg<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... um_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_2¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... m    ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
                         [1] Fir.Instructions.Insts.Target                       sum_2¦
                           [0] Fir.vregName                                      ｢sum_2｣
-                    [1] Fir.Instructions.Insts.Single                           mut_c ... nt_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_c ... unt_1¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_c ...      ¦
-                          [0] Fir.vregName                                      ｢mut_count｣
+                    [1] Fir.Instructions.Insts.Single                           load  ... nt_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... unt_1¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... unt  ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_count｣
                         [1] Fir.Instructions.Insts.Target                       count_1¦
                           [0] Fir.vregName                                      ｢count_1｣
                     [2] Fir.Instructions.Insts.Single                           count ... nt_2<NEWLINE>¦
@@ -10164,45 +10168,34 @@ Mr Jane
             [0] Fir.Function.Param                                              avg:  ... 64_t ¦
               [0] Fir.vregName                                                  ｢avg｣
               [1] Fir.typeName                                                  ｢f64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>Entr ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-            [0] Fir.Function.Mutables                                           ¦
-            [1] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 4<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
+                [0] Fir.typeName                                                ｢f64_t｣
+                [1] Fir.vregName                                                ｢c_0｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [1] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [2] Fir.Function.Consts.Single                                    const ...  = 1<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_2｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+              [3] Fir.Function.Consts.Single                                    const ... = 4<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_3｣
+                [2] Fir.value                                                   4¦
+                  [0] number                                                    4¦
+            [1] Fir.Function.StackSlots                                         ¦
+            [2] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... 1)<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            0 ::  ... _1)<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    0 ::  ...  c_3<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           0 ::  ...  c_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_0¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... 4_t  ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢f64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_0¦
-                          [0] Fir.vregName                                      ｢c_0｣
-                    [1] Fir.Instructions.Insts.Single                           0 ::  ...  c_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_1¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ... 4_t  ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_1¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                    [2] Fir.Instructions.Insts.Single                           1 ::  ...  c_2<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ... > c_2¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ... 4_t  ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_2¦
-                          [0] Fir.vregName                                      ｢c_2｣
-                    [3] Fir.Instructions.Insts.Single                           4 ::  ...  c_3<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         4 ::  ... > c_3¦
-                        [0] Fir.Instructions.Insts.Const                        4 ::  ... 4_t  ¦
-                          [0] Fir.value                                         4¦
-                            [0] number                                          4¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_3¦
-                          [0] Fir.vregName                                      ｢c_3｣
+                [1] Fir.Instructions                                            jump  ... _1)<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    ¦
                   [1] Fir.Instructions.Terminator                               jump  ... _1)<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump  ...  c_1)¦
                       [0] Fir.Instructions.Terminator.Destination               LoopC ...  c_1)¦
@@ -10344,33 +10337,47 @@ Mr Jane
             [0] Fir.Function.Param                                              avg:  ... 64_t ¦
               [0] Fir.vregName                                                  ｢avg｣
               [1] Fir.typeName                                                  ｢f64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>muta ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
-            [0] Fir.Function.Mutables                                           mutab ... sum<NEWLINE><NEWLINE>¦
-              [0] Fir.Function.Mutables.Single                                  mutab ... sum<NEWLINE><NEWLINE>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 1<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
                 [0] Fir.typeName                                                ｢f64_t｣
-                [1] Fir.vregName                                                ｢mut_sum｣
-            [1] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                [1] Fir.vregName                                                ｢c_0｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [1] Fir.Function.Consts.Single                                    const ...  = 0<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   0¦
+                  [0] number                                                    0¦
+              [2] Fir.Function.Consts.Single                                    const ...  nan<NEWLINE>¦
+                [0] Fir.typeName                                                ｢f64_t｣
+                [1] Fir.vregName                                                ｢c_2｣
+                [2] Fir.value                                                   nan¦
+                  [0] number                                                    nan¦
+              [3] Fir.Function.Consts.Single                                    const ...  = 4<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_3｣
+                [2] Fir.value                                                   4¦
+                  [0] number                                                    4¦
+              [4] Fir.Function.Consts.Single                                    const ... = 1<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_4｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+            [1] Fir.Function.StackSlots                                         stack ... sum<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.StackSlots.Single                                stack ... sum<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢f64_t｣
+                [1] Fir.vregName                                                ｢ss_sum｣
+            [2] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... ut<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            0 ::  ... cut<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    0 ::  ... os_0<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           0 ::  ... _sum<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... t_sum¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ...      ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢f64_t｣
-                        [1] Fir.Instructions.Insts.Target                       mut_sum¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
-                    [1] Fir.Instructions.Insts.Single                           0 ::  ...  c_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         0 ::  ... > c_1¦
-                        [0] Fir.Instructions.Insts.Const                        0 ::  ...      ¦
-                          [0] Fir.value                                         0¦
-                            [0] number                                          0¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_1¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                    [2] Fir.Instructions.Insts.Single                           count ... os_0<NEWLINE>¦
+                [1] Fir.Instructions                                            store ... cut<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... os_0<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢c_0｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
+                    [1] Fir.Instructions.Insts.Single                           count ... os_0<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         count ... pos_0¦
                         [0] Fir.Instructions.Insts.Binary                       count ...      ¦
                           [0] Fir.vregName                                      ｢count｣
@@ -10389,16 +10396,8 @@ Mr Jane
                         [0] Fir.bbName                                          ｢Shortcut｣
               [1] Fir.Function.BasicBlocks.Single                               Short ... 2)<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Shortcut｣
-                [1] Fir.Instructions                                            nan : ... _2)<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    nan : ...  c_2<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           nan : ...  c_2<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         nan : ... > c_2¦
-                        [0] Fir.Instructions.Insts.Const                        nan : ... t    ¦
-                          [0] Fir.value                                         nan¦
-                            [0] number                                          nan¦
-                          [1] Fir.typeName                                      ｢f64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_2¦
-                          [0] Fir.vregName                                      ｢c_2｣
+                [1] Fir.Instructions                                            jump  ... _2)<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    ¦
                   [1] Fir.Instructions.Terminator                               jump  ... _2)<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump  ... (c_2)¦
                       [0] Fir.Instructions.Terminator.Destination               Exit(c_2)¦
@@ -10411,25 +10410,9 @@ Mr Jane
                   [0] Fir.Function.Param                                        i: u64_t ¦
                     [0] Fir.vregName                                            ｢i｣
                     [1] Fir.typeName                                            ｢u64_t｣
-                [2] Fir.Instructions                                            4 ::  ... it1<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    4 ::  ...  cmp<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           4 ::  ...  c_3<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         4 ::  ... > c_3¦
-                        [0] Fir.Instructions.Insts.Const                        4 ::  ...      ¦
-                          [0] Fir.value                                         4¦
-                            [0] number                                          4¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_3¦
-                          [0] Fir.vregName                                      ｢c_3｣
-                    [1] Fir.Instructions.Insts.Single                           1 ::  ...  c_4<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ... > c_4¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ...      ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_4¦
-                          [0] Fir.vregName                                      ｢c_4｣
-                    [2] Fir.Instructions.Insts.Single                           i * c ...  i_1<NEWLINE>¦
+                [2] Fir.Instructions                                            i * c ... it1<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    i * c ...  cmp<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           i * c ...  i_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i * c ... > i_1¦
                         [0] Fir.Instructions.Insts.Binary                       i * c ...      ¦
                           [0] Fir.vregName                                      ｢i｣
@@ -10437,14 +10420,14 @@ Mr Jane
                           [2] Fir.vregName                                      ｢c_3｣
                         [1] Fir.Instructions.Insts.Target                       i_1¦
                           [0] Fir.vregName                                      ｢i_1｣
-                    [3] Fir.Instructions.Insts.Single                           i_1 c ... pd_0<NEWLINE>¦
+                    [1] Fir.Instructions.Insts.Single                           i_1 c ... pd_0<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i_1 c ...  pd_0¦
                         [0] Fir.Instructions.Insts.Cast                         i_1 c ...      ¦
                           [0] Fir.vregName                                      ｢i_1｣
                           [1] Fir.typeName                                      ｢ptrdiff_t｣
                         [1] Fir.Instructions.Insts.Target                       pd_0¦
                           [0] Fir.vregName                                      ｢pd_0｣
-                    [4] Fir.Instructions.Insts.Single                           array ... ay_0<NEWLINE>¦
+                    [2] Fir.Instructions.Insts.Single                           array ... ay_0<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         array ... ray_0¦
                         [0] Fir.Instructions.Insts.Binary                       array ...      ¦
                           [0] Fir.vregName                                      ｢array｣
@@ -10452,27 +10435,28 @@ Mr Jane
                           [2] Fir.vregName                                      ｢pd_0｣
                         [1] Fir.Instructions.Insts.Target                       array_0¦
                           [0] Fir.vregName                                      ｢array_0｣
-                    [5] Fir.Instructions.Insts.Single                           load  ... al_0<NEWLINE>¦
+                    [3] Fir.Instructions.Insts.Single                           load  ... al_0<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         load  ... val_0¦
                         [0] Fir.Instructions.Insts.Load                         load  ...      ¦
                           [0] Fir.typeName                                      ｢f32_t｣
                           [1] Fir.vregName                                      ｢array_0｣
                         [1] Fir.Instructions.Insts.Target                       array ... val_0¦
                           [0] Fir.vregName                                      ｢array_val_0｣
-                    [6] Fir.Instructions.Insts.Single                           array ... al_1<NEWLINE>¦
+                    [4] Fir.Instructions.Insts.Single                           array ... al_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         array ... val_1¦
                         [0] Fir.Instructions.Insts.Cast                         array ... 64_t ¦
                           [0] Fir.vregName                                      ｢array_val_0｣
                           [1] Fir.typeName                                      ｢f64_t｣
                         [1] Fir.Instructions.Insts.Target                       array ... val_1¦
                           [0] Fir.vregName                                      ｢array_val_1｣
-                    [7] Fir.Instructions.Insts.Single                           mut_s ... um_0<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_s ... sum_0¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_s ...      ¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
+                    [5] Fir.Instructions.Insts.Single                           load  ... um_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ...      ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
                         [1] Fir.Instructions.Insts.Target                       sum_0¦
                           [0] Fir.vregName                                      ｢sum_0｣
-                    [8] Fir.Instructions.Insts.Single                           sum_0 ... um_1<NEWLINE>¦
+                    [6] Fir.Instructions.Insts.Single                           sum_0 ... um_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         sum_0 ... sum_1¦
                         [0] Fir.Instructions.Insts.Binary                       sum_0 ...      ¦
                           [0] Fir.vregName                                      ｢sum_0｣
@@ -10480,13 +10464,11 @@ Mr Jane
                           [2] Fir.vregName                                      ｢array_val_1｣
                         [1] Fir.Instructions.Insts.Target                       sum_1¦
                           [0] Fir.vregName                                      ｢sum_1｣
-                    [9] Fir.Instructions.Insts.Single                           sum_1 ... _sum<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         sum_1 ... t_sum¦
-                        [0] Fir.Instructions.Insts.Copy                         sum_1 ...      ¦
-                          [0] Fir.vregName                                      ｢sum_1｣
-                        [1] Fir.Instructions.Insts.Target                       mut_sum¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
-                    [10] Fir.Instructions.Insts.Single                          i + c ...  inc<NEWLINE>¦
+                    [7] Fir.Instructions.Insts.Single                           store ... _sum<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_sum¦
+                        [0] Fir.vregName                                        ｢sum_1｣
+                        [1] Fir.vregName                                        ｢ss_sum｣
+                    [8] Fir.Instructions.Insts.Single                           i + c ...  inc<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         i + c ... > inc¦
                         [0] Fir.Instructions.Insts.Binary                       i + c ...      ¦
                           [0] Fir.vregName                                      ｢i｣
@@ -10494,7 +10476,7 @@ Mr Jane
                           [2] Fir.vregName                                      ｢c_4｣
                         [1] Fir.Instructions.Insts.Target                       inc¦
                           [0] Fir.vregName                                      ｢inc｣
-                    [11] Fir.Instructions.Insts.Single                          inc < ...  cmp<NEWLINE>¦
+                    [9] Fir.Instructions.Insts.Single                           inc < ...  cmp<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         inc < ... > cmp¦
                         [0] Fir.Instructions.Insts.Binary                       inc < ...      ¦
                           [0] Fir.vregName                                      ｢inc｣
@@ -10513,12 +10495,13 @@ Mr Jane
                         [0] Fir.bbName                                          ｢Exit1｣
               [3] Fir.Function.BasicBlocks.Single                               Exit1 ... 1)<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit1｣
-                [1] Fir.Instructions                                            mut_s ... _1)<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    mut_s ... vg_1<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           mut_s ... um_2<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         mut_s ... sum_2¦
-                        [0] Fir.Instructions.Insts.Copy                         mut_s ...      ¦
-                          [0] Fir.vregName                                      ｢mut_sum｣
+                [1] Fir.Instructions                                            load  ... _1)<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... vg_1<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... um_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... sum_2¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... m    ¦
+                          [0] Fir.typeName                                      ｢f64_t｣
+                          [1] Fir.vregName                                      ｢ss_sum｣
                         [1] Fir.Instructions.Insts.Target                       sum_2¦
                           [0] Fir.vregName                                      ｢sum_2｣
                     [1] Fir.Instructions.Insts.Single                           count ... nt_1<NEWLINE>¦
@@ -10568,33 +10551,27 @@ Mr Jane
             [0] Fir.Function.Param                                              r: u64_t ¦
               [0] Fir.vregName                                                  ｢r｣
               [1] Fir.typeName                                                  ｢u64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>muta ... rn<NEWLINE><DEDENT><DEDENT>¦
-            [0] Fir.Function.Mutables                                           mutab ... t r<NEWLINE><NEWLINE>¦
-              [0] Fir.Function.Mutables.Single                                  mutab ... t r<NEWLINE><NEWLINE>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... rn<NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 1<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ... = 1<NEWLINE><NEWLINE>¦
                 [0] Fir.typeName                                                ｢u64_t｣
-                [1] Fir.vregName                                                ｢r｣
-            [1] Fir.Function.BasicBlocks                                        Entry ... urn<NEWLINE><DEDENT>¦
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+            [1] Fir.Function.StackSlots                                         stack ... s_r<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.StackSlots.Single                                stack ... s_r<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_r｣
+            [2] Fir.Function.BasicBlocks                                        Entry ... urn<NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            1 ::  ... xit<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    1 ::  ... cond<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           1 ::  ... -> r<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ...  -> r¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ... 64_t ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       r¦
-                          [0] Fir.vregName                                      ｢r｣
-                    [1] Fir.Instructions.Insts.Single                           1 ::  ...  c_1<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         1 ::  ... > c_1¦
-                        [0] Fir.Instructions.Insts.Const                        1 ::  ... 64_t ¦
-                          [0] Fir.value                                         1¦
-                            [0] number                                          1¦
-                          [1] Fir.typeName                                      ｢u64_t｣
-                        [1] Fir.Instructions.Insts.Target                       c_1¦
-                          [0] Fir.vregName                                      ｢c_1｣
-                    [2] Fir.Instructions.Insts.Single                           n > c ... cond<NEWLINE>¦
+                [1] Fir.Instructions                                            store ... xit<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... cond<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... ss_r<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_r¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_r｣
+                    [1] Fir.Instructions.Insts.Single                           n > c ... cond<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         n > c ...  cond¦
                         [0] Fir.Instructions.Insts.Binary                       n > c_1 ¦
                           [0] Fir.vregName                                      ｢n｣
@@ -10612,7 +10589,7 @@ Mr Jane
               [1] Fir.Function.BasicBlocks.Single                               Recur ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Recurse｣
                 [1] Fir.Instructions                                            n - c ... xit<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    n - c ... -> r<NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    n - c ... ss_r<NEWLINE>¦
                     [0] Fir.Instructions.Insts.Single                           n - c ...  n_1<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         n - c ... > n_1¦
                         [0] Fir.Instructions.Insts.Binary                       n - c_1 ¦
@@ -10630,22 +10607,33 @@ Mr Jane
                         [2] Fir.Instructions.Insts.Targets                      (r_1)¦
                           [0] Fir.Instructions.Insts.Target                     r_1¦
                             [0] Fir.vregName                                    ｢r_1｣
-                    [2] Fir.Instructions.Insts.Single                           n * r ... -> r<NEWLINE>¦
-                      [0] Fir.Instructions.Insts.Assign                         n * r ...  -> r¦
+                    [2] Fir.Instructions.Insts.Single                           n * r ...  r_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         n * r ... > r_2¦
                         [0] Fir.Instructions.Insts.Binary                       n * r_1 ¦
                           [0] Fir.vregName                                      ｢n｣
                           [1] Fir.Instructions.Insts.binaryOp                   ｢*｣
                           [2] Fir.vregName                                      ｢r_1｣
-                        [1] Fir.Instructions.Insts.Target                       r¦
-                          [0] Fir.vregName                                      ｢r｣
+                        [1] Fir.Instructions.Insts.Target                       r_2¦
+                          [0] Fir.vregName                                      ｢r_2｣
+                    [3] Fir.Instructions.Insts.Single                           store ... ss_r<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_r¦
+                        [0] Fir.vregName                                        ｢r_2｣
+                        [1] Fir.vregName                                        ｢ss_r｣
                   [1] Fir.Instructions.Terminator                               jump  ... xit<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Jump                        jump Exit¦
                       [0] Fir.Instructions.Terminator.Destination               Exit¦
                         [0] Fir.bbName                                          ｢Exit｣
               [2] Fir.Function.BasicBlocks.Single                               Exit: ... urn<NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit｣
-                [1] Fir.Instructions                                            return<NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    ¦
+                [1] Fir.Instructions                                            load  ... turn<NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... -> r<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ... -> r<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ...  -> r¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_r ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_r｣
+                        [1] Fir.Instructions.Insts.Target                       r¦
+                          [0] Fir.vregName                                      ｢r｣
                   [1] Fir.Instructions.Terminator                               return<NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Return                      return¦
 
