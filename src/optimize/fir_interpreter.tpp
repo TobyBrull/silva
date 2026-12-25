@@ -1,5 +1,7 @@
 #include "fir_interpreter.hpp"
 
+#include "fir.lexicon.hpp"
+
 #include "syntax/syntax.hpp"
 
 #include <catch2/catch_all.hpp>
@@ -16,25 +18,28 @@ namespace silva::fir::test {
     interpreter_t fi(sf.ptr());
     SILVA_REQUIRE(fi.add_fir(pt->span()));
 
+    const fir::lexicon_t& lexicon = sf.get_lexicon<lexicon_t>();
+
     const std::array<float, 3> data{0.5f, 1.5f, 2.5f};
-    for (const string_view_t func_name: {
-             "average_normal",
-             "average_llvm",
-             "average_llvm_mem2reg",
-             "average_cranelift",
+    for (const name_id_t func_id: {
+             sf.name_id_of("Fir", "Test", "Average", "normal"),
+             sf.name_id_of("Fir", "Test", "Average", "llvm"),
+             sf.name_id_of("Fir", "Test", "Average", "llvm_mem2reg"),
+             sf.name_id_of("Fir", "Test", "Average", "cranelift"),
          }) {
-      INFO(func_name);
+      INFO(sf.name_id_str(func_id, lexicon.name_sep));
       const array_t<vreg_t> inputs{
           vreg_t{vreg_type_t::ptr_t, vreg_value_t{std::bit_cast<uint64_t>(data.data())}},
           vreg_t{vreg_type_t::u64_t, vreg_value_t{data.size()}},
       };
-      const auto outputs = SILVA_REQUIRE(fi.apply(sf.name_id_of(func_name), inputs));
+      const auto outputs = SILVA_REQUIRE(fi.apply(func_id, inputs));
       REQUIRE(outputs.size() == 1);
       CHECK(outputs[0].type == vreg_type_t::f64_t);
       CHECK(vreg_decode_value<double>(outputs[0].value) == 1.5);
     }
 
     {
+      const name_id_t func_id = sf.name_id_of("Fir", "Test");
       for (const auto [n, res]: array_t<tuple_t<uint64_t, uint64_t>>{
                {3, 6},
                {4, 24},
@@ -42,7 +47,7 @@ namespace silva::fir::test {
         const array_t<vreg_t> inputs{
             vreg_t{vreg_type_t::u64_t, vreg_encode_value(n)},
         };
-        const auto outputs = SILVA_REQUIRE(fi.apply(sf.name_id_of("factorial"), inputs));
+        const auto outputs = SILVA_REQUIRE(fi.apply(func_id, inputs));
         REQUIRE(outputs.size() == 1);
         CHECK(outputs[0].type == vreg_type_t::u64_t);
         CHECK(vreg_decode_value<uint64_t>(outputs[0].value) == res);

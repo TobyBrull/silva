@@ -31,17 +31,22 @@ namespace silva::fir {
     const token_id_t ti_inv = sfp->token_id("~");
     const token_id_t ti_not = sfp->token_id("!");
 
+    const token_id_t ti_at    = sfp->token_id("@");
     const token_id_t ti_entry = sfp->token_id("Entry");
 
+    const name_id_t ni_root = sfp->name_id_of("Fir");
+
     const name_id_t ni_fir          = sfp->name_id_of(name_id_seed, "Fir");
-    const name_id_t ni_vreg         = sfp->name_id_of(ni_fir, "vreg");
-    const name_id_t ni_type         = sfp->name_id_of(ni_fir, "type");
+    const name_id_t ni_vreg_name    = sfp->name_id_of(ni_fir, "vregName");
+    const name_id_t ni_type_name    = sfp->name_id_of(ni_fir, "typeName");
     const name_id_t ni_bb_name      = sfp->name_id_of(ni_fir, "bbName");
+    const name_id_t ni_symbol_name  = sfp->name_id_of(ni_fir, "symbolName");
+    const name_id_t ni_definition   = sfp->name_id_of(ni_fir, "Definition");
+    const name_id_t ni_scope        = sfp->name_id_of(ni_definition, "Scope");
     const name_id_t ni_value        = sfp->name_id_of(ni_fir, "value");
     const name_id_t ni_boolean      = sfp->name_id_of(name_id_seed, "boolean");
     const name_id_t ni_number       = sfp->name_id_of(name_id_seed, "number");
     const name_id_t ni_func         = sfp->name_id_of(ni_fir, "Function");
-    const name_id_t ni_func_name    = sfp->name_id_of(ni_func, "name");
     const name_id_t ni_params       = sfp->name_id_of(ni_func, "Params");
     const name_id_t ni_param        = sfp->name_id_of(ni_func, "Param");
     const name_id_t ni_body         = sfp->name_id_of(ni_func, "Body");

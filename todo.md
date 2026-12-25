@@ -2,7 +2,9 @@
 
 * Fir:
     * serialize/deserialize to/from bytecode
-    * namespaces in Fir
+
+* Seed:
+    * make primary rule "@ = Definition *"
 
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?

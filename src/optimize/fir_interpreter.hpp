@@ -8,15 +8,17 @@ namespace silva::fir {
   struct interpreter_t {
     syntax_farm_ptr_t sfp;
 
+    struct scope_def_t {};
     struct func_def_t {
+      name_id_t full_name;
       parse_tree_span_t pts;
       array_t<vreg_param_t> in_params;
       array_t<vreg_param_t> out_params;
       hash_map_t<token_id_t, vreg_type_t> mutables;
       hash_map_t<token_id_t, parse_tree_span_t> basic_blocks;
     };
-    using def_t = variant_t<func_def_t>;
-    hash_map_t<name_id_t, def_t> defs;
+    using definition_t = variant_t<scope_def_t, func_def_t>;
+    hash_map_t<name_id_t, definition_t> definitions;
 
     interpreter_t(syntax_farm_ptr_t);
 

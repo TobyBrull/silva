@@ -21,7 +21,7 @@ namespace silva::fir::impl {
   expected_t<vreg_type_t>
   get_type(const syntax_farm_ptr_t& sfp, const lexicon_t& lexicon, const parse_tree_span_t& pts)
   {
-    SILVA_EXPECT(pts.rule_name() == lexicon.ni_type, MINOR, "{} expected type", pts);
+    SILVA_EXPECT(pts.rule_name() == lexicon.ni_type_name, MINOR, "{} expected type", pts);
     const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
     const auto& hm      = enum_hashmap_from_string<vreg_type_t>();
     const auto it       = hm.find(string_t{sfp->get(ti).str});
@@ -59,7 +59,7 @@ namespace silva::fir::impl {
 
     expected_t<vreg_t> get_vreg(const parse_tree_span_t& pts) const
     {
-      SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts);
+      SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg_name, MINOR, "{} expected vreg", pts);
       const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
       const auto it       = vregs.find(ti);
       SILVA_EXPECT(it != vregs.end(), MINOR, "{} vreg used before assignment", pts);
@@ -68,7 +68,7 @@ namespace silva::fir::impl {
 
     expected_t<void> set_vreg(const parse_tree_span_t& pts, const vreg_t tv)
     {
-      SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts);
+      SILVA_EXPECT(pts.rule_name() == lexicon.ni_vreg_name, MINOR, "{} expected vreg", pts);
       const token_id_t ti = SILVA_EXPECT_FWD(pts.token());
       vregs[ti]           = tv;
       return {};
@@ -404,10 +404,14 @@ namespace silva::fir::impl {
     expected_t<void> exec_call(const parse_tree_span_t& pts)
     {
       const auto [pts_name, pts_args, pts_targets] = SILVA_EXPECT_FWD(pts.get_children<3>());
-      SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_func_name, MINOR);
+      SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_symbol_name, MINOR);
       SILVA_EXPECT(pts_targets.rule_name() == lexicon.ni_targets, MINOR);
-      const name_id_t name = sfp->name_id(name_id_t{}, SILVA_EXPECT_FWD(pts_name.token()));
-      const auto* callee   = SILVA_EXPECT_FWD(interpreter.get_func(name), "{} invalid call", pts);
+      const name_id_t scope_name = sfp->get(func_def.full_name).parent_name;
+      const name_id_t name =
+          SILVA_EXPECT_FWD(name_id_lookup(lexicon, scope_name, pts_name, interpreter.definitions),
+                           "{} invalid call",
+                           pts);
+      const auto* callee = SILVA_EXPECT_FWD(interpreter.get_func(name), "{} invalid call", pts);
       const array_t<vreg_t> args = SILVA_EXPECT_FWD(eval_arguments(pts_args));
       SILVA_EXPECT(pts_targets.count_num_children() == callee->out_params.size(),
                    MINOR,
@@ -569,7 +573,10 @@ namespace silva::fir {
       array_t<vreg_param_t> retval;
       for (const auto pts_param: pts_params.children_range()) {
         const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
-        SILVA_EXPECT(pts_vreg.rule_name() == lexicon.ni_vreg, MINOR, "{} expected vreg", pts_vreg);
+        SILVA_EXPECT(pts_vreg.rule_name() == lexicon.ni_vreg_name,
+                     MINOR,
+                     "{} expected vreg",
+                     pts_vreg);
         retval.push_back(vreg_param_t{
             .vreg_type = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type)),
             .name      = SILVA_EXPECT_FWD(pts_vreg.token()),
@@ -651,29 +658,60 @@ namespace silva::fir {
       }
       return {};
     }
-  }
 
-  interpreter_t::interpreter_t(syntax_farm_ptr_t sfp) : sfp(sfp) {}
+    expected_t<void>
+    register_scope(interpreter_t& interpreter, const lexicon_t& lexicon, const name_id_t scope_name)
+    {
+      if (!scope_name.is_valid()) {
+        return {};
+      }
+      const name_info_t ni = lexicon.sfp->get(scope_name);
+      SILVA_EXPECT(ni.base_name != lexicon.ti_at,
+                   MINOR,
+                   "{} '@' must always be a function, never a scope",
+                   lexicon.name_id_wrap(scope_name));
+      SILVA_EXPECT_FWD(register_scope(interpreter, lexicon, ni.parent_name));
+      const auto [it, inserted] =
+          interpreter.definitions.try_emplace(scope_name, interpreter_t::scope_def_t{});
+      SILVA_EXPECT(std::holds_alternative<interpreter_t::scope_def_t>(it->second),
+                   MINOR,
+                   "{} expected scope, but it is defined as function",
+                   lexicon.name_id_wrap(scope_name));
+      return {};
+    }
 
-  expected_t<void> interpreter_t::add_fir(const parse_tree_span_t pts)
-  {
-    const auto& lexicon = sfp->get_lexicon<lexicon_t>();
-    SILVA_EXPECT(pts.rule_name() == lexicon.ni_fir, MINOR, "{} expected Fir", pts);
-    for (const auto pts_func: pts.children_range()) {
+    expected_t<void> add_function(interpreter_t& interpreter,
+                                  const lexicon_t& lexicon,
+                                  const name_id_t scope_name,
+                                  const parse_tree_span_t& pts_func)
+    {
+      const syntax_farm_ptr_t& sfp = interpreter.sfp;
       SILVA_EXPECT(pts_func.rule_name() == lexicon.ni_func, MINOR);
       const auto [pts_name, pts_in, pts_out, pts_body] =
           SILVA_EXPECT_FWD(pts_func.get_children<4>());
-      SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_func_name, MINOR);
+      SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_symbol_name, MINOR);
+      const name_id_t full_name =
+          SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_name));
+      const name_info_t ni = sfp->get(full_name);
+      SILVA_EXPECT(ni.base_name != lexicon.ti_at ||
+                       (ni.parent_name.is_valid() && ni.parent_name != lexicon.ni_root),
+                   MINOR,
+                   "{} '@' function must be inside a scope",
+                   pts_name);
+      SILVA_EXPECT_FWD(register_scope(interpreter, lexicon, ni.parent_name),
+                       "{} when defining function",
+                       pts_name);
       SILVA_EXPECT(pts_body.rule_name() == lexicon.ni_body, MINOR);
-      func_def_t func_def{
+      interpreter_t::func_def_t func_def{
+          .full_name  = full_name,
           .pts        = pts_func,
-          .in_params  = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_in)),
-          .out_params = SILVA_EXPECT_FWD(impl::get_params(sfp, lexicon, pts_out)),
+          .in_params  = SILVA_EXPECT_FWD(get_params(sfp, lexicon, pts_in)),
+          .out_params = SILVA_EXPECT_FWD(get_params(sfp, lexicon, pts_out)),
       };
       const auto [pts_mutables, pts_bbs] = SILVA_EXPECT_FWD(pts_body.get_children<2>());
       SILVA_EXPECT(pts_bbs.rule_name() == lexicon.ni_bbs, MINOR);
-      SILVA_EXPECT_FWD(impl::add_mutables(sfp, lexicon, func_def, pts_mutables));
-      SILVA_EXPECT_FWD(impl::check_ssa(lexicon, func_def, pts_in, pts_bbs));
+      SILVA_EXPECT_FWD(add_mutables(sfp, lexicon, func_def, pts_mutables));
+      SILVA_EXPECT_FWD(check_ssa(lexicon, func_def, pts_in, pts_bbs));
       for (const auto pts_child: pts_bbs.children_range()) {
         SILVA_EXPECT(pts_child.rule_name() == lexicon.ni_bb, MINOR);
         const token_id_t bb_name = SILVA_EXPECT_FWD(pts_child.subspan_at(1).token());
@@ -689,9 +727,52 @@ namespace silva::fir {
         const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_child);
         SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_child);
       }
-      const name_id_t name      = sfp->name_id(name_id_t{}, SILVA_EXPECT_FWD(pts_name.token()));
-      const auto [it, inserted] = defs.emplace(name, std::move(func_def));
-      SILVA_EXPECT(inserted, MINOR, "{} function defined twice", pts_name);
+      const auto [it, inserted] = interpreter.definitions.emplace(full_name, std::move(func_def));
+      const string_view_t kind =
+          std::holds_alternative<interpreter_t::scope_def_t>(it->second) ? "scope" : "function";
+      SILVA_EXPECT(inserted,
+                   MINOR,
+                   "{} {} already defined as {}",
+                   pts_name,
+                   lexicon.name_id_wrap(full_name),
+                   kind);
+      return {};
+    }
+
+    expected_t<void> add_definition(interpreter_t& interpreter,
+                                    const lexicon_t& lexicon,
+                                    const name_id_t scope_name,
+                                    const parse_tree_span_t& pts)
+    {
+      SILVA_EXPECT(pts.rule_name() == lexicon.ni_definition, MINOR, "{} expected definition", pts);
+      const auto [pts_def] = SILVA_EXPECT_FWD(pts.get_children<1>());
+      if (pts_def.rule_name() == lexicon.ni_func) {
+        return add_function(interpreter, lexicon, scope_name, pts_def);
+      }
+      SILVA_EXPECT(pts_def.rule_name() == lexicon.ni_scope, MINOR, "{} expected scope", pts_def);
+      auto [it, end] = pts_def.children_range();
+      SILVA_EXPECT(it != end, MINOR);
+      const auto pts_name = *it;
+      SILVA_EXPECT(pts_name.rule_name() == lexicon.ni_symbol_name, MINOR);
+      const name_id_t name = SILVA_EXPECT_FWD(name_id_definition(lexicon, scope_name, pts_name));
+      SILVA_EXPECT_FWD(register_scope(interpreter, lexicon, name),
+                       "{} when defining scope",
+                       pts_name);
+      for (++it; it != end; ++it) {
+        SILVA_EXPECT_FWD(add_definition(interpreter, lexicon, name, *it));
+      }
+      return {};
+    }
+  }
+
+  interpreter_t::interpreter_t(syntax_farm_ptr_t sfp) : sfp(sfp) {}
+
+  expected_t<void> interpreter_t::add_fir(const parse_tree_span_t pts)
+  {
+    const auto& lexicon = sfp->get_lexicon<lexicon_t>();
+    SILVA_EXPECT(pts.rule_name() == lexicon.ni_fir, MINOR, "{} expected Fir", pts);
+    for (const auto pts_def: pts.children_range()) {
+      SILVA_EXPECT_FWD(impl::add_definition(*this, lexicon, lexicon.ni_root, pts_def));
     }
     return {};
   }
@@ -704,16 +785,19 @@ namespace silva::fir {
 
   expected_t<const interpreter_t::func_def_t*> interpreter_t::get_func(const name_id_t name) const
   {
-    const auto it = defs.find(name);
-    SILVA_EXPECT(it != defs.end(),
+    const auto& lexicon = sfp->get_lexicon<lexicon_t>();
+    const auto it       = definitions.find(name);
+    SILVA_EXPECT(it != definitions.end(), MINOR, "unknown function {}", lexicon.name_id_wrap(name));
+    if (const auto* func_def = std::get_if<func_def_t>(&it->second)) {
+      return func_def;
+    }
+    const auto main_it = definitions.find(sfp->name_id(name, lexicon.ti_at));
+    SILVA_EXPECT(main_it != definitions.end(),
                  MINOR,
-                 "unknown function {}",
-                 sfp->name_id_wrap(name, token_id_dot));
-    const auto* func_def = std::get_if<func_def_t>(&it->second);
-    SILVA_EXPECT(func_def != nullptr,
-                 MINOR,
-                 "{} is not a function",
-                 sfp->name_id_wrap(name, token_id_dot));
+                 "scope {} has no '@' function",
+                 lexicon.name_id_wrap(name));
+    const auto* func_def = std::get_if<func_def_t>(&main_it->second);
+    SILVA_EXPECT(func_def != nullptr, ASSERT);
     return func_def;
   }
 
