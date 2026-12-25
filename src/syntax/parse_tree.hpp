@@ -61,6 +61,15 @@ namespace silva {
   expected_t<name_id_t>
   name_id_lookup(const lexicon_t&, name_id_t scope_name, const parse_tree_span_t&, const Ns&);
 
+  // Returns the definition with the given name. If that definition is a scope (according to
+  // "is_scope"), returns the definition called "main_name" inside that scope instead.
+  template<typename Definition, typename IsScope>
+  expected_t<const Definition*> symbol_lookup(const lexicon_t&,
+                                              const hash_map_t<name_id_t, Definition>&,
+                                              name_id_t,
+                                              token_id_t main_name,
+                                              const IsScope& is_scope);
+
   struct name_id_ref_t {
     parse_tree_span_t pts;
 
@@ -141,6 +150,32 @@ namespace silva {
                                          lexicon.name_id_wrap(scope_name),
                                          pts.fragment_span()));
     }
+  }
+
+  template<typename Definition, typename IsScope>
+  expected_t<const Definition*> symbol_lookup(const lexicon_t& lexicon,
+                                              const hash_map_t<name_id_t, Definition>& definitions,
+                                              const name_id_t name,
+                                              const token_id_t main_name,
+                                              const IsScope& is_scope)
+  {
+    const auto it = definitions.find(name);
+    SILVA_EXPECT(it != definitions.end(), MINOR, "unknown name {}", lexicon.name_id_wrap(name));
+    if (!is_scope(it->second)) {
+      return &it->second;
+    }
+    const name_id_t full_main_name = lexicon.sfp->name_id(name, main_name);
+    const auto main_it             = definitions.find(full_main_name);
+    SILVA_EXPECT(main_it != definitions.end(),
+                 MINOR,
+                 "scope {} does not contain {}",
+                 lexicon.name_id_wrap(name),
+                 lexicon.sfp->token_id_wrap(main_name));
+    SILVA_EXPECT(!is_scope(main_it->second),
+                 MINOR,
+                 "{} must not be a scope",
+                 lexicon.name_id_wrap(full_main_name));
+    return &main_it->second;
   }
 
   template<Namespace Ns>

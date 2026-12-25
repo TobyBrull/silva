@@ -464,27 +464,15 @@ namespace silva::seed::impl {
   expected_t<const interpreter_t::definition_t*>
   find_callable(const interpreter_t& se, const lexicon_t& lexicon, const name_id_t name)
   {
-    const auto is_callable = [](const interpreter_t::definition_t& def) {
-      return std::holds_alternative<interpreter_t::rule_data_t>(def) ||
-          std::holds_alternative<interpreter_t::axe_data_t>(def) ||
-          std::holds_alternative<interpreter_t::axe_level_data_t>(def);
+    const auto is_scope = [](const interpreter_t::definition_t& def) {
+      return std::holds_alternative<interpreter_t::scope_data_t>(def) ||
+          std::holds_alternative<interpreter_t::language_data_t>(def);
     };
-    const auto it = se.definitions.find(name);
-    SILVA_EXPECT(it != se.definitions.end(), MAJOR, "Unknown rule: {}", lexicon.name_id_str(name));
-    if (is_callable(it->second)) {
-      return &it->second;
-    }
-    const name_id_t main_name = se.sfp->name_id(name, lexicon.ti_at.token_id);
-    const auto main_it        = se.definitions.find(main_name);
-    SILVA_EXPECT(main_it != se.definitions.end(),
-                 MAJOR,
-                 "Scope {} has no '@' rule",
-                 lexicon.name_id_str(name));
-    SILVA_EXPECT(is_callable(main_it->second),
-                 MAJOR,
-                 "{} is neither rule nor axe",
-                 lexicon.name_id_str(main_name));
-    return &main_it->second;
+    return SILVA_EXPECT_FWD(
+        symbol_lookup(lexicon, se.definitions, name, lexicon.ti_at.token_id, is_scope),
+        MAJOR,
+        "unable to find rule or axe {}",
+        lexicon.name_id_wrap(name));
   }
 
   struct seed_exec_trace_data_t {

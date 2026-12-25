@@ -786,17 +786,14 @@ namespace silva::fir {
   expected_t<const interpreter_t::func_def_t*> interpreter_t::get_func(const name_id_t name) const
   {
     const auto& lexicon = sfp->get_lexicon<lexicon_t>();
-    const auto it       = definitions.find(name);
-    SILVA_EXPECT(it != definitions.end(), MINOR, "unknown function {}", lexicon.name_id_wrap(name));
-    if (const auto* func_def = std::get_if<func_def_t>(&it->second)) {
-      return func_def;
-    }
-    const auto main_it = definitions.find(sfp->name_id(name, lexicon.ti_at));
-    SILVA_EXPECT(main_it != definitions.end(),
-                 MINOR,
-                 "scope {} has no '@' function",
-                 lexicon.name_id_wrap(name));
-    const auto* func_def = std::get_if<func_def_t>(&main_it->second);
+    const auto is_scope = [](const definition_t& def) {
+      return std::holds_alternative<scope_def_t>(def);
+    };
+    const auto* def =
+        SILVA_EXPECT_FWD(symbol_lookup(lexicon, definitions, name, lexicon.ti_at, is_scope),
+                         "unable to find function {}",
+                         lexicon.name_id_wrap(name));
+    const auto* func_def = std::get_if<func_def_t>(def);
     SILVA_EXPECT(func_def != nullptr, ASSERT);
     return func_def;
   }

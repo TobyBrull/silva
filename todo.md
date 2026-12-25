@@ -3,9 +3,8 @@
 * Fir:
     * serialize/deserialize to/from bytecode
 
-* Common SymbolName lookup code in to parse_tree.hpp ?
-    * we should probably also commit to '.' as name_sep, and not do the silly name_sep per lexicon
-      thing
+* we should probably also commit to '.' as name_sep, and not do the silly name_sep per lexicon
+  thing
 
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?
