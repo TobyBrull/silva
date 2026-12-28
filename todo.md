@@ -2,6 +2,9 @@
 
 * Fir:
     * serialize/deserialize to/from bytecode
+    * remove the Fir copy instruction
+    * clean up example.fir; consistent naming of variables
+    * make sure every stack_slot is assigned to in the Entry block
 
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?

@@ -53,5 +53,32 @@ namespace silva::fir::test {
         CHECK(vreg_decode_value<uint64_t>(outputs[0].value) == res);
       }
     }
+
+    {
+      const name_id_t func_id = sf.name_id_of("Fir", "Test", "Cytron", "fig_5");
+      const auto conds        = std::to_array<bool>({
+          // clang-format off
+          true, true,  /*PQ*/ true, false, /*RS*/ false, true, /*RS*/ false, /*T*/
+          false,       /*P */ true, true,  /*RS*/ false,       /*T */
+          true, false, /*PQ*/ false, true, /*RS*/ true,        /*T */
+          // clang-format on
+      });
+      std::array<uint64_t, 16> out{};
+      const array_t<vreg_t> inputs{
+          vreg_t{vreg_type_t::ptr_t, vreg_value_t{std::bit_cast<uint64_t>(conds.data())}},
+          vreg_t{vreg_type_t::ptr_t, vreg_value_t{std::bit_cast<uint64_t>(out.data())}},
+      };
+      const auto outputs = SILVA_REQUIRE(fi.apply(func_id, inputs));
+      CHECK(outputs.empty());
+      const std::array<uint64_t, 16> expected{
+          // clang-format off
+          1,  1,  2, 2,
+          7,  1,  4, 6,
+          13, 13, 5, 3,
+          0,  0,  0, 0,
+          // clang-format on
+      };
+      CHECK(out == expected);
+    }
   }
 }

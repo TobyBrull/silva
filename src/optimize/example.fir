@@ -192,3 +192,145 @@ Test:
     Exit:
       load u64_t *ss_r -> r
       return
+
+# Figure 5 of Cytron et al., "Efficiently Computing Static Single Assignment Form and the Control
+# Dependence Graph". The numbers are the basic blocks. The values of the conditions P, Q, R, S, T are
+# read one after the other from "conds", and "print" appends to "out".
+#
+# I = 1                 (1)
+# J = 1                 (1)
+# K = 1                 (1)
+# L = 1                 (1)
+# repeat                (2)
+#   if (P)              (2)
+#     then do           (3)
+#       J = I           (3)
+#       if (Q)          (3)
+#         then L = 2    (4)
+#         else L = 3    (5)
+#       K = K + 1       (6)
+#     end               (6)
+#     else K = K + 2    (7)
+#   print(I,J,K,L)      (8)
+#   repeat              (9)
+#     if (R)            (9)
+#       then L = L + 4  (10)
+#   until (S)           (11)
+#   I = I + 6           (12)
+# until (T)             (12)
+
+Test.Cytron:
+  Impl:
+    next_cond = func ( ss_conds: ptr_t ) -> ( cond: bool_t ):
+      const ptrdiff_t c_1 = 1
+
+      Entry:
+        load ptr_t *ss_conds  -> conds_0
+        load bool_t *conds_0  -> cond
+        conds_0 + c_1         -> conds_1
+        store conds_1         -> *ss_conds
+        return
+
+    print = func ( ss_out: ptr_t, i: u64_t, j: u64_t, k: u64_t, l: u64_t ) -> ():
+      const ptrdiff_t c_8 = 8
+
+      Entry:
+        load ptr_t *ss_out  -> out_0
+        store i             -> *out_0
+        out_0 + c_8         -> out_1
+        store j             -> *out_1
+        out_1 + c_8         -> out_2
+        store k             -> *out_2
+        out_2 + c_8         -> out_3
+        store l             -> *out_3
+        out_3 + c_8         -> out_4
+        store out_4         -> *ss_out
+        return
+
+  fig_5 = func ( conds: ptr_t, out: ptr_t ) -> ():
+    const u64_t c_1 = 1
+    const u64_t c_2 = 2
+    const u64_t c_3 = 3
+    const u64_t c_4 = 4
+    const u64_t c_6 = 6
+
+    stack_slot ptr_t ss_conds
+    stack_slot ptr_t ss_out
+    stack_slot u64_t ss_i
+    stack_slot u64_t ss_j
+    stack_slot u64_t ss_k
+    stack_slot u64_t ss_l
+
+    Entry:
+      store conds -> *ss_conds
+      store out   -> *ss_out
+      jump B1
+
+    B1:
+      store c_1 -> *ss_i
+      store c_1 -> *ss_j
+      store c_1 -> *ss_k
+      store c_1 -> *ss_l
+      jump B2
+
+    B2:
+      call Impl.next_cond(ss_conds) -> (p)
+      jump B3 if p else B7
+
+    B3:
+      load u64_t *ss_i -> i_0
+      store i_0        -> *ss_j
+      call Impl.next_cond(ss_conds) -> (q)
+      jump B4 if q else B5
+
+    B4:
+      store c_2 -> *ss_l
+      jump B6
+
+    B5:
+      store c_3 -> *ss_l
+      jump B6
+
+    B6:
+      load u64_t *ss_k -> k_0
+      k_0 + c_1        -> k_1
+      store k_1        -> *ss_k
+      jump B8
+
+    B7:
+      load u64_t *ss_k -> k_2
+      k_2 + c_2        -> k_3
+      store k_3        -> *ss_k
+      jump B8
+
+    B8:
+      load u64_t *ss_i -> i_1
+      load u64_t *ss_j -> j_0
+      load u64_t *ss_k -> k_4
+      load u64_t *ss_l -> l_0
+      call Impl.print(ss_out, i_1, j_0, k_4, l_0) -> ()
+      jump B9
+
+    B9:
+      call Impl.next_cond(ss_conds) -> (r)
+      jump B10 if r else B11
+
+    B10:
+      load u64_t *ss_l -> l_1
+      l_1 + c_4        -> l_2
+      store l_2        -> *ss_l
+      jump B11
+
+    B11:
+      call Impl.next_cond(ss_conds) -> (s)
+      jump B12 if s else B9
+
+    B12:
+      load u64_t *ss_i -> i_2
+      i_2 + c_6        -> i_3
+      store i_3        -> *ss_i
+      call Impl.next_cond(ss_conds) -> (t)
+      jump Exit if t else B2
+
+    Exit:
+      return

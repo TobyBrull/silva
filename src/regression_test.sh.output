@@ -10535,12 +10535,12 @@ Mr Jane
                   [0] Fir.Instructions.Insts                                    ¦
                   [1] Fir.Instructions.Terminator                               return<NEWLINE><NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Return                      return¦
-  [1] Fir.Definition                                                            Test: ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
-    [0] Fir.Definition.Scope                                                    Test: ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
+  [1] Fir.Definition                                                            Test: ... 12)<NEWLINE><NEWLINE>¦
+    [0] Fir.Definition.Scope                                                    Test: ... 12)<NEWLINE><NEWLINE>¦
       [0] SymbolName                                                            Test¦
         [0] identifier                                                          ｢Test｣
-      [1] Fir.Definition                                                        @ = f ... rn<NEWLINE><DEDENT><DEDENT>¦
-        [0] Fir.Function                                                        @ = f ... rn<NEWLINE><DEDENT><DEDENT>¦
+      [1] Fir.Definition                                                        @ = f ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+        [0] Fir.Function                                                        @ = f ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
           [0] SymbolName                                                        @ ¦
             [0] literal                                                         ｢@｣
           [1] Fir.Function.Params                                               ( n:  ... _t ) ¦
@@ -10551,7 +10551,7 @@ Mr Jane
             [0] Fir.Function.Param                                              r: u64_t ¦
               [0] Fir.vregName                                                  ｢r｣
               [1] Fir.typeName                                                  ｢u64_t｣
-          [3] Fir.Function.Body                                                 <INDENT>cons ... rn<NEWLINE><DEDENT><DEDENT>¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
             [0] Fir.Function.Consts                                             const ... = 1<NEWLINE><NEWLINE>¦
               [0] Fir.Function.Consts.Single                                    const ... = 1<NEWLINE><NEWLINE>¦
                 [0] Fir.typeName                                                ｢u64_t｣
@@ -10562,7 +10562,7 @@ Mr Jane
               [0] Fir.Function.StackSlots.Single                                stack ... s_r<NEWLINE><NEWLINE>¦
                 [0] Fir.typeName                                                ｢u64_t｣
                 [1] Fir.vregName                                                ｢ss_r｣
-            [2] Fir.Function.BasicBlocks                                        Entry ... urn<NEWLINE><DEDENT>¦
+            [2] Fir.Function.BasicBlocks                                        Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
               [0] Fir.Function.BasicBlocks.Single                               Entry ... it<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
                 [1] Fir.Instructions                                            store ... xit<NEWLINE><NEWLINE>¦
@@ -10623,9 +10623,9 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump Exit¦
                       [0] Fir.Instructions.Terminator.Destination               Exit¦
                         [0] Fir.bbName                                          ｢Exit｣
-              [2] Fir.Function.BasicBlocks.Single                               Exit: ... urn<NEWLINE><DEDENT>¦
+              [2] Fir.Function.BasicBlocks.Single                               Exit: ... rn<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit｣
-                [1] Fir.Instructions                                            load  ... turn<NEWLINE>¦
+                [1] Fir.Instructions                                            load  ... urn<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ... -> r<NEWLINE>¦
                     [0] Fir.Instructions.Insts.Single                           load  ... -> r<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Assign                         load  ...  -> r¦
@@ -10634,6 +10634,563 @@ Mr Jane
                           [1] Fir.vregName                                      ｢ss_r｣
                         [1] Fir.Instructions.Insts.Target                       r¦
                           [0] Fir.vregName                                      ｢r｣
+                  [1] Fir.Instructions.Terminator                               return<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Return                      return¦
+  [2] Fir.Definition                                                            Test. ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
+    [0] Fir.Definition.Scope                                                    Test. ... n<NEWLINE><DEDENT><DEDENT><DEDENT>¦
+      [0] SymbolName                                                            Test. ... ytron¦
+        [0] identifier                                                          ｢Test｣
+        [1] literal                                                             ｢.｣
+        [2] identifier                                                          ｢Cytron｣
+      [1] Fir.Definition                                                        Impl: ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
+        [0] Fir.Definition.Scope                                                Impl: ... <NEWLINE><NEWLINE><DEDENT><DEDENT><DEDENT>¦
+          [0] SymbolName                                                        Impl¦
+            [0] identifier                                                      ｢Impl｣
+          [1] Fir.Definition                                                    next_ ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function                                                    next_ ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+              [0] SymbolName                                                    next_cond ¦
+                [0] identifier                                                  ｢next_cond｣
+              [1] Fir.Function.Params                                           ( ss_ ... _t ) ¦
+                [0] Fir.Function.Param                                          ss_co ... tr_t ¦
+                  [0] Fir.vregName                                              ｢ss_conds｣
+                  [1] Fir.typeName                                              ｢ptr_t｣
+              [2] Fir.Function.Params                                           ( con ... l_t )¦
+                [0] Fir.Function.Param                                          cond: ... ol_t ¦
+                  [0] Fir.vregName                                              ｢cond｣
+                  [1] Fir.typeName                                              ｢bool_t｣
+              [3] Fir.Function.Body                                             <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+                [0] Fir.Function.Consts                                         const ... = 1<NEWLINE><NEWLINE>¦
+                  [0] Fir.Function.Consts.Single                                const ... = 1<NEWLINE><NEWLINE>¦
+                    [0] Fir.typeName                                            ｢ptrdiff_t｣
+                    [1] Fir.vregName                                            ｢c_1｣
+                    [2] Fir.value                                               1¦
+                      [0] number                                                1¦
+                [1] Fir.Function.StackSlots                                     ¦
+                [2] Fir.Function.BasicBlocks                                    Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                  [0] Fir.Function.BasicBlocks.Single                           Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                    [0] Fir.bbName                                              ｢Entry｣
+                    [1] Fir.Instructions                                        load  ... urn<NEWLINE><NEWLINE>¦
+                      [0] Fir.Instructions.Insts                                load  ... onds<NEWLINE>¦
+                        [0] Fir.Instructions.Insts.Single                       load  ... ds_0<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     load  ... nds_0¦
+                            [0] Fir.Instructions.Insts.Load                     load  ... nds  ¦
+                              [0] Fir.typeName                                  ｢ptr_t｣
+                              [1] Fir.vregName                                  ｢ss_conds｣
+                            [1] Fir.Instructions.Insts.Target                   conds_0¦
+                              [0] Fir.vregName                                  ｢conds_0｣
+                        [1] Fir.Instructions.Insts.Single                       load  ... cond<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     load  ...  cond¦
+                            [0] Fir.Instructions.Insts.Load                     load  ... s_0  ¦
+                              [0] Fir.typeName                                  ｢bool_t｣
+                              [1] Fir.vregName                                  ｢conds_0｣
+                            [1] Fir.Instructions.Insts.Target                   cond¦
+                              [0] Fir.vregName                                  ｢cond｣
+                        [2] Fir.Instructions.Insts.Single                       conds ... ds_1<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     conds ... nds_1¦
+                            [0] Fir.Instructions.Insts.Binary                   conds ...      ¦
+                              [0] Fir.vregName                                  ｢conds_0｣
+                              [1] Fir.Instructions.Insts.binaryOp               ｢+｣
+                              [2] Fir.vregName                                  ｢c_1｣
+                            [1] Fir.Instructions.Insts.Target                   conds_1¦
+                              [0] Fir.vregName                                  ｢conds_1｣
+                        [3] Fir.Instructions.Insts.Single                       store ... onds<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... conds¦
+                            [0] Fir.vregName                                    ｢conds_1｣
+                            [1] Fir.vregName                                    ｢ss_conds｣
+                      [1] Fir.Instructions.Terminator                           return<NEWLINE><NEWLINE>¦
+                        [0] Fir.Instructions.Terminator.Return                  return¦
+          [2] Fir.Definition                                                    print ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function                                                    print ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+              [0] SymbolName                                                    print ¦
+                [0] identifier                                                  ｢print｣
+              [1] Fir.Function.Params                                           ( ss_ ... _t ) ¦
+                [0] Fir.Function.Param                                          ss_ou ... ptr_t¦
+                  [0] Fir.vregName                                              ｢ss_out｣
+                  [1] Fir.typeName                                              ｢ptr_t｣
+                [1] Fir.Function.Param                                          i: u64_t¦
+                  [0] Fir.vregName                                              ｢i｣
+                  [1] Fir.typeName                                              ｢u64_t｣
+                [2] Fir.Function.Param                                          j: u64_t¦
+                  [0] Fir.vregName                                              ｢j｣
+                  [1] Fir.typeName                                              ｢u64_t｣
+                [3] Fir.Function.Param                                          k: u64_t¦
+                  [0] Fir.vregName                                              ｢k｣
+                  [1] Fir.typeName                                              ｢u64_t｣
+                [4] Fir.Function.Param                                          l: u64_t ¦
+                  [0] Fir.vregName                                              ｢l｣
+                  [1] Fir.typeName                                              ｢u64_t｣
+              [2] Fir.Function.Params                                           ()¦
+              [3] Fir.Function.Body                                             <INDENT>cons ... n<NEWLINE><NEWLINE><DEDENT><DEDENT>¦
+                [0] Fir.Function.Consts                                         const ... = 8<NEWLINE><NEWLINE>¦
+                  [0] Fir.Function.Consts.Single                                const ... = 8<NEWLINE><NEWLINE>¦
+                    [0] Fir.typeName                                            ｢ptrdiff_t｣
+                    [1] Fir.vregName                                            ｢c_8｣
+                    [2] Fir.value                                               8¦
+                      [0] number                                                8¦
+                [1] Fir.Function.StackSlots                                     ¦
+                [2] Fir.Function.BasicBlocks                                    Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                  [0] Fir.Function.BasicBlocks.Single                           Entry ... rn<NEWLINE><NEWLINE><DEDENT>¦
+                    [0] Fir.bbName                                              ｢Entry｣
+                    [1] Fir.Instructions                                        load  ... urn<NEWLINE><NEWLINE>¦
+                      [0] Fir.Instructions.Insts                                load  ... _out<NEWLINE>¦
+                        [0] Fir.Instructions.Insts.Single                       load  ... ut_0<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     load  ... out_0¦
+                            [0] Fir.Instructions.Insts.Load                     load  ... out  ¦
+                              [0] Fir.typeName                                  ｢ptr_t｣
+                              [1] Fir.vregName                                  ｢ss_out｣
+                            [1] Fir.Instructions.Insts.Target                   out_0¦
+                              [0] Fir.vregName                                  ｢out_0｣
+                        [1] Fir.Instructions.Insts.Single                       store ... ut_0<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... out_0¦
+                            [0] Fir.vregName                                    ｢i｣
+                            [1] Fir.vregName                                    ｢out_0｣
+                        [2] Fir.Instructions.Insts.Single                       out_0 ... ut_1<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     out_0 ... out_1¦
+                            [0] Fir.Instructions.Insts.Binary                   out_0 ...      ¦
+                              [0] Fir.vregName                                  ｢out_0｣
+                              [1] Fir.Instructions.Insts.binaryOp               ｢+｣
+                              [2] Fir.vregName                                  ｢c_8｣
+                            [1] Fir.Instructions.Insts.Target                   out_1¦
+                              [0] Fir.vregName                                  ｢out_1｣
+                        [3] Fir.Instructions.Insts.Single                       store ... ut_1<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... out_1¦
+                            [0] Fir.vregName                                    ｢j｣
+                            [1] Fir.vregName                                    ｢out_1｣
+                        [4] Fir.Instructions.Insts.Single                       out_1 ... ut_2<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     out_1 ... out_2¦
+                            [0] Fir.Instructions.Insts.Binary                   out_1 ...      ¦
+                              [0] Fir.vregName                                  ｢out_1｣
+                              [1] Fir.Instructions.Insts.binaryOp               ｢+｣
+                              [2] Fir.vregName                                  ｢c_8｣
+                            [1] Fir.Instructions.Insts.Target                   out_2¦
+                              [0] Fir.vregName                                  ｢out_2｣
+                        [5] Fir.Instructions.Insts.Single                       store ... ut_2<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... out_2¦
+                            [0] Fir.vregName                                    ｢k｣
+                            [1] Fir.vregName                                    ｢out_2｣
+                        [6] Fir.Instructions.Insts.Single                       out_2 ... ut_3<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     out_2 ... out_3¦
+                            [0] Fir.Instructions.Insts.Binary                   out_2 ...      ¦
+                              [0] Fir.vregName                                  ｢out_2｣
+                              [1] Fir.Instructions.Insts.binaryOp               ｢+｣
+                              [2] Fir.vregName                                  ｢c_8｣
+                            [1] Fir.Instructions.Insts.Target                   out_3¦
+                              [0] Fir.vregName                                  ｢out_3｣
+                        [7] Fir.Instructions.Insts.Single                       store ... ut_3<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... out_3¦
+                            [0] Fir.vregName                                    ｢l｣
+                            [1] Fir.vregName                                    ｢out_3｣
+                        [8] Fir.Instructions.Insts.Single                       out_3 ... ut_4<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Assign                     out_3 ... out_4¦
+                            [0] Fir.Instructions.Insts.Binary                   out_3 ...      ¦
+                              [0] Fir.vregName                                  ｢out_3｣
+                              [1] Fir.Instructions.Insts.binaryOp               ｢+｣
+                              [2] Fir.vregName                                  ｢c_8｣
+                            [1] Fir.Instructions.Insts.Target                   out_4¦
+                              [0] Fir.vregName                                  ｢out_4｣
+                        [9] Fir.Instructions.Insts.Single                       store ... _out<NEWLINE>¦
+                          [0] Fir.Instructions.Insts.Store                      store ... s_out¦
+                            [0] Fir.vregName                                    ｢out_4｣
+                            [1] Fir.vregName                                    ｢ss_out｣
+                      [1] Fir.Instructions.Terminator                           return<NEWLINE><NEWLINE>¦
+                        [0] Fir.Instructions.Terminator.Return                  return¦
+      [2] Fir.Definition                                                        fig_5 ... rn<NEWLINE><DEDENT><DEDENT>¦
+        [0] Fir.Function                                                        fig_5 ... rn<NEWLINE><DEDENT><DEDENT>¦
+          [0] SymbolName                                                        fig_5 ¦
+            [0] identifier                                                      ｢fig_5｣
+          [1] Fir.Function.Params                                               ( con ... _t ) ¦
+            [0] Fir.Function.Param                                              conds ... ptr_t¦
+              [0] Fir.vregName                                                  ｢conds｣
+              [1] Fir.typeName                                                  ｢ptr_t｣
+            [1] Fir.Function.Param                                              out:  ... tr_t ¦
+              [0] Fir.vregName                                                  ｢out｣
+              [1] Fir.typeName                                                  ｢ptr_t｣
+          [2] Fir.Function.Params                                               ()¦
+          [3] Fir.Function.Body                                                 <INDENT>cons ... rn<NEWLINE><DEDENT><DEDENT>¦
+            [0] Fir.Function.Consts                                             const ... = 6<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.Consts.Single                                    const ...  = 1<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_1｣
+                [2] Fir.value                                                   1¦
+                  [0] number                                                    1¦
+              [1] Fir.Function.Consts.Single                                    const ...  = 2<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_2｣
+                [2] Fir.value                                                   2¦
+                  [0] number                                                    2¦
+              [2] Fir.Function.Consts.Single                                    const ...  = 3<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_3｣
+                [2] Fir.value                                                   3¦
+                  [0] number                                                    3¦
+              [3] Fir.Function.Consts.Single                                    const ...  = 4<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_4｣
+                [2] Fir.value                                                   4¦
+                  [0] number                                                    4¦
+              [4] Fir.Function.Consts.Single                                    const ... = 6<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢c_6｣
+                [2] Fir.value                                                   6¦
+                  [0] number                                                    6¦
+            [1] Fir.Function.StackSlots                                         stack ... s_l<NEWLINE><NEWLINE>¦
+              [0] Fir.Function.StackSlots.Single                                stack ... onds<NEWLINE>¦
+                [0] Fir.typeName                                                ｢ptr_t｣
+                [1] Fir.vregName                                                ｢ss_conds｣
+              [1] Fir.Function.StackSlots.Single                                stack ... _out<NEWLINE>¦
+                [0] Fir.typeName                                                ｢ptr_t｣
+                [1] Fir.vregName                                                ｢ss_out｣
+              [2] Fir.Function.StackSlots.Single                                stack ... ss_i<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_i｣
+              [3] Fir.Function.StackSlots.Single                                stack ... ss_j<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_j｣
+              [4] Fir.Function.StackSlots.Single                                stack ... ss_k<NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_k｣
+              [5] Fir.Function.StackSlots.Single                                stack ... s_l<NEWLINE><NEWLINE>¦
+                [0] Fir.typeName                                                ｢u64_t｣
+                [1] Fir.vregName                                                ｢ss_l｣
+            [2] Fir.Function.BasicBlocks                                        Entry ... urn<NEWLINE><DEDENT>¦
+              [0] Fir.Function.BasicBlocks.Single                               Entry ... B1<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢Entry｣
+                [1] Fir.Instructions                                            store ...  B1<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... _out<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... onds<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... conds¦
+                        [0] Fir.vregName                                        ｢conds｣
+                        [1] Fir.vregName                                        ｢ss_conds｣
+                    [1] Fir.Instructions.Insts.Single                           store ... _out<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... s_out¦
+                        [0] Fir.vregName                                        ｢out｣
+                        [1] Fir.vregName                                        ｢ss_out｣
+                  [1] Fir.Instructions.Terminator                               jump B1<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B1¦
+                      [0] Fir.Instructions.Terminator.Destination               B1¦
+                        [0] Fir.bbName                                          ｢B1｣
+              [1] Fir.Function.BasicBlocks.Single                               B1:<NEWLINE><INDENT> ... B2<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B1｣
+                [1] Fir.Instructions                                            store ...  B2<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... ss_l<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_i｣
+                    [1] Fir.Instructions.Insts.Single                           store ... ss_j<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_j¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_j｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_k<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_k¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_k｣
+                    [3] Fir.Instructions.Insts.Single                           store ... ss_l<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_l¦
+                        [0] Fir.vregName                                        ｢c_1｣
+                        [1] Fir.vregName                                        ｢ss_l｣
+                  [1] Fir.Instructions.Terminator                               jump B2<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B2¦
+                      [0] Fir.Instructions.Terminator.Destination               B2¦
+                        [0] Fir.bbName                                          ｢B2｣
+              [2] Fir.Function.BasicBlocks.Single                               B2:<NEWLINE><INDENT> ... B7<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B2｣
+                [1] Fir.Instructions                                            call  ...  B7<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    call  ...  (p)<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           call  ...  (p)<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... > (p)¦
+                        [0] SymbolName                                          Impl. ... _cond¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢next_cond｣
+                        [1] Fir.Instructions.Arguments                          (ss_c ... nds) ¦
+                          [0] Fir.vregName                                      ｢ss_conds｣
+                        [2] Fir.Instructions.Insts.Targets                      (p)¦
+                          [0] Fir.Instructions.Insts.Target                     p¦
+                            [0] Fir.vregName                                    ｢p｣
+                  [1] Fir.Instructions.Terminator                               jump  ...  B7<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump  ... se B7¦
+                      [0] Fir.Instructions.Terminator.Destination               B3 ¦
+                        [0] Fir.bbName                                          ｢B3｣
+                      [1] Fir.vregName                                          ｢p｣
+                      [2] Fir.Instructions.Terminator.Destination               B7¦
+                        [0] Fir.bbName                                          ｢B7｣
+              [3] Fir.Function.BasicBlocks.Single                               B3:<NEWLINE><INDENT> ... B5<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B3｣
+                [1] Fir.Instructions                                            load  ...  B5<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ...  (q)<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  i_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_i ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
+                        [1] Fir.Instructions.Insts.Target                       i_0¦
+                          [0] Fir.vregName                                      ｢i_0｣
+                    [1] Fir.Instructions.Insts.Single                           store ... ss_j<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_j¦
+                        [0] Fir.vregName                                        ｢i_0｣
+                        [1] Fir.vregName                                        ｢ss_j｣
+                    [2] Fir.Instructions.Insts.Single                           call  ...  (q)<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... > (q)¦
+                        [0] SymbolName                                          Impl. ... _cond¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢next_cond｣
+                        [1] Fir.Instructions.Arguments                          (ss_c ... nds) ¦
+                          [0] Fir.vregName                                      ｢ss_conds｣
+                        [2] Fir.Instructions.Insts.Targets                      (q)¦
+                          [0] Fir.Instructions.Insts.Target                     q¦
+                            [0] Fir.vregName                                    ｢q｣
+                  [1] Fir.Instructions.Terminator                               jump  ...  B5<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump  ... se B5¦
+                      [0] Fir.Instructions.Terminator.Destination               B4 ¦
+                        [0] Fir.bbName                                          ｢B4｣
+                      [1] Fir.vregName                                          ｢q｣
+                      [2] Fir.Instructions.Terminator.Destination               B5¦
+                        [0] Fir.bbName                                          ｢B5｣
+              [4] Fir.Function.BasicBlocks.Single                               B4:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B4｣
+                [1] Fir.Instructions                                            store ...  B6<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... ss_l<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... ss_l<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_l¦
+                        [0] Fir.vregName                                        ｢c_2｣
+                        [1] Fir.vregName                                        ｢ss_l｣
+                  [1] Fir.Instructions.Terminator                               jump B6<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B6¦
+                      [0] Fir.Instructions.Terminator.Destination               B6¦
+                        [0] Fir.bbName                                          ｢B6｣
+              [5] Fir.Function.BasicBlocks.Single                               B5:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B5｣
+                [1] Fir.Instructions                                            store ...  B6<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... ss_l<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           store ... ss_l<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_l¦
+                        [0] Fir.vregName                                        ｢c_3｣
+                        [1] Fir.vregName                                        ｢ss_l｣
+                  [1] Fir.Instructions.Terminator                               jump B6<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B6¦
+                      [0] Fir.Instructions.Terminator.Destination               B6¦
+                        [0] Fir.bbName                                          ｢B6｣
+              [6] Fir.Function.BasicBlocks.Single                               B6:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B6｣
+                [1] Fir.Instructions                                            load  ...  B8<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... ss_k<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  k_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > k_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_k ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_k｣
+                        [1] Fir.Instructions.Insts.Target                       k_0¦
+                          [0] Fir.vregName                                      ｢k_0｣
+                    [1] Fir.Instructions.Insts.Single                           k_0 + ...  k_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         k_0 + ... > k_1¦
+                        [0] Fir.Instructions.Insts.Binary                       k_0 + ...      ¦
+                          [0] Fir.vregName                                      ｢k_0｣
+                          [1] Fir.Instructions.Insts.binaryOp                   ｢+｣
+                          [2] Fir.vregName                                      ｢c_1｣
+                        [1] Fir.Instructions.Insts.Target                       k_1¦
+                          [0] Fir.vregName                                      ｢k_1｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_k<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_k¦
+                        [0] Fir.vregName                                        ｢k_1｣
+                        [1] Fir.vregName                                        ｢ss_k｣
+                  [1] Fir.Instructions.Terminator                               jump B8<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B8¦
+                      [0] Fir.Instructions.Terminator.Destination               B8¦
+                        [0] Fir.bbName                                          ｢B8｣
+              [7] Fir.Function.BasicBlocks.Single                               B7:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B7｣
+                [1] Fir.Instructions                                            load  ...  B8<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... ss_k<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  k_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > k_2¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_k ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_k｣
+                        [1] Fir.Instructions.Insts.Target                       k_2¦
+                          [0] Fir.vregName                                      ｢k_2｣
+                    [1] Fir.Instructions.Insts.Single                           k_2 + ...  k_3<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         k_2 + ... > k_3¦
+                        [0] Fir.Instructions.Insts.Binary                       k_2 + ...      ¦
+                          [0] Fir.vregName                                      ｢k_2｣
+                          [1] Fir.Instructions.Insts.binaryOp                   ｢+｣
+                          [2] Fir.vregName                                      ｢c_2｣
+                        [1] Fir.Instructions.Insts.Target                       k_3¦
+                          [0] Fir.vregName                                      ｢k_3｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_k<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_k¦
+                        [0] Fir.vregName                                        ｢k_3｣
+                        [1] Fir.vregName                                        ｢ss_k｣
+                  [1] Fir.Instructions.Terminator                               jump B8<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B8¦
+                      [0] Fir.Instructions.Terminator.Destination               B8¦
+                        [0] Fir.bbName                                          ｢B8｣
+              [8] Fir.Function.BasicBlocks.Single                               B8:<NEWLINE><INDENT> ... B9<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B8｣
+                [1] Fir.Instructions                                            load  ...  B9<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... > ()<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  i_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_1¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_i ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
+                        [1] Fir.Instructions.Insts.Target                       i_1¦
+                          [0] Fir.vregName                                      ｢i_1｣
+                    [1] Fir.Instructions.Insts.Single                           load  ...  j_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > j_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_j ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_j｣
+                        [1] Fir.Instructions.Insts.Target                       j_0¦
+                          [0] Fir.vregName                                      ｢j_0｣
+                    [2] Fir.Instructions.Insts.Single                           load  ...  k_4<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > k_4¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_k ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_k｣
+                        [1] Fir.Instructions.Insts.Target                       k_4¦
+                          [0] Fir.vregName                                      ｢k_4｣
+                    [3] Fir.Instructions.Insts.Single                           load  ...  l_0<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > l_0¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_l ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_l｣
+                        [1] Fir.Instructions.Insts.Target                       l_0¦
+                          [0] Fir.vregName                                      ｢l_0｣
+                    [4] Fir.Instructions.Insts.Single                           call  ... > ()<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... -> ()¦
+                        [0] SymbolName                                          Impl.print¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢print｣
+                        [1] Fir.Instructions.Arguments                          (ss_o ... l_0) ¦
+                          [0] Fir.vregName                                      ｢ss_out｣
+                          [1] Fir.vregName                                      ｢i_1｣
+                          [2] Fir.vregName                                      ｢j_0｣
+                          [3] Fir.vregName                                      ｢k_4｣
+                          [4] Fir.vregName                                      ｢l_0｣
+                        [2] Fir.Instructions.Insts.Targets                      ()¦
+                  [1] Fir.Instructions.Terminator                               jump B9<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B9¦
+                      [0] Fir.Instructions.Terminator.Destination               B9¦
+                        [0] Fir.bbName                                          ｢B9｣
+              [9] Fir.Function.BasicBlocks.Single                               B9:<NEWLINE><INDENT> ... 11<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B9｣
+                [1] Fir.Instructions                                            call  ... B11<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    call  ...  (r)<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           call  ...  (r)<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... > (r)¦
+                        [0] SymbolName                                          Impl. ... _cond¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢next_cond｣
+                        [1] Fir.Instructions.Arguments                          (ss_c ... nds) ¦
+                          [0] Fir.vregName                                      ｢ss_conds｣
+                        [2] Fir.Instructions.Insts.Targets                      (r)¦
+                          [0] Fir.Instructions.Insts.Target                     r¦
+                            [0] Fir.vregName                                    ｢r｣
+                  [1] Fir.Instructions.Terminator                               jump  ... B11<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump  ... e B11¦
+                      [0] Fir.Instructions.Terminator.Destination               B10 ¦
+                        [0] Fir.bbName                                          ｢B10｣
+                      [1] Fir.vregName                                          ｢r｣
+                      [2] Fir.Instructions.Terminator.Destination               B11¦
+                        [0] Fir.bbName                                          ｢B11｣
+              [10] Fir.Function.BasicBlocks.Single                              B10:<NEWLINE> ... 11<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B10｣
+                [1] Fir.Instructions                                            load  ... B11<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ... ss_l<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  l_1<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > l_1¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_l ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_l｣
+                        [1] Fir.Instructions.Insts.Target                       l_1¦
+                          [0] Fir.vregName                                      ｢l_1｣
+                    [1] Fir.Instructions.Insts.Single                           l_1 + ...  l_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         l_1 + ... > l_2¦
+                        [0] Fir.Instructions.Insts.Binary                       l_1 + ...      ¦
+                          [0] Fir.vregName                                      ｢l_1｣
+                          [1] Fir.Instructions.Insts.binaryOp                   ｢+｣
+                          [2] Fir.vregName                                      ｢c_4｣
+                        [1] Fir.Instructions.Insts.Target                       l_2¦
+                          [0] Fir.vregName                                      ｢l_2｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_l<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_l¦
+                        [0] Fir.vregName                                        ｢l_2｣
+                        [1] Fir.vregName                                        ｢ss_l｣
+                  [1] Fir.Instructions.Terminator                               jump B11<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump B11¦
+                      [0] Fir.Instructions.Terminator.Destination               B11¦
+                        [0] Fir.bbName                                          ｢B11｣
+              [11] Fir.Function.BasicBlocks.Single                              B11:<NEWLINE> ... B9<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B11｣
+                [1] Fir.Instructions                                            call  ...  B9<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    call  ...  (s)<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           call  ...  (s)<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... > (s)¦
+                        [0] SymbolName                                          Impl. ... _cond¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢next_cond｣
+                        [1] Fir.Instructions.Arguments                          (ss_c ... nds) ¦
+                          [0] Fir.vregName                                      ｢ss_conds｣
+                        [2] Fir.Instructions.Insts.Targets                      (s)¦
+                          [0] Fir.Instructions.Insts.Target                     s¦
+                            [0] Fir.vregName                                    ｢s｣
+                  [1] Fir.Instructions.Terminator                               jump  ...  B9<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump  ... se B9¦
+                      [0] Fir.Instructions.Terminator.Destination               B12 ¦
+                        [0] Fir.bbName                                          ｢B12｣
+                      [1] Fir.vregName                                          ｢s｣
+                      [2] Fir.Instructions.Terminator.Destination               B9¦
+                        [0] Fir.bbName                                          ｢B9｣
+              [12] Fir.Function.BasicBlocks.Single                              B12:<NEWLINE> ... B2<NEWLINE><NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢B12｣
+                [1] Fir.Instructions                                            load  ...  B2<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    load  ...  (t)<NEWLINE>¦
+                    [0] Fir.Instructions.Insts.Single                           load  ...  i_2<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         load  ... > i_2¦
+                        [0] Fir.Instructions.Insts.Load                         load  ... ss_i ¦
+                          [0] Fir.typeName                                      ｢u64_t｣
+                          [1] Fir.vregName                                      ｢ss_i｣
+                        [1] Fir.Instructions.Insts.Target                       i_2¦
+                          [0] Fir.vregName                                      ｢i_2｣
+                    [1] Fir.Instructions.Insts.Single                           i_2 + ...  i_3<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Assign                         i_2 + ... > i_3¦
+                        [0] Fir.Instructions.Insts.Binary                       i_2 + ...      ¦
+                          [0] Fir.vregName                                      ｢i_2｣
+                          [1] Fir.Instructions.Insts.binaryOp                   ｢+｣
+                          [2] Fir.vregName                                      ｢c_6｣
+                        [1] Fir.Instructions.Insts.Target                       i_3¦
+                          [0] Fir.vregName                                      ｢i_3｣
+                    [2] Fir.Instructions.Insts.Single                           store ... ss_i<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Store                          store ... *ss_i¦
+                        [0] Fir.vregName                                        ｢i_3｣
+                        [1] Fir.vregName                                        ｢ss_i｣
+                    [3] Fir.Instructions.Insts.Single                           call  ...  (t)<NEWLINE>¦
+                      [0] Fir.Instructions.Insts.Call                           call  ... > (t)¦
+                        [0] SymbolName                                          Impl. ... _cond¦
+                          [0] identifier                                        ｢Impl｣
+                          [1] literal                                           ｢.｣
+                          [2] identifier                                        ｢next_cond｣
+                        [1] Fir.Instructions.Arguments                          (ss_c ... nds) ¦
+                          [0] Fir.vregName                                      ｢ss_conds｣
+                        [2] Fir.Instructions.Insts.Targets                      (t)¦
+                          [0] Fir.Instructions.Insts.Target                     t¦
+                            [0] Fir.vregName                                    ｢t｣
+                  [1] Fir.Instructions.Terminator                               jump  ...  B2<NEWLINE><NEWLINE>¦
+                    [0] Fir.Instructions.Terminator.Jump                        jump  ... se B2¦
+                      [0] Fir.Instructions.Terminator.Destination               Exit ¦
+                        [0] Fir.bbName                                          ｢Exit｣
+                      [1] Fir.vregName                                          ｢t｣
+                      [2] Fir.Instructions.Terminator.Destination               B2¦
+                        [0] Fir.bbName                                          ｢B2｣
+              [13] Fir.Function.BasicBlocks.Single                              Exit: ... urn<NEWLINE><DEDENT>¦
+                [0] Fir.bbName                                                  ｢Exit｣
+                [1] Fir.Instructions                                            return<NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    ¦
                   [1] Fir.Instructions.Terminator                               return<NEWLINE>¦
                     [0] Fir.Instructions.Terminator.Return                      return¦
 
