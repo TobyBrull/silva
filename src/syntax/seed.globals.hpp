@@ -37,7 +37,7 @@ freeForm = $no_node [ comment \
                      NEWLINE SPACE LINE_CONTINUATION \
                      INDENT DEDENT INDENTATION_BROKEN ] *
 
-Epsilon = ε
+Empty = ε
 
 scalarLiteral = none | boolean | time.any | number | string
 scalarLiteralSigned:

@@ -32,7 +32,7 @@ language Fir:
       Single = "stack_slot" ~ typeName vregName newline
     BasicBlocks:
       @ = Single +
-      Single = bbName Params ? ':' newline indent Instructions dedent
+      Single = bbName ( Params | Empty ) ':' newline indent Instructions dedent
 
   Instructions:
     @ = Insts Terminator
@@ -58,7 +58,7 @@ language Fir:
     Terminator:
       @ = ( Jump | Return ) newline
       Jump = "jump" ~ Destination ( "if" ~ vregName "else" Destination ) ?
-      Destination = bbName Arguments ?
+      Destination = bbName ( Arguments | Empty )
       Return = "return"
 
   value = [ '+' '-' ] ? number | boolean

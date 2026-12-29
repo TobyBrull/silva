@@ -533,7 +533,7 @@ namespace silva::lox {
     {
       SILVA_EXPECT(pts.subtree_size() > 0, MAJOR);
       const name_id_t rule_name = pts.rule_name();
-      if (rule_name == lexicon.ni_epsilon) {
+      if (rule_name == lexicon.ni_empty) {
         ;
       }
       else if (rule_name == lexicon.ni_lox) {

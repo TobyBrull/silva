@@ -462,21 +462,19 @@ namespace silva::fir::impl {
       }
 
       SILVA_EXPECT(pts_dest.rule_name() == lexicon.ni_dest, MINOR);
+      const auto [pts_bb_name, pts_args] = SILVA_EXPECT_FWD(pts_dest.get_children<2>());
+      SILVA_EXPECT(pts_bb_name.rule_name() == lexicon.ni_bb_name, MINOR);
       jump_t retval;
-      for (const auto pts_child: pts_dest.children_range()) {
-        if (pts_child.rule_name() == lexicon.ni_bb_name) {
-          retval.target = SILVA_EXPECT_FWD(pts_child.token());
-        }
-        else {
-          retval.args = SILVA_EXPECT_FWD(eval_arguments(pts_child));
-        }
+      retval.target = SILVA_EXPECT_FWD(pts_bb_name.token());
+      if (pts_args.rule_name() != lexicon.ni_empty) {
+        retval.args = SILVA_EXPECT_FWD(eval_arguments(pts_args));
       }
       return retval;
     }
 
     expected_t<jump_t> run_block(const parse_tree_span_t& pts_bb)
     {
-      const auto pts_instructions = SILVA_EXPECT_FWD(pts_bb.iterate_to_child(-1));
+      const auto [_, _, pts_instructions] = SILVA_EXPECT_FWD(pts_bb.get_children<3>());
       SILVA_EXPECT(pts_instructions.rule_name() == lexicon.ni_instructions, MINOR);
       const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
       SILVA_EXPECT(pts_insts.rule_name() == lexicon.ni_insts, MINOR);
@@ -507,8 +505,7 @@ namespace silva::fir::impl {
 
     expected_t<array_t<vreg_t>> run(const span_t<const vreg_t> inputs)
     {
-      const auto [pts_name, pts_in, pts_out, pts_body] =
-          SILVA_EXPECT_FWD(func_def.pts.get_children<4>());
+      const auto [_, pts_in, pts_out, pts_body] = SILVA_EXPECT_FWD(func_def.pts.get_children<4>());
       SILVA_EXPECT_FWD(bind_params(pts_in, inputs));
 
       const auto it_entry = func_def.basic_blocks.find(lexicon.ti_entry);
@@ -529,10 +526,10 @@ namespace silva::fir::impl {
                      "{} unknown basic block {}",
                      pts_curr,
                      token_str(jump.target));
-        pts_curr                = it->second;
-        const auto pts_bb_param = SILVA_EXPECT_FWD(pts_curr.iterate_to_child(1));
-        if (pts_bb_param.rule_name() == lexicon.ni_params) {
-          SILVA_EXPECT_FWD(bind_params(pts_bb_param, jump.args));
+        pts_curr                      = it->second;
+        const auto [_, pts_params, _] = SILVA_EXPECT_FWD(pts_curr.get_children<3>());
+        if (pts_params.rule_name() == lexicon.ni_params) {
+          SILVA_EXPECT_FWD(bind_params(pts_params, jump.args));
         }
         else {
           SILVA_EXPECT(jump.args.empty(), MINOR, "{} block takes no arguments", pts_curr);
@@ -624,8 +621,8 @@ namespace silva::fir {
       hash_set_t<token_id_t> defined;
       const auto define_params = [&](const parse_tree_span_t& pts_params) -> expected_t<void> {
         for (const auto pts_param: pts_params.children_range()) {
-          const auto [pts_vreg, pts_type] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
-          const token_id_t name           = SILVA_EXPECT_FWD(pts_vreg.token());
+          const auto [pts_vreg, _] = SILVA_EXPECT_FWD(pts_param.get_children<2>());
+          const token_id_t name    = SILVA_EXPECT_FWD(pts_vreg.token());
           SILVA_EXPECT(!func_def.stack_slots.contains(name),
                        MINOR,
                        "{} parameter also declared stack slot",
@@ -655,26 +652,22 @@ namespace silva::fir {
       };
       SILVA_EXPECT_FWD(define_params(pts_in));
       for (const auto pts_bb: pts_bbs.children_range()) {
-        for (const auto pts_child: pts_bb.children_range()) {
-          if (pts_child.rule_name() == lexicon.ni_params) {
-            SILVA_EXPECT_FWD(define_params(pts_child));
+        const auto [_, pts_params, pts_instructions] = SILVA_EXPECT_FWD(pts_bb.get_children<3>());
+        if (pts_params.rule_name() == lexicon.ni_params) {
+          SILVA_EXPECT_FWD(define_params(pts_params));
+        }
+        SILVA_EXPECT(pts_instructions.rule_name() == lexicon.ni_instructions, MINOR);
+        const auto [pts_insts, _] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
+        for (const auto pts_inst: pts_insts.children_range()) {
+          const auto [pts_child] = SILVA_EXPECT_FWD(pts_inst.get_children<1>());
+          if (pts_child.rule_name() == lexicon.ni_assign) {
+            const auto [_, pts_target] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
+            SILVA_EXPECT_FWD(define_target(pts_target));
           }
-          else if (pts_child.rule_name() == lexicon.ni_instructions) {
-            const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
-            for (const auto pts_inst: pts_insts.children_range()) {
-              const auto [pts_child_inst] = SILVA_EXPECT_FWD(pts_inst.get_children<1>());
-              if (pts_child_inst.rule_name() == lexicon.ni_assign) {
-                const auto [pts_src, pts_target] =
-                    SILVA_EXPECT_FWD(pts_child_inst.get_children<2>());
-                SILVA_EXPECT_FWD(define_target(pts_target));
-              }
-              else if (pts_child_inst.rule_name() == lexicon.ni_call) {
-                const auto [pts_name, pts_args, pts_targets] =
-                    SILVA_EXPECT_FWD(pts_child_inst.get_children<3>());
-                for (const auto pts_target: pts_targets.children_range()) {
-                  SILVA_EXPECT_FWD(define_target(pts_target));
-                }
-              }
+          else if (pts_child.rule_name() == lexicon.ni_call) {
+            const auto [_, _, pts_targets] = SILVA_EXPECT_FWD(pts_child.get_children<3>());
+            for (const auto pts_target: pts_targets.children_range()) {
+              SILVA_EXPECT_FWD(define_target(pts_target));
             }
           }
         }
@@ -688,13 +681,13 @@ namespace silva::fir {
                                                 const parse_tree_span_t& pts_entry)
     {
       hash_set_t<token_id_t> assigned;
-      const auto pts_instructions = SILVA_EXPECT_FWD(pts_entry.iterate_to_child(-1));
+      const auto [_, _, pts_instructions] = SILVA_EXPECT_FWD(pts_entry.get_children<3>());
       SILVA_EXPECT(pts_instructions.rule_name() == lexicon.ni_instructions, MINOR);
-      const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
+      const auto [pts_insts, _] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
       for (const auto pts_inst: pts_insts.children_range()) {
         const auto [pts_child] = SILVA_EXPECT_FWD(pts_inst.get_children<1>());
         if (pts_child.rule_name() == lexicon.ni_store) {
-          const auto [pts_src, pts_ptr] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
+          const auto [_, pts_ptr] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
           assigned.insert(SILVA_EXPECT_FWD(pts_ptr.token()));
         }
       }
@@ -757,20 +750,20 @@ namespace silva::fir {
       SILVA_EXPECT_FWD(add_consts(sfp, lexicon, func_def, pts_consts));
       SILVA_EXPECT_FWD(add_stack_slots(sfp, lexicon, func_def, pts_stack_slots));
       SILVA_EXPECT_FWD(check_ssa(lexicon, func_def, pts_in, pts_bbs));
-      for (const auto pts_child: pts_bbs.children_range()) {
-        SILVA_EXPECT(pts_child.rule_name() == lexicon.ni_bb, MINOR);
-        const token_id_t bb_name = SILVA_EXPECT_FWD(pts_child.subspan_at(1).token());
+      for (const auto pts_bb: pts_bbs.children_range()) {
+        SILVA_EXPECT(pts_bb.rule_name() == lexicon.ni_bb, MINOR);
+        const auto [pts_bb_name, pts_params, _] = SILVA_EXPECT_FWD(pts_bb.get_children<3>());
+        const token_id_t bb_name                = SILVA_EXPECT_FWD(pts_bb_name.token());
         SILVA_EXPECT(!func_def.basic_blocks.empty() || bb_name == lexicon.ti_entry,
                      MINOR,
                      "{} first basic block must be named 'Entry'",
-                     pts_child);
-        SILVA_EXPECT(bb_name != lexicon.ti_entry ||
-                         pts_child.count_children_with(lexicon.ni_params) == 0,
+                     pts_bb);
+        SILVA_EXPECT(bb_name != lexicon.ti_entry || pts_params.rule_name() == lexicon.ni_empty,
                      MINOR,
                      "{} basic block 'Entry' must not have parameters",
-                     pts_child);
-        const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_child);
-        SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_child);
+                     pts_bb);
+        const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_bb);
+        SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_bb);
       }
       SILVA_EXPECT_FWD(check_stack_slots_assigned(sfp,
                                                   lexicon,

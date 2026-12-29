@@ -24,9 +24,9 @@ language Lox:
     Print = "print" Expr ';'
     If = "if" '(' Expr ')' Stmt ( "else" Stmt ) ?
     For = "for" '(' \
-          ( Decl.Var | ExprStmt | Epsilon ';' ) \
-          ( Expr | Epsilon ) ';' \
-          ( Expr | Epsilon ) \
+          ( Decl.Var | ExprStmt | Empty ';' ) \
+          ( Expr | Empty ) ';' \
+          ( Expr | Empty ) \
           ')' Stmt
     While = "while" '(' Expr ')' Stmt
     Return = "return" Expr ? ';'
