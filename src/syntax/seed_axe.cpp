@@ -396,7 +396,7 @@ namespace silva::seed::impl {
 
     expected_t<void> add_to_level_map(const name_id_t full_name, const level_index_t level_index)
     {
-      const auto [it, inserted] = retval.level_map.emplace(full_name, level_index);
+      const auto [_, inserted] = retval.level_map.emplace(full_name, level_index);
       SILVA_EXPECT(inserted, MINOR, "duplicate level name {}", lexicon.name_id_wrap(full_name));
       return {};
     }

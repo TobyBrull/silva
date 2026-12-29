@@ -158,7 +158,7 @@ namespace silva {
     else {
       std::unique_ptr<LexiconType> ll(new LexiconType(ptr()));
       const LexiconType* lp = ll.get();
-      auto [it, inserted]   = lexicons.emplace(type_idx, std::move(ll));
+      auto [_, inserted]    = lexicons.emplace(type_idx, std::move(ll));
       SILVA_ASSERT(inserted);
       return *lp;
     }

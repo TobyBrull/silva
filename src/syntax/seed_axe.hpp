@@ -80,7 +80,7 @@ namespace silva::seed {
       if (aa.concat_result.has_value()) {
         SILVA_EXPECT_FWD(for_each_name_id_ref(aa.concat_result.value(), f));
       }
-      for (auto& [tid, res]: aa.results) {
+      for (auto& [_, res]: aa.results) {
         if (res.prefix.has_value()) {
           SILVA_EXPECT_FWD(for_each_name_id_ref(res.prefix.value(), f));
         }

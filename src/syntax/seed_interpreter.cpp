@@ -182,10 +182,10 @@ namespace silva::seed::impl {
           commit_after = std::min(*commit_after, leading_literals);
         }
       }
-      const auto [it, inserted] = se->sub_expr_data.emplace(pts_concat,
-                                                            interpreter_t::sub_expr_data_t{
-                                                                .commit_after = commit_after,
-                                                            });
+      const auto [_, inserted] = se->sub_expr_data.emplace(pts_concat,
+                                                           interpreter_t::sub_expr_data_t{
+                                                               .commit_after = commit_after,
+                                                           });
       SILVA_EXPECT(inserted, ASSERT, "{} concatenated expression handled twice", pts_concat);
       return {};
     }
@@ -196,7 +196,7 @@ namespace silva::seed::impl {
       if (ni.base_name == lexicon.ti_at.token_id) {
         return is_twig_name(ni.parent_name);
       }
-      const auto [cp, len] = SILVA_EXPECT_FWD(unicode::utf8_decode_one(sfp->get(ni.base_name).str));
+      const auto [cp, _] = SILVA_EXPECT_FWD(unicode::utf8_decode_one(sfp->get(ni.base_name).str));
       const codepoint_category_t cc = codepoint_category_table[cp];
       SILVA_EXPECT(cc == codepoint_category_t::XID_Lowercase ||
                        cc == codepoint_category_t::XID_Uppercase,

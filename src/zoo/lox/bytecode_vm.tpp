@@ -65,7 +65,7 @@ namespace silva::lox::test {
   TEST_CASE("lox::to_string", "[lox][bytecode]")
   {
     test_harness_t th;
-    const auto [ptp, chunk]            = th.make_chunk("var hello = 'world' ; 1 + 2 * 3 ;\n");
+    const auto [_, chunk]              = th.make_chunk("var hello = 'world' ; 1 + 2 * 3 ;\n");
     const string_view_t expected_start = R"(
    0 [1:13]              CONSTANT 0
    5 [1:1]               DEFINE_GLOBAL )";
@@ -113,8 +113,8 @@ CONSTANT 3 3
   TEST_CASE("lox-bytecode-performance", "[lox][bytecode][.]")
   {
     test_harness_t th;
-    const auto start        = time_point_t::clock_gettime_now();
-    const auto [ptp, chunk] = th.make_chunk(R"(
+    const auto start      = time_point_t::clock_gettime_now();
+    const auto [_, chunk] = th.make_chunk(R"(
         fun fib(n) {
           if (n < 2) return n;
           return fib(n - 1) + fib(n - 2);

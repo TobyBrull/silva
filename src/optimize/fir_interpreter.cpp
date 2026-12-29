@@ -79,7 +79,7 @@ namespace silva::fir::impl {
       , stack_memory(func_def.stack_slots.size())
     {
       index_t idx = 0;
-      for (const auto& [name, type]: func_def.stack_slots) {
+      for (const auto& [name, _]: func_def.stack_slots) {
         const auto addr = reinterpret_cast<uintptr_t>(&stack_memory[idx++].val);
         vregs[name]     = vreg_t{vreg_type_t::ptr_t, vreg_value_t{addr}};
       }
@@ -583,10 +583,10 @@ namespace silva::fir {
       for (const auto pts_const: pts_consts.children_range()) {
         SILVA_EXPECT(pts_const.rule_name() == lexicon.ni_const, MINOR);
         const auto [pts_type, pts_vreg, pts_value] = SILVA_EXPECT_FWD(pts_const.get_children<3>());
-        const vreg_type_t type    = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type));
-        const token_id_t name     = SILVA_EXPECT_FWD(pts_vreg.token());
-        const vreg_value_t value  = SILVA_EXPECT_FWD(eval_value(lexicon, type, pts_value));
-        const auto [it, inserted] = func_def.consts.emplace(name, vreg_t{type, value});
+        const vreg_type_t type   = SILVA_EXPECT_FWD(get_type(sfp, lexicon, pts_type));
+        const token_id_t name    = SILVA_EXPECT_FWD(pts_vreg.token());
+        const vreg_value_t value = SILVA_EXPECT_FWD(eval_value(lexicon, type, pts_value));
+        const auto [_, inserted] = func_def.consts.emplace(name, vreg_t{type, value});
         SILVA_EXPECT(inserted, MINOR, "{} const declared twice", pts_const);
       }
       return {};
@@ -607,7 +607,7 @@ namespace silva::fir {
                      MINOR,
                      "{} stack slot also declared const",
                      pts_stack_slot);
-        const auto [it, inserted] = func_def.stack_slots.emplace(name, type);
+        const auto [_, inserted] = func_def.stack_slots.emplace(name, type);
         SILVA_EXPECT(inserted, MINOR, "{} stack slot declared twice", pts_stack_slot);
       }
       return {};
@@ -691,7 +691,7 @@ namespace silva::fir {
           assigned.insert(SILVA_EXPECT_FWD(pts_ptr.token()));
         }
       }
-      for (const auto& [name, type]: func_def.stack_slots) {
+      for (const auto& [name, _]: func_def.stack_slots) {
         SILVA_EXPECT(assigned.contains(name),
                      MINOR,
                      "{} stack slot '{}' not assigned in basic block 'Entry'",
@@ -762,7 +762,7 @@ namespace silva::fir {
                      MINOR,
                      "{} basic block 'Entry' must not have parameters",
                      pts_bb);
-        const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_bb);
+        const auto [_, inserted] = func_def.basic_blocks.emplace(bb_name, pts_bb);
         SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_bb);
       }
       SILVA_EXPECT_FWD(check_stack_slots_assigned(sfp,

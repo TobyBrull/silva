@@ -204,7 +204,7 @@ namespace silva {
                  lexicon.name_id_wrap(scope_name));
     SILVA_EXPECT_FWD(
         symbol_register_scope<ScopeDef>(lexicon, definitions, ni.parent_name, main_name, is_scope));
-    const auto [it, inserted] = definitions.try_emplace(scope_name, ScopeDef{});
+    const auto [it, _] = definitions.try_emplace(scope_name, ScopeDef{});
     SILVA_EXPECT(is_scope(it->second),
                  MINOR,
                  "{} expected scope, but it is already defined as something else",
