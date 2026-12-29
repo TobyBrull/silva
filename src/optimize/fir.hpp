@@ -44,7 +44,7 @@ language Fir:
       Store = "store" ~ vregName '->' '*' vregName
       Call = "call" ~ SymbolName Arguments '->' Targets
       Targets = '(' ( Target ( ',' Target ) * ) ? ')'
-      Assign = ( Load | Cast | Binary | Unary | Copy ) '->' Target
+      Assign = ( Load | Cast | Binary | Unary ) '->' Target
       Target = vregName ( ':' typeName ) ?
       Load = "load" ~ typeName '*' vregName
       Cast = vregName "cast_to" typeName
@@ -54,7 +54,6 @@ language Fir:
                    '+' '-' '*' '/' '%' ]
       Unary = unaryOp vregName
       unaryOp = $token [ '-' '~' '!' ]
-      Copy = vregName
 
     Terminator:
       @ = ( Jump | Return ) newline

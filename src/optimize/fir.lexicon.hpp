@@ -71,7 +71,6 @@ namespace silva::fir {
     const name_id_t ni_binary_op    = sfp->name_id_of(ni_insts, "binaryOp");
     const name_id_t ni_unary        = sfp->name_id_of(ni_insts, "Unary");
     const name_id_t ni_unary_op     = sfp->name_id_of(ni_insts, "unaryOp");
-    const name_id_t ni_copy         = sfp->name_id_of(ni_insts, "Copy");
     const name_id_t ni_term         = sfp->name_id_of(ni_instructions, "Terminator");
     const name_id_t ni_jump         = sfp->name_id_of(ni_term, "Jump");
     const name_id_t ni_dest         = sfp->name_id_of(ni_term, "Destination");

@@ -367,10 +367,6 @@ namespace silva::fir::impl {
       if (rn == lexicon.ni_unary) {
         return eval_unary(pts);
       }
-      if (rn == lexicon.ni_copy) {
-        const auto [pts_vreg] = SILVA_EXPECT_FWD(pts.get_children<1>());
-        return get_vreg(pts_vreg);
-      }
       SILVA_EXPECT(false, MINOR, "{} unknown instruction", pts);
       return vreg_t{};
     }
