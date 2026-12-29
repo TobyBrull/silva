@@ -2,7 +2,6 @@
 
 * Fir:
     * serialize/deserialize to/from bytecode
-    * make sure every stack_slot is assigned to in the Entry block
 
 * Implement Lox on top of Fir?:
     * Unify: object_pool_t, cactus_t?

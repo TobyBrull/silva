@@ -194,8 +194,8 @@ Test:
       return
 
 # Figure 5 of Cytron et al., "Efficiently Computing Static Single Assignment Form and the Control
-# Dependence Graph". The numbers are the basic blocks. The values of the conditions P, Q, R, S, T are
-# read one after the other from "conds", and "print" appends to "out".
+# Dependence Graph". The numbers are the basic blocks, where (1) is "Entry". The values of the
+# conditions P, Q, R, S, T are read one after the other from "conds", and "print" appends to "out".
 #
 # I = 1                 (1)
 # J = 1                 (1)
@@ -264,13 +264,10 @@ Test.Cytron:
     Entry:
       store p_conds -> *sp_p_conds
       store p_out   -> *sp_p_out
-      jump B1
-
-    B1:
-      store c_1 -> *sp_i
-      store c_1 -> *sp_j
-      store c_1 -> *sp_k
-      store c_1 -> *sp_l
+      store c_1     -> *sp_i
+      store c_1     -> *sp_j
+      store c_1     -> *sp_k
+      store c_1     -> *sp_l
       jump B2
 
     B2:

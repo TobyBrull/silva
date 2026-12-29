@@ -682,6 +682,32 @@ namespace silva::fir {
       return {};
     }
 
+    expected_t<void> check_stack_slots_assigned(const syntax_farm_ptr_t& sfp,
+                                                const lexicon_t& lexicon,
+                                                const interpreter_t::func_def_t& func_def,
+                                                const parse_tree_span_t& pts_entry)
+    {
+      hash_set_t<token_id_t> assigned;
+      const auto pts_instructions = SILVA_EXPECT_FWD(pts_entry.iterate_to_child(-1));
+      SILVA_EXPECT(pts_instructions.rule_name() == lexicon.ni_instructions, MINOR);
+      const auto [pts_insts, pts_term] = SILVA_EXPECT_FWD(pts_instructions.get_children<2>());
+      for (const auto pts_inst: pts_insts.children_range()) {
+        const auto [pts_child] = SILVA_EXPECT_FWD(pts_inst.get_children<1>());
+        if (pts_child.rule_name() == lexicon.ni_store) {
+          const auto [pts_src, pts_ptr] = SILVA_EXPECT_FWD(pts_child.get_children<2>());
+          assigned.insert(SILVA_EXPECT_FWD(pts_ptr.token()));
+        }
+      }
+      for (const auto& [name, type]: func_def.stack_slots) {
+        SILVA_EXPECT(assigned.contains(name),
+                     MINOR,
+                     "{} stack slot '{}' not assigned in basic block 'Entry'",
+                     pts_entry,
+                     sfp->get(name).str);
+      }
+      return {};
+    }
+
     static bool is_scope(const interpreter_t::definition_t& def)
     {
       return std::holds_alternative<interpreter_t::scope_def_t>(def);
@@ -746,6 +772,10 @@ namespace silva::fir {
         const auto [it, inserted] = func_def.basic_blocks.emplace(bb_name, pts_child);
         SILVA_EXPECT(inserted, MINOR, "{} basic block defined twice", pts_child);
       }
+      SILVA_EXPECT_FWD(check_stack_slots_assigned(sfp,
+                                                  lexicon,
+                                                  func_def,
+                                                  func_def.basic_blocks.at(lexicon.ti_entry)));
       const auto [it, inserted] = interpreter.definitions.emplace(full_name, std::move(func_def));
       const string_view_t kind  = is_scope(it->second) ? "scope" : "function";
       SILVA_EXPECT(inserted,

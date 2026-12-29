@@ -10853,10 +10853,10 @@ Mr Jane
                 [0] Fir.typeName                                                ｢u64_t｣
                 [1] Fir.vregName                                                ｢sp_l｣
             [2] Fir.Function.BasicBlocks                                        Entry ... urn<NEWLINE><DEDENT>¦
-              [0] Fir.Function.BasicBlocks.Single                               Entry ... B1<NEWLINE><NEWLINE><DEDENT>¦
+              [0] Fir.Function.BasicBlocks.Single                               Entry ... B2<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Entry｣
-                [1] Fir.Instructions                                            store ...  B1<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    store ... _out<NEWLINE>¦
+                [1] Fir.Instructions                                            store ...  B2<NEWLINE><NEWLINE>¦
+                  [0] Fir.Instructions.Insts                                    store ... sp_l<NEWLINE>¦
                     [0] Fir.Instructions.Insts.Single                           store ... onds<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Store                          store ... conds¦
                         [0] Fir.vregName                                        ｢p_conds｣
@@ -10865,27 +10865,19 @@ Mr Jane
                       [0] Fir.Instructions.Insts.Store                          store ... p_out¦
                         [0] Fir.vregName                                        ｢p_out｣
                         [1] Fir.vregName                                        ｢sp_p_out｣
-                  [1] Fir.Instructions.Terminator                               jump B1<NEWLINE><NEWLINE>¦
-                    [0] Fir.Instructions.Terminator.Jump                        jump B1¦
-                      [0] Fir.Instructions.Terminator.Destination               B1¦
-                        [0] Fir.bbName                                          ｢B1｣
-              [1] Fir.Function.BasicBlocks.Single                               B1:<NEWLINE><INDENT> ... B2<NEWLINE><NEWLINE><DEDENT>¦
-                [0] Fir.bbName                                                  ｢B1｣
-                [1] Fir.Instructions                                            store ...  B2<NEWLINE><NEWLINE>¦
-                  [0] Fir.Instructions.Insts                                    store ... sp_l<NEWLINE>¦
-                    [0] Fir.Instructions.Insts.Single                           store ... sp_i<NEWLINE>¦
+                    [2] Fir.Instructions.Insts.Single                           store ... sp_i<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Store                          store ... *sp_i¦
                         [0] Fir.vregName                                        ｢c_1｣
                         [1] Fir.vregName                                        ｢sp_i｣
-                    [1] Fir.Instructions.Insts.Single                           store ... sp_j<NEWLINE>¦
+                    [3] Fir.Instructions.Insts.Single                           store ... sp_j<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Store                          store ... *sp_j¦
                         [0] Fir.vregName                                        ｢c_1｣
                         [1] Fir.vregName                                        ｢sp_j｣
-                    [2] Fir.Instructions.Insts.Single                           store ... sp_k<NEWLINE>¦
+                    [4] Fir.Instructions.Insts.Single                           store ... sp_k<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Store                          store ... *sp_k¦
                         [0] Fir.vregName                                        ｢c_1｣
                         [1] Fir.vregName                                        ｢sp_k｣
-                    [3] Fir.Instructions.Insts.Single                           store ... sp_l<NEWLINE>¦
+                    [5] Fir.Instructions.Insts.Single                           store ... sp_l<NEWLINE>¦
                       [0] Fir.Instructions.Insts.Store                          store ... *sp_l¦
                         [0] Fir.vregName                                        ｢c_1｣
                         [1] Fir.vregName                                        ｢sp_l｣
@@ -10893,7 +10885,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B2¦
                       [0] Fir.Instructions.Terminator.Destination               B2¦
                         [0] Fir.bbName                                          ｢B2｣
-              [2] Fir.Function.BasicBlocks.Single                               B2:<NEWLINE><INDENT> ... B7<NEWLINE><NEWLINE><DEDENT>¦
+              [1] Fir.Function.BasicBlocks.Single                               B2:<NEWLINE><INDENT> ... B7<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B2｣
                 [1] Fir.Instructions                                            call  ...  B7<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    call  ...  (p)<NEWLINE>¦
@@ -10915,7 +10907,7 @@ Mr Jane
                       [1] Fir.vregName                                          ｢p｣
                       [2] Fir.Instructions.Terminator.Destination               B7¦
                         [0] Fir.bbName                                          ｢B7｣
-              [3] Fir.Function.BasicBlocks.Single                               B3:<NEWLINE><INDENT> ... B5<NEWLINE><NEWLINE><DEDENT>¦
+              [2] Fir.Function.BasicBlocks.Single                               B3:<NEWLINE><INDENT> ... B5<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B3｣
                 [1] Fir.Instructions                                            load  ...  B5<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ...  (q)<NEWLINE>¦
@@ -10948,7 +10940,7 @@ Mr Jane
                       [1] Fir.vregName                                          ｢q｣
                       [2] Fir.Instructions.Terminator.Destination               B5¦
                         [0] Fir.bbName                                          ｢B5｣
-              [4] Fir.Function.BasicBlocks.Single                               B4:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
+              [3] Fir.Function.BasicBlocks.Single                               B4:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B4｣
                 [1] Fir.Instructions                                            store ...  B6<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    store ... sp_l<NEWLINE>¦
@@ -10960,7 +10952,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B6¦
                       [0] Fir.Instructions.Terminator.Destination               B6¦
                         [0] Fir.bbName                                          ｢B6｣
-              [5] Fir.Function.BasicBlocks.Single                               B5:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
+              [4] Fir.Function.BasicBlocks.Single                               B5:<NEWLINE><INDENT> ... B6<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B5｣
                 [1] Fir.Instructions                                            store ...  B6<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    store ... sp_l<NEWLINE>¦
@@ -10972,7 +10964,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B6¦
                       [0] Fir.Instructions.Terminator.Destination               B6¦
                         [0] Fir.bbName                                          ｢B6｣
-              [6] Fir.Function.BasicBlocks.Single                               B6:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
+              [5] Fir.Function.BasicBlocks.Single                               B6:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B6｣
                 [1] Fir.Instructions                                            load  ...  B8<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ... sp_k<NEWLINE>¦
@@ -10999,7 +10991,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B8¦
                       [0] Fir.Instructions.Terminator.Destination               B8¦
                         [0] Fir.bbName                                          ｢B8｣
-              [7] Fir.Function.BasicBlocks.Single                               B7:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
+              [6] Fir.Function.BasicBlocks.Single                               B7:<NEWLINE><INDENT> ... B8<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B7｣
                 [1] Fir.Instructions                                            load  ...  B8<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ... sp_k<NEWLINE>¦
@@ -11026,7 +11018,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B8¦
                       [0] Fir.Instructions.Terminator.Destination               B8¦
                         [0] Fir.bbName                                          ｢B8｣
-              [8] Fir.Function.BasicBlocks.Single                               B8:<NEWLINE><INDENT> ... B9<NEWLINE><NEWLINE><DEDENT>¦
+              [7] Fir.Function.BasicBlocks.Single                               B8:<NEWLINE><INDENT> ... B9<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B8｣
                 [1] Fir.Instructions                                            load  ...  B9<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ... > ()<NEWLINE>¦
@@ -11075,7 +11067,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B9¦
                       [0] Fir.Instructions.Terminator.Destination               B9¦
                         [0] Fir.bbName                                          ｢B9｣
-              [9] Fir.Function.BasicBlocks.Single                               B9:<NEWLINE><INDENT> ... 11<NEWLINE><NEWLINE><DEDENT>¦
+              [8] Fir.Function.BasicBlocks.Single                               B9:<NEWLINE><INDENT> ... 11<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B9｣
                 [1] Fir.Instructions                                            call  ... B11<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    call  ...  (r)<NEWLINE>¦
@@ -11097,7 +11089,7 @@ Mr Jane
                       [1] Fir.vregName                                          ｢r｣
                       [2] Fir.Instructions.Terminator.Destination               B11¦
                         [0] Fir.bbName                                          ｢B11｣
-              [10] Fir.Function.BasicBlocks.Single                              B10:<NEWLINE> ... 11<NEWLINE><NEWLINE><DEDENT>¦
+              [9] Fir.Function.BasicBlocks.Single                               B10:<NEWLINE> ... 11<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B10｣
                 [1] Fir.Instructions                                            load  ... B11<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ... sp_l<NEWLINE>¦
@@ -11124,7 +11116,7 @@ Mr Jane
                     [0] Fir.Instructions.Terminator.Jump                        jump B11¦
                       [0] Fir.Instructions.Terminator.Destination               B11¦
                         [0] Fir.bbName                                          ｢B11｣
-              [11] Fir.Function.BasicBlocks.Single                              B11:<NEWLINE> ... B9<NEWLINE><NEWLINE><DEDENT>¦
+              [10] Fir.Function.BasicBlocks.Single                              B11:<NEWLINE> ... B9<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B11｣
                 [1] Fir.Instructions                                            call  ...  B9<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    call  ...  (s)<NEWLINE>¦
@@ -11146,7 +11138,7 @@ Mr Jane
                       [1] Fir.vregName                                          ｢s｣
                       [2] Fir.Instructions.Terminator.Destination               B9¦
                         [0] Fir.bbName                                          ｢B9｣
-              [12] Fir.Function.BasicBlocks.Single                              B12:<NEWLINE> ... B2<NEWLINE><NEWLINE><DEDENT>¦
+              [11] Fir.Function.BasicBlocks.Single                              B12:<NEWLINE> ... B2<NEWLINE><NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢B12｣
                 [1] Fir.Instructions                                            load  ...  B2<NEWLINE><NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    load  ...  (t)<NEWLINE>¦
@@ -11187,7 +11179,7 @@ Mr Jane
                       [1] Fir.vregName                                          ｢t｣
                       [2] Fir.Instructions.Terminator.Destination               B2¦
                         [0] Fir.bbName                                          ｢B2｣
-              [13] Fir.Function.BasicBlocks.Single                              Exit: ... urn<NEWLINE><DEDENT>¦
+              [12] Fir.Function.BasicBlocks.Single                              Exit: ... urn<NEWLINE><DEDENT>¦
                 [0] Fir.bbName                                                  ｢Exit｣
                 [1] Fir.Instructions                                            return<NEWLINE>¦
                   [0] Fir.Instructions.Insts                                    ¦
