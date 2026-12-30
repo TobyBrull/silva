@@ -6,7 +6,7 @@
 #include "syntax/syntax_farm.hpp"
 
 namespace silva::fir {
-  enum class vreg_type_t {
+  enum class vreg_type_t : int8_t {
     none = 0,
     bool_t,
     ptr_t,

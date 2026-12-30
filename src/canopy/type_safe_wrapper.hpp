@@ -1,5 +1,7 @@
 #pragma once
 
+#include "hash.hpp"
+
 namespace silva {
 #define SILVA_TYPE_SAFE_WRAPPER(NAME_T, WRAPPED_T, DEFAULT_VAL)          \
   struct NAME_T {                                                        \

@@ -3,7 +3,6 @@
 #include "array.hpp"
 #include "assert.hpp"
 #include "bit.hpp"
-#include "hash.hpp"
 #include "iterator_facade.hpp"
 #include "memory.hpp"
 #include "misc.hpp"
@@ -25,7 +24,17 @@ namespace silva {
 
   template<index_t Alignment, typename... Fs>
   class array_any_t {
+    static_assert((customization_point_c<Fs> && ...));
+    static_assert((!std::same_as<get_mem_layout_t, Fs> && ...));
+    static_assert((!std::same_as<move_ctor_t, Fs> && ...));
+    static_assert((!std::same_as<dtor_t, Fs> && ...));
+
     index_t _chunk_byte_capacity = 0;
+
+    byte_t* _buffer        = nullptr;
+    index_t _byte_size     = 0;
+    index_t _byte_capacity = 0;
+    index_t _size          = 0;
 
     using all_fs_t = tuple_t<get_mem_layout_t, move_ctor_t, dtor_t, Fs...>;
     array_t<tuple_t<get_mem_layout_t::signature_t*,
@@ -43,7 +52,6 @@ namespace silva {
 
     static_assert(std::has_single_bit(static_cast<uint32_t>(Alignment))); // power of 2
     static_assert(2 <= Alignment && Alignment <= 16);
-
     using header_field_t = std::conditional_t<
         Alignment == 2,
         uint8_t,
@@ -59,18 +67,8 @@ namespace silva {
     static_assert(sizeof(header_t) == Alignment);
     header_t header_at(array_any_index_t) const;
 
-    byte_t* _buffer        = nullptr;
-    index_t _byte_size     = 0;
-    index_t _byte_capacity = 0;
-    index_t _size          = 0;
-
    public:
     constexpr static inline index_t alignment = Alignment;
-
-    static_assert((customization_point_c<Fs> && ...));
-    static_assert((!std::same_as<get_mem_layout_t, Fs> && ...));
-    static_assert((!std::same_as<move_ctor_t, Fs> && ...));
-    static_assert((!std::same_as<dtor_t, Fs> && ...));
 
     array_any_t(index_t chunk_byte_capacity = 4 * 1'024);
 
