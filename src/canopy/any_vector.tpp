@@ -9,7 +9,7 @@
 namespace silva::test {
   TEST_CASE("any_vector", "[any_vector_t]")
   {
-    any_vector_t<pretty_string_t, move_ctor_t, dtor_t> av(64);
+    any_vector_t<pretty_string_t> av(64);
     const auto i1 = av.push_back(string_t{"Hello"});
     const auto i2 = av.push_back(314);
     const auto i3 = av.push_back(tuple_t<int, int, int>{5, 1, 3});
@@ -21,6 +21,10 @@ namespace silva::test {
     CHECK(av.apply(i4, pretty_string) == "[ 6 2 4 ]");
     CHECK(av.apply(i5, pretty_string) == "[ 7 3 5 ]");
     CHECK(av.size() == 5);
+    CHECK(av.apply(i1, get_mem_layout)._sizeof == sizeof(string_t));
+    CHECK(av.apply(i1, get_mem_layout).alignment == alignof(string_t));
+    CHECK(av.apply(i2, get_mem_layout)._sizeof == sizeof(int));
+    CHECK(av.apply(i2, get_mem_layout).alignment == alignof(int));
     CHECK(av.byte_size() ==
           8 + chunked_size(sizeof(string_t), av.alignment) +                   //
               8 + chunked_size(sizeof(int), av.alignment) +                    //
@@ -45,5 +49,27 @@ namespace silva::test {
     CHECK(av.apply(i7, pretty_string) == "[123 2.5]");
     const auto i8 = av.push_back("World");
     CHECK(av.apply(i8, pretty_string) == "World");
+  }
+
+  struct deref_t : public customization_point_t<int(const void*)> {
+    template<typename T>
+    constexpr int operator()(const T& x) const
+    {
+      return *x;
+    }
+  };
+  inline constexpr deref_t deref;
+
+  TEST_CASE("any_vector move-only", "[any_vector_t]")
+  {
+    any_vector_t<deref_t> av(16);
+    array_t<any_vector_index_t> indexes;
+    for (int i = 0; i < 20; ++i) {
+      indexes.push_back(av.push_back(std::make_unique<int>(i)));
+    }
+    CHECK(av.size() == 20);
+    for (int i = 0; i < 20; ++i) {
+      CHECK(av.apply(indexes[i], deref) == i);
+    }
   }
 }

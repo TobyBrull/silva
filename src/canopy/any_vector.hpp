@@ -34,7 +34,12 @@ namespace silva {
   class any_vector_t {
     index_t _chunk_byte_capacity = 0;
 
-    array_t<tuple_t<decltype(Fs{}.template any_function<int>())...>> _type_funcs;
+    using all_fs_t = tuple_t<get_mem_layout_t, move_ctor_t, dtor_t, Fs...>;
+    array_t<tuple_t<get_mem_layout_t::signature_t*,
+                    move_ctor_t::signature_t*,
+                    dtor_t::signature_t*,
+                    typename Fs::signature_t*...>>
+        _type_funcs;
     hash_map_t<std::type_index, index_t> _type_to_index;
     template<typename T>
     index_t type_index_of();
@@ -48,8 +53,9 @@ namespace silva {
     constexpr static inline index_t alignment = 8;
 
     static_assert((customization_point_c<Fs> && ...));
-    static_assert((std::same_as<move_ctor_t, Fs> || ...));
-    static_assert((std::same_as<dtor_t, Fs> || ...));
+    static_assert((!std::same_as<get_mem_layout_t, Fs> && ...));
+    static_assert((!std::same_as<move_ctor_t, Fs> && ...));
+    static_assert((!std::same_as<dtor_t, Fs> && ...));
 
     any_vector_t(index_t chunk_byte_capacity = 4 * 1'024);
 
@@ -116,7 +122,10 @@ namespace silva {
     const std::type_index ti{typeid(T)};
     const auto [it, inserted] = _type_to_index.emplace(ti, _type_funcs.size());
     if (inserted) {
-      _type_funcs.push_back(std::make_tuple(Fs{}.template any_function<T>()...));
+      _type_funcs.push_back(std::make_tuple(get_mem_layout.function_ptr<T>(),
+                                            move_ctor.function_ptr<T>(),
+                                            dtor.function_ptr<T>(),
+                                            Fs{}.template function_ptr<T>()...));
     }
     return it->second;
   }
@@ -274,10 +283,13 @@ namespace silva {
   template<typename F, typename... Args>
   auto any_vector_t<Fs...>::apply(this auto&& self, const any_vector_index_t avi, F, Args&&... args)
   {
-    static_assert((std::same_as<Fs, F> || ...));
-    constexpr std::size_t F_index = []<std::size_t... Is>(std::index_sequence<Is...>) {
-      return ((std::same_as<Fs, F> ? Is : 0) + ...);
-    }(std::index_sequence_for<Fs...>{});
+    constexpr index_t F_index = []<typename... Gs>(std::type_identity<tuple_t<Gs...>>) {
+      index_t retval = -1;
+      index_t i      = 0;
+      ((retval = std::same_as<Gs, F> ? i : retval, ++i), ...);
+      return retval;
+    }(std::type_identity<all_fs_t>{});
+    static_assert(F_index >= 0);
     const uint32_t curr_size       = bit_cast_ptr<uint32_t>(self._buffer + avi.byte_index);
     const uint32_t curr_type_index = bit_cast_ptr<uint32_t>(self._buffer + avi.byte_index + 4);
     const auto& type_func          = self._type_funcs[curr_type_index];
