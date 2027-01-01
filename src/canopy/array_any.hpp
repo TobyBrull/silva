@@ -7,6 +7,7 @@
 #include "iterator_facade.hpp"
 #include "memory.hpp"
 #include "misc.hpp"
+#include "type_safe_wrapper.hpp"
 
 #include <atomic>
 #include <type_traits>
@@ -14,18 +15,8 @@
 
 namespace silva {
 
-  class array_any_index_t {
-    template<index_t Alignment, typename... Fs>
-    friend struct array_any_t;
-    index_t byte_index = 0;
-    explicit array_any_index_t(index_t byte_index) : byte_index(byte_index) {}
-
-   public:
-    array_any_index_t() = default;
-
-    friend auto operator<=>(const array_any_index_t&, const array_any_index_t&) = default;
-    friend hash_value_t hash_impl(const array_any_index_t& x);
-  };
+  // Byte offset of an item in an array_any_t.
+  SILVA_TYPE_SAFE_WRAPPER(array_any_index_t, index_t, 0);
 
   // Each item in an array_any_t is aligned to Alignment, and consists of
   //  * Alignment / 2 bytes: total size of the item (including the header).
@@ -133,11 +124,6 @@ namespace silva {
 // IMPLEMENTATION
 
 namespace silva {
-  inline hash_value_t hash_impl(const array_any_index_t& x)
-  {
-    return hash(x.byte_index);
-  }
-
   template<index_t Alignment, typename... Fs>
   template<typename T>
   index_t array_any_t<Alignment, Fs...>::type_id()
@@ -171,7 +157,7 @@ namespace silva {
   array_any_t<Alignment, Fs...>::header_t
   array_any_t<Alignment, Fs...>::header_at(const array_any_index_t avi) const
   {
-    return bit_cast_ptr<header_t>(_buffer + avi.byte_index);
+    return bit_cast_ptr<header_t>(_buffer + avi.val);
   }
 
   template<index_t Alignment, typename... Fs>
@@ -258,7 +244,7 @@ namespace silva {
       apply(*it, dtor);
       count += 1;
     }
-    _byte_size = avi.byte_index;
+    _byte_size = avi.val;
     _size -= count;
   }
 
@@ -271,8 +257,8 @@ namespace silva {
       byte_t* new_buffer = new byte_t[new_byte_capacity];
       for (const auto avi: index_range()) {
         const header_t header = header_at(avi);
-        bit_write_at<header_t>(new_buffer + avi.byte_index, header);
-        apply(avi, move_ctor, new_buffer + avi.byte_index + Alignment);
+        bit_write_at<header_t>(new_buffer + avi.val, header);
+        apply(avi, move_ctor, new_buffer + avi.val + Alignment);
       }
       const index_t old_size      = _size;
       const index_t old_byte_size = _byte_size;
@@ -315,8 +301,8 @@ namespace silva {
         .type_index = static_cast<header_field_t>(type_index_of<T>()),
     };
     reserve_bytes(_byte_size + item_size);
-    bit_write_at<header_t>(_buffer + retval.byte_index, header);
-    std::construct_at<T>(reinterpret_cast<T*>(_buffer + retval.byte_index + Alignment),
+    bit_write_at<header_t>(_buffer + retval.val, header);
+    std::construct_at<T>(reinterpret_cast<T*>(_buffer + retval.val + Alignment),
                          std::forward<Args>(args)...);
     _byte_size += item_size;
     _size += 1;
@@ -339,7 +325,7 @@ namespace silva {
     static_assert(F_index >= 0);
     const header_t header = self.header_at(avi);
     const auto& type_func = self._type_funcs[header.type_index];
-    return std::get<F_index>(type_func)(self._buffer + avi.byte_index + Alignment,
+    return std::get<F_index>(type_func)(self._buffer + avi.val + Alignment,
                                         std::forward<Args>(args)...);
   }
 
@@ -352,7 +338,7 @@ namespace silva {
   template<index_t Alignment, typename... Fs>
   void array_any_t<Alignment, Fs...>::index_iter_t::increment()
   {
-    avi.byte_index += array_any->header_at(avi).item_size;
+    avi.val += array_any->header_at(avi).item_size;
   }
 
   template<index_t Alignment, typename... Fs>
