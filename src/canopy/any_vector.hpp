@@ -8,6 +8,7 @@
 #include "memory.hpp"
 #include "misc.hpp"
 
+#include <atomic>
 #include <type_traits>
 #include <utility>
 
@@ -41,7 +42,11 @@ namespace silva {
                     dtor_t::signature_t*,
                     typename Fs::signature_t*...>>
         _type_funcs;
-    hash_map_t<std::type_index, index_t> _type_to_index;
+
+    inline static std::atomic<index_t> _next_type_id = 0;
+    template<typename T>
+    static index_t type_id();
+    array_t<index_t> _type_id_to_index; // -1 for types that are not registered.
     template<typename T>
     index_t type_index_of();
 
@@ -135,19 +140,31 @@ namespace silva {
 
   template<index_t Alignment, typename... Fs>
   template<typename T>
+  index_t any_vector_t<Alignment, Fs...>::type_id()
+  {
+    static const index_t retval = _next_type_id++;
+    return retval;
+  }
+
+  template<index_t Alignment, typename... Fs>
+  template<typename T>
   index_t any_vector_t<Alignment, Fs...>::type_index_of()
   {
     static_assert(alignof(T) <= alignment);
-    const std::type_index ti{typeid(T)};
-    const auto [it, inserted] = _type_to_index.emplace(ti, _type_funcs.size());
-    if (inserted) {
+    const index_t tid = type_id<T>();
+    if (tid >= _type_id_to_index.size()) {
+      _type_id_to_index.resize(tid + 1, -1);
+    }
+    index_t& type_index = _type_id_to_index[tid];
+    if (type_index < 0) {
       SILVA_ASSERT(static_cast<size_t>(_type_funcs.size()) <= header_field_max);
       _type_funcs.push_back(std::make_tuple(get_mem_layout.function_ptr<T>(),
                                             move_ctor.function_ptr<T>(),
                                             dtor.function_ptr<T>(),
                                             Fs{}.template function_ptr<T>()...));
+      type_index = _type_funcs.size() - 1;
     }
-    return it->second;
+    return type_index;
   }
 
   template<index_t Alignment, typename... Fs>
@@ -167,7 +184,7 @@ namespace silva {
   any_vector_t<Alignment, Fs...>::any_vector_t(any_vector_t&& other)
     : _chunk_byte_capacity(other._chunk_byte_capacity)
     , _type_funcs(std::move(other._type_funcs))
-    , _type_to_index(std::move(other._type_to_index))
+    , _type_id_to_index(std::move(other._type_id_to_index))
     , _buffer(std::exchange(other._buffer, nullptr))
     , _byte_size(std::exchange(other._byte_size, 0))
     , _byte_capacity(std::exchange(other._byte_capacity, 0))
@@ -182,7 +199,7 @@ namespace silva {
       clear();
       _chunk_byte_capacity = other._chunk_byte_capacity;
       _type_funcs          = std::move(other._type_funcs);
-      _type_to_index       = std::move(other._type_to_index);
+      _type_id_to_index    = std::move(other._type_id_to_index);
       _buffer              = std::exchange(other._buffer, nullptr);
       _byte_size           = std::exchange(other._byte_size, 0);
       _byte_capacity       = std::exchange(other._byte_capacity, 0);
