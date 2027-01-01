@@ -1,6 +1,7 @@
 #pragma once
 
 #include "array.hpp"
+#include "assert.hpp"
 #include "bit.hpp"
 #include "hash.hpp"
 #include "iterator_facade.hpp"
@@ -13,7 +14,7 @@
 namespace silva {
 
   class any_vector_index_t {
-    template<typename... Fs>
+    template<index_t Alignment, typename... Fs>
     friend struct any_vector_t;
     index_t byte_index = 0;
     explicit any_vector_index_t(index_t byte_index) : byte_index(byte_index) {}
@@ -25,12 +26,12 @@ namespace silva {
     friend hash_value_t hash_impl(const any_vector_index_t& x);
   };
 
-  // Each item in an any_vector_t consists of 8 byte aligned
-  //  * 4 + 4 bytes: total size of the item (including these two fields)
-  //    and the type_data_t index of the contained type.
+  // Each item in an any_vector_t is aligned to Alignment, and consists of
+  //  * Alignment / 2 bytes: total size of the item (including the header).
+  //  * Alignment / 2 bytes: index of the contained type.
   //  * in-place constructed payload.
 
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   class any_vector_t {
     index_t _chunk_byte_capacity = 0;
 
@@ -44,13 +45,31 @@ namespace silva {
     template<typename T>
     index_t type_index_of();
 
+    static_assert(std::has_single_bit(static_cast<uint32_t>(Alignment))); // power of 2
+    static_assert(2 <= Alignment && Alignment <= 16);
+
+    using header_field_t = std::conditional_t<
+        Alignment == 2,
+        uint8_t,
+        std::conditional_t<Alignment == 4,
+                           uint16_t,
+                           std::conditional_t<Alignment == 8, uint32_t, uint64_t>>>;
+
+    constexpr static size_t header_field_max = std::numeric_limits<header_field_t>::max();
+    struct header_t {
+      header_field_t item_size  = 0;
+      header_field_t type_index = 0;
+    };
+    static_assert(sizeof(header_t) == Alignment);
+    header_t header_at(any_vector_index_t) const;
+
     byte_t* _buffer        = nullptr;
     index_t _byte_size     = 0;
     index_t _byte_capacity = 0;
     index_t _size          = 0;
 
    public:
-    constexpr static inline index_t alignment = 8;
+    constexpr static inline index_t alignment = Alignment;
 
     static_assert((customization_point_c<Fs> && ...));
     static_assert((!std::same_as<get_mem_layout_t, Fs> && ...));
@@ -114,14 +133,15 @@ namespace silva {
     return hash(x.byte_index);
   }
 
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   template<typename T>
-  index_t any_vector_t<Fs...>::type_index_of()
+  index_t any_vector_t<Alignment, Fs...>::type_index_of()
   {
     static_assert(alignof(T) <= alignment);
     const std::type_index ti{typeid(T)};
     const auto [it, inserted] = _type_to_index.emplace(ti, _type_funcs.size());
     if (inserted) {
+      SILVA_ASSERT(static_cast<size_t>(_type_funcs.size()) <= header_field_max);
       _type_funcs.push_back(std::make_tuple(get_mem_layout.function_ptr<T>(),
                                             move_ctor.function_ptr<T>(),
                                             dtor.function_ptr<T>(),
@@ -130,14 +150,21 @@ namespace silva {
     return it->second;
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::any_vector_t(const index_t chunk_byte_capacity)
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::header_t
+  any_vector_t<Alignment, Fs...>::header_at(const any_vector_index_t avi) const
+  {
+    return bit_cast_ptr<header_t>(_buffer + avi.byte_index);
+  }
+
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::any_vector_t(const index_t chunk_byte_capacity)
     : _chunk_byte_capacity(chunk_byte_capacity)
   {
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::any_vector_t(any_vector_t&& other)
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::any_vector_t(any_vector_t&& other)
     : _chunk_byte_capacity(other._chunk_byte_capacity)
     , _type_funcs(std::move(other._type_funcs))
     , _type_to_index(std::move(other._type_to_index))
@@ -148,8 +175,8 @@ namespace silva {
   {
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>& any_vector_t<Fs...>::operator=(any_vector_t&& other)
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>& any_vector_t<Alignment, Fs...>::operator=(any_vector_t&& other)
   {
     if (this != &other) {
       clear();
@@ -164,38 +191,38 @@ namespace silva {
     return *this;
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::~any_vector_t()
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::~any_vector_t()
   {
     clear();
   }
 
-  template<typename... Fs>
-  bool any_vector_t<Fs...>::is_empty() const
+  template<index_t Alignment, typename... Fs>
+  bool any_vector_t<Alignment, Fs...>::is_empty() const
   {
     return _size == 0;
   }
 
-  template<typename... Fs>
-  index_t any_vector_t<Fs...>::size() const
+  template<index_t Alignment, typename... Fs>
+  index_t any_vector_t<Alignment, Fs...>::size() const
   {
     return _size;
   }
 
-  template<typename... Fs>
-  index_t any_vector_t<Fs...>::byte_size() const
+  template<index_t Alignment, typename... Fs>
+  index_t any_vector_t<Alignment, Fs...>::byte_size() const
   {
     return _byte_size;
   }
 
-  template<typename... Fs>
-  index_t any_vector_t<Fs...>::byte_capacity() const
+  template<index_t Alignment, typename... Fs>
+  index_t any_vector_t<Alignment, Fs...>::byte_capacity() const
   {
     return _byte_capacity;
   }
 
-  template<typename... Fs>
-  void any_vector_t<Fs...>::clear()
+  template<index_t Alignment, typename... Fs>
+  void any_vector_t<Alignment, Fs...>::clear()
   {
     resize_down_to(any_vector_index_t{0});
     delete[] _buffer;
@@ -205,8 +232,8 @@ namespace silva {
     _size          = 0;
   }
 
-  template<typename... Fs>
-  void any_vector_t<Fs...>::resize_down_to(const any_vector_index_t avi)
+  template<index_t Alignment, typename... Fs>
+  void any_vector_t<Alignment, Fs...>::resize_down_to(const any_vector_index_t avi)
   {
     const auto end = index_iter_end();
     index_t count  = 0;
@@ -218,19 +245,17 @@ namespace silva {
     _size -= count;
   }
 
-  template<typename... Fs>
-  void any_vector_t<Fs...>::reserve_bytes(const index_t min_bytes)
+  template<index_t Alignment, typename... Fs>
+  void any_vector_t<Alignment, Fs...>::reserve_bytes(const index_t min_bytes)
   {
     const index_t new_byte_capacity =
         std::max(_byte_capacity, chunked_size(min_bytes, _chunk_byte_capacity));
     if (new_byte_capacity > _byte_capacity) {
       byte_t* new_buffer = new byte_t[new_byte_capacity];
       for (const auto avi: index_range()) {
-        const uint32_t curr_size       = bit_cast_ptr<uint32_t>(_buffer + avi.byte_index);
-        const uint32_t curr_type_index = bit_cast_ptr<uint32_t>(_buffer + avi.byte_index + 4);
-        bit_write_at<index_t>(new_buffer + avi.byte_index, curr_size);
-        bit_write_at<index_t>(new_buffer + avi.byte_index + 4, curr_type_index);
-        apply(avi, move_ctor, new_buffer + avi.byte_index + 8);
+        const header_t header = header_at(avi);
+        bit_write_at<header_t>(new_buffer + avi.byte_index, header);
+        apply(avi, move_ctor, new_buffer + avi.byte_index + Alignment);
       }
       const index_t old_size      = _size;
       const index_t old_byte_size = _byte_size;
@@ -242,46 +267,51 @@ namespace silva {
     }
   }
 
-  template<typename... Fs>
-  any_vector_index_t any_vector_t<Fs...>::next_index() const
+  template<index_t Alignment, typename... Fs>
+  any_vector_index_t any_vector_t<Alignment, Fs...>::next_index() const
   {
     return any_vector_index_t{_byte_size};
   }
 
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   template<typename T>
-  any_vector_index_t any_vector_t<Fs...>::push_back(T&& x)
+  any_vector_index_t any_vector_t<Alignment, Fs...>::push_back(T&& x)
   {
     return emplace_back<std::remove_cvref_t<T>>(std::forward<T>(x));
   }
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   template<index_t N>
-  any_vector_index_t any_vector_t<Fs...>::push_back(const char (&x)[N])
+  any_vector_index_t any_vector_t<Alignment, Fs...>::push_back(const char (&x)[N])
   {
     return emplace_back<string_view_t>(string_view_t{x});
   }
 
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   template<typename T, typename... Args>
-  any_vector_index_t any_vector_t<Fs...>::emplace_back(Args&&... args)
+  any_vector_index_t any_vector_t<Alignment, Fs...>::emplace_back(Args&&... args)
   {
-    const index_t type_index             = type_index_of<T>();
-    constexpr index_t required_byte_size = 4 + 4 + chunked_size(sizeof(T), alignment);
-    static_assert(required_byte_size % alignment == 0);
-    reserve_bytes(_byte_size + required_byte_size);
-    bit_write_at<index_t>(_buffer + _byte_size, required_byte_size);
-    bit_write_at<index_t>(_buffer + _byte_size + 4, type_index);
-    std::construct_at<T>(reinterpret_cast<T*>(_buffer + _byte_size + 8),
+    const any_vector_index_t retval = next_index();
+    constexpr index_t item_size     = Alignment + chunked_size(sizeof(T), Alignment);
+    static_assert(static_cast<size_t>(item_size) <= header_field_max);
+    const header_t header{
+        .item_size  = static_cast<header_field_t>(item_size),
+        .type_index = static_cast<header_field_t>(type_index_of<T>()),
+    };
+    reserve_bytes(_byte_size + item_size);
+    bit_write_at<header_t>(_buffer + retval.byte_index, header);
+    std::construct_at<T>(reinterpret_cast<T*>(_buffer + retval.byte_index + Alignment),
                          std::forward<Args>(args)...);
-    const any_vector_index_t retval{_byte_size};
-    _byte_size += required_byte_size;
+    _byte_size += item_size;
     _size += 1;
     return retval;
   }
 
-  template<typename... Fs>
+  template<index_t Alignment, typename... Fs>
   template<typename F, typename... Args>
-  auto any_vector_t<Fs...>::apply(this auto&& self, const any_vector_index_t avi, F, Args&&... args)
+  auto any_vector_t<Alignment, Fs...>::apply(this auto&& self,
+                                             const any_vector_index_t avi,
+                                             F,
+                                             Args&&... args)
   {
     constexpr index_t F_index = []<typename... Gs>(std::type_identity<tuple_t<Gs...>>) {
       index_t retval = -1;
@@ -290,35 +320,33 @@ namespace silva {
       return retval;
     }(std::type_identity<all_fs_t>{});
     static_assert(F_index >= 0);
-    const uint32_t curr_size       = bit_cast_ptr<uint32_t>(self._buffer + avi.byte_index);
-    const uint32_t curr_type_index = bit_cast_ptr<uint32_t>(self._buffer + avi.byte_index + 4);
-    const auto& type_func          = self._type_funcs[curr_type_index];
-    return std::get<F_index>(type_func)(self._buffer + avi.byte_index + 8,
+    const header_t header = self.header_at(avi);
+    const auto& type_func = self._type_funcs[header.type_index];
+    return std::get<F_index>(type_func)(self._buffer + avi.byte_index + Alignment,
                                         std::forward<Args>(args)...);
   }
 
-  template<typename... Fs>
-  any_vector_index_t any_vector_t<Fs...>::index_iter_t::dereference() const
+  template<index_t Alignment, typename... Fs>
+  any_vector_index_t any_vector_t<Alignment, Fs...>::index_iter_t::dereference() const
   {
     return avi;
   }
 
-  template<typename... Fs>
-  void any_vector_t<Fs...>::index_iter_t::increment()
+  template<index_t Alignment, typename... Fs>
+  void any_vector_t<Alignment, Fs...>::index_iter_t::increment()
   {
-    const uint32_t curr_size = bit_cast_ptr<uint32_t>(any_vector->_buffer + avi.byte_index);
-    avi.byte_index += curr_size;
+    avi.byte_index += any_vector->header_at(avi).item_size;
   }
 
-  template<typename... Fs>
-  auto any_vector_t<Fs...>::index_range() const
+  template<index_t Alignment, typename... Fs>
+  auto any_vector_t<Alignment, Fs...>::index_range() const
   {
     return std::ranges::subrange<index_iter_t, index_iter_t>(index_iter_begin(), index_iter_end());
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::index_iter_t
-  any_vector_t<Fs...>::index_iter_at(const any_vector_index_t avi) const
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::index_iter_t
+  any_vector_t<Alignment, Fs...>::index_iter_at(const any_vector_index_t avi) const
   {
     return index_iter_t{
         .any_vector = this,
@@ -326,8 +354,9 @@ namespace silva {
     };
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::index_iter_t any_vector_t<Fs...>::index_iter_begin() const
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::index_iter_t
+  any_vector_t<Alignment, Fs...>::index_iter_begin() const
   {
     return index_iter_t{
         .any_vector = this,
@@ -335,8 +364,9 @@ namespace silva {
     };
   }
 
-  template<typename... Fs>
-  any_vector_t<Fs...>::index_iter_t any_vector_t<Fs...>::index_iter_end() const
+  template<index_t Alignment, typename... Fs>
+  any_vector_t<Alignment, Fs...>::index_iter_t
+  any_vector_t<Alignment, Fs...>::index_iter_end() const
   {
     return index_iter_t{
         .any_vector = this,

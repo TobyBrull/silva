@@ -24,7 +24,7 @@ namespace silva {
     constexpr static bool context_mutable_get = true;
 
     error_tree_t tree;
-    any_vector_t<pretty_string_t, error_relevance_t> any_vector;
+    any_vector_t<8, pretty_string_t, error_relevance_t> any_vector;
 
     ~error_context_t();
   };
