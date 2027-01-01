@@ -1,0 +1,821 @@
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+//
+// mini_tpde.cpp - a minimal model of how TPDE deals with IR. Needs C++20.
+// Modelled on https://github.com/tpde2/tpde (commit 0f48fc6, December 2026),
+// Copyright 2025 Contributors to TPDE. Names follow the original.
+//
+// TPDE HAS NO IR OF ITS OWN. It is a compiler back-end that reads somebody
+// else's SSA IR, without copying it. So there are three separate things here:
+//
+//   1. TestIR         An IR to be compiled. This one is modelled on the small
+//                     IR that TPDE uses for its own tests. In TPDE-LLVM,
+//                     llvm::Module takes its place.
+//   2. IRAdaptor      The interface between the two: a C++20 concept that says
+//                     how to walk an IR. It is resolved at compile time, so
+//                     there are no virtual calls.
+//   3. Analyzer       What TPDE itself keeps in memory about the function being
+//                     compiled: side tables indexed by block and value number.
+//
+// TPDE's core does not optimise or rewrite the IR: it analyses a function, then
+// generates machine code for it directly. All it asks for is two integers of
+// scratch space per block, which the adaptor provides. (An adaptor may tidy up
+// its IR first. The LLVM one turns constant expressions into instructions, and
+// sorts the operands of very large phis.)
+//
+// Build: c++ -std=c++20 -Wall -Wextra mini_tpde.cpp -o mini_tpde
+
+#include <algorithm>
+#include <cassert>
+#include <concepts>
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <ranges>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+using u8  = uint8_t;
+using u16 = uint16_t;
+using u32 = uint32_t;
+
+// =================================================================== TestIR ==
+// Four flat arrays that refer to each other by index. Everything that belongs
+// together is contiguous, so a list is just a [begin, end) pair of indices:
+//
+//   functions -> range of blocks, range of values (the arguments)
+//   blocks    -> range of values (the instructions, phis first)
+//   values    -> range of value_operands
+//
+// An instruction is the value it computes. All values are 64-bit integers, so
+// there are no types. There are no constants either, except as immediates.
+//
+// This is compact and quick to read, but inserting anything in the middle would
+// mean renumbering. That is fine for an IR that is written once.
+
+struct TestIR {
+  struct Value {
+    enum class Type : u8 { normal, arg, phi, terminator };
+    enum class Op : u8 { none, add, sub, alloca, ret, br, condbr };
+
+    // Describes the operands of each op, so that generic code can walk them.
+    struct OpInfo {
+      std::string_view name;
+      bool is_terminator, is_def;
+      u32 op_count, succ_count, imm_count;
+    };
+    static constexpr OpInfo OP_INFOS[] = {
+        // name      term   def    ops succs imms
+        {"<none>", false, false, 0, 0, 0}, // arguments and phis
+        {"add", false, true, 2, 0, 0},
+        {"sub", false, true, 2, 0, 0},
+        {"alloca", false, true, 0, 0, 2}, // immediates: size, alignment
+        {"ret", true, false, 1, 0, 0},
+        {"br", true, false, 0, 1, 0},
+        {"condbr", true, false, 1, 2, 0}, // successors: non-zero, zero
+    };
+    const OpInfo& info() const { return OP_INFOS[u32(op)]; }
+
+    std::string name;
+    Type type;
+    Op op        = Op::none;
+    u32 op_count = 0; // how many of the operands are values
+
+    // In value_operands: first the values, then the blocks, then immediates.
+    // For a phi: the incoming values, then the block that each comes from.
+    u32 op_begin_idx = 0, op_end_idx = 0;
+  };
+
+  struct Block {
+    std::string name;
+    u32 succ_begin_idx = 0, succ_end_idx = 0;                  // in value_operands: this is the
+                                                               // block part of the terminator
+    u32 inst_begin_idx = 0, phi_end_idx = 0, inst_end_idx = 0; // in values
+    u32 block_info = 0, block_info2 = 0;                       // scratch space for TPDE
+  };
+
+  struct Function {
+    std::string name;
+    u32 block_begin_idx = 0, block_end_idx = 0; // in blocks
+    u32 arg_begin_idx = 0, arg_end_idx = 0;     // in values
+  };
+
+  std::vector<Value> values;
+  std::vector<u32> value_operands; // value index, block index or immediate
+  std::vector<Block> blocks;
+  std::vector<Function> functions;
+
+  void print(std::ostream& os) const;
+};
+
+// Since ranges must be contiguous, a function is written strictly in order:
+// arguments, then each block from top to bottom. (TPDE has a text parser.)
+class TestIRBuilder {
+ public:
+  using Value = TestIR::Value;
+  using Op    = Value::Op;
+
+  TestIRBuilder(TestIR& ir,
+                std::string name,
+                const std::vector<std::string>& args,
+                const std::vector<std::string>& block_names)
+    : ir_(ir)
+  {
+    TestIR::Function f;
+    f.name          = std::move(name);
+    f.arg_begin_idx = u32(ir.values.size());
+    for (const std::string& arg: args) {
+      ir.values.push_back({.name = arg, .type = Value::Type::arg});
+    }
+    f.arg_end_idx     = u32(ir.values.size());
+    f.block_begin_idx = u32(ir.blocks.size());
+    for (const std::string& block: block_names) {
+      ir.blocks.push_back({.name = block});
+    }
+    f.block_end_idx = u32(ir.blocks.size());
+    cur_            = f.block_begin_idx;
+    ir.functions.push_back(std::move(f));
+  }
+
+  u32 arg(u32 i) const { return ir_.functions.back().arg_begin_idx + i; }
+  u32 block(u32 i) const { return ir_.functions.back().block_begin_idx + i; }
+
+  void start_block(u32 b)
+  {
+    cur_                 = b;
+    TestIR::Block& block = ir_.blocks[b];
+    block.inst_begin_idx = block.phi_end_idx = block.inst_end_idx = u32(ir_.values.size());
+  }
+
+  // Takes the incoming blocks; the values may not exist yet.
+  u32 phi(std::string name, const std::vector<u32>& from)
+  {
+    const std::vector<u32> unknown(from.size(), ~0u);
+    u32 v = append(std::move(name), Value::Type::phi, Op::none, unknown, from);
+    ir_.blocks[cur_].phi_end_idx = v + 1;
+    return v;
+  }
+  void set_operand(u32 v, u32 i, u32 operand)
+  {
+    ir_.value_operands[ir_.values[v].op_begin_idx + i] = operand;
+  }
+
+  u32
+  inst(std::string name, Op op, const std::vector<u32>& values, const std::vector<u32>& imms = {})
+  {
+    return append(std::move(name), Value::Type::normal, op, values, {}, imms);
+  }
+  void terminator(Op op, const std::vector<u32>& values, const std::vector<u32>& succs = {})
+  {
+    u32 v                = append("", Value::Type::terminator, op, values, succs);
+    TestIR::Block& block = ir_.blocks[cur_];
+    block.succ_begin_idx = ir_.values[v].op_begin_idx + u32(values.size());
+    block.succ_end_idx   = ir_.values[v].op_end_idx;
+  }
+
+ private:
+  u32 append(std::string name,
+             Value::Type type,
+             Op op,
+             const std::vector<u32>& values,
+             const std::vector<u32>& blocks,
+             const std::vector<u32>& imms = {})
+  {
+    Value v{.name = std::move(name), .type = type, .op = op};
+    assert(type == Value::Type::phi ||
+           (v.info().op_count == values.size() && v.info().succ_count == blocks.size() &&
+            v.info().imm_count == imms.size()));
+    std::vector<u32>& ops = ir_.value_operands;
+    v.op_count            = u32(values.size());
+    v.op_begin_idx        = u32(ops.size());
+    ops.insert(ops.end(), values.begin(), values.end());
+    ops.insert(ops.end(), blocks.begin(), blocks.end());
+    ops.insert(ops.end(), imms.begin(), imms.end());
+    v.op_end_idx = u32(ops.size());
+    ir_.values.push_back(std::move(v));
+    ir_.blocks[cur_].inst_end_idx = u32(ir_.values.size());
+    return u32(ir_.values.size() - 1);
+  }
+
+  TestIR& ir_;
+  u32 cur_;
+};
+
+// Prints the syntax of TPDE's .tir test files.
+void
+TestIR::print(std::ostream& os) const
+{
+  for (const Function& f: functions) {
+    os << f.name << "(";
+    for (u32 a = f.arg_begin_idx; a < f.arg_end_idx; ++a) {
+      os << (a > f.arg_begin_idx ? ", %" : "%") << values[a].name;
+    }
+    os << ") {\n";
+    for (u32 b = f.block_begin_idx; b < f.block_end_idx; ++b) {
+      os << blocks[b].name << ":\n";
+      for (u32 i = blocks[b].inst_begin_idx; i < blocks[b].inst_end_idx; ++i) {
+        const Value& v  = values[i];
+        const u32* ops  = value_operands.data() + v.op_begin_idx;
+        const u32 count = v.op_end_idx - v.op_begin_idx;
+        if (v.type == Value::Type::phi) {
+          os << "  %" << v.name << " = phi ";
+          for (u32 k = 0; k < v.op_count; ++k) {
+            os << (k ? ", [^" : "[^") << blocks[ops[v.op_count + k]].name << ", %"
+               << values[ops[k]].name << "]";
+          }
+        }
+        else {
+          os << "  ";
+          if (v.info().is_def) {
+            os << "%" << v.name << " = ";
+          }
+          os << v.info().name;
+          for (u32 k = 0; k < count; ++k) {
+            os << (k ? ", " : " ");
+            if (k < v.op_count) {
+              os << "%" << values[ops[k]].name;
+            }
+            else if (k < count - v.info().imm_count) {
+              os << "^" << blocks[ops[k]].name;
+            }
+            else {
+              os << ops[k];
+            }
+          }
+        }
+        os << "\n";
+      }
+    }
+    os << "}\n";
+  }
+}
+
+// ================================================================ IRAdaptor ==
+// What TPDE needs to know about an IR. The reference types can be anything
+// small: here they are indices; for LLVM, a value is a const llvm::Value *.
+
+// Index of a value within its function: small and dense, for array lookups.
+// The adaptor chooses the numbering. (TPDE-LLVM hides the number in unused
+// padding bytes inside each llvm::Instruction.)
+enum class ValLocalIdx : u32 {};
+
+template<class R, class T>
+concept RangeOf =
+    std::ranges::input_range<R> && std::convertible_to<std::ranges::range_reference_t<R>, T>;
+
+template<class T, class Value, class Block>
+concept PHIRef = requires(T phi, u32 slot) {
+  { phi.incoming_count() } -> std::convertible_to<u32>;
+  { phi.incoming_val_for_slot(slot) } -> std::convertible_to<Value>;
+  { phi.incoming_block_for_slot(slot) } -> std::convertible_to<Block>;
+};
+
+// (The real concept also asks about linkage, calling conventions, unwinding,
+// allocas and fused instructions.)
+template<class T>
+concept IRAdaptor = requires(T a,
+                             typename T::IRFuncRef func,
+                             typename T::IRBlockRef block,
+                             typename T::IRInstRef inst,
+                             typename T::IRValueRef val,
+                             u32 n) {
+  requires sizeof(typename T::IRValueRef) <= 8;
+  requires sizeof(typename T::IRBlockRef) <= 8;
+
+  // The module, and choosing the function that `cur_` refers to
+  { a.funcs() } -> RangeOf<typename T::IRFuncRef>;
+  { a.func_link_name(func) } -> std::convertible_to<std::string_view>;
+  { a.switch_func(func) } -> std::convertible_to<bool>;
+
+  // The current function
+  { a.cur_args() } -> RangeOf<typename T::IRValueRef>;
+  { a.cur_blocks() } -> RangeOf<typename T::IRBlockRef>;
+  { a.cur_entry_block() } -> std::convertible_to<typename T::IRBlockRef>;
+  { a.cur_highest_val_idx() } -> std::convertible_to<u32>;
+
+  // Blocks. TPDE needs only the successors, never the predecessors.
+  { a.block_succs(block) } -> RangeOf<typename T::IRBlockRef>;
+  { a.block_phis(block) } -> RangeOf<typename T::IRValueRef>;
+  { a.block_insts(block) } -> RangeOf<typename T::IRInstRef>;
+  { a.block_fmt_ref(block) } -> std::convertible_to<std::string_view>;
+
+  // Two integers per block that the adaptor must store for TPDE
+  { a.block_info(block) } -> std::same_as<u32>;
+  { a.block_info2(block) } -> std::same_as<u32>;
+  a.block_set_info(block, n);
+  a.block_set_info2(block, n);
+
+  // Instructions and values are distinct: there can be 0..n results
+  { a.inst_operands(inst) } -> RangeOf<typename T::IRValueRef>;
+  { a.inst_results(inst) } -> RangeOf<typename T::IRValueRef>;
+  { a.val_local_idx(val) } -> std::same_as<ValLocalIdx>;
+  { a.val_ignore_in_liveness_analysis(val) } -> std::convertible_to<bool>;
+  { a.val_as_phi(val) } -> PHIRef<typename T::IRValueRef, typename T::IRBlockRef>;
+};
+
+// ------------------------------------------------------------ TestIRAdaptor --
+// Connects TestIR to TPDE. It holds no copy of the IR, only a pointer to it.
+// The ranges are lazy views: nothing is allocated.
+
+class TestIRAdaptor {
+ public:
+  // Distinct types, so that the indices can't be mixed up.
+  enum class IRValueRef : u32 {};
+  enum class IRInstRef : u32 {};
+  enum class IRBlockRef : u32 {};
+  enum class IRFuncRef : u32 {};
+
+ private:
+  const TestIR::Function& func() const { return ir.functions[cur_func]; }
+  TestIR::Block& block(IRBlockRef b) const { return ir.blocks[u32(b)]; }
+
+  // The indices begin..end, as references of type Ref
+  template<class Ref>
+  static auto refs(u32 begin, u32 end)
+  {
+    return std::views::iota(begin, end) | std::views::transform([](u32 i) { return Ref(i); });
+  }
+  // The contents of value_operands[begin..end], as references of type Ref
+  template<class Ref>
+  auto operands(u32 begin, u32 end) const
+  {
+    const u32* ops = ir.value_operands.data();
+    return std::ranges::subrange(ops + begin, ops + end) |
+        std::views::transform([](u32 i) { return Ref(i); });
+  }
+
+ public:
+  explicit TestIRAdaptor(TestIR& ir) : ir(ir) {}
+
+  auto funcs() const { return refs<IRFuncRef>(0, u32(ir.functions.size())); }
+  std::string_view func_link_name(IRFuncRef f) const { return ir.functions[u32(f)].name; }
+  bool switch_func(IRFuncRef f)
+  {
+    cur_func = u32(f);
+    return true;
+  }
+
+  auto cur_args() const { return refs<IRValueRef>(func().arg_begin_idx, func().arg_end_idx); }
+  auto cur_blocks() const { return refs<IRBlockRef>(func().block_begin_idx, func().block_end_idx); }
+  IRBlockRef cur_entry_block() const { return IRBlockRef(func().block_begin_idx); }
+  u32 cur_highest_val_idx() const
+  {
+    const TestIR::Block& last = ir.blocks[func().block_end_idx - 1];
+    return last.inst_end_idx - func().arg_begin_idx - 1;
+  }
+
+  auto block_succs(IRBlockRef b) const
+  {
+    return operands<IRBlockRef>(block(b).succ_begin_idx, block(b).succ_end_idx);
+  }
+  auto block_phis(IRBlockRef b) const
+  {
+    return refs<IRValueRef>(block(b).inst_begin_idx, block(b).phi_end_idx);
+  }
+  auto block_insts(IRBlockRef b) const
+  {
+    return refs<IRInstRef>(block(b).phi_end_idx, block(b).inst_end_idx);
+  }
+  std::string_view block_fmt_ref(IRBlockRef b) const { return block(b).name; }
+
+  u32 block_info(IRBlockRef b) const { return block(b).block_info; }
+  u32 block_info2(IRBlockRef b) const { return block(b).block_info2; }
+  void block_set_info(IRBlockRef b, u32 n) { block(b).block_info = n; }
+  void block_set_info2(IRBlockRef b, u32 n) { block(b).block_info2 = n; }
+
+  auto inst_operands(IRInstRef i) const
+  {
+    const TestIR::Value& v = ir.values[u32(i)];
+    return operands<IRValueRef>(v.op_begin_idx, v.op_begin_idx + v.op_count);
+  }
+  auto inst_results(IRInstRef i) const
+  { // itself, or nothing
+    return refs<IRValueRef>(u32(i), u32(i) + ir.values[u32(i)].info().is_def);
+  }
+  // Values are consecutive within a function, so this is a subtraction.
+  ValLocalIdx val_local_idx(IRValueRef v) const
+  {
+    return ValLocalIdx(u32(v) - func().arg_begin_idx);
+  }
+  // Stack slots have a fixed address, so they don't need a register.
+  bool val_ignore_in_liveness_analysis(IRValueRef v) const
+  {
+    return ir.values[u32(v)].op == TestIR::Value::Op::alloca;
+  }
+
+  auto val_as_phi(IRValueRef v) const
+  {
+    struct Phi {
+      const u32 *values, *blocks;
+      u32 incoming_count() const { return u32(blocks - values); }
+      IRValueRef incoming_val_for_slot(u32 i) const { return IRValueRef(values[i]); }
+      IRBlockRef incoming_block_for_slot(u32 i) const { return IRBlockRef(blocks[i]); }
+    };
+    const TestIR::Value& phi = ir.values[u32(v)];
+    const u32* ops           = ir.value_operands.data() + phi.op_begin_idx;
+    return Phi{ops, ops + phi.op_count};
+  }
+
+ private:
+  TestIR& ir;
+  u32 cur_func = 0;
+};
+
+static_assert(IRAdaptor<TestIRAdaptor>);
+
+// ================================================================= Analyzer ==
+// What TPDE itself knows about the current function. It works for any IR with
+// an adaptor. The same tables are reused from one function to the next.
+
+template<IRAdaptor Adaptor>
+class Analyzer {
+ public:
+  using IRValueRef = typename Adaptor::IRValueRef;
+  using IRInstRef  = typename Adaptor::IRInstRef;
+  using IRBlockRef = typename Adaptor::IRBlockRef;
+
+  // Position of a block in the machine code. Not the same as its order in the
+  // IR: the blocks of each loop are made contiguous, so that a whole loop is a
+  // range of BlockIndex, and a live range can be just a first and a last block.
+  using BlockIndex = u32;
+
+  struct Loop {
+    u32 level;  // nesting depth
+    u32 parent; // index in loops
+    BlockIndex begin = ~0u, end = ~0u;
+    u32 num_blocks = 0; // including nested loops
+  };
+
+  struct LivenessInfo {
+    BlockIndex first, last; // live from first to last, inclusive
+    u32 ref_count;          // 1 for the definition + 1 for each use. Codegen
+                            // counts down, and frees the register at zero
+    u32 lowest_common_loop; // innermost loop containing every use so far
+    bool last_full;         // stays live to the end of `last`, whatever the
+                            // count says: a loop may come round to it again
+    u16 epoch = 0;          // the entry is valid iff this is the current epoch
+  };
+
+  std::vector<IRBlockRef> block_layout; // BlockIndex -> block
+  std::vector<u32> block_loop_map;      // BlockIndex -> its innermost loop
+  std::vector<Loop> loops;              // loops[0] is the whole function
+  std::vector<LivenessInfo> liveness;   // ValLocalIdx -> live range
+  u16 liveness_epoch = 0;               // changing it clears the table in O(1)
+
+  explicit Analyzer(Adaptor& adaptor) : adaptor(adaptor) {}
+
+  // Call after adaptor.switch_func().
+  void analyze_function()
+  {
+    std::vector<IRBlockRef> rpo = build_rpo_block_order();
+    build_block_layout(rpo);
+    compute_liveness();
+  }
+
+  // The reverse of block_layout: stored in the IR, by way of the adaptor.
+  BlockIndex block_idx(IRBlockRef b) const { return adaptor.block_info(b); }
+  bool block_has_multiple_incoming(IRBlockRef b) const
+  {
+    return (adaptor.block_info2(b) & IncomingMask) == 2;
+  }
+  bool block_has_phis(IRBlockRef b) const { return adaptor.block_info2(b) & HasPhis; }
+
+  void print(std::ostream& os) const
+  {
+    os << "Block layout\n";
+    for (u32 i = 0; i < block_layout.size(); ++i) {
+      os << "  " << i << ": " << name(i) << "\n";
+    }
+    os << "Loops\n";
+    for (u32 i = 0; i < loops.size(); ++i) {
+      os << "  " << i << ": level " << loops[i].level << ", parent " << loops[i].parent << ", "
+         << loops[i].begin << "->" << loops[i].end << "\n";
+    }
+    os << "Liveness\n";
+    for (u32 i = 0; i <= adaptor.cur_highest_val_idx(); ++i) {
+      const LivenessInfo& l = liveness[i];
+      os << "  " << i << ": ";
+      if (l.epoch != liveness_epoch) {
+        os << "ignored\n";
+      }
+      else {
+        os << l.ref_count << " refs, " << l.first << "->" << l.last << " (" << name(l.first) << "->"
+           << name(l.last) << "), lf: " << (l.last_full ? "true" : "false") << "\n";
+      }
+    }
+  }
+
+ private:
+  // Bits of block_info2. It is zero exactly for unreachable blocks.
+  enum : u32 {
+    IncomingMask = 0b11, // number of incoming edges: 0, 1, or 2 for more
+    Visited      = 0b100,
+    HasPhis      = 0b10000,
+  };
+
+  std::string_view name(BlockIndex i) const { return adaptor.block_fmt_ref(block_layout[i]); }
+
+  // ---- Step 1: reverse postorder of the reachable blocks. Afterwards,
+  // block_info is a block's position in it. (TPDE avoids the recursion.)
+  std::vector<IRBlockRef> build_rpo_block_order()
+  {
+    u32 n = 0;
+    for (IRBlockRef b: adaptor.cur_blocks()) {
+      adaptor.block_set_info(b, n++); // the original order, for now
+      adaptor.block_set_info2(b, 0);
+    }
+    std::vector<IRBlockRef> rpo;
+    visit_postorder(adaptor.cur_entry_block(), rpo);
+    std::ranges::reverse(rpo);
+    for (u32 i = 0; i < rpo.size(); ++i) {
+      adaptor.block_set_info(rpo[i], i);
+    }
+    return rpo;
+  }
+  void visit_postorder(IRBlockRef b, std::vector<IRBlockRef>& out)
+  {
+    adaptor.block_set_info2(b, adaptor.block_info2(b) | Visited);
+    std::vector<IRBlockRef> next;
+    for (IRBlockRef succ: adaptor.block_succs(b)) {
+      u32 info = adaptor.block_info2(succ);
+      if ((info & IncomingMask) < 2) {
+        adaptor.block_set_info2(succ, info + 1);
+      }
+      next.push_back(succ);
+    }
+    // Later blocks first, which keeps siblings in their original order.
+    std::ranges::sort(next, std::greater{}, [&](IRBlockRef s) { return adaptor.block_info(s); });
+    for (IRBlockRef succ: next) {
+      if (!(adaptor.block_info2(succ) & Visited)) {
+        visit_postorder(succ, out);
+      }
+    }
+    out.push_back(b);
+  }
+
+  // ---- Step 2: find the loops. Gives the head of the innermost loop around
+  // each block, as RPO positions; 0 (the entry block) stands for no loop.
+  // This simple version handles only loops with a single entry. TPDE uses a
+  // different algorithm (Wei et al.) that copes with irreducible ones too.
+  struct LoopHeads {
+    std::vector<u32> parent;
+    std::vector<bool> is_head;
+  };
+  LoopHeads identify_loops(const std::vector<IRBlockRef>& rpo) const
+  {
+    std::vector<std::vector<u32>> preds(rpo.size());
+    for (u32 i = 0; i < rpo.size(); ++i) {
+      for (IRBlockRef succ: adaptor.block_succs(rpo[i])) {
+        preds[adaptor.block_info(succ)].push_back(i);
+      }
+    }
+
+    LoopHeads l{std::vector<u32>(rpo.size(), 0), std::vector<bool>(rpo.size(), false)};
+    for (u32 head = u32(rpo.size()); head-- > 0;) { // inner loops first
+      std::vector<u32> work;
+      for (u32 p: preds[head]) {
+        if (p >= head) { // a jump backwards
+          work.push_back(p);
+        }
+      }
+      l.is_head[head] = head == 0 || !work.empty();
+      while (!work.empty()) { // collect the body, walking backwards
+        u32 b = work.back();
+        work.pop_back();
+        while (b != head && l.parent[b] != 0 && l.parent[b] != head) {
+          b = l.parent[b]; // step out of inner loops
+        }
+        if (b == head || l.parent[b] == head) {
+          continue;
+        }
+        l.parent[b] = head;
+        for (u32 p: preds[b]) {
+          assert(p >= head && "irreducible loop");
+          work.push_back(p);
+        }
+      }
+    }
+    return l;
+  }
+
+  // ---- Step 3: build the loop tree, and lay out the blocks so that every
+  // loop is contiguous. Afterwards, block_info is the final BlockIndex.
+  void build_block_layout(const std::vector<IRBlockRef>& rpo)
+  {
+    LoopHeads heads = identify_loops(rpo);
+    std::vector<u32> loop_of(rpo.size()); // RPO position -> index in loops
+    loops.assign(1, Loop{.level = 0, .parent = 0});
+    for (u32 i = 0; i < rpo.size(); ++i) {
+      u32 parent = i ? loop_of[heads.parent[i]] : 0;
+      loop_of[i] = parent;
+      if (i && heads.is_head[i]) {
+        loop_of[i] = u32(loops.size());
+        loops.push_back({.level = loops[parent].level + 1, .parent = parent});
+      }
+      ++loops[loop_of[i]].num_blocks;
+    }
+    for (u32 i = u32(loops.size()); i-- > 1;) { // children come after parents
+      loops[loops[i].parent].num_blocks += loops[i].num_blocks;
+    }
+
+    block_layout.resize(rpo.size());
+    block_loop_map.resize(rpo.size());
+    loops[0].begin = loops[0].end = 0;
+    for (u32 i = 0; i < rpo.size(); ++i) {
+      Loop& loop = loops[loop_of[i]];
+      if (loop.begin == ~0u) { // reserve space for all of it in the parent
+        Loop& parent = loops[loop.parent];
+        loop.begin = loop.end = parent.end;
+        parent.end += loop.num_blocks;
+      }
+      BlockIndex idx      = loop.end++;
+      block_layout[idx]   = rpo[i];
+      block_loop_map[idx] = loop_of[i];
+      adaptor.block_set_info(rpo[i], idx);
+    }
+  }
+
+  // ---- Step 4: live ranges, in one pass over the IR. With no fixed-point
+  // iteration, the ranges are approximate: a value used inside a loop that it
+  // was defined outside of is simply live throughout that loop.
+  void compute_liveness()
+  {
+    if (++liveness_epoch == 0) { // wrapped around: clear it after all
+      liveness.clear();
+      liveness_epoch = 1;
+    }
+    if (liveness.size() <= adaptor.cur_highest_val_idx()) {
+      liveness.resize(adaptor.cur_highest_val_idx() + 1);
+    }
+
+    for (IRValueRef arg: adaptor.cur_args()) {
+      visit(arg, 0);
+    }
+    for (BlockIndex b = 0; b < block_layout.size(); ++b) {
+      for (IRValueRef v: adaptor.block_phis(block_layout[b])) {
+        adaptor.block_set_info2(block_layout[b], adaptor.block_info2(block_layout[b]) | HasPhis);
+        // The copy into a phi happens at the end of each predecessor, so that
+        // is where both the incoming value and the phi itself must be live.
+        auto phi = adaptor.val_as_phi(v);
+        for (u32 i = 0; i < phi.incoming_count(); ++i) {
+          IRBlockRef from = phi.incoming_block_for_slot(i);
+          if (adaptor.block_info2(from) == 0) {
+            continue; // unreachable
+          }
+          visit(phi.incoming_val_for_slot(i), block_idx(from));
+          visit(v, block_idx(from));
+        }
+      }
+      for (IRInstRef inst: adaptor.block_insts(block_layout[b])) {
+        for (IRValueRef result: adaptor.inst_results(inst)) {
+          visit(result, b);
+        }
+        for (IRValueRef operand: adaptor.inst_operands(inst)) {
+          visit(operand, b);
+        }
+      }
+    }
+  }
+
+  // Records a definition or use of `value` in block b.
+  void visit(IRValueRef value, BlockIndex b)
+  {
+    if (adaptor.val_ignore_in_liveness_analysis(value)) {
+      return;
+    }
+    LivenessInfo& l    = liveness[u32(adaptor.val_local_idx(value))];
+    const u32 use_loop = block_loop_map[b];
+    if (l.epoch != liveness_epoch) { // first time we see it
+      l = {.first              = b,
+           .last               = b,
+           .ref_count          = 1,
+           .lowest_common_loop = use_loop,
+           .last_full          = false,
+           .epoch              = liveness_epoch};
+      return;
+    }
+    ++l.ref_count;
+
+    // `backwards`: the old range was just found to be in an earlier loop.
+    auto extend_to_block = [&](bool backwards) {
+      if (b > l.last) {
+        l.last_full = false;
+      }
+      else if (backwards) {
+        l.last_full = true;
+      }
+      l.first = std::min(l.first, b);
+      l.last  = std::max(l.last, b);
+    };
+    auto extend_to_loop = [&](const Loop& loop, bool backwards) {
+      if (loop.end - 1 > l.last || backwards) {
+        l.last_full = true;
+      }
+      l.first = std::min(l.first, loop.begin);
+      l.last  = std::max(l.last, loop.end - 1);
+    };
+
+    const u32 old_loop = l.lowest_common_loop;
+    if (use_loop == old_loop) {
+      return extend_to_block(false);
+    }
+
+    // Climb from both loops to the innermost one that contains both. below_x
+    // is the loop directly inside it, on the way to x.
+    u32 x = old_loop, y = use_loop, below_old = x, below_use = y;
+    while (x != y) {
+      const u32 x_level = loops[x].level, y_level = loops[y].level;
+      if (x_level >= y_level) {
+        below_old = x, x = loops[x].parent;
+      }
+      if (y_level >= x_level) {
+        below_use = y, y = loops[y].parent;
+      }
+    }
+    const u32 common = x;
+
+    if (common == old_loop) { // used in a loop nested inside
+      return extend_to_loop(loops[below_use], false);
+    }
+    l.lowest_common_loop = common;
+    extend_to_loop(loops[below_old], false);
+    if (common == use_loop) {
+      extend_to_block(true);
+    }
+    else {
+      extend_to_loop(loops[below_use], true);
+    }
+  }
+
+  Adaptor& adaptor;
+};
+
+// Not shown: during code generation, TPDE also keeps a ValueAssignment for each
+// live value (its stack slot, its registers, and how many uses are left), in
+// another array indexed by ValLocalIdx. It is freed after the last use.
+
+// ===================================================================== Demo ==
+// Builds the IR for:
+//
+//   long sum(long n, long one) {  // TestIR has no constants, so 1 is passed in
+//     long s = 0;
+//     for (long i = n; i != 0; i -= one) s += i;
+//     return s;
+//   }
+
+#ifndef MINI_TPDE_NO_MAIN
+int
+main()
+{
+  using Op = TestIR::Value::Op;
+  TestIR ir;
+
+  // `done` is put before `body` on purpose, to show the blocks being laid out.
+  TestIRBuilder b(ir, "sum", {"n", "one"}, {"entry", "loop", "done", "body"});
+  const u32 n = b.arg(0), one = b.arg(1);
+  const u32 entry = b.block(0), loop = b.block(1), done = b.block(2), body = b.block(3);
+
+  b.start_block(entry);
+  b.inst("slot", Op::alloca, {}, {8, 8}); // unused; just to show immediates
+  const u32 zero = b.inst("zero", Op::sub, {n, n});
+  b.terminator(Op::br, {}, {loop});
+
+  b.start_block(loop);
+  const u32 i = b.phi("i", {entry, body});
+  const u32 s = b.phi("s", {entry, body});
+  b.terminator(Op::condbr, {i}, {body, done});
+
+  b.start_block(done);
+  b.terminator(Op::ret, {s});
+
+  b.start_block(body);
+  const u32 s_next = b.inst("s_next", Op::add, {s, i});
+  const u32 i_next = b.inst("i_next", Op::sub, {i, one});
+  b.terminator(Op::br, {}, {loop});
+
+  b.set_operand(i, 0, n);
+  b.set_operand(i, 1, i_next);
+  b.set_operand(s, 0, zero);
+  b.set_operand(s, 1, s_next);
+
+  ir.print(std::cout);
+
+  // What the four arrays look like for one instruction.
+  const TestIR::Value& v = ir.values[s_next];
+  std::cout << "\nvalues[" << s_next << "] is %" << v.name << ", with operands value_operands["
+            << v.op_begin_idx << ".." << v.op_end_idx << "] = {"
+            << ir.value_operands[v.op_begin_idx] << ", " << ir.value_operands[v.op_begin_idx + 1]
+            << "}\n";
+
+  // From here on, nothing knows that the IR is a TestIR.
+  TestIRAdaptor adaptor(ir);
+  Analyzer analyzer(adaptor);
+  for (auto func: adaptor.funcs()) {
+    adaptor.switch_func(func);
+    analyzer.analyze_function();
+    std::cout << "\nAnalysis of " << adaptor.func_link_name(func) << "\n";
+    analyzer.print(std::cout);
+  }
+}
+#endif

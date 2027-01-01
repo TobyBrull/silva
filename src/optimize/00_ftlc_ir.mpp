@@ -1,0 +1,745 @@
+// mini_ftlc.cpp - a minimal model of FTLC's in-memory IR. Needs only C++17.
+//
+// Modelled on src/ir/ of https://github.com/rysana-os/ftlc, version 0.6.2
+// (MIT License, Copyright (c) 2026 Rysana, Inc.). Names follow the original.
+//
+//   Module > Function > Block > Inst
+//
+//   Inst    one plain 64-byte struct for every operation; no subclasses
+//   Block   a vector of Inst*, plus explicit successor and predecessor lists
+//   ids     every Inst and Block has a small integer id, so any extra data
+//           about them lives in side arrays indexed by id
+//
+// Compared with the other two designs:
+//   - As in LLVM, an Inst is the value it computes, and operands are pointers.
+//   - Unlike LLVM, there are no use lists. A pass that needs them builds a
+//     UseLists table, and replacements are batched in a Replacer.
+//   - Unlike both, branch targets are not operands: they are in Block::succs.
+//   - Phis hold only values: operand k belongs to preds[k] of the block.
+//   - Constants and function arguments are ordinary instructions.
+//   - Instructions are kept in an array per block, not a linked list.
+//
+// Build: c++ -std=c++17 -Wall -Wextra mini_ftlc.cpp -o mini_ftlc
+
+#include <algorithm>
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <initializer_list>
+#include <iostream>
+#include <memory>
+#include <new>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+using u8    = uint8_t;
+using u32   = uint32_t;
+using i32   = int32_t;
+using i64   = int64_t;
+using usize = size_t;
+
+// ------------------------------------------------------------------ Arena --
+// Bump allocator for Insts and Blocks: nothing is freed individually.
+// (FTLC also recycles the Insts and Blocks of finished functions.)
+
+class Arena {
+ public:
+  void* alloc(usize size, usize align)
+  {
+    usize p = (cur_ + align - 1) & ~(align - 1);
+    if (p + size > end_) {
+      usize bytes = std::max(ChunkSize, size + align);
+      chunks_.push_back(std::make_unique<char[]>(bytes));
+      cur_ = reinterpret_cast<usize>(chunks_.back().get());
+      end_ = cur_ + bytes;
+      p    = (cur_ + align - 1) & ~(align - 1);
+    }
+    cur_ = p + size;
+    return reinterpret_cast<void*>(p);
+  }
+
+ private:
+  static constexpr usize ChunkSize = usize{64} << 10;
+  std::vector<std::unique_ptr<char[]>> chunks_;
+  usize cur_ = 0, end_ = 0;
+};
+
+inline Arena&
+arena()
+{ // one per thread, so functions can compile in parallel
+  thread_local Arena a;
+  return a;
+}
+
+// --------------------------------------------------------------- SmallVec --
+// A vector whose first N elements are stored inside the object itself. Most
+// instructions have at most two operands, so they need no extra allocation.
+
+template<class T, u32 N>
+class SmallVec {
+  static_assert(std::is_trivially_copyable_v<T>);
+
+ public:
+  SmallVec()                           = default;
+  SmallVec(const SmallVec&)            = delete;
+  SmallVec& operator=(const SmallVec&) = delete;
+  ~SmallVec() { release(); }
+
+  T* begin() { return p_; }
+  T* end() { return p_ + n_; }
+  const T* begin() const { return p_; }
+  const T* end() const { return p_ + n_; }
+  usize size() const { return n_; }
+  bool empty() const { return n_ == 0; }
+  T& operator[](usize k) { return p_[k]; }
+  const T& operator[](usize k) const { return p_[k]; }
+
+  void push_back(T v)
+  {
+    if (n_ == cap_) {
+      T* p = static_cast<T*>(std::malloc(2 * cap_ * sizeof(T)));
+      if (!p) {
+        std::abort();
+      }
+      std::copy(begin(), end(), p);
+      u32 n = n_, cap = 2 * cap_;
+      release();
+      p_ = p, n_ = n, cap_ = cap;
+    }
+    p_[n_++] = v;
+  }
+  void assign(std::initializer_list<T> l)
+  {
+    n_ = 0;
+    for (T v: l) {
+      push_back(v);
+    }
+  }
+  void erase_at(usize k)
+  {
+    std::copy(p_ + k + 1, p_ + n_, p_ + k);
+    --n_;
+  }
+  void release()
+  { // back to empty, with no heap memory
+    if (p_ != inline_) {
+      std::free(p_);
+    }
+    p_ = inline_, n_ = 0, cap_ = N;
+  }
+
+ private:
+  T* p_  = inline_;
+  u32 n_ = 0, cap_ = N;
+  T inline_[N];
+};
+
+// ------------------------------------------------------- Types and opcodes --
+
+// Just a machine-level size and register class. There is no pointer type:
+// addresses are I64. (FTLC also has F32, F64 and vector types.)
+enum class Ty : u8 { None, I8, I16, I32, I64 };
+constexpr Ty ptr_ty = Ty::I64;
+
+inline const char*
+ty_name(Ty t)
+{
+  static const char* const names[] = {"void", "i8", "i16", "i32", "i64"};
+  return names[u8(t)];
+}
+
+// FTLC has about 100 of these. The order matters: groups are range checks.
+#define IR_OPS(X)                                                                 \
+  X(Const) /* imm = the value                                             */      \
+  X(Arg)   /* imm = the parameter number                                  */      \
+  X(Store) /* ops = {address, value}; mem = the type written              */      \
+  X(Add)                                                                          \
+  X(Sub)                                                                          \
+  X(Mul) X(Slt) /* signed less-than; the result is an I32, 0 or 1              */ \
+      X(Phi)    /* ops[k] = the value when coming from block->preds[k]         */ \
+      X(Br)     /* first terminator. Goes to block->succs[0]                   */ \
+      X(CondBr) /* ops = {condition}; succs = {if non-zero, if zero}           */ \
+      X(Ret)    /* ops = {} or {value}                                         */
+
+enum class Op : u8 {
+#define X(n) n,
+  IR_OPS(X)
+#undef X
+};
+
+inline const char*
+op_name(Op op)
+{
+  static const char* const names[] = {
+#define X(n) #n,
+      IR_OPS(X)
+#undef X
+  };
+  return names[u8(op)];
+}
+inline bool
+is_terminator(Op op)
+{
+  return op >= Op::Br;
+}
+
+// ------------------------------------------------------------ Instruction --
+// The same struct for everything, and trivial to inspect: passes switch on
+// `op` and then read whichever fields that op uses.
+
+struct Block;
+struct Function;
+
+struct alignas(64) Inst {
+  Op op     = Op::Const;
+  Ty ty     = Ty::None; // type of the result; None if there isn't one
+  Ty mem    = Ty::None; // type in memory, for loads and stores
+  bool dead = false;    // marked for removal by the next drop_dead()
+  bool nsw  = false;    // signed overflow is undefined
+  // (FTLC has more flags here: alignment, aliasing class, signedness...)
+  i32 id       = -1; // unique within the function; indexes side tables
+  Block* block = nullptr;
+  union { // meaning depends on op
+    i64 imm = 0;
+    double fimm;      // for floating-point constants (not used here)
+    Function* callee; // for calls (not used here)
+  };
+  SmallVec<Inst*, 2> ops;
+
+  bool is_const() const { return op == Op::Const; }
+  bool is_const(i64 k) const { return op == Op::Const && imm == k; }
+};
+static_assert(sizeof(void*) != 8 || sizeof(Inst) == 64, "one cache line");
+
+// Edits go through functions like these, so that FTLC's checked builds can
+// detect passes that change the IR behind the analyses' backs.
+inline void
+set_operands(Inst* i, std::initializer_list<Inst*> l)
+{
+  i->ops.assign(l);
+}
+inline void
+kill(Inst* i)
+{
+  i->dead = true;
+}
+
+// ------------------------------------------------------------------ Block --
+
+// A list of CFG edges. Any change to one bumps the function's cfg_epoch, which
+// makes every cached CFG analysis out of date.
+class EdgeList {
+ public:
+  // (FTLC saves this pointer by computing the Block's address from `this`.)
+  explicit EdgeList(Function* fn) : fn_(fn) {}
+
+  Block* const* begin() const { return v_.begin(); }
+  Block* const* end() const { return v_.end(); }
+  usize size() const { return v_.size(); }
+  bool empty() const { return v_.empty(); }
+  Block* operator[](usize k) const { return v_[k]; }
+
+  inline void push_back(Block* b);
+  inline void erase_at(usize k);
+
+ private:
+  Function* fn_;
+  SmallVec<Block*, 2> v_;
+};
+
+struct Block {
+  std::vector<Inst*> insts; // phis first, terminator last
+  EdgeList succs;           // where the terminator goes
+  EdgeList preds;           // the reverse edges; their order matters to phis
+  i32 id = 0;               // position in Function::blocks
+  Function* fn;
+
+  // Analysis results, stored in place. Valid only while the epochs match.
+  i32 rpo     = -1;      // reverse postorder number
+  Block* idom = nullptr; // immediate dominator; the entry block is its own
+
+  explicit Block(Function* f) : succs(f), preds(f), fn(f) {}
+
+  Inst* terminator() const { return insts.empty() ? nullptr : insts.back(); }
+  void append(Inst* i)
+  {
+    i->block = this;
+    insts.push_back(i);
+  }
+  void insert_at(usize at, Inst* i)
+  { // O(n), but on a compact array
+    i->block = this;
+    insts.insert(insts.begin() + std::ptrdiff_t(at), i);
+  }
+};
+
+// --------------------------------------------------------------- Function --
+
+struct Function {
+  std::string name;
+  std::vector<Ty> params;
+  Ty ret_ty = Ty::None;
+  std::vector<Block*> blocks; // blocks[0] is the entry
+  i32 next_id = 0;            // every Inst id is below this
+
+  // An analysis is up to date iff its epoch equals cfg_epoch.
+  u32 cfg_epoch = 0;
+  u32 rpo_epoch = ~0u, dom_epoch = ~0u;
+
+  Function()                           = default;
+  Function(const Function&)            = delete;
+  Function& operator=(const Function&) = delete;
+  ~Function()
+  { // the arena owns the memory; release only what is outside it
+    for (Block* b: blocks) {
+      for (Inst* i: b->insts) {
+        i->ops.release();
+      }
+      b->~Block();
+    }
+  }
+
+  // Creates an instruction that is not in any block yet.
+  Inst* new_inst(Op op, Ty ty)
+  {
+    Inst* i = new (arena().alloc(sizeof(Inst), alignof(Inst))) Inst;
+    i->op   = op;
+    i->ty   = ty;
+    i->id   = next_id++;
+    return i;
+  }
+  Block* new_block()
+  {
+    Block* b = new (arena().alloc(sizeof(Block), alignof(Block))) Block(this);
+    b->id    = i32(blocks.size());
+    blocks.push_back(b);
+    ++cfg_epoch;
+    return b;
+  }
+};
+
+inline void
+EdgeList::push_back(Block* b)
+{
+  v_.push_back(b);
+  ++fn_->cfg_epoch;
+}
+inline void
+EdgeList::erase_at(usize k)
+{
+  v_.erase_at(k);
+  ++fn_->cfg_epoch;
+}
+
+// ----------------------------------------------------------------- Module --
+// (FTLC also keeps globals and string literals here, as plain vectors that
+// instructions refer to by index.)
+
+struct Module {
+  std::vector<std::unique_ptr<Function>> funcs;
+
+  Function* new_function(std::string name, std::vector<Ty> params, Ty ret_ty)
+  {
+    funcs.push_back(std::make_unique<Function>());
+    Function* f = funcs.back().get();
+    f->name     = std::move(name);
+    f->params   = std::move(params);
+    f->ret_ty   = ret_ty;
+    return f;
+  }
+};
+
+// --------------------------------------------------------------- Builder --
+
+struct IRBuilder { // appends to the end of a block
+  Function& f;
+  Block* b;
+
+  Inst* make(Op op, Ty ty, std::initializer_list<Inst*> ops = {})
+  {
+    Inst* i = f.new_inst(op, ty);
+    i->ops.assign(ops);
+    b->append(i);
+    return i;
+  }
+  Inst* constant(Ty ty, i64 v)
+  {
+    Inst* i = make(Op::Const, ty);
+    i->imm  = v;
+    return i;
+  }
+  Inst* arg(Ty ty, i64 number)
+  {
+    Inst* i = make(Op::Arg, ty);
+    i->imm  = number;
+    return i;
+  }
+  Inst* cmp(Op op, Inst* x, Inst* y) { return make(op, Ty::I32, {x, y}); }
+  Inst* store(Ty mem, Inst* addr, Inst* v)
+  {
+    Inst* i = make(Op::Store, Ty::None, {addr, v});
+    i->mem  = mem;
+    return i;
+  }
+  // Ends the block. The targets go into the edge lists, not the instruction.
+  void branch(Inst* cond, Block* t, Block* e = nullptr)
+  {
+    if (cond) {
+      make(Op::CondBr, Ty::None, {cond});
+    }
+    else {
+      make(Op::Br, Ty::None);
+    }
+    b->succs.push_back(t);
+    t->preds.push_back(b);
+    if (cond) {
+      b->succs.push_back(e);
+      e->preds.push_back(b);
+    }
+  }
+};
+
+// ------------------------------------------------------ Dense side tables --
+// Uses and replacements are not recorded in the IR. They are tables indexed by
+// Inst::id, built by the passes that want them and then thrown away.
+
+// All uses of every value, in one array: the users of v are
+// list[start[v->id]] up to list[start[v->id + 1]]. Two passes to build.
+struct UseLists {
+  std::vector<u32> start;
+  std::vector<Inst*> list;
+
+  explicit UseLists(const Function& f) : start(usize(f.next_id) + 1, 0)
+  {
+    for (const Block* b: f.blocks) { // count the uses of each value...
+      for (const Inst* i: b->insts) {
+        for (const Inst* o: i->ops) {
+          ++start[usize(o->id)];
+        }
+      }
+    }
+    for (usize k = 1; k < start.size(); ++k) { // ...find where each group ends
+      start[k] += start[k - 1];
+    }
+    list.resize(start.back());
+    for (usize b = f.blocks.size(); b-- > 0;) { // ...and fill backwards
+      const std::vector<Inst*>& insts = f.blocks[b]->insts;
+      for (usize i = insts.size(); i-- > 0;) {
+        for (usize k = insts[i]->ops.size(); k-- > 0;) {
+          list[--start[usize(insts[i]->ops[k]->id)]] = insts[i];
+        }
+      }
+    }
+  }
+
+  struct Range {
+    Inst *const *b, *const *e;
+    Inst* const* begin() const { return b; }
+    Inst* const* end() const { return e; }
+    usize size() const { return usize(e - b); }
+  };
+  Range of(const Inst* v) const
+  {
+    usize id = usize(v->id);
+    return {list.data() + start[id], list.data() + start[id + 1]};
+  }
+};
+
+// Collects "replace this value with that one" requests. apply() then rewrites
+// every operand, and drops dead instructions, in a single pass.
+struct Replacer {
+  std::vector<Inst*> to;
+
+  explicit Replacer(const Function& f) : to(usize(f.next_id), nullptr) {}
+
+  void set(Inst* from, Inst* with) { to[usize(from->id)] = with; }
+  Inst* resolve(Inst* v) const
+  { // follows chains of replacements
+    while (usize(v->id) < to.size() && to[usize(v->id)]) {
+      v = to[usize(v->id)];
+    }
+    return v;
+  }
+  void apply(Function& f)
+  {
+    for (Block* b: f.blocks) {
+      usize w = 0;
+      for (Inst* i: b->insts) {
+        if (i->dead) {
+          i->ops.release();
+          continue;
+        }
+        for (Inst*& o: i->ops) {
+          o = resolve(o);
+        }
+        b->insts[w++] = i;
+      }
+      b->insts.resize(w);
+    }
+  }
+};
+
+// ----------------------------------------------------------- CFG analyses --
+
+// Removes one incoming edge, and the matching operand of each phi.
+inline void
+remove_pred(Block* b, Block* pred)
+{
+  auto it = std::find(b->preds.begin(), b->preds.end(), pred);
+  if (it == b->preds.end()) {
+    return;
+  }
+  usize k = usize(it - b->preds.begin());
+  b->preds.erase_at(k);
+  for (Inst* i: b->insts) {
+    if (i->op != Op::Phi) {
+      break;
+    }
+    i->ops.erase_at(k);
+  }
+}
+
+// Sorts f.blocks into reverse postorder, dropping unreachable blocks, so that
+// afterwards id == rpo == position. (FTLC does the same, without recursion.)
+inline void
+postorder(Block* b, std::vector<u8>& seen, std::vector<Block*>& out)
+{
+  seen[usize(b->id)] = 1;
+  for (Block* s: b->succs) {
+    if (!seen[usize(s->id)]) {
+      postorder(s, seen, out);
+    }
+  }
+  out.push_back(b);
+}
+inline void
+compute_rpo(Function& f)
+{
+  if (f.rpo_epoch == f.cfg_epoch) {
+    return; // still valid
+  }
+  for (usize k = 0; k < f.blocks.size(); ++k) {
+    f.blocks[k]->id = i32(k);
+  }
+  std::vector<u8> seen(f.blocks.size(), 0);
+  std::vector<Block*> order;
+  postorder(f.blocks[0], seen, order);
+  std::reverse(order.begin(), order.end());
+
+  for (Block* b: f.blocks) {
+    if (!seen[usize(b->id)]) {
+      for (Block* s: b->succs) {
+        remove_pred(s, b);
+      }
+    }
+  }
+  for (Block* b: f.blocks) {
+    if (!seen[usize(b->id)]) {
+      for (Inst* i: b->insts) {
+        i->ops.release();
+      }
+      b->~Block();
+    }
+  }
+  if (order != f.blocks) {
+    f.blocks = std::move(order);
+    ++f.cfg_epoch;
+  }
+  for (usize k = 0; k < f.blocks.size(); ++k) {
+    f.blocks[k]->id = f.blocks[k]->rpo = i32(k);
+  }
+  f.rpo_epoch = f.cfg_epoch;
+}
+
+inline void
+compute_dominators(Function& f)
+{
+  if (f.dom_epoch == f.cfg_epoch) {
+    return; // still valid
+  }
+  assert(f.rpo_epoch == f.cfg_epoch && "compute_rpo() first");
+  for (Block* b: f.blocks) {
+    b->idom = nullptr;
+  }
+  f.blocks[0]->idom = f.blocks[0];
+  for (bool changed = true; changed;) {
+    changed = false;
+    for (usize k = 1; k < f.blocks.size(); ++k) {
+      Block *b = f.blocks[k], *dom = nullptr;
+      for (Block* p: b->preds) {
+        if (!p->idom) {
+          continue; // not reached yet
+        }
+        if (!dom) {
+          dom = p;
+          continue;
+        }
+        while (p != dom) { // walk up to the common dominator
+          while (p->rpo > dom->rpo) {
+            p = p->idom;
+          }
+          while (dom->rpo > p->rpo) {
+            dom = dom->idom;
+          }
+        }
+      }
+      if (dom != b->idom) {
+        b->idom = dom, changed = true;
+      }
+    }
+  }
+  f.dom_epoch = f.cfg_epoch;
+}
+
+// ---------------------------------------------------------------- Printer --
+// The same text that FTLC's own printer gives. Constants appear only where
+// they are used, although they are instructions in some block.
+
+inline void
+print_operand(const Inst* o, std::ostream& out)
+{
+  if (o->is_const()) {
+    out << o->imm;
+  }
+  else {
+    out << "%" << o->id;
+  }
+}
+
+inline void
+print(const Function& f, std::ostream& out)
+{
+  out << "func " << f.name << "(";
+  for (usize k = 0; k < f.params.size(); ++k) {
+    out << (k ? ", " : "") << ty_name(f.params[k]);
+  }
+  out << ") -> " << ty_name(f.ret_ty) << " {\n";
+
+  for (const Block* b: f.blocks) {
+    out << "b" << b->id << ":";
+    if (!b->preds.empty()) {
+      out << "  ; preds";
+      for (const Block* p: b->preds) {
+        out << " b" << p->id;
+      }
+    }
+    out << "\n";
+    for (const Inst* i: b->insts) {
+      if (i->is_const()) {
+        continue;
+      }
+      out << "  ";
+      if (i->ty != Ty::None) {
+        out << "%" << i->id << ":" << ty_name(i->ty) << " = ";
+      }
+      out << op_name(i->op);
+      if (i->op == Op::Store) {
+        out << "." << ty_name(i->mem);
+      }
+      if (i->op == Op::Arg) {
+        out << " #" << i->imm;
+      }
+      for (usize k = 0; k < i->ops.size(); ++k) {
+        out << (k ? ", " : " ");
+        if (i->op == Op::Phi) {
+          out << "[b" << b->preds[k]->id << ": ";
+        }
+        print_operand(i->ops[k], out);
+        if (i->op == Op::Phi) {
+          out << "]";
+        }
+      }
+      if (i->op == Op::Br) {
+        out << " b" << b->succs[0]->id;
+      }
+      if (i->op == Op::CondBr) {
+        out << ", b" << b->succs[0]->id << ", b" << b->succs[1]->id;
+      }
+      out << "\n";
+    }
+  }
+  out << "}\n\n";
+}
+
+// ------------------------------------------------------------------- Demo --
+// Builds the IR for:
+//
+//   int sum(int n, int *out) {
+//     int s = 0;
+//     for (int i = 0; i < n; i++) s += i * 1;
+//     *out = s;
+//     return s;
+//   }
+
+int
+main()
+{
+  Module m;
+  Function* f  = m.new_function("sum", {Ty::I32, ptr_ty}, Ty::I32);
+  Block* entry = f->new_block();
+  Block* loop  = f->new_block();
+  Block* body  = f->new_block();
+  Block* done  = f->new_block();
+
+  IRBuilder e{*f, entry};
+  Inst* n    = e.arg(Ty::I32, 0);
+  Inst* out  = e.arg(ptr_ty, 1);
+  Inst* zero = e.constant(Ty::I32, 0);
+  Inst* one  = e.constant(Ty::I32, 1);
+  e.branch(nullptr, loop);
+
+  IRBuilder l{*f, loop};
+  Inst* i    = l.make(Op::Phi, Ty::I32); // operands come later
+  Inst* s    = l.make(Op::Phi, Ty::I32);
+  Inst* cond = l.cmp(Op::Slt, i, n);
+  l.branch(cond, body, done);
+
+  IRBuilder w{*f, body};
+  Inst* mul    = w.make(Op::Mul, Ty::I32, {i, one});
+  Inst* s_next = w.make(Op::Add, Ty::I32, {s, mul});
+  Inst* i_next = w.make(Op::Add, Ty::I32, {i, one});
+  w.branch(nullptr, loop);
+
+  // In the order of loop->preds, which is {entry, body}.
+  set_operands(i, {zero, i_next});
+  set_operands(s, {zero, s_next});
+
+  IRBuilder d{*f, done};
+  d.store(Ty::I32, out, s);
+  d.make(Op::Ret, Ty::None, {s});
+
+  print(*f, std::cout);
+
+  // Who uses i? Build the table, then look it up.
+  UseLists uses(*f);
+  std::cout << "uses of %" << i->id << ":";
+  for (Inst* u: uses.of(i)) {
+    std::cout << " %" << u->id;
+  }
+  std::cout << "\n";
+
+  compute_rpo(*f);
+  compute_dominators(*f);
+  for (Block* b: f->blocks) {
+    std::cout << "b" << b->id << " idom b" << b->idom->id << "\n";
+  }
+
+  // A tiny optimisation: x * 1 -> x. Record first, then rewrite everything.
+  Replacer replace(*f);
+  for (Block* b: f->blocks) {
+    for (Inst* x: b->insts) {
+      if (x->op == Op::Mul && x->ops[1]->is_const(1)) {
+        replace.set(x, x->ops[0]);
+        kill(x);
+      }
+    }
+  }
+  replace.apply(*f);
+  print(*f, std::cout);
+
+  // No edge was touched, so the analyses are still valid.
+  assert(f->dom_epoch == f->cfg_epoch);
+}

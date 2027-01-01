@@ -1,0 +1,900 @@
+// mini_clif.cpp - a minimal model of Cranelift's in-memory IR (CLIF).
+// Needs only C++17.
+//
+// Nothing here is linked by pointers. Every entity (Block, Inst, Value) is a
+// 32-bit index into a table, and a Function is a bundle of those tables:
+//
+//   Function
+//   |-- signature
+//   |-- DataFlowGraph   what things ARE
+//   |   |-- insts       Inst  -> InstructionData (16 bytes, operands inline)
+//   |   |-- results     Inst  -> list of result Values
+//   |   |-- blocks      Block -> list of parameter Values
+//   |   |-- values      Value -> type, and where it is defined
+//   |   `-- valueLists  one pool backing all the variable-length lists
+//   `-- Layout          what ORDER they are in
+//       |-- blocks      Block -> prev/next block, first/last instruction
+//       `-- insts       Inst  -> parent block, prev/next, sequence number
+//
+// Things that differ from LLVM:
+//   - Instructions and Values are separate; an instruction has 0..n results.
+//   - There are block parameters instead of phi instructions.
+//   - There are no use lists. Values are replaced by turning them into aliases.
+//   - Constants are instructions (iconst), not uniqued objects.
+//   - Blocks are not Values, and there is no pointer type (addresses are i64).
+//   - Functions stand alone; the IR has no enclosing module.
+//
+// Build: c++ -std=c++17 -Wall -Wextra mini_clif.cpp -o mini_clif
+
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
+
+// ------------------------------------------------------ Entity references --
+// Typed indices. The all-ones index is reserved to mean "none", so an optional
+// reference still takes only 4 bytes (PackedOption in Cranelift).
+
+template<class Tag>
+struct EntityRef {
+  uint32_t index = UINT32_MAX;
+  bool valid() const { return index != UINT32_MAX; }
+  bool operator==(EntityRef o) const { return index == o.index; }
+  bool operator!=(EntityRef o) const { return index != o.index; }
+};
+using Block = EntityRef<struct BlockTag>;
+using Inst  = EntityRef<struct InstTag>;
+using Value = EntityRef<struct ValueTag>;
+
+// ------------------------------------------------------------ Entity maps --
+
+// The table that defines an entity: pushing data allocates a new reference.
+template<class K, class V>
+class PrimaryMap {
+ public:
+  K push(V v)
+  {
+    data_.push_back(std::move(v));
+    return K{uint32_t(data_.size() - 1)};
+  }
+  V& operator[](K k) { return data_.at(k.index); }
+  const V& operator[](K k) const { return data_.at(k.index); }
+  uint32_t size() const { return uint32_t(data_.size()); }
+
+ private:
+  std::vector<V> data_;
+};
+
+// Extra data about entities defined elsewhere. Missing entries read as default.
+template<class K, class V>
+class SecondaryMap {
+ public:
+  V& operator[](K k)
+  {
+    assert(k.valid());
+    if (k.index >= data_.size()) {
+      data_.resize(k.index + 1);
+    }
+    return data_[k.index];
+  }
+  const V& operator[](K k) const
+  {
+    static const V dflt{};
+    return k.index < data_.size() ? data_[k.index] : dflt;
+  }
+
+ private:
+  std::vector<V> data_;
+};
+
+// ------------------------------------------------------------- Value lists --
+// A ValueList is a 4-byte handle to a vector stored inside a shared pool.
+// It does not own its memory: dropping the pool frees every list at once.
+
+struct ValueList {
+  uint32_t index = 0; // position of the first element; 0 = empty list
+};
+
+// A view of a list. Invalidated when the pool grows.
+struct ValueSlice {
+  Value* first;
+  uint32_t count;
+  Value* begin() const { return first; }
+  Value* end() const { return first + count; }
+  uint32_t size() const { return count; }
+  Value& operator[](uint32_t i) const
+  {
+    assert(i < count);
+    return first[i];
+  }
+};
+
+// Each list occupies a chunk of 4, 8, 16... slots: [length, elements..., spare]
+class ValueListPool {
+ public:
+  ValueSlice slice(ValueList l)
+  {
+    if (l.index == 0) {
+      return {nullptr, 0};
+    }
+    return {&data_[l.index], data_[l.index - 1].index};
+  }
+
+  void push(ValueList& l, Value v)
+  {
+    uint32_t len = slice(l).size();
+    if (len == 0) {
+      l.index = allocChunk(0) + 1;
+    }
+    else if (sizeClass(len + 1) != sizeClass(len)) { // full: move it
+      uint32_t from = l.index - 1;
+      uint32_t to   = allocChunk(sizeClass(len + 1));
+      for (uint32_t i = 1; i <= len; ++i) {
+        data_[to + i] = data_[from + i];
+      }
+      freeChunk(from, sizeClass(len));
+      l.index = to + 1;
+    }
+    data_[l.index + len]     = v;
+    data_[l.index - 1].index = len + 1;
+  }
+
+  ValueList make(const std::vector<Value>& values)
+  {
+    ValueList l;
+    for (Value v: values) {
+      push(l, v);
+    }
+    return l;
+  }
+
+ private:
+  static uint32_t sizeClass(uint32_t len)
+  { // the chunk also holds the length
+    uint32_t sc = 0;
+    while ((4u << sc) < len + 1) {
+      ++sc;
+    }
+    return sc;
+  }
+  uint32_t allocChunk(uint32_t sc)
+  {
+    if (sc < free_.size() && !free_[sc].empty()) {
+      uint32_t chunk = free_[sc].back();
+      free_[sc].pop_back();
+      return chunk;
+    }
+    uint32_t chunk = uint32_t(data_.size());
+    data_.resize(data_.size() + (4u << sc));
+    return chunk;
+  }
+  void freeChunk(uint32_t chunk, uint32_t sc)
+  {
+    if (sc >= free_.size()) {
+      free_.resize(sc + 1);
+    }
+    free_[sc].push_back(chunk);
+  }
+
+  std::vector<Value> data_; // lengths are stored as raw indices too
+  // Cranelift threads the free lists through the free chunks themselves.
+  std::vector<std::vector<uint32_t>> free_;
+};
+
+// A branch target plus the arguments for its block parameters. Packed into one
+// list: element 0 is really the Block, the rest are the arguments.
+struct BlockCall {
+  ValueList list;
+
+  static BlockCall make(ValueListPool& pool, Block dest, const std::vector<Value>& args)
+  {
+    BlockCall call;
+    pool.push(call.list, Value{dest.index});
+    for (Value v: args) {
+      pool.push(call.list, v);
+    }
+    return call;
+  }
+  Block block(ValueListPool& pool) const { return Block{pool.slice(list)[0].index}; }
+  ValueSlice args(ValueListPool& pool) const
+  {
+    ValueSlice s = pool.slice(list);
+    return {s.first + 1, s.count - 1};
+  }
+};
+
+// ------------------------------------------------------------------ Types --
+
+enum class Type : uint16_t { Invalid, I8, I32, I64 };
+
+inline const char*
+typeName(Type t)
+{
+  static const char* const names[] = {"invalid", "i8", "i32", "i64"};
+  return names[size_t(t)];
+}
+
+// ------------------------------------------------------- Instruction data --
+// Instructions are classified by format, i.e. by the shape of their operands.
+// Many opcodes share a format, so most code need only handle the formats.
+
+enum class Opcode : uint8_t {
+  Iconst, // UnaryImm
+  Iadd,
+  Isub,
+  Imul,   // Binary
+  Store,  // Store
+  Jump,   // Jump
+  Brif,   // Brif
+  Return, // MultiAry
+};
+
+inline const char*
+opcodeName(Opcode op)
+{
+  static const char* const names[] =
+      {"iconst", "iadd", "isub", "imul", "store", "jump", "brif", "return"};
+  return names[size_t(op)];
+}
+inline bool
+isTerminator(Opcode op)
+{
+  return op >= Opcode::Jump;
+}
+inline bool
+hasResult(Opcode op)
+{
+  return op <= Opcode::Imul;
+}
+
+enum class Format : uint8_t { UnaryImm, Binary, Store, Jump, Brif, MultiAry };
+
+// A tagged union (a Rust enum in Cranelift). Every member starts with the same
+// two fields, so `format` and `opcode` can be read whichever one is active.
+union InstructionData {
+  struct Header {
+    Format format;
+    Opcode opcode;
+  } header;
+
+  // An immediate and no value operands. This is how constants are made.
+  struct UnaryImm {
+    Format format = Format::UnaryImm;
+    Opcode opcode;
+    int64_t imm;
+  } unaryImm;
+
+  // Two value operands, stored inline.
+  struct Binary {
+    Format format = Format::Binary;
+    Opcode opcode;
+    Value args[2];
+  } binary;
+
+  // Memory access: operands are {data, address}, plus a constant offset.
+  // (Cranelift also has memory flags here.)
+  struct Store {
+    Format format = Format::Store;
+    Opcode opcode;
+    Value args[2];
+    int32_t offset;
+  } store;
+
+  // Unconditional branch.
+  struct Jump {
+    Format format = Format::Jump;
+    Opcode opcode;
+    BlockCall dest;
+  } jump;
+
+  // Conditional branch: {if non-zero, if zero}, each with its own arguments.
+  struct Brif {
+    Format format = Format::Brif;
+    Opcode opcode;
+    Value cond;
+    BlockCall dests[2];
+  } brif;
+
+  // Any number of value operands, stored in the pool.
+  struct MultiAry {
+    Format format = Format::MultiAry;
+    Opcode opcode;
+    ValueList args;
+  } multiAry;
+
+  InstructionData(UnaryImm d) : unaryImm(d) {}
+  InstructionData(Binary d) : binary(d) {}
+  InstructionData(Store d) : store(d) {}
+  InstructionData(Jump d) : jump(d) {}
+  InstructionData(Brif d) : brif(d) {}
+  InstructionData(MultiAry d) : multiAry(d) {}
+
+  Format format() const { return header.format; }
+  Opcode opcode() const { return header.opcode; }
+};
+static_assert(sizeof(InstructionData) == 16, "same size as in Cranelift");
+
+// --------------------------------------------------------- Data flow graph --
+
+struct BlockData {
+  ValueList params;
+};
+
+// Where a value comes from. (Cranelift packs this into 10 bytes, and has a
+// fourth kind, Union, for the e-graph used by its optimiser.)
+struct ValueData {
+  enum Kind : uint8_t {
+    Result, // result number `num` of instruction `ref`
+    Param,  // parameter number `num` of block `ref`
+    Alias,  // just another name for value `ref`
+  };
+  Kind kind;
+  Type type;
+  uint16_t num;
+  uint32_t ref;
+};
+
+class DataFlowGraph {
+ public:
+  PrimaryMap<Inst, InstructionData> insts;
+  SecondaryMap<Inst, ValueList> results;
+  PrimaryMap<Block, BlockData> blocks;
+  PrimaryMap<Value, ValueData> values;
+  ValueListPool valueLists;
+
+  Block makeBlock() { return blocks.push(BlockData{}); }
+
+  Value appendBlockParam(Block b, Type type)
+  {
+    uint32_t num = blockParams(b).size();
+    Value v      = values.push({ValueData::Param, type, uint16_t(num), b.index});
+    valueLists.push(blocks[b].params, v);
+    return v;
+  }
+
+  // Creates an instruction and its result. It is not in any block until it is
+  // added to the Layout.
+  Inst makeInst(InstructionData data, Type resultType = Type::Invalid)
+  {
+    Inst inst = insts.push(data);
+    if (hasResult(data.opcode())) {
+      assert(resultType != Type::Invalid);
+      Value v = values.push({ValueData::Result, resultType, 0, inst.index});
+      valueLists.push(results[inst], v);
+    }
+    return inst;
+  }
+
+  ValueSlice instResults(Inst i) { return valueLists.slice(results[i]); }
+  ValueSlice blockParams(Block b) { return valueLists.slice(blocks[b].params); }
+  Type valueType(Value v) const { return values[v].type; }
+
+  // The instruction defining v, or an invalid Inst if v is a block parameter.
+  Inst definingInst(Value v) const
+  {
+    const ValueData& d = values[resolveAliases(v)];
+    return d.kind == ValueData::Result ? Inst{d.ref} : Inst{};
+  }
+
+  // Calls fn(Value &) on every value operand, including branch arguments.
+  template<class Fn>
+  void forEachOperand(Inst inst, Fn fn)
+  {
+    InstructionData& d = insts[inst];
+    switch (d.format()) {
+      case Format::UnaryImm:
+        break;
+      case Format::Binary:
+        for (Value& v: d.binary.args) {
+          fn(v);
+        }
+        break;
+      case Format::Store:
+        for (Value& v: d.store.args) {
+          fn(v);
+        }
+        break;
+      case Format::Brif:
+        fn(d.brif.cond);
+        break;
+      case Format::MultiAry:
+        for (Value& v: valueLists.slice(d.multiAry.args)) {
+          fn(v);
+        }
+        break;
+      case Format::Jump:
+        break;
+    }
+    for (BlockCall call: branchDests(inst)) {
+      for (Value& v: call.args(valueLists)) {
+        fn(v);
+      }
+    }
+  }
+
+  std::vector<BlockCall> branchDests(Inst inst) const
+  {
+    const InstructionData& d = insts[inst];
+    if (d.format() == Format::Jump) {
+      return {d.jump.dest};
+    }
+    if (d.format() == Format::Brif) {
+      return {d.brif.dests[0], d.brif.dests[1]};
+    }
+    return {};
+  }
+
+  // ---- Replacing values ----
+  // With no use lists, the users of a value can't be found cheaply. Instead
+  // the old value itself becomes an alias, in O(1), and readers see through it.
+
+  Value resolveAliases(Value v) const
+  {
+    while (values[v].kind == ValueData::Alias) {
+      v = Value{values[v].ref};
+    }
+    return v;
+  }
+
+  // Detaches inst's single result and makes it an alias of `replacement`.
+  void replaceResultWithAlias(Inst inst, Value replacement)
+  {
+    assert(instResults(inst).size() == 1);
+    Value old      = instResults(inst)[0];
+    Value original = resolveAliases(replacement);
+    assert(old != original && "alias would form a loop");
+    assert(valueType(old) == valueType(original));
+    results[inst] = ValueList{}; // the pool slots are simply abandoned
+    values[old]   = {ValueData::Alias, valueType(original), 0, original.index};
+  }
+
+  // Rewrites all operands to skip aliases: one pass over the whole function.
+  void resolveAllAliases()
+  {
+    for (uint32_t i = 0; i < insts.size(); ++i) {
+      forEachOperand(Inst{i}, [&](Value& v) { v = resolveAliases(v); });
+    }
+    for (uint32_t i = 0; i < values.size(); ++i) {
+      if (values[Value{i}].kind == ValueData::Alias) {
+        values[Value{i}].type = Type::Invalid; // dead: nothing refers to it
+      }
+    }
+  }
+};
+
+// ----------------------------------------------------------------- Layout --
+// Program order, as doubly linked lists of indices held in side tables. The
+// instructions themselves don't know where they are.
+
+class Layout {
+ public:
+  void appendBlock(Block b)
+  {
+    BlockNode& node                                = blocks_[b];
+    node.prev                                      = last_;
+    (last_.valid() ? blocks_[last_].next : first_) = b;
+    last_                                          = b;
+  }
+
+  void appendInst(Inst inst, Block b) { insert(inst, b, Inst{}); }
+  void insertInstBefore(Inst inst, Inst before) { insert(inst, instBlock(before), before); }
+
+  // Takes inst out of the program. Its data stays in the DataFlowGraph.
+  void removeInst(Inst inst)
+  {
+    InstNode node = insts_[inst];
+    assert(node.block.valid() && "instruction is not in the layout");
+    BlockNode& b                                               = blocks_[node.block];
+    (node.prev.valid() ? insts_[node.prev].next : b.firstInst) = node.next;
+    (node.next.valid() ? insts_[node.next].prev : b.lastInst)  = node.prev;
+    insts_[inst]                                               = InstNode{};
+  }
+
+  Block firstBlock() const { return first_; }
+  Block nextBlock(Block b) const { return blocks_[b].next; }
+  Inst firstInst(Block b) const { return blocks_[b].firstInst; }
+  Inst lastInst(Block b) const { return blocks_[b].lastInst; }
+  Inst nextInst(Inst i) const { return insts_[i].next; }
+  Block instBlock(Inst i) const { return insts_[i].block; }
+
+  // Does a come before b? O(1), for two instructions in the same block.
+  bool comesBefore(Inst a, Inst b) const
+  {
+    assert(instBlock(a) == instBlock(b));
+    return insts_[a].seq < insts_[b].seq;
+  }
+
+ private:
+  struct BlockNode {
+    Block prev, next;
+    Inst firstInst, lastInst;
+  };
+  struct InstNode {
+    Block block;
+    Inst prev, next;
+    uint32_t seq = 0; // increases through a block, with gaps for insertions
+  };
+  static constexpr uint32_t Stride = 10;
+
+  // Inserts before `before`, or at the end of the block if that is invalid.
+  void insert(Inst inst, Block b, Inst before)
+  {
+    assert(!insts_[inst].block.valid() && "already in the layout");
+    BlockNode& bn = blocks_[b];
+    Inst prev     = before.valid() ? insts_[before].prev : bn.lastInst;
+    insts_[inst]  = {b, prev, before, 0};
+    (prev.valid() ? insts_[prev].next : bn.firstInst)    = inst;
+    (before.valid() ? insts_[before].prev : bn.lastInst) = inst;
+
+    uint32_t lo = prev.valid() ? insts_[prev].seq : 0;
+    if (!before.valid()) {
+      insts_[inst].seq = lo + Stride;
+    }
+    else {
+      insts_[inst].seq = lo + (insts_[before].seq - lo) / 2;
+      if (insts_[inst].seq == lo) { // no gap left: renumber the block
+        uint32_t seq = 0;
+        for (Inst i = bn.firstInst; i.valid(); i = insts_[i].next) {
+          insts_[i].seq = seq += Stride;
+        }
+      }
+    }
+  }
+
+  SecondaryMap<Block, BlockNode> blocks_;
+  SecondaryMap<Inst, InstNode> insts_;
+  Block first_, last_;
+};
+
+// --------------------------------------------------------------- Function --
+
+struct Signature {
+  std::vector<Type> params;
+  std::vector<Type> returns;
+};
+
+// No pointers anywhere inside, so the implicit copy is a correct deep copy.
+struct Function {
+  std::string name;
+  Signature signature;
+  DataFlowGraph dfg;
+  Layout layout;
+};
+
+// ----------------------------------------------------- Control flow graph --
+// Not part of the Function: an analysis, recomputed when it is needed.
+
+struct ControlFlowGraph {
+  SecondaryMap<Block, std::vector<Block>> preds, succs;
+
+  explicit ControlFlowGraph(Function& f)
+  {
+    for (Block b = f.layout.firstBlock(); b.valid(); b = f.layout.nextBlock(b)) {
+      Inst last = f.layout.lastInst(b);
+      if (!last.valid()) {
+        continue;
+      }
+      for (BlockCall call: f.dfg.branchDests(last)) {
+        Block dest = call.block(f.dfg.valueLists);
+        succs[b].push_back(dest);
+        preds[dest].push_back(b);
+      }
+    }
+  }
+};
+
+// ---------------------------------------------------------------- Builder --
+// Creates instructions in the DataFlowGraph and appends them to a block.
+
+class Builder {
+ public:
+  explicit Builder(Function& f) : f_(f) {}
+
+  Block createBlock()
+  {
+    Block b = f_.dfg.makeBlock();
+    f_.layout.appendBlock(b);
+    return b;
+  }
+  void switchTo(Block b) { cur_ = b; }
+
+  Value iconst(Type type, int64_t imm)
+  {
+    if (type == Type::I8) {
+      imm &= 0xff;
+    }
+    if (type == Type::I32) {
+      imm &= 0xffffffff;
+    }
+    InstructionData::UnaryImm d;
+    d.opcode = Opcode::Iconst;
+    d.imm    = imm;
+    return result(append(d, type));
+  }
+  Value binary(Opcode op, Value x, Value y)
+  {
+    assert(op >= Opcode::Iadd && op <= Opcode::Imul);
+    assert(f_.dfg.valueType(x) == f_.dfg.valueType(y));
+    InstructionData::Binary d;
+    d.opcode  = op;
+    d.args[0] = x;
+    d.args[1] = y;
+    return result(append(d, f_.dfg.valueType(x)));
+  }
+  void store(Value data, Value addr, int32_t offset = 0)
+  {
+    assert(f_.dfg.valueType(addr) == Type::I64);
+    InstructionData::Store d;
+    d.opcode  = Opcode::Store;
+    d.args[0] = data;
+    d.args[1] = addr;
+    d.offset  = offset;
+    append(d);
+  }
+  void jump(Block dest, const std::vector<Value>& args = {})
+  {
+    InstructionData::Jump d;
+    d.opcode = Opcode::Jump;
+    d.dest   = BlockCall::make(f_.dfg.valueLists, dest, args);
+    append(d);
+  }
+  void brif(Value cond,
+            Block ifTrue,
+            const std::vector<Value>& trueArgs,
+            Block ifFalse,
+            const std::vector<Value>& falseArgs)
+  {
+    InstructionData::Brif d;
+    d.opcode   = Opcode::Brif;
+    d.cond     = cond;
+    d.dests[0] = BlockCall::make(f_.dfg.valueLists, ifTrue, trueArgs);
+    d.dests[1] = BlockCall::make(f_.dfg.valueLists, ifFalse, falseArgs);
+    append(d);
+  }
+  void ret(const std::vector<Value>& values)
+  {
+    InstructionData::MultiAry d;
+    d.opcode = Opcode::Return;
+    d.args   = f_.dfg.valueLists.make(values);
+    append(d);
+  }
+
+ private:
+  Inst append(InstructionData d, Type resultType = Type::Invalid)
+  {
+    Inst last = f_.layout.lastInst(cur_);
+    assert(!last.valid() || !isTerminator(f_.dfg.insts[last].opcode()));
+    (void)last;
+    Inst inst = f_.dfg.makeInst(d, resultType);
+    f_.layout.appendInst(inst, cur_);
+    return inst;
+  }
+  Value result(Inst i) { return f_.dfg.instResults(i)[0]; }
+
+  Function& f_;
+  Block cur_;
+};
+
+// ---------------------------------------------------------------- Printer --
+// Emits Cranelift's textual format (.clif).
+
+class Printer {
+ public:
+  Printer(std::ostream& os, Function& f) : os_(os), f_(f), dfg_(f.dfg) {}
+
+  void print()
+  {
+    os_ << "function %" << f_.name << "(";
+    printTypes(f_.signature.params);
+    os_ << ")";
+    if (!f_.signature.returns.empty()) {
+      os_ << " -> ";
+      printTypes(f_.signature.returns);
+    }
+    os_ << " {\n";
+    const Layout& layout = f_.layout;
+    for (Block b = layout.firstBlock(); b.valid(); b = layout.nextBlock(b)) {
+      os_ << "block" << b.index;
+      ValueSlice params = dfg_.blockParams(b);
+      for (uint32_t i = 0; i < params.size(); ++i) {
+        os_ << (i ? ", v" : "(v") << params[i].index << ": " << typeName(dfg_.valueType(params[i]));
+      }
+      os_ << (params.size() ? "):\n" : ":\n");
+      for (Value v: params) {
+        printAliasesOf(v);
+      }
+      for (Inst i = layout.firstInst(b); i.valid(); i = layout.nextInst(i)) {
+        print(i);
+      }
+    }
+    os_ << "}\n";
+  }
+
+ private:
+  void printTypes(const std::vector<Type>& types)
+  {
+    for (size_t i = 0; i < types.size(); ++i) {
+      os_ << (i ? ", " : "") << typeName(types[i]);
+    }
+  }
+
+  void printValues(ValueSlice values)
+  {
+    for (uint32_t i = 0; i < values.size(); ++i) {
+      os_ << (i ? ", v" : "v") << values[i].index;
+    }
+  }
+
+  void printAliasesOf(Value v)
+  {
+    for (uint32_t i = 0; i < dfg_.values.size(); ++i) {
+      const ValueData& d = dfg_.values[Value{i}];
+      if (d.kind == ValueData::Alias && d.type != Type::Invalid && d.ref == v.index) {
+        os_ << "    v" << i << " -> v" << v.index << "\n";
+        printAliasesOf(Value{i});
+      }
+    }
+  }
+
+  void print(BlockCall call)
+  {
+    os_ << "block" << call.block(dfg_.valueLists).index;
+    ValueSlice args = call.args(dfg_.valueLists);
+    if (args.size()) {
+      os_ << "(";
+      printValues(args);
+      os_ << ")";
+    }
+  }
+
+  void print(Inst inst)
+  {
+    const InstructionData& d = dfg_.insts[inst];
+    ValueSlice results       = dfg_.instResults(inst);
+    os_ << "    ";
+    if (results.size()) {
+      printValues(results);
+      os_ << " = ";
+    }
+    os_ << opcodeName(d.opcode());
+
+    switch (d.format()) {
+      case Format::UnaryImm:
+        os_ << "." << typeName(dfg_.valueType(results[0])) << " " << d.unaryImm.imm;
+        break;
+      case Format::Binary:
+        os_ << " v" << d.binary.args[0].index << ", v" << d.binary.args[1].index;
+        break;
+      case Format::Store:
+        os_ << " v" << d.store.args[0].index << ", v" << d.store.args[1].index;
+        if (d.store.offset) {
+          os_ << (d.store.offset > 0 ? "+" : "") << d.store.offset;
+        }
+        break;
+      case Format::Jump:
+        os_ << " ";
+        print(d.jump.dest);
+        break;
+      case Format::Brif:
+        os_ << " v" << d.brif.cond.index << ", ";
+        print(d.brif.dests[0]);
+        os_ << ", ";
+        print(d.brif.dests[1]);
+        break;
+      case Format::MultiAry: {
+        ValueSlice args = dfg_.valueLists.slice(d.multiAry.args);
+        os_ << (args.size() ? " " : "");
+        printValues(args);
+        break;
+      }
+    }
+    os_ << "\n";
+    for (Value v: results) {
+      printAliasesOf(v);
+    }
+  }
+
+  std::ostream& os_;
+  Function& f_;
+  DataFlowGraph& dfg_;
+};
+
+// ------------------------------------------------------------------- Demo --
+// Builds the IR for:
+//
+//   int sum(int n, int *out) {
+//     int s = 0;
+//     for (int i = n; i != 0; i--) s += i * 1;
+//     *out = s;
+//     return s;
+//   }
+
+int
+main()
+{
+  Function f;
+  f.name      = "sum";
+  f.signature = {{Type::I32, Type::I64}, {Type::I32}};
+
+  Builder b(f);
+  Block entry = b.createBlock();
+  Block loop  = b.createBlock();
+  Block body  = b.createBlock();
+  Block done  = b.createBlock();
+
+  // The entry block's parameters are the function's arguments.
+  Value n   = f.dfg.appendBlockParam(entry, Type::I32);
+  Value out = f.dfg.appendBlockParam(entry, Type::I64);
+  // These take the place of phis: each jump to the loop supplies i and s.
+  Value i = f.dfg.appendBlockParam(loop, Type::I32);
+  Value s = f.dfg.appendBlockParam(loop, Type::I32);
+
+  b.switchTo(entry);
+  Value zero = b.iconst(Type::I32, 0);
+  b.jump(loop, {n, zero});
+
+  b.switchTo(loop);
+  b.brif(i, body, {}, done, {});
+
+  b.switchTo(body);
+  Value one   = b.iconst(Type::I32, 1);
+  Value mul   = b.binary(Opcode::Imul, i, one);
+  Value sNext = b.binary(Opcode::Iadd, s, mul);
+  Value iNext = b.binary(Opcode::Isub, i, one);
+  b.jump(loop, {iNext, sNext});
+
+  b.switchTo(done);
+  b.store(s, out);
+  b.ret({s});
+
+  Printer printer(std::cout, f);
+  printer.print();
+
+  // Counting uses means scanning every instruction.
+  unsigned uses = 0;
+  for (Block bb = f.layout.firstBlock(); bb.valid(); bb = f.layout.nextBlock(bb)) {
+    for (Inst in = f.layout.firstInst(bb); in.valid(); in = f.layout.nextInst(in)) {
+      f.dfg.forEachOperand(in, [&](Value& v) { uses += v == i; });
+    }
+  }
+  std::cout << "\n; v" << i.index << " has " << uses << " uses\n";
+
+  ControlFlowGraph cfg(f);
+  for (Block bb = f.layout.firstBlock(); bb.valid(); bb = f.layout.nextBlock(bb)) {
+    std::cout << "; block" << bb.index << ": preds {";
+    for (Block p: cfg.preds[bb]) {
+      std::cout << " block" << p.index;
+    }
+    std::cout << " } succs {";
+    for (Block p: cfg.succs[bb]) {
+      std::cout << " block" << p.index;
+    }
+    std::cout << " }\n";
+  }
+
+  // A tiny optimisation: x * 1 -> x.
+  for (Block bb = f.layout.firstBlock(); bb.valid(); bb = f.layout.nextBlock(bb)) {
+    for (Inst in = f.layout.firstInst(bb); in.valid();) {
+      Inst next                = f.layout.nextInst(in); // `in` may be removed below
+      const InstructionData& d = f.dfg.insts[in];
+      if (d.opcode() == Opcode::Imul) {
+        Inst def = f.dfg.definingInst(d.binary.args[1]);
+        if (def.valid() && f.dfg.insts[def].opcode() == Opcode::Iconst &&
+            f.dfg.insts[def].unaryImm.imm == 1) {
+          f.dfg.replaceResultWithAlias(in, d.binary.args[0]);
+          f.layout.removeInst(in);
+        }
+      }
+      in = next;
+    }
+  }
+  std::cout << "\n; after folding x * 1 (the old result is now an alias):\n";
+  printer.print();
+
+  f.dfg.resolveAllAliases();
+  std::cout << "\n; after resolving aliases:\n";
+  printer.print();
+}

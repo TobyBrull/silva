@@ -1,0 +1,815 @@
+// mini_ir.cpp - a minimal model of LLVM's in-memory IR. Needs only C++17.
+//
+//   Containment:  Module > Function > BasicBlock > Instruction
+//   Data flow:    each operand is a Use, linked into the used Value's use list
+//   Control flow: implicit, in the block operands of terminators
+//
+//   Value
+//   |-- Argument
+//   |-- BasicBlock
+//   `-- User
+//       |-- Constant:    ConstantInt, Function
+//       `-- Instruction: BinaryInst, StoreInst, PhiInst, BranchInst, ReturnInst
+//
+// Build: c++ -std=c++17 -Wall -Wextra mini_ir.cpp -o mini_ir
+
+#include <cassert>
+#include <cstdint>
+#include <deque>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+class Context;
+class Value;
+class User;
+class BasicBlock;
+class Function;
+class Module;
+
+// ---------------------------------------------------------------- Casting --
+// LLVM-style RTTI: each class has a classof() that inspects the kind tag.
+
+template<class To, class From>
+bool
+isa(const From* v)
+{
+  return To::classof(v);
+}
+template<class To, class From>
+To*
+cast(From* v)
+{
+  assert(isa<To>(v) && "cast to the wrong class");
+  return static_cast<To*>(v);
+}
+template<class To, class From>
+To*
+dyn_cast(From* v)
+{
+  return isa<To>(v) ? static_cast<To*>(v) : nullptr;
+}
+
+// ---------------------------------------------------------- Intrusive list --
+// The links live in the elements, so an element can be unlinked in O(1) given
+// only a pointer to it. The list owns its elements.
+
+template<class T, class Parent>
+class ListNode {
+ public:
+  T* next() const { return next_; }
+  T* prev() const { return prev_; }
+  Parent* parent() const { return parent_; }
+
+ private:
+  template<class, class>
+  friend class IntrusiveList;
+  T* prev_        = nullptr;
+  T* next_        = nullptr;
+  Parent* parent_ = nullptr;
+};
+
+template<class T, class Parent>
+class IntrusiveList {
+  using Node = ListNode<T, Parent>;
+  static_assert(std::derived_from<T, Node>);
+
+ public:
+  explicit IntrusiveList(Parent* owner) : owner_(owner) {}
+  IntrusiveList(const IntrusiveList&)            = delete;
+  IntrusiveList& operator=(const IntrusiveList&) = delete;
+  ~IntrusiveList()
+  {
+    while (head_) {
+      erase(head_);
+    }
+  }
+
+  // Inserts before `pos`, or at the end if `pos` is null.
+  void insert(T* pos, T* elem)
+  {
+    assert(!elem->parent_ && "element is already in a list");
+    T* before     = pos ? static_cast<Node*>(pos)->prev_ : tail_;
+    elem->parent_ = owner_;
+    elem->prev_   = before;
+    elem->next_   = pos;
+    (before ? static_cast<Node*>(before)->next_ : head_) = elem;
+    (pos ? static_cast<Node*>(pos)->prev_ : tail_)       = elem;
+  }
+
+  // Unlinks without deleting; the caller takes ownership.
+  T* remove(T* elem)
+  {
+    assert(elem->parent_ == owner_ && "element is not in this list");
+    (elem->prev_ ? static_cast<Node*>(elem->prev_)->next_ : head_) = elem->next_;
+    (elem->next_ ? static_cast<Node*>(elem->next_)->prev_ : tail_) = elem->prev_;
+    elem->prev_ = elem->next_ = nullptr;
+    elem->parent_             = nullptr;
+    return elem;
+  }
+
+  void erase(T* elem) { delete remove(elem); }
+
+  T* front() const { return head_; }
+  T* back() const { return tail_; }
+
+  struct iterator {
+    T* cur;
+    T* operator*() const { return cur; }
+    iterator& operator++()
+    {
+      cur = static_cast<Node*>(cur)->next_;
+      return *this;
+    }
+    bool operator!=(const iterator& o) const { return cur != o.cur; }
+  };
+  iterator begin() const { return {head_}; }
+  iterator end() const { return {nullptr}; }
+
+ private:
+  Parent* owner_;
+  T* head_ = nullptr;
+  T* tail_ = nullptr;
+};
+
+// ------------------------------------------------------------------- Type --
+// Uniqued by the Context, so two types are equal iff their pointers are equal.
+
+class Type {
+ public:
+  enum Kind { Void, Label, Ptr, Int };
+
+  Context& context() const { return ctx_; }
+  Kind kind() const { return kind_; }
+  std::string str() const
+  {
+    switch (kind_) {
+      case Void:
+        return "void";
+      case Label:
+        return "label";
+      case Ptr:
+        return "ptr";
+      case Int:
+        return "i" + std::to_string(bits_);
+    }
+    return "?";
+  }
+
+ private:
+  friend class Context;
+  Type(Context& ctx, Kind kind, unsigned bits = 0) : ctx_(ctx), kind_(kind), bits_(bits) {}
+  Context& ctx_;
+  Kind kind_;
+  unsigned bits_;
+};
+
+// -------------------------------------------------------------------- Use --
+// One operand slot: an edge from a User to the Value it uses. All the Uses of
+// a Value form a linked list threaded through the Use objects themselves.
+
+class Use {
+ public:
+  Use(User* user, Value* v) : user_(user) { set(v); }
+  ~Use() { set(nullptr); }
+  Use(const Use&)            = delete;
+  Use& operator=(const Use&) = delete;
+
+  Value* get() const { return val_; }
+  User* user() const { return user_; }
+  Use* next() const { return next_; }
+  void set(Value* v); // moves this Use to v's use list
+
+ private:
+  Value* val_ = nullptr;
+  Use* next_  = nullptr;
+  Use** prev_ = nullptr; // whichever pointer currently points at this Use
+  User* user_;
+};
+
+// ------------------------------------------------------------------ Value --
+
+class Value {
+ public:
+  // Grouped so that abstract classes can be tested with a range check.
+  enum Kind {
+    ArgumentKind,
+    BasicBlockKind,
+    ConstantIntKind, // first Constant
+    FunctionKind,    // last Constant
+    BinaryKind,      // first Instruction
+    StoreKind,
+    PhiKind,
+    BranchKind, // first terminator
+    ReturnKind, // last terminator, last Instruction
+  };
+
+  // LLVM avoids a vtable here and switches on the kind tag to delete.
+  virtual ~Value() { assert(!uses_ && "value destroyed while still in use"); }
+  Value(const Value&)            = delete;
+  Value& operator=(const Value&) = delete;
+
+  Kind kind() const { return kind_; }
+  Type* type() const { return type_; }
+  const std::string& name() const { return name_; }
+  void setName(std::string n) { name_ = std::move(n); }
+
+  Use* firstUse() const { return uses_; }
+  unsigned numUses() const
+  {
+    unsigned n = 0;
+    for (Use* u = uses_; u; u = u->next()) {
+      ++n;
+    }
+    return n;
+  }
+
+  // Points every user of this value at `v` instead. O(number of uses).
+  void replaceAllUsesWith(Value* v)
+  {
+    assert(v != this && v->type() == type_);
+    while (uses_) {
+      uses_->set(v);
+    }
+  }
+
+ protected:
+  Value(Kind kind, Type* type, std::string name = "")
+    : kind_(kind), type_(type), name_(std::move(name))
+  {
+  }
+
+ private:
+  friend class Use;
+  Kind kind_;
+  Type* type_;
+  Use* uses_ = nullptr;
+  std::string name_; // just a label; operands never refer to values by name
+};
+
+inline void
+Use::set(Value* v)
+{
+  if (val_) { // unlink from the old value's list
+    *prev_ = next_;
+    if (next_) {
+      next_->prev_ = prev_;
+    }
+  }
+  val_ = v;
+  if (v) { // push onto the front of the new value's list
+    next_ = v->uses_;
+    if (next_) {
+      next_->prev_ = &next_;
+    }
+    prev_    = &v->uses_;
+    v->uses_ = this;
+  }
+}
+
+class Argument : public Value {
+ public:
+  Argument(Type* type, std::string name, Function* parent)
+    : Value(ArgumentKind, type, std::move(name)), parent_(parent)
+  {
+  }
+  Function* parent() const { return parent_; }
+  static bool classof(const Value* v) { return v->kind() == ArgumentKind; }
+
+ private:
+  Function* parent_;
+};
+
+// ------------------------------------------------------------------- User --
+// A Value that has operands.
+
+class User : public Value {
+ public:
+  unsigned numOperands() const { return unsigned(operands_.size()); }
+  Value* operand(unsigned i) const { return operands_[i].get(); }
+  void setOperand(unsigned i, Value* v) { operands_[i].set(v); }
+  void dropAllReferences() { operands_.clear(); }
+  static bool classof(const Value* v) { return v->kind() >= ConstantIntKind; }
+
+ protected:
+  using Value::Value;
+  void addOperand(Value* v) { operands_.emplace_back(this, v); }
+
+ private:
+  // Uses are linked by address, so they must not move; push_back on a deque
+  // guarantees that. LLVM instead allocates them just before the User object,
+  // or in a separate growable array for phis.
+  std::deque<Use> operands_;
+};
+
+// -------------------------------------------------------------- Constants --
+
+class Constant : public User {
+ public:
+  static bool classof(const Value* v)
+  {
+    return v->kind() >= ConstantIntKind && v->kind() <= FunctionKind;
+  }
+
+ protected:
+  using User::User;
+};
+
+class ConstantInt : public Constant { // uniqued by the Context
+ public:
+  int64_t value() const { return value_; }
+  static bool classof(const Value* v) { return v->kind() == ConstantIntKind; }
+
+ private:
+  friend class Context;
+  ConstantInt(Type* type, int64_t value) : Constant(ConstantIntKind, type), value_(value) {}
+  int64_t value_;
+};
+
+// ---------------------------------------------------------------- Context --
+// Owns everything that is uniqued. Must outlive the Modules that use it.
+
+class Context {
+ public:
+  Context()                          = default;
+  Context(const Context&)            = delete;
+  Context& operator=(const Context&) = delete;
+
+  Type* voidTy() { return &void_; }
+  Type* labelTy() { return &label_; }
+  Type* ptrTy() { return &ptr_; }
+  Type* intTy(unsigned bits)
+  {
+    auto& slot = ints_[bits];
+    if (!slot) {
+      slot.reset(new Type(*this, Type::Int, bits));
+    }
+    return slot.get();
+  }
+  ConstantInt* constInt(Type* type, int64_t value)
+  {
+    assert(type->kind() == Type::Int);
+    auto& slot = constants_[{type, value}];
+    if (!slot) {
+      slot.reset(new ConstantInt(type, value));
+    }
+    return slot.get();
+  }
+
+ private:
+  Type void_{*this, Type::Void};
+  Type label_{*this, Type::Label};
+  Type ptr_{*this, Type::Ptr};
+  std::map<unsigned, std::unique_ptr<Type>> ints_;
+  std::map<std::pair<Type*, int64_t>, std::unique_ptr<ConstantInt>> constants_;
+};
+
+// ------------------------------------------------------------ Instruction --
+// An Instruction *is* the value it computes: there is no separate "result".
+
+class Instruction
+  : public User
+  , public ListNode<Instruction, BasicBlock> {
+ public:
+  bool isTerminator() const { return kind() >= BranchKind; }
+  void eraseFromParent();
+  static bool classof(const Value* v) { return v->kind() >= BinaryKind; }
+
+ protected:
+  using User::User;
+};
+
+// ------------------------------------------------------------- BasicBlock --
+// A Value (of label type), so that branches can have blocks as operands.
+
+class BasicBlock
+  : public Value
+  , public ListNode<BasicBlock, Function> {
+ public:
+  BasicBlock(Context& ctx, std::string name)
+    : Value(BasicBlockKind, ctx.labelTy(), std::move(name)), insts_(this)
+  {
+  }
+
+  IntrusiveList<Instruction, BasicBlock>& instructions() { return insts_; }
+
+  // Constructs an instruction at the end of the block.
+  template<class I, class... Args>
+  I* append(Args&&... args)
+  {
+    I* inst = new I(std::forward<Args>(args)...);
+    insts_.insert(nullptr, inst);
+    return inst;
+  }
+
+  Instruction* terminator() const
+  {
+    Instruction* last = insts_.back();
+    return last && last->isTerminator() ? last : nullptr;
+  }
+
+  // The CFG is not stored anywhere. Successors are operands of the terminator;
+  // predecessors are the terminators found on this block's own use list.
+  // A conditional branch with both arms to one block yields it twice.
+  std::vector<BasicBlock*> successors() const
+  {
+    std::vector<BasicBlock*> out;
+    if (Instruction* t = terminator()) {
+      for (unsigned i = 0; i < t->numOperands(); ++i) {
+        if (auto* bb = dyn_cast<BasicBlock>(t->operand(i))) {
+          out.push_back(bb);
+        }
+      }
+    }
+    return out;
+  }
+  std::vector<BasicBlock*> predecessors() const
+  {
+    std::vector<BasicBlock*> out;
+    for (Use* u = firstUse(); u; u = u->next()) {
+      if (auto* i = dyn_cast<Instruction>(u->user())) {
+        if (i->isTerminator() && i->parent()) {
+          out.push_back(i->parent());
+        }
+      }
+    }
+    return out;
+  }
+
+  static bool classof(const Value* v) { return v->kind() == BasicBlockKind; }
+
+ private:
+  IntrusiveList<Instruction, BasicBlock> insts_;
+};
+
+inline void
+Instruction::eraseFromParent()
+{
+  parent()->instructions().erase(this);
+}
+
+// ----------------------------------------------------- Instruction kinds --
+
+// Pure computation: two operands, one result.
+// (LLVM puts comparisons in a separate ICmpInst class.)
+class BinaryInst : public Instruction {
+ public:
+  enum Op { Add, Sub, Mul, ICmpSlt };
+  BinaryInst(Op op, Value* lhs, Value* rhs, std::string name = "")
+    : Instruction(BinaryKind,
+                  op == ICmpSlt ? lhs->type()->context().intTy(1) : lhs->type(),
+                  std::move(name))
+    , op_(op)
+  {
+    assert(lhs->type() == rhs->type() && lhs->type()->kind() == Type::Int);
+    addOperand(lhs);
+    addOperand(rhs);
+  }
+  Op op() const { return op_; }
+  static bool classof(const Value* v) { return v->kind() == BinaryKind; }
+
+ private:
+  Op op_;
+};
+
+// Memory side effect, no result (void type).
+class StoreInst : public Instruction {
+ public:
+  StoreInst(Value* val, Value* ptr) : Instruction(StoreKind, val->type()->context().voidTy())
+  {
+    assert(ptr->type()->kind() == Type::Ptr);
+    addOperand(val);
+    addOperand(ptr);
+  }
+  static bool classof(const Value* v) { return v->kind() == StoreKind; }
+};
+
+// SSA merge: picks a value according to which predecessor we came from.
+// The operand count grows, and operands may be defined later (loops).
+class PhiInst : public Instruction {
+ public:
+  explicit PhiInst(Type* type, std::string name = "") : Instruction(PhiKind, type, std::move(name))
+  {
+  }
+  void addIncoming(Value* v, BasicBlock* from)
+  {
+    assert(v->type() == type());
+    addOperand(v);
+    blocks_.push_back(from);
+  }
+  BasicBlock* incomingBlock(unsigned i) const { return blocks_[i]; }
+  static bool classof(const Value* v) { return v->kind() == PhiKind; }
+
+ private:
+  std::vector<BasicBlock*> blocks_; // as in LLVM, plain pointers, not Uses
+};
+
+// Terminator with blocks as operands: [dest] or [cond, ifTrue, ifFalse].
+class BranchInst : public Instruction {
+ public:
+  explicit BranchInst(BasicBlock* dest) : Instruction(BranchKind, dest->type()->context().voidTy())
+  {
+    addOperand(dest);
+  }
+  BranchInst(Value* cond, BasicBlock* ifTrue, BasicBlock* ifFalse)
+    : Instruction(BranchKind, cond->type()->context().voidTy())
+  {
+    assert(cond->type() == cond->type()->context().intTy(1));
+    addOperand(cond);
+    addOperand(ifTrue);
+    addOperand(ifFalse);
+  }
+  bool isConditional() const { return numOperands() == 3; }
+  static bool classof(const Value* v) { return v->kind() == BranchKind; }
+};
+
+// Terminator with no successors: [] for void, or [value].
+class ReturnInst : public Instruction {
+ public:
+  explicit ReturnInst(Context& ctx) : Instruction(ReturnKind, ctx.voidTy()) {}
+  explicit ReturnInst(Value* v) : Instruction(ReturnKind, v->type()->context().voidTy())
+  {
+    addOperand(v);
+  }
+  static bool classof(const Value* v) { return v->kind() == ReturnKind; }
+};
+
+// --------------------------------------------------------------- Function --
+// A Constant of pointer type: its value is its address.
+
+class Function
+  : public Constant
+  , public ListNode<Function, Module> {
+ public:
+  Function(Type* returnType,
+           std::string name,
+           const std::vector<std::pair<Type*, std::string>>& params)
+    : Constant(FunctionKind, returnType->context().ptrTy(), std::move(name))
+    , returnType_(returnType)
+    , blocks_(this)
+  {
+    for (const auto& p: params) {
+      args_.push_back(std::make_unique<Argument>(p.first, p.second, this));
+    }
+  }
+  // References can be cyclic (loops), so drop them all before deleting.
+  ~Function() override { dropBody(); }
+
+  void dropBody()
+  {
+    for (BasicBlock* bb: blocks_) {
+      for (Instruction* i: bb->instructions()) {
+        i->dropAllReferences();
+      }
+    }
+  }
+
+  Type* returnType() const { return returnType_; }
+  Argument* arg(unsigned i) const { return args_[i].get(); }
+  unsigned numArgs() const { return unsigned(args_.size()); }
+  IntrusiveList<BasicBlock, Function>& blocks() { return blocks_; }
+
+  BasicBlock* appendBlock(std::string name = "")
+  {
+    auto* bb = new BasicBlock(returnType_->context(), std::move(name));
+    blocks_.insert(nullptr, bb);
+    return bb;
+  }
+
+  static bool classof(const Value* v) { return v->kind() == FunctionKind; }
+
+ private:
+  Type* returnType_;
+  std::vector<std::unique_ptr<Argument>> args_;
+  IntrusiveList<BasicBlock, Function> blocks_;
+};
+
+// ----------------------------------------------------------------- Module --
+
+class Module {
+ public:
+  explicit Module(std::string name) : name_(std::move(name)), funcs_(this) {}
+  ~Module()
+  { // functions may refer to each other
+    for (Function* f: funcs_) {
+      f->dropBody();
+    }
+  }
+
+  const std::string& name() const { return name_; }
+  IntrusiveList<Function, Module>& functions() { return funcs_; }
+
+  Function* appendFunction(Type* returnType,
+                           std::string name,
+                           const std::vector<std::pair<Type*, std::string>>& params)
+  {
+    auto* f = new Function(returnType, std::move(name), params);
+    funcs_.insert(nullptr, f);
+    return f;
+  }
+
+ private:
+  std::string name_;
+  IntrusiveList<Function, Module> funcs_;
+};
+
+// ---------------------------------------------------------------- Printer --
+// Emits LLVM assembly syntax. Unnamed values get numbers only at print time.
+
+class Printer {
+ public:
+  explicit Printer(std::ostream& os) : os_(os) {}
+
+  void print(Module& m)
+  {
+    os_ << "; ModuleID = '" << m.name() << "'\n";
+    for (Function* f: m.functions()) {
+      print(*f);
+    }
+  }
+
+  void print(Function& f)
+  {
+    slots_.clear();
+    for (unsigned i = 0; i < f.numArgs(); ++i) {
+      number(f.arg(i));
+    }
+    for (BasicBlock* bb: f.blocks()) {
+      number(bb);
+      for (Instruction* i: bb->instructions()) {
+        if (i->type()->kind() != Type::Void) {
+          number(i);
+        }
+      }
+    }
+
+    bool isDeclaration = !f.blocks().front();
+    os_ << (isDeclaration ? "\ndeclare " : "\ndefine ") << f.returnType()->str() << " @" << f.name()
+        << "(";
+    for (unsigned i = 0; i < f.numArgs(); ++i) {
+      os_ << (i ? ", " : "") << typed(f.arg(i));
+    }
+    os_ << ")";
+    if (isDeclaration) {
+      os_ << "\n";
+      return;
+    }
+    os_ << " {\n";
+    for (BasicBlock* bb: f.blocks()) {
+      os_ << ref(bb).substr(1) << ":\n";
+      for (Instruction* i: bb->instructions()) {
+        print(*i);
+      }
+    }
+    os_ << "}\n";
+  }
+
+ private:
+  void number(const Value* v)
+  {
+    if (v->name().empty()) {
+      slots_.emplace(v, unsigned(slots_.size()));
+    }
+  }
+
+  std::string ref(const Value* v) const
+  {
+    if (auto* c = dyn_cast<const ConstantInt>(v)) {
+      return std::to_string(c->value());
+    }
+    if (isa<Function>(v)) {
+      return "@" + v->name();
+    }
+    return "%" + (v->name().empty() ? std::to_string(slots_.at(v)) : v->name());
+  }
+  std::string typed(const Value* v) const { return v->type()->str() + " " + ref(v); }
+
+  void print(const Instruction& i)
+  {
+    os_ << "  ";
+    if (i.type()->kind() != Type::Void) {
+      os_ << ref(&i) << " = ";
+    }
+
+    switch (i.kind()) {
+      case Value::BinaryKind: {
+        static const char* const names[] = {"add", "sub", "mul", "icmp slt"};
+        os_ << names[cast<const BinaryInst>(&i)->op()] << " " << typed(i.operand(0)) << ", "
+            << ref(i.operand(1));
+        break;
+      }
+      case Value::StoreKind:
+        os_ << "store " << typed(i.operand(0)) << ", " << typed(i.operand(1));
+        break;
+      case Value::PhiKind: {
+        auto* phi = cast<const PhiInst>(&i);
+        os_ << "phi " << i.type()->str();
+        for (unsigned n = 0; n < i.numOperands(); ++n) {
+          os_ << (n ? ", [ " : " [ ") << ref(i.operand(n)) << ", " << ref(phi->incomingBlock(n))
+              << " ]";
+        }
+        break;
+      }
+      case Value::BranchKind:
+        os_ << "br ";
+        for (unsigned n = 0; n < i.numOperands(); ++n) {
+          os_ << (n ? ", " : "") << typed(i.operand(n));
+        }
+        break;
+      case Value::ReturnKind:
+        os_ << "ret " << (i.numOperands() ? typed(i.operand(0)) : "void");
+        break;
+      default:
+        assert(false && "not an instruction");
+    }
+    os_ << "\n";
+  }
+
+  std::ostream& os_;
+  std::map<const Value*, unsigned> slots_;
+};
+
+// ------------------------------------------------------------------- Demo --
+// Builds the IR for:
+//
+//   int sum(int n, int *out) {
+//     int s = 0;
+//     for (int i = 0; i < n; i++) s += i * 1;
+//     *out = s;
+//     return s;
+//   }
+
+int
+main()
+{
+  Context ctx; // declared first, so destroyed last
+  Module m("demo");
+
+  Type* i32         = ctx.intTy(32);
+  ConstantInt* zero = ctx.constInt(i32, 0);
+  ConstantInt* one  = ctx.constInt(i32, 1);
+  assert(one == ctx.constInt(ctx.intTy(32), 1) && "constants are uniqued");
+
+  Function* f       = m.appendFunction(i32, "sum", {{i32, "n"}, {ctx.ptrTy(), "out"}});
+  BasicBlock* entry = f->appendBlock("entry");
+  BasicBlock* loop  = f->appendBlock("loop");
+  BasicBlock* body  = f->appendBlock("body");
+  BasicBlock* done  = f->appendBlock("done");
+
+  entry->append<BranchInst>(loop);
+
+  auto* i    = loop->append<PhiInst>(i32, "i");
+  auto* s    = loop->append<PhiInst>(i32, "s");
+  auto* cond = loop->append<BinaryInst>(BinaryInst::ICmpSlt, i, f->arg(0));
+  loop->append<BranchInst>(cond, body, done);
+
+  auto* mul   = body->append<BinaryInst>(BinaryInst::Mul, i, one);
+  auto* sNext = body->append<BinaryInst>(BinaryInst::Add, s, mul, "s.next");
+  auto* iNext = body->append<BinaryInst>(BinaryInst::Add, i, one, "i.next");
+  body->append<BranchInst>(loop);
+
+  i->addIncoming(zero, entry);
+  i->addIncoming(iNext, body);
+  s->addIncoming(zero, entry);
+  s->addIncoming(sNext, body);
+
+  done->append<StoreInst>(s, f->arg(1));
+  done->append<ReturnInst>(s);
+
+  Printer printer(std::cout);
+  printer.print(m);
+
+  // Walk def -> uses.
+  std::cout << "\n; %i has " << i->numUses() << " uses\n";
+
+  // Walk the implicit CFG.
+  for (BasicBlock* bb: f->blocks()) {
+    std::cout << "; " << bb->name() << ": preds {";
+    for (BasicBlock* p: bb->predecessors()) {
+      std::cout << " " << p->name();
+    }
+    std::cout << " } succs {";
+    for (BasicBlock* p: bb->successors()) {
+      std::cout << " " << p->name();
+    }
+    std::cout << " }\n";
+  }
+
+  // A tiny optimisation: x * 1 -> x.
+  std::cout << "\n; after folding x * 1:\n";
+  for (BasicBlock* bb: f->blocks()) {
+    for (Instruction* inst = bb->instructions().front(); inst;) {
+      Instruction* next = inst->next(); // inst may be erased below
+      auto* bin         = dyn_cast<BinaryInst>(inst);
+      if (bin && bin->op() == BinaryInst::Mul && bin->operand(1) == one) {
+        bin->replaceAllUsesWith(bin->operand(0));
+        bin->eraseFromParent();
+      }
+      inst = next;
+    }
+  }
+  printer.print(m);
+}
