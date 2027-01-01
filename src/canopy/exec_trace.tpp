@@ -11,10 +11,14 @@ namespace silva::test {
       };
       exec_trace_t<data_t> et;
 
+      explicit widget_t(const bool is_enabled) : et(is_enabled) {}
+
       void func_1()
       {
-        auto ets     = SILVA_EXEC_TRACE_SCOPE(et, "func_1");
-        ets->success = true;
+        auto ets = SILVA_EXEC_TRACE_SCOPE(et, "func_1");
+        if (ets) {
+          ets->success = true;
+        }
       }
 
       void func_2()
@@ -28,7 +32,7 @@ namespace silva::test {
 
   TEST_CASE("exec-trace", "[exec_trace_t]")
   {
-    widget_t widget;
+    widget_t widget(true);
     widget.func_2();
     widget.func_1();
     widget.func_2();
@@ -50,5 +54,13 @@ namespace silva::test {
     [1] func_1 / true
 )";
     CHECK(estr == expected.substr(1));
+  }
+
+  TEST_CASE("exec-trace disabled", "[exec_trace_t]")
+  {
+    widget_t widget(false);
+    widget.func_2();
+    CHECK(widget.et.items.empty());
+    CHECK(widget.et.depth == 0);
   }
 }

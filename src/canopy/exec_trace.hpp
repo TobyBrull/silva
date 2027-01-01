@@ -15,8 +15,11 @@ namespace silva {
       index_t depth = 0;
       T data        = {};
     };
+    bool is_enabled = false;
     array_t<item_t> items;
     index_t depth = 0;
+
+    explicit exec_trace_t(bool is_enabled);
 
     struct scope_t;
     template<typename... Args>
@@ -36,9 +39,11 @@ namespace silva {
 namespace silva {
   template<typename T>
   struct exec_trace_t<T>::scope_t {
+    // nullptr if the exec_trace_t was not enabled.
     exec_trace_t* et   = nullptr;
     index_t item_index = 0;
 
+    explicit operator bool() const;
     T* operator->();
 
     ~scope_t();
@@ -50,8 +55,20 @@ namespace silva {
   };
 
   template<typename T>
+  exec_trace_t<T>::exec_trace_t(const bool is_enabled) : is_enabled(is_enabled)
+  {
+  }
+
+  template<typename T>
+  exec_trace_t<T>::scope_t::operator bool() const
+  {
+    return et != nullptr;
+  }
+
+  template<typename T>
   T* exec_trace_t<T>::scope_t::operator->()
   {
+    SILVA_ASSERT(et != nullptr);
     return &(et->items[item_index].data);
   }
 
@@ -59,6 +76,9 @@ namespace silva {
   template<typename... Args>
   exec_trace_t<T>::scope_t exec_trace_t<T>::scope(source_location_t sloc, Args&&... args)
   {
+    if (!is_enabled) {
+      return scope_t{};
+    }
     depth += 1;
     const index_t item_index = items.size();
     items.push_back(item_t{
@@ -74,6 +94,9 @@ namespace silva {
   template<typename T>
   exec_trace_t<T>::scope_t::~scope_t()
   {
+    if (et == nullptr) {
+      return;
+    }
     et->depth -= 1;
     et->items[item_index].tp_exit = time_point_t::clock_gettime_now();
   }

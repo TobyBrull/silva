@@ -475,6 +475,11 @@ namespace silva::seed::impl {
     syntax_farm_ptr_t sfp;
     const lexicon_t& lexicon;
 
+    seed_exec_trace_t(const bool is_enabled, syntax_farm_ptr_t sfp, const lexicon_t& lexicon)
+      : exec_trace_t(is_enabled), sfp(std::move(sfp)), lexicon(lexicon)
+    {
+    }
+
     expected_t<string_t> as_tree_to_string() &&
     {
       auto ett = SILVA_EXPECT_FWD(std::move(*this).as_tree());
@@ -516,13 +521,18 @@ namespace silva::seed::impl {
       ~rule_expr_data_scope_t() { self.curr_rule = prev_value; }
     };
 
-    seed_exec_trace_t exec_trace{.sfp = sfp, .lexicon = lexicon};
+    seed_exec_trace_t exec_trace;
 
     interpreter_apply_nursery_t(fragment_span_t fs,
                                 const lexicon_t& lexicon,
                                 const interpreter_t* root,
-                                const interpreter_t::language_data_t* lang_data)
-      : parse_tree_nursery_t(fs), lexicon(lexicon), se(root), lang_data(lang_data)
+                                const interpreter_t::language_data_t* lang_data,
+                                const bool do_trace)
+      : parse_tree_nursery_t(fs)
+      , lexicon(lexicon)
+      , se(root)
+      , lang_data(lang_data)
+      , exec_trace(do_trace, sfp, lexicon)
     {
     }
 
@@ -1103,7 +1113,9 @@ namespace silva::seed::impl {
       else {
         retval = SILVA_EXPECT_FWD_PLAIN(handle_branch_rule(t_rule_name, def));
       }
-      ets->success = true;
+      if (ets) {
+        ets->success = true;
+      }
       return retval;
     }
 
@@ -1295,10 +1307,13 @@ namespace silva::seed {
                  "unknown language {}",
                  bootstrap_interpreter.lexicon().name_id_wrap(curr));
 
-    impl::interpreter_apply_nursery_t nursery(fs, bootstrap_interpreter.lexicon(), this, lang_data);
-
     const auto do_trace =
         SILVA_EXPECT_FWD_IF(MAJOR, env_context_get_as<bool>("SEED_EXEC_TRACE")).value_or(false);
+    impl::interpreter_apply_nursery_t nursery(fs,
+                                              bootstrap_interpreter.lexicon(),
+                                              this,
+                                              lang_data,
+                                              do_trace);
     scope_exit_t trace_exit([do_trace, &nursery] {
       if (do_trace) {
         fmt::print("{}", SILVA_ASSERT_FWD(std::move(nursery.exec_trace).as_tree_to_string()));
