@@ -26,7 +26,7 @@ namespace silva {
   }
 
   string_t error_node_to_string(const error_tree_t::node_t& node,
-                                const any_vector_t<8, pretty_string_t, error_relevance_t>& av)
+                                const array_any_t<8, pretty_string_t, error_relevance_t>& av)
   {
     array_t<string_t> args;
     const auto end = av.index_iter_at(node.memento_buffer_offset_end);
@@ -40,7 +40,7 @@ namespace silva {
   error_context_t::~error_context_t()
   {
     SILVA_ASSERT(tree.nodes.empty());
-    SILVA_ASSERT(any_vector.is_empty());
+    SILVA_ASSERT(array_any.is_empty());
   }
 
   error_t::~error_t()
@@ -84,7 +84,7 @@ namespace silva {
       SILVA_ASSERT(context->tree.nodes.size() == node_index + 1);
       const auto& node       = context->tree.nodes[node_index];
       const index_t new_size = context->tree.children_begin(node_index);
-      context->any_vector.resize_down_to(node.memento_buffer_begin);
+      context->array_any.resize_down_to(node.memento_buffer_begin);
       context->tree.nodes.resize(new_size);
       context.clear();
       node_index = 0;
@@ -115,7 +115,7 @@ namespace silva {
   {
     const auto& tree = self.context->tree;
     const tree_span_t<const error_tree_t::node_t> orig_tspan{&tree.nodes[self.node_index], -1};
-    const auto& av            = self.context->any_vector;
+    const auto& av            = self.context->array_any;
     const index_t n           = orig_tspan.subtree_size();
     const auto node_relevance = [&](const error_tree_t::node_t& node) {
       index_t retval = -1;
@@ -157,20 +157,20 @@ namespace silva {
 
   void error_t::materialize()
   {
-    auto& any_vector = context->any_vector;
-    any_vector_t<8, pretty_string_t, error_relevance_t> new_any_vector;
-    hash_map_t<any_vector_index_t, any_vector_index_t> offset_mapping;
+    auto& array_any = context->array_any;
+    array_any_t<8, pretty_string_t, error_relevance_t> new_array_any;
+    hash_map_t<array_any_index_t, array_any_index_t> offset_mapping;
     {
-      for (const auto avi: any_vector.index_range()) {
+      for (const auto avi: array_any.index_range()) {
         materialized_memento_t x{
-            .str       = any_vector.apply(avi, pretty_string),
-            .relevance = any_vector.apply(avi, error_relevance),
+            .str       = array_any.apply(avi, pretty_string),
+            .relevance = array_any.apply(avi, error_relevance),
         };
-        offset_mapping[avi] = new_any_vector.push_back(std::move(x));
+        offset_mapping[avi] = new_array_any.push_back(std::move(x));
       }
-      offset_mapping[any_vector.next_index()] = new_any_vector.next_index();
+      offset_mapping[array_any.next_index()] = new_array_any.next_index();
     }
-    const auto& map_offset = [&offset_mapping](any_vector_index_t& offset) {
+    const auto& map_offset = [&offset_mapping](array_any_index_t& offset) {
       const auto it = offset_mapping.find(offset);
       SILVA_ASSERT(it != offset_mapping.end());
       offset = it->second;
@@ -180,7 +180,7 @@ namespace silva {
       map_offset(node.memento_buffer_offset_end);
       map_offset(node.memento_buffer_begin);
     }
-    any_vector = std::move(new_any_vector);
+    array_any = std::move(new_array_any);
   }
 
   error_nursery_t::error_nursery_t() : context(error_context_t::get()) {}

@@ -1,4 +1,4 @@
-#include "any_vector.hpp"
+#include "array_any.hpp"
 
 #include "pretty_write.hpp"
 
@@ -7,9 +7,9 @@
 #include <fmt/format.h>
 
 namespace silva::test {
-  TEST_CASE("any_vector", "[any_vector_t]")
+  TEST_CASE("array_any", "[array_any_t]")
   {
-    any_vector_t<8, pretty_string_t> av(64);
+    array_any_t<8, pretty_string_t> av(64);
     const auto i1 = av.push_back(string_t{"Hello"});
     const auto i2 = av.push_back(314);
     const auto i3 = av.push_back(tuple_t<int, int, int>{5, 1, 3});
@@ -60,10 +60,10 @@ namespace silva::test {
   };
   inline constexpr deref_t deref;
 
-  TEST_CASE("any_vector move-only", "[any_vector_t]")
+  TEST_CASE("array_any move-only", "[array_any_t]")
   {
-    any_vector_t<8, deref_t> av(16);
-    array_t<any_vector_index_t> indexes;
+    array_any_t<8, deref_t> av(16);
+    array_t<array_any_index_t> indexes;
     for (int i = 0; i < 20; ++i) {
       indexes.push_back(av.push_back(std::make_unique<int>(i)));
     }

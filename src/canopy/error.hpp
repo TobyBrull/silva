@@ -1,6 +1,6 @@
 #pragma once
 
-#include "any_vector.hpp"
+#include "array_any.hpp"
 #include "context.hpp"
 #include "error_level.hpp"
 #include "error_relevance.hpp"
@@ -10,9 +10,9 @@
 namespace silva {
   struct error_tree_t {
     struct node_t : public tree_node_t {
-      any_vector_index_t memento_buffer_offset;
-      any_vector_index_t memento_buffer_offset_end;
-      any_vector_index_t memento_buffer_begin;
+      array_any_index_t memento_buffer_offset;
+      array_any_index_t memento_buffer_offset_end;
+      array_any_index_t memento_buffer_begin;
     };
     array_t<node_t> nodes;
 
@@ -24,7 +24,7 @@ namespace silva {
     constexpr static bool context_mutable_get = true;
 
     error_tree_t tree;
-    any_vector_t<8, pretty_string_t, error_relevance_t> any_vector;
+    array_any_t<8, pretty_string_t, error_relevance_t> array_any;
 
     ~error_context_t();
   };
@@ -66,7 +66,7 @@ namespace silva {
     index_t num_children = 0;
     optional_t<index_t> last_node_index;
     optional_t<index_t> children_begin;
-    optional_t<any_vector_index_t> memento_buffer_begin;
+    optional_t<array_any_index_t> memento_buffer_begin;
 
     error_nursery_t();
     ~error_nursery_t();
@@ -101,9 +101,9 @@ namespace silva {
   {
     SILVA_ASSERT(!context.is_nullptr() && node_index + 1 == context->tree.nodes.size());
     error_tree_t::node_t& node = context->tree.nodes[node_index];
-    context->any_vector.resize_down_to(node.memento_buffer_offset);
-    (context->any_vector.push_back(std::forward<MementoArgs>(memento_args)), ...);
-    node.memento_buffer_offset_end = context->any_vector.next_index();
+    context->array_any.resize_down_to(node.memento_buffer_offset);
+    (context->array_any.push_back(std::forward<MementoArgs>(memento_args)), ...);
+    node.memento_buffer_offset_end = context->array_any.next_index();
   }
 
   template<typename... MementoArgs>
@@ -123,12 +123,12 @@ namespace silva {
   {
     const index_t new_node_index = context->tree.nodes.size();
     SILVA_ASSERT(!last_node_index || *last_node_index + 1 == new_node_index);
-    const auto mbo = context->any_vector.next_index();
-    (context->any_vector.push_back(std::forward<MementoArgs>(memento_args)), ...);
+    const auto mbo = context->array_any.next_index();
+    (context->array_any.push_back(std::forward<MementoArgs>(memento_args)), ...);
     error_tree_t::node_t node;
     node.subtree_size              = new_node_index + 1 - children_begin.value_or(new_node_index);
     node.memento_buffer_offset     = mbo;
-    node.memento_buffer_offset_end = context->any_vector.next_index();
+    node.memento_buffer_offset_end = context->array_any.next_index();
     node.memento_buffer_begin      = memento_buffer_begin.value_or(mbo);
     context->tree.nodes.push_back(node);
     error_t retval(context, new_node_index, error_level);
