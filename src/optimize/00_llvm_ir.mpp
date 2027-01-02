@@ -13,6 +13,32 @@
 //
 // Build: c++ -std=c++17 -Wall -Wextra mini_ir.cpp -o mini_ir
 
+// Every module maintains an intrusive list of functions. Every function maintains an intrusive list
+// of basic-blocks. Every basic-block maintains an intrusive list of instructions.
+//
+// Because SSA is used, every instruction is a value (the value computed by this instruction). A
+// value has a use-list. A use-list is a linked list of uses (i.e., the places where that value is
+// used). Furthermore, an instruction is a special kind of value, namely a user. A user has an array
+// (here a deque) of uses; basically one use for each operand of the instruction.
+//
+// Basic-blocks are considered values, too. This is so that terminator instructions can take them as
+// operands. Following from this, basic-blocks then also have a use-list (the terminator
+// instructions that reference this basic-block). Based on this, the successors of a basic-block can
+// be determined by looking at the operands of the terminator instructions which are basic-blocks.
+// And the predecessors of a basic-block can be determined by first looking for the terminator
+// instructions in its use-list and then looking at the parent (which is basic-block) of those
+// terminator instructions.
+//
+// In terms of the actual data-types ("->" means "derives from"):
+//
+//  * Instruction -> User -> Value
+//  * BasicBlock -> Value
+//  * Value points to the first Use
+//  * User has a deque<Use>
+//  * Use points to the Value whose use it represents; this is the same Value in every Use in the
+//    same use-list
+//  * Use also points to the User that owns it, and the next Use
+
 #include <cassert>
 #include <cstdint>
 #include <deque>
